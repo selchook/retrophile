@@ -40,6 +40,12 @@
       #status {
         color: var(--text-dim, #8892aa);
       }
+      #referee[hidden] {
+        display: none;
+      }
+      #referee p {
+        margin: 4px 0;
+      }
     </style>
   </head>
   <body>
@@ -58,6 +64,18 @@
     <p id="ads" data-testid="ads">ads: unknown</p>
     <p id="bests" data-testid="bests">bests: unknown</p>
     <p id="status" data-testid="status">waiting for platform</p>
+    <!-- Protocol 2.10: shown only at a table the platform referees (config.table.referee). -->
+    <section id="referee" data-testid="referee" hidden>
+      <p id="ref-state" data-testid="ref-state">referee: no state yet</p>
+      <div class="row">
+        <button id="ref-start" type="button">start</button>
+        <button id="ref-draw" type="button">draw</button>
+        <button id="ref-discard" type="button">discard</button>
+        <button id="ref-next" type="button">next</button>
+        <button id="ref-timeout" type="button">timeout</button>
+      </div>
+      <p id="ref-result" data-testid="ref-result">result: none</p>
+    </section>
     <script>
       // Minimal implementation of the platform protocol (v1 message names) for end-to-end tests.
       (function () {
@@ -69,6 +87,9 @@
         var status = document.getElementById('status');
         var ads = document.getElementById('ads');
         var adId = 0;
+        // Protocol 2.10: the referee's last state and the request id of the next act.
+        var refereeState = null;
+        var refereeId = 0;
 
         function send(message) {
           if (embedded && platformOrigin) window.parent.postMessage(message, platformOrigin);
@@ -94,7 +115,20 @@
             // Protocol 2.9: the player's best on each of the fixture's two boards.
             document.getElementById('bests').textContent =
               'bests: ' + (config.bests ? JSON.stringify(config.bests) : 'none');
+            // Protocol 2.10: a server-refereed table shows the referee panel.
+            var table = config.table || {};
+            document.getElementById('referee').hidden = !table.referee;
             send({ type: 'GHA_SESSION_START' });
+          } else if (msg.type === 'GHA_REFEREE_STATE') {
+            refereeState = msg;
+            renderReferee();
+          } else if (msg.type === 'GHA_REFEREE_RESULT') {
+            document.getElementById('ref-result').textContent =
+              'result ' +
+              msg.id +
+              ': ' +
+              (msg.ok ? 'ok' : 'refused ' + msg.reason) +
+              (typeof msg.rev === 'number' ? ' rev ' + msg.rev : '');
           } else if (msg.type === 'GHA_AD_RESULT') {
             // Phase 3: the platform's answer to an ad request (shown, rewarded).
             ads.textContent = 'ad ' + msg.id + ': shown=' + msg.shown + ' rewarded=' + msg.rewarded;
@@ -110,6 +144,56 @@
           } else if (msg.type === 'GHA_MUTE') {
             status.textContent = msg.muted ? 'muted' : 'unmuted';
           }
+        });
+
+        function renderReferee() {
+          var s = refereeState;
+          var view = s && s.view;
+          var rack = s && s.rack;
+          document.getElementById('ref-state').textContent = view
+            ? 'seat ' +
+              s.seat +
+              ' · hand ' +
+              view.hand +
+              ' · ' +
+              view.phase +
+              ' · turn ' +
+              view.turn +
+              ' · rack ' +
+              (rack && rack.rack ? rack.rack.length : '?') +
+              ' · rev ' +
+              s.viewRev +
+              '/' +
+              s.rackRev
+            : 'referee: no match (seat ' + (s ? s.seat : '?') + ')';
+        }
+
+        function refereeAct(act, extra) {
+          refereeId += 1;
+          var message = { type: 'GHA_REFEREE_ACT', id: refereeId, act: act };
+          Object.keys(extra || {}).forEach(function (key) {
+            message[key] = extra[key];
+          });
+          document.getElementById('ref-result').textContent = 'result ' + refereeId + ': sent';
+          send(message);
+        }
+
+        document.getElementById('ref-start').addEventListener('click', function () {
+          refereeAct('start');
+        });
+        document.getElementById('ref-draw').addEventListener('click', function () {
+          refereeAct('move', { move: { a: 'draw' } });
+        });
+        document.getElementById('ref-discard').addEventListener('click', function () {
+          var rack = refereeState && refereeState.rack && refereeState.rack.rack;
+          refereeAct('move', { move: { a: 'discard', id: rack && rack.length ? rack[0] : -1 } });
+        });
+        document.getElementById('ref-next').addEventListener('click', function () {
+          var view = refereeState && refereeState.view;
+          refereeAct('next', { hand: view ? view.hand : 0 });
+        });
+        document.getElementById('ref-timeout').addEventListener('click', function () {
+          refereeAct('timeout');
         });
 
         document.getElementById('add').addEventListener('click', function () {

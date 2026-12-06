@@ -89,6 +89,9 @@ Rules (`firebase/database.rules.json`, emulator tests in `firebase/tests/databas
 - Platform → game: `GHA_MOVE_IN { data }`, `GHA_PEER_LEAVE`, `GHA_PEER_JOIN { name }`.
 - The platform holds moves and presence changes until the game has received `GHA_START`.
 - Online rounds send no score sessions; leaderboards stay solo only.
+- Later minors for tables: 2.3 seats (§7a), 2.7 settings and host hand-over (§7c) and 2.10 the
+  server referee (`config.table.referee`, `GHA_REFEREE_ACT`, `GHA_REFEREE_RESULT`,
+  `GHA_REFEREE_STATE`; §7a).
 
 ## 6. Ayvago Arcade runtime
 - Messages are `{ t, d }`; types starting with `__` belong to the runtime
@@ -124,17 +127,20 @@ Rules (`firebase/database.rules.json`, emulator tests in `firebase/tests/databas
   - `GHA_PEER_LEAVE.seat` and `GHA_PEER_JOIN.seat`;
   - the adapter's `multiplayer.seats` and seat-aware callbacks.
 - The host's game plays the bot seats and sends their moves.
-- **Server-dealt Okey (slice 5.64, [ADR 0033](../adr/0033-server-dealt-okey.md)).** An Okey table
-  can instead be refereed by the server. Nothing uses it yet: protocol 2.10 and the table page
-  (slice C) and the studio's client (slice D) follow.
+- **Server-dealt Okey (slices 5.64–5.65, [ADR 0033](../adr/0033-server-dealt-okey.md)).** An
+  Okey table can instead be refereed by the server. The platform side is complete behind the
+  switch `NEXT_PUBLIC_OKEY_REFEREE=1` (off by default); the studio's client (slice D) follows.
   - `tableReferee/{code}` is written only by the `tableAct` callable, all of it in one transaction:
     `state` (the whole match as JSON: the seed, every rack, the pile; no client reads it),
     `view` (`{ data, rev }`: the public view as JSON, readable by the uids seated at
     `tables/{code}`), `racks/{seat}` (`{ data, rev }`: that seat's rack, readable only by the uid
-    in that seat) and `createdAt`. `rev` grows on every change and is the same in the view and
-    every rack.
-  - `tableAct({ code, act, move?, hand? })`: `start` (host only, a playing Okey table; deals once,
-    again is a no-op), `move` (`draw`, `take`, `discard id`, `finish id`, from the caller's seat
+    in that seat), `createdAt` (when the match was dealt) and `table` (the `createdAt` of the
+    table it was dealt for, slice 5.65). `rev` grows on every change and is the same in the view
+    and every rack.
+  - `tableAct({ code, act, move?, hand? })`: `start` (host only, a playing Okey table; deals a
+    match when there is none, when the stored one is over (`done`: the table plays another
+    match) or when it belongs to an earlier table with the same code; otherwise a no-op, so two
+    starts deal once), `move` (`draw`, `take`, `discard id`, `finish id`, from the caller's seat
     as `seats` says), `timeout` (anyone seated, once the turn is past its clock and the 5 s grace)
     and `next` (anyone seated, once the hand is over; `hand` is the hand the caller saw end, so a
     second press does nothing). Before each act, human seats without a uid or whose uid is not in
@@ -142,6 +148,39 @@ Rules (`firebase/database.rules.json`, emulator tests in `firebase/tests/databas
     and away seats are played after every act. Refusals are `failed-precondition` with the
     engine's reason (`not-your-turn`, `wrong-phase`, `not-in-rack`, `too-early` …); a player has
     60 acts a minute (`tableActRate/{uid}`, no client access).
+  - **Protocol 2.10** (adapter 2.10.0, slice 5.65). Named for any table game; the referee kind
+    is a string, today only `'okey'`. A game that does not know it ignores it and plays as before.
+    - `GHA_START.config.table.referee?: 'okey'`: present only when the platform runs this
+      table's match on the server (the switch is on and the game is Okey).
+    - Game → platform `GHA_REFEREE_ACT { id, act, move?, hand? }`: `id` is the game's request id
+      (a string of 1–64 characters or a whole number), `act` one of `start`, `move`, `timeout`,
+      `next`; `move` (a plain object, at most 1,000 characters of JSON) only with `move`, `hand`
+      (a whole number) only with `next`. The bridge drops anything else; the table code and the
+      seat never come from the game.
+    - Platform → game `GHA_REFEREE_RESULT { id, ok, reason?, rev? }` once the callable answered:
+      `reason` is the referee's refusal (`not-your-turn`, `too-early`, `not-host`, `no-match` …),
+      a network error code (`unavailable`, `deadline-exceeded` …) or `disabled` (no referee at
+      this table: the switch is off, or not an Okey table); `rev` the match's revision when known.
+    - Platform → game `GHA_REFEREE_STATE { view, viewRev, rack, rackRev, seat }`: the public view
+      and this player's own rack as parsed objects (`null` before a match exists) with their
+      revisions, and the player's seat. Sent once when the page subscribes, on every change of
+      either part (the two belong together when the revs are equal) and again to a reloaded game.
+      Until the game has its `GHA_START` only the latest state waits.
+    - Adapter: `multiplayer.referee` (`'okey'` or null), `multiplayer.refereeState` (the latest
+      state or null), `multiplayer.refereeAct(act, { move?, hand? })` (a Promise of
+      `{ ok, reason?, rev? }` that never rejects: `disabled` without a referee, `bad-move`,
+      `bad-hand`, `bad-act` for malformed acts without asking the platform, `no-answer` after
+      20 s) and `multiplayer.onRefereeState(cb)`. It drops a malformed `referee` (the table stays)
+      and reads a malformed view or rack as `null`, a bad rev as 0 and a bad seat as its own.
+  - **The table page.** While a refereed table plays, the page follows `tableReferee/{code}/view`
+    and `racks/{mySeat}` and forwards them as `GHA_REFEREE_STATE`; it sends each
+    `GHA_REFEREE_ACT` to `tableAct` with its own table code and answers with
+    `GHA_REFEREE_RESULT`. It also claims overdue turns itself: once the view shows a turn past
+    `turnStartedAt + turnMs` + the 5 s grace + 0.5 s (by the database's clock offset), the page of
+    the seat after the one on turn sends `timeout`, each further seat 1.5 s later; any change of
+    the view cancels a pending claim, and a claim refused as `too-early` is asked again twice,
+    2 s apart. Leaving or closing the page stops the subscriptions. The game owns `start` and
+    `next`; the page never deals.
 
 **Two-seat tables (Tavla).** Decision and reasons: [ADR 0026](../adr/0026-two-seat-tables.md).
 - A two-player game the studio flags (`SeedGame.tables`, from `"multiplayer": 2` in the game's
@@ -412,9 +451,10 @@ users/{uid}.hideOnline                    boolean ("Show me as online" off)
   20–30 updates per second).
 - A server referee for Okey tables (the server deals, keeps the racks and the pile, checks every
   move and plays the bots): decided in [ADR 0033](../adr/0033-server-dealt-okey.md); the engine
-  (slice 5.63), the `tableReferee` node and the `tableAct` callable (slice 5.64, §7a) exist;
-  protocol 2.10 and the studio's client do not yet. Until then a table is run by its host's
-  browser as §7a describes.
+  (slice 5.63), the `tableReferee` node and the `tableAct` callable (slice 5.64), protocol 2.10
+  and the table page (slice 5.65, behind `NEXT_PUBLIC_OKEY_REFEREE`, §7a) exist; the studio's
+  client (slice D) does not yet. Until it ships and the switch is on, a table is run by its
+  host's browser as §7a describes.
 
 ## 8. Implementation status
 Shipped in Phase 4 ([plan](../plan/phase-4.md)): everything in §2–§6. Slice 4.1 built rooms and
@@ -448,5 +488,9 @@ flow in §2–§7e is unchanged. Slice 5.63
 ([plan](../plan/phase-5.md#563-server-dealt-okey-the-referee-engine--code)) added the Okey rules
 and the server referee engine to `packages/shared` (ADR 0033, part A); slice 5.64
 ([plan](../plan/phase-5.md#564-server-dealt-okey-the-database-node-and-the-referee-callable--code))
-added the `tableReferee/{code}` node, its rules and the `tableAct` callable (part B, §7a). Online
-tables do not use them yet (§7).
+added the `tableReferee/{code}` node, its rules and the `tableAct` callable (part B, §7a). Slice
+5.65 ([plan](../plan/phase-5.md#565-server-dealt-okey-protocol-210-and-the-table-page--code))
+added protocol 2.10, the adapter, the bridge and the table page's subscriptions, acts and timeout
+claims behind `NEXT_PUBLIC_OKEY_REFEREE`, and the rule that `start` deals the next match after one
+ended (part C, §7a). Online tables do not use them until the studio's Okey speaks 2.10 and the
+switch is on (§7).

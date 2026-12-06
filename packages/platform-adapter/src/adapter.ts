@@ -8,7 +8,9 @@
  * 2.7 table settings and the host's seat (`config.table`) and host hand-over (GHA_HOST_CHANGE),
  * 2.8 one rewarded-ad continue in GHA_END (`continues: 1`), 2.9 mode boards: the board a run
  * belongs to in GHA_END (`board`, one of the ids the game's manifest lists under `boards`) and
- * the player's best on every board in GHA_START (`config.bests`).
+ * the player's best on every board in GHA_START (`config.bests`), 2.10 server referees for table
+ * games (`config.table.referee`): the game sends its acts to the platform (GHA_REFEREE_ACT, answered
+ * by GHA_REFEREE_RESULT) and receives the public view and its own rack (GHA_REFEREE_STATE).
  *
  * A single, dependency-free file that games vendor (copy) into their own repository. At runtime
  * it decides whether the game runs inside Ayvago (embedded in an iframe on an allowed platform
@@ -19,7 +21,7 @@
  * Update vendored copies by copying this file; do not edit them in place.
  */
 
-export const ADAPTER_VERSION = '2.9.0';
+export const ADAPTER_VERSION = '2.10.0';
 export const PROTOCOL_VERSION = 2;
 
 /** Origins allowed to host games. "*" matches one DNS label segment (letters, digits, "-"). */
@@ -67,6 +69,46 @@ export type TableConfig = {
    * The host's game plays the bot seats and resyncs players who come back.
    */
   hostSeat: number;
+  /**
+   * Protocol 2.10: present only when the platform runs this table's match on its server (the
+   * referee kind, today only `'okey'`). The server then deals, keeps every rack and the pile,
+   * checks each move and plays the bots; the game sends its acts with `multiplayer.refereeAct`
+   * and draws what `multiplayer.onRefereeState` delivers. A game that does not know the kind
+   * ignores it and plays as before.
+   */
+  referee?: string;
+};
+
+/** Protocol 2.10: what a game asks the table's referee to do. */
+export type RefereeAct = 'start' | 'move' | 'timeout' | 'next';
+
+export type RefereeActOptions = {
+  /** `act: 'move'`: the move as the referee kind defines it (Okey: `{ a: 'draw' }` …). */
+  move?: Record<string, unknown>;
+  /** `act: 'next'`: the hand (round) the game saw end. */
+  hand?: number;
+};
+
+/**
+ * Protocol 2.10: the referee's answer to one act. `reason`: why it was refused (the referee's
+ * own reason such as `not-your-turn`, a network error code, `disabled` when the platform runs no
+ * referee, `no-answer` when the platform did not answer in time). `rev`: the match's revision
+ * after the act, when known.
+ */
+export type RefereeResult = { ok: boolean; reason?: string; rev?: number };
+
+/**
+ * Protocol 2.10: the referee's match as this player may see it. `view`: the public view (every
+ * seat sees the same), `rack`: this player's own private part (Okey: their rack); both `null`
+ * before a match exists. Each has its revision; the two belong together when the revs are equal.
+ */
+export type RefereeState = {
+  view: Record<string, unknown> | null;
+  viewRev: number;
+  rack: Record<string, unknown> | null;
+  rackRev: number;
+  /** This player's seat. */
+  seat: number;
 };
 
 export type StartConfig = ThemeInfo & {
@@ -139,6 +181,12 @@ const BOARD_ID = /^[a-z0-9-]{1,24}$/;
 /** Largest move payload (serialized JSON, in characters); larger moves are dropped. */
 export const MAX_MOVE_SIZE = 16_000;
 
+/** Protocol 2.10: largest referee move (serialized JSON, in characters). */
+export const MAX_REFEREE_MOVE_SIZE = 1000;
+
+/** Protocol 2.10: the form of a referee kind (`config.table.referee`). */
+const REFEREE_KIND = /^[a-z][a-z0-9-]{0,23}$/;
+
 /**
  * Online play. Two-player rooms (protocol 2.1) and, since protocol 2.3, tables of up to four
  * seats where the host fills empty seats with bots. The platform owns the room and the
@@ -148,6 +196,9 @@ export const MAX_MOVE_SIZE = 16_000;
  * { name, seat? } when a player drops out or comes back. `from` and `seat` are seat indexes;
  * two-player rooms leave them out and mean the other player. Protocol 2.7: GHA_HOST_CHANGE
  * { hostSeat } platform → game when another player took over as the table's host.
+ * Protocol 2.10, refereed tables: GHA_REFEREE_ACT { id, act, move?, hand? } game → platform,
+ * GHA_REFEREE_RESULT { id, ok, reason?, rev? } and GHA_REFEREE_STATE { view, viewRev, rack,
+ * rackRev, seat } platform → game.
  */
 export interface Multiplayer {
   /** True when the platform started this game for an online match. */
@@ -182,6 +233,23 @@ export interface Multiplayer {
    * and `hostSeat` already have the new values when the callback runs.
    */
   onHostChange(callback: (hostSeat: number) => void): () => void;
+  /**
+   * Protocol 2.10: the kind of server referee running this table's match (`'okey'`), or null
+   * when the game runs the match itself (rooms, solo, offline, tables without a referee).
+   */
+  readonly referee: string | null;
+  /** Protocol 2.10: the referee's match as last received; null before the first state. */
+  readonly refereeState: RefereeState | null;
+  /**
+   * Protocol 2.10: sends an act to the referee through the platform. Resolves with its answer;
+   * never rejects. Without a referee it resolves `{ ok: false, reason: 'disabled' }` at once.
+   */
+  refereeAct(act: RefereeAct, options?: RefereeActOptions): Promise<RefereeResult>;
+  /**
+   * Protocol 2.10: the public view or this player's rack changed (and once when the platform
+   * subscribes). Read `refereeState` for the latest one at any time.
+   */
+  onRefereeState(callback: (state: RefereeState) => void): () => void;
 }
 
 export interface PlatformAdapter {
@@ -239,6 +307,8 @@ export type AdapterOptions = {
   handshakeTimeoutMs?: number;
   /** How long to wait for an ad result before giving up (the ad counts as not shown). */
   adTimeoutMs?: number;
+  /** Protocol 2.10: how long to wait for a referee's answer before resolving `no-answer`. */
+  refereeTimeoutMs?: number;
   env?: HostEnv;
 };
 
@@ -324,6 +394,10 @@ const OFFLINE: Multiplayer = {
   onPeerLeave: () => () => {},
   onPeerJoin: () => () => {},
   onHostChange: () => () => {},
+  referee: null,
+  refereeState: null,
+  refereeAct: () => Promise.resolve({ ok: false, reason: 'disabled' }),
+  onRefereeState: () => () => {},
 };
 
 function moveFits(data: unknown): boolean {
@@ -389,6 +463,10 @@ class AyvagoAdapter implements PlatformAdapter {
   private peerLeave = new Emitter<number>();
   private peerJoin = new Emitter<[string, number]>();
   private hostChange = new Emitter<number>();
+  private refereeStates = new Emitter<RefereeState>();
+  private lastRefereeState: RefereeState | null = null;
+  private nextRefereeId = 1;
+  private pendingReferee = new Map<number, (result: RefereeResult) => void>();
   readonly multiplayer: Multiplayer;
 
   constructor(
@@ -396,6 +474,7 @@ class AyvagoAdapter implements PlatformAdapter {
     private origin: string,
     config: StartConfig,
     private adTimeoutMs: number,
+    private refereeTimeoutMs = 20_000,
   ) {
     this.currentConfig = withTable(withBest(config));
     this.currentLocale = config.locale;
@@ -434,6 +513,14 @@ class AyvagoAdapter implements PlatformAdapter {
       onPeerLeave: (callback) => self.peerLeave.add(callback),
       onPeerJoin: (callback) => self.peerJoin.add(([name, seat]) => callback(name, seat)),
       onHostChange: (callback) => self.hostChange.add(callback),
+      get referee() {
+        return self.refereeKind();
+      },
+      get refereeState() {
+        return self.lastRefereeState;
+      },
+      refereeAct: (act, options) => self.refereeAct(act, options),
+      onRefereeState: (callback) => self.refereeStates.add(callback),
     };
     env.listen((data, messageOrigin, fromParent) => {
       if (fromParent && messageOrigin === origin) this.handle(data);
@@ -516,6 +603,32 @@ class AyvagoAdapter implements PlatformAdapter {
         this.hostChange.emit(seat);
         break;
       }
+      case 'GHA_REFEREE_RESULT': {
+        const settle = typeof msg.id === 'number' ? this.pendingReferee.get(msg.id) : undefined;
+        if (!settle) break;
+        const result: RefereeResult = { ok: msg.ok === true };
+        if (typeof msg.reason === 'string' && msg.reason.length <= 64) result.reason = msg.reason;
+        if (isRev(msg.rev)) result.rev = msg.rev;
+        if (!result.ok && !result.reason) result.reason = 'failed';
+        settle(result);
+        break;
+      }
+      case 'GHA_REFEREE_STATE': {
+        // Only at a refereed table; a malformed part reads as "no match yet" or revision 0.
+        if (!this.refereeKind()) break;
+        const state: RefereeState = {
+          view: isPlainObject(msg.view) ? msg.view : null,
+          viewRev: isRev(msg.viewRev) ? msg.viewRev : 0,
+          rack: isPlainObject(msg.rack) ? msg.rack : null,
+          rackRev: isRev(msg.rackRev) ? msg.rackRev : 0,
+          seat: isSeatIndex(msg.seat, this.currentConfig.playerCount)
+            ? msg.seat
+            : this.currentConfig.playerIndex,
+        };
+        this.lastRefereeState = state;
+        this.refereeStates.emit(state);
+        break;
+      }
       case 'GHA_AD_RESULT': {
         const settle = typeof msg.id === 'number' ? this.pendingAds.get(msg.id) : undefined;
         if (settle) settle(msg.rewarded === true, msg.shown === true);
@@ -538,6 +651,49 @@ class AyvagoAdapter implements PlatformAdapter {
       };
       this.pendingAds.set(id, (rewarded) => finish(rewarded));
       this.send('GHA_AD_REQUEST', { id, format, placement });
+    });
+  }
+
+  private refereeKind(): string | null {
+    return this.currentConfig.mode === 'multiplayer'
+      ? (this.currentConfig.table?.referee ?? null)
+      : null;
+  }
+
+  private refereeAct(act: RefereeAct, options: RefereeActOptions = {}): Promise<RefereeResult> {
+    if (!this.refereeKind()) return Promise.resolve({ ok: false, reason: 'disabled' });
+    const payload: Record<string, unknown> = { act };
+    if (act === 'move') {
+      const move = options.move;
+      let size = Infinity;
+      try {
+        size = JSON.stringify(move)?.length ?? Infinity;
+      } catch {
+        // Not JSON: refused below.
+      }
+      if (!isPlainObject(move) || size > MAX_REFEREE_MOVE_SIZE) {
+        return Promise.resolve({ ok: false, reason: 'bad-move' });
+      }
+      payload.move = move;
+    } else if (act === 'next') {
+      if (!isRev(options.hand)) return Promise.resolve({ ok: false, reason: 'bad-hand' });
+      payload.hand = options.hand;
+    } else if (act !== 'start' && act !== 'timeout') {
+      return Promise.resolve({ ok: false, reason: 'bad-act' });
+    }
+    const id = this.nextRefereeId++;
+    return new Promise((resolve) => {
+      const timer = this.env.setTimeout(
+        () => finish({ ok: false, reason: 'no-answer' }),
+        this.refereeTimeoutMs,
+      );
+      const finish = (result: RefereeResult) => {
+        this.env.clearTimeout(timer);
+        this.pendingReferee.delete(id);
+        resolve(result);
+      };
+      this.pendingReferee.set(id, finish);
+      this.send('GHA_REFEREE_ACT', { id, ...payload });
     });
   }
 
@@ -658,14 +814,28 @@ function isSeatIndex(value: unknown, count: number): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < count;
 }
 
+/** A revision or a hand number: a whole number from 0. */
+function isRev(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
 /**
  * Protocol 2.7: keeps `table` only when it is well formed (settings with a number of hands, turn
  * seconds and bots, and a host seat inside the table); anything else is dropped, as if absent.
+ * Protocol 2.10: keeps `table.referee` only as a well-formed kind (else the table has none).
  */
 function withTable(config: StartConfig): StartConfig {
   const table: unknown = config.table;
   if (table === undefined) return config;
-  const t = table as { settings?: Record<string, unknown> | null; hostSeat?: unknown } | null;
+  const t = table as {
+    settings?: Record<string, unknown> | null;
+    hostSeat?: unknown;
+    referee?: unknown;
+  } | null;
   const s = t?.settings;
   const valid =
     !!s &&
@@ -677,7 +847,13 @@ function withTable(config: StartConfig): StartConfig {
     s.turnSeconds > 0 &&
     typeof s.bots === 'boolean' &&
     isSeatIndex(t?.hostSeat, config.playerCount);
-  if (valid) return config;
+  if (valid) {
+    if (t?.referee === undefined) return config;
+    if (typeof t.referee === 'string' && REFEREE_KIND.test(t.referee)) return config;
+    const kept = { ...(t as TableConfig) };
+    delete kept.referee;
+    return { ...config, table: kept };
+  }
   const rest = { ...config };
   delete rest.table;
   return rest;
@@ -718,7 +894,15 @@ export function createPlatformAdapter(options: AdapterOptions): Promise<Platform
         settled = true;
         env.clearTimeout(timer);
         stop();
-        resolve(new AyvagoAdapter(env, origin, msg.config, options.adTimeoutMs ?? 90_000));
+        resolve(
+          new AyvagoAdapter(
+            env,
+            origin,
+            msg.config,
+            options.adTimeoutMs ?? 90_000,
+            options.refereeTimeoutMs,
+          ),
+        );
       }
     });
     const timer = env.setTimeout(() => {

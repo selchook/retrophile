@@ -65,6 +65,14 @@ Okey with server-side dealing" as the next step. The owner asked to start it.
    - **C:** protocol 2.10: new `GHA_*` messages so a game can receive the public view and its rack
      and send moves through the platform; the adapter, the bridge and the table page, behind a
      flag.
+     *As built (slice 5.65):* `config.table.referee: 'okey'`, `GHA_REFEREE_ACT { id, act, move?,
+     hand? }` answered by `GHA_REFEREE_RESULT { id, ok, reason?, rev? }`, and
+     `GHA_REFEREE_STATE { view, viewRev, rack, rackRev, seat }`, behind
+     `NEXT_PUBLIC_OKEY_REFEREE`. Besides the game, the table page itself claims overdue turns
+     (§4), staggered by seat and cancelled by any change of the view. `start` also deals the next
+     match once a match is `done`; the node remembers the table's `createdAt`, so a match left
+     from an earlier table with the same code counts as none (a table plays one session: it never
+     goes back to `open`).
    - **D:** the studio's Okey becomes a thin client for online tables (it draws what the referee
      sends), copies the rules file and the 2.10 adapter.
    Ranking online Okey (a leaderboard or rating for table results) is a separate decision once D

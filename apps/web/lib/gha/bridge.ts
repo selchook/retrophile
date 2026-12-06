@@ -34,7 +34,36 @@ export type GameMessage =
   | { type: 'openLeaderboard' }
   /** Protocol 2.5: the game's own sound switch, so the player's sound button can match it. */
   | { type: 'muteState'; muted: boolean }
-  | { type: 'adRequest'; id: number; format: 'rewarded' | 'interstitial'; placement: string };
+  | { type: 'adRequest'; id: number; format: 'rewarded' | 'interstitial'; placement: string }
+  /**
+   * Protocol 2.10, refereed tables: an act for the server referee. `id` is the game's own request
+   * id, echoed in GHA_REFEREE_RESULT. The platform adds the table code; the seat is the caller's.
+   */
+  | {
+      type: 'refereeAct';
+      id: RefereeRequestId;
+      act: RefereeAct;
+      move?: RefereeMove;
+      hand?: number;
+    };
+
+/** Protocol 2.10: what a game may ask a table's server referee to do. */
+export type RefereeAct = 'start' | 'move' | 'timeout' | 'next';
+
+/** Protocol 2.10: a game's request id for an act (a short string or a whole number). */
+export type RefereeRequestId = string | number;
+
+/** Protocol 2.10: a move as the game sent it (the callable checks its shape for the kind). */
+export type RefereeMove = Record<string, unknown>;
+
+/** Protocol 2.10: the kinds of server referee; the platform runs only Okey's. */
+export type RefereeKind = 'okey';
+
+/** Largest referee move a game may send (serialized JSON, characters), as in the adapter. */
+export const MAX_REFEREE_MOVE_SIZE = 1000;
+const MAX_REFEREE_ID_LENGTH = 64;
+/** A hand (round) number in `act: 'next'`; the callable checks the real range. */
+const MAX_REFEREE_HAND = 1000;
 
 /** Protocol 2.3: one seat at a table game (the game plays bot seats on the host's side). */
 export type SeatConfig = { name: string; character?: CharacterId; bot: boolean };
@@ -43,7 +72,15 @@ export type SeatConfig = { name: string; character?: CharacterId; bot: boolean }
  * Protocol 2.7, table games: the host's settings and the host's seat (0 unless a hand-over moved
  * it; docs/adr/0020-quick-play-settings-host-handover.md).
  */
-export type TableConfig = { settings: TableSettings; hostSeat: number };
+export type TableConfig = {
+  settings: TableSettings;
+  hostSeat: number;
+  /**
+   * Protocol 2.10: present only when the server referees this table's match (ADR 0033); games
+   * that do not know it play as before.
+   */
+  referee?: RefereeKind;
+};
 
 export type StartConfig = {
   mode: 'solo' | 'multiplayer';
@@ -98,7 +135,24 @@ export type PlatformMessage =
   | { type: 'GHA_PEER_JOIN'; name: string; seat?: number }
   // Protocol 2.7, tables: another player took over as host (the host's page was gone).
   | { type: 'GHA_HOST_CHANGE'; hostSeat: number }
-  | { type: 'GHA_AD_RESULT'; id: number; shown: boolean; rewarded: boolean };
+  | { type: 'GHA_AD_RESULT'; id: number; shown: boolean; rewarded: boolean }
+  // Protocol 2.10, refereed tables: the answer to one GHA_REFEREE_ACT, and the match as this
+  // player may see it (the public view and their own rack, parsed; null before a match exists).
+  | {
+      type: 'GHA_REFEREE_RESULT';
+      id: RefereeRequestId;
+      ok: boolean;
+      reason?: string;
+      rev?: number;
+    }
+  | {
+      type: 'GHA_REFEREE_STATE';
+      view: Record<string, unknown> | null;
+      viewRev: number;
+      rack: Record<string, unknown> | null;
+      rackRev: number;
+      seat: number;
+    };
 
 // Highest score accepted from a game message; larger values are treated as malformed.
 const MAX_REPORTED_SCORE = 1e12;
@@ -181,9 +235,47 @@ export function parseGameMessage(data: unknown): GameMessage | null {
         placement: typeof placement === 'string' ? placement : '',
       };
     }
+    case 'GHA_REFEREE_ACT':
+      return parseRefereeAct(msg);
     default:
       // GHA_SESSION_END duplicates GHA_END in the v1 SDK; GHA_GAMEPLAY_STOP and GHA_HAPPY_TIME
       // are accepted by the protocol but not used by the platform yet.
+      return null;
+  }
+}
+
+function isRefereeRequestId(value: unknown): value is RefereeRequestId {
+  return typeof value === 'string'
+    ? value.length > 0 && value.length <= MAX_REFEREE_ID_LENGTH
+    : typeof value === 'number' && Number.isSafeInteger(value);
+}
+
+/**
+ * Protocol 2.10: GHA_REFEREE_ACT { id, act, move?, hand? }. Only the fields of the act are kept:
+ * a plain-object move within MAX_REFEREE_MOVE_SIZE for `move`, a whole hand number for `next`.
+ * The table code and the seat never come from the game.
+ */
+function parseRefereeAct(msg: Record<string, unknown>): GameMessage | null {
+  const { id, act } = msg;
+  if (!isRefereeRequestId(id)) return null;
+  switch (act) {
+    case 'start':
+    case 'timeout':
+      return { type: 'refereeAct', id, act };
+    case 'move': {
+      const move = msg.move;
+      if (typeof move !== 'object' || move === null || Array.isArray(move)) return null;
+      const json = relayableMove(move);
+      if (json === null || json.length > MAX_REFEREE_MOVE_SIZE) return null;
+      return { type: 'refereeAct', id, act, move: JSON.parse(json) as RefereeMove };
+    }
+    case 'next': {
+      const hand = msg.hand;
+      if (typeof hand !== 'number' || !Number.isInteger(hand) || hand < 0) return null;
+      if (hand > MAX_REFEREE_HAND) return null;
+      return { type: 'refereeAct', id, act, hand };
+    }
+    default:
       return null;
   }
 }
@@ -203,6 +295,8 @@ export type MatchSeat = {
     /** Protocol 2.7: the table's settings and the host's seat when the game starts. */
     settings?: TableSettings;
     hostSeat?: number;
+    /** Protocol 2.10: the server referees this table's match (sent only with `settings`). */
+    referee?: RefereeKind;
   };
 };
 
@@ -263,6 +357,7 @@ export function buildStartConfig(
                         table.hostSeat < table.seats.length
                           ? table.hostSeat
                           : 0,
+                      ...(table.referee === 'okey' ? { referee: table.referee } : {}),
                     },
                   }
                 : {}),
@@ -291,6 +386,22 @@ export function relayableMove(data: unknown): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * The answer to a game's GHA_REFEREE_ACT (protocol 2.10). A refusal always carries a reason;
+ * `rev` is the match's revision when the referee named one.
+ */
+export function refereeResult(
+  id: RefereeRequestId,
+  answer: { ok: boolean; reason?: string; rev?: number },
+): PlatformMessage {
+  const rev =
+    typeof answer.rev === 'number' && Number.isSafeInteger(answer.rev) && answer.rev >= 0
+      ? { rev: answer.rev }
+      : {};
+  if (answer.ok) return { type: 'GHA_REFEREE_RESULT', id, ok: true, ...rev };
+  return { type: 'GHA_REFEREE_RESULT', id, ok: false, reason: answer.reason || 'failed', ...rev };
 }
 
 /**

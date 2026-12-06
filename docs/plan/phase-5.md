@@ -94,6 +94,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.62 | Mode boards: a game may list 2–4 boards in its manifest (`boards`), each with its own weekly and all-time leaderboard, personal bests and archives; a run names its board in `GHA_END` and games get every board's best in `GHA_START` (protocol 2.9); a board switch on the game page and the full leaderboard page; the fixture game has two boards (owner request, [ADR 0032](../adr/0032-mode-boards.md)) | ✅ code · ⏳ merge deploys rules and functions, then the studio |
 | 5.63 | Server-dealt Okey, part A: the Okey rules move to `packages/shared/src/okey/` as the original copy, and a pure referee engine (deal, check and apply moves, bots, away seats, turn timeouts, public and per-seat views) with tests; no behaviour change yet (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · nothing to set up |
 | 5.64 | Server-dealt Okey, part B: one Realtime Database node per table, `tableReferee/{code}` (the secret state, the public view for seated players, each rack for its seat's player), written only by the new `tableAct` callable, which deals the match, applies moves, timeouts and next hands, and plays bots and away seats in one transaction; rules with emulator tests; nothing calls it yet (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · ⏳ merge deploys the database rules and the function |
+| 5.65 | Server-dealt Okey, part C: protocol 2.10 (`config.table.referee`, `GHA_REFEREE_ACT` → `GHA_REFEREE_RESULT`, `GHA_REFEREE_STATE` with the public view and the player's own rack), adapter 2.10.0, the bridge and the table page (subscriptions, acts through `tableAct`, timeout claims by the page), all behind `NEXT_PUBLIC_OKEY_REFEREE` (off by default); `tableAct start` deals the next match after one ended; the fixture game shows the referee (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · ⏳ merge deploys the function; the switch waits for the studio (slice D) |
 
 ## 5.1 Player characters ✅
 
@@ -4658,3 +4659,117 @@ Tests:
 
 Still open: slices C (protocol 2.10, bridge and table page behind a flag) and D (the studio's thin
 client), then a decision on ranking online Okey.
+
+## 5.65 Server-dealt Okey: protocol 2.10 and the table page ✅ code
+Part C of [ADR 0033](../adr/0033-server-dealt-okey.md): games can now talk to the referee of
+slice 5.64 through the platform. Everything is behind the switch `NEXT_PUBLIC_OKEY_REFEREE` (`1`
+on, off by default); off, nothing changes anywhere. Online Okey keeps its host-run tables until
+the studio's Okey speaks 2.10 (slice D) and the owner turns the switch on.
+
+- **Protocol 2.10** (minor: optional fields and new messages only; `ADAPTER_VERSION` 2.10.0, the
+  header's history line). Named for any table game: the referee kind is a string, today only
+  `'okey'`.
+  - `GHA_START.config.table.referee?: 'okey'`: present only when the platform runs this table's
+    match on the server. A game that does not know it ignores it and plays as before.
+  - Game → platform `GHA_REFEREE_ACT { id, act, move?, hand? }`: `id` the game's request id (a
+    string of 1–64 characters or a whole number, echoed back), `act` `start | move | timeout |
+    next`, `move` a plain object (≤ 1,000 characters of JSON) with `move` only, `hand` a whole
+    number with `next` only.
+  - Platform → game `GHA_REFEREE_RESULT { id, ok, reason?, rev? }` once the callable returned:
+    `reason` is the referee's or the function's refusal (`not-your-turn`, `too-early`,
+    `not-host`, `no-match` …), a network error code (`unavailable`, `deadline-exceeded` …) or
+    `disabled` (no referee at this table); a refusal always has one.
+  - Platform → game `GHA_REFEREE_STATE { view, viewRev, rack, rackRev, seat }`: the public view
+    and the player's own rack as parsed objects (`null` before a match exists), their revisions
+    and the player's seat; once on subscribe, then on every change of either.
+  - Adapter (`packages/platform-adapter`): `multiplayer.referee`, `multiplayer.refereeState`,
+    `multiplayer.refereeAct(act, { move, hand })` (a Promise that never rejects: `disabled`
+    without a referee, `bad-move` / `bad-hand` / `bad-act` for malformed acts without asking the
+    platform, `no-answer` after 20 s, `refereeTimeoutMs` in the options) and
+    `multiplayer.onRefereeState(cb)`. A malformed `referee` is dropped (the table stays); a
+    malformed view or rack reads as `null`, a bad rev as 0, a bad seat as the player's own;
+    states at a table without a referee are ignored. Backwards compatible: nothing existing
+    changed shape.
+- **Bridge** (`apps/web/lib/gha/bridge.ts`): `parseGameMessage` reads `GHA_REFEREE_ACT` into
+  `{ type: 'refereeAct', id, act, move?, hand? }`, keeping only the act's own field and dropping
+  any code or seat the game adds; `refereeResult()` builds the answer; `buildStartConfig` passes
+  `table.referee` on.
+- **Table page** (`components/game/table-view.tsx`, `game-player.tsx`; helpers in
+  `lib/netcode/referee-data.ts` (pure) and `lib/netcode/referee.ts` (database and callable)):
+  - for a playing Okey table with the switch on, the match binding carries `referee: 'okey'` into
+    `GHA_START` and a `refereeAct` that calls `tableAct` with the page's own table code (the
+    callable looks the seat up); without it every act is answered `disabled`;
+  - the page follows `tableReferee/{code}/view` and `racks/{mySeat}` while the game runs and
+    forwards `GHA_REFEREE_STATE` (only the latest one waits for the game's `GHA_START`; a reloaded
+    game gets the current one when it attaches); leaving or unmounting stops both;
+  - **timeouts:** besides the game's own `timeout` (slice D), the page claims an overdue turn:
+    once the view shows a turn past `turnStartedAt + turnMs + OKEY_TIMEOUT_GRACE_MS` + 0.5 s
+    (by the database's clock offset, `serverNow()`), the page of the seat after the one on turn
+    claims first and each further seat 1.5 s later; any change of the view (a move, another
+    page's claim) cancels the pending claim, and a `too-early` answer is asked again twice, 2 s
+    apart. A duplicate claim is only refused (`too-early` or `hand-over`), so this stays safe
+    with the game claiming too;
+  - away handling stays as in slice 5.64.
+- **A second match at the same table** (`firebase/functions/src/table-referee.ts`): `start` from
+  the host deals a new match when the stored one is `done` (a fresh seed, scores reset, `rev`
+  continuing, `createdAt` restarting the cleanup's two hours). The node now also stores `table`,
+  the `createdAt` of the table it was dealt for: a table never goes back from `playing` to `open`,
+  so one table is one play session, and a match stored for another value (a deleted table whose
+  code a new table got before the cleanup) counts as none. Idempotent: the second start for the
+  same session sees a running match and changes nothing. No rule change (the node is written only
+  by the function).
+- **Fixture game** (`tools/fixture-game`): with `table.referee` it shows the referee's state
+  (seat, hand, phase, whose turn, own rack size, revs) and buttons for `start`, `draw`,
+  `discard` (the rack's first tile), `next` and `timeout`, and each `GHA_REFEREE_RESULT`.
+- `NEXT_PUBLIC_OKEY_REFEREE` is listed in `turbo.json` and `apps/web/.env.example`.
+
+Deviations:
+- `OKEY_TIMEOUT_GRACE_MS` and the `OkeyPublicView` / `OkeyRackView` / `OkeyPhase` types are now
+  exported from the `@ayvago/shared` index (named exports only; the rest of the Okey files stays
+  out), so the web app uses the same grace as the referee.
+- The page never sends `start` or `next` itself: the game decides when its table is ready and
+  when a hand's result has been shown.
+- No new field in `tables/{code}`: its `createdAt` identifies the play session (see above).
+
+Tests:
+- `packages/platform-adapter/src/adapter.test.ts` (+9, 42): the referee kind (and a malformed one
+  dropped with the table kept), acts with request ids resolved by their own result, malformed
+  acts refused locally, `disabled` without a referee and offline, `no-answer` on a timeout,
+  states delivered and kept, shapes sanitised, states ignored without a referee.
+- `apps/web/lib/gha/bridge.test.ts` (+5): the four acts, only the act's own fields kept (no code
+  or seat from the game), bad ids, acts, moves (non-objects, too large, cyclic) and hands
+  refused, results, `table.referee` in `GHA_START`.
+- `apps/web/lib/netcode/referee-data.test.ts` (new, 11): the switch, `tableReferee`, reading
+  `{ data, rev }` parts, `GHA_REFEREE_STATE` from snapshots, the callable input, failure reasons
+  from callable errors, and the timeout claim's delay and order.
+- `firebase/tests/table-referee.test.ts` (+2, 14): the next match after a `done` one (host only,
+  moves refused as `match-over` before it, a new seed, revs continuing, a second start dealing
+  nothing) and a match stored for an earlier table with the same code counting as none.
+- Full runs: adapter 42, shared 182, themes 22, web 737, firebase 291 passed and 3 skipped;
+  `pnpm format:check`, `pnpm typecheck` and `pnpm --filter @ayvago/web build` pass.
+- In the browser (`next start` built with `NEXT_PUBLIC_FIREBASE_EMULATORS=1`,
+  `NEXT_PUBLIC_OKEY_REFEREE=1`, Okey pointed at the fixture game with
+  `AYVAGO_DEV_ENTRY_OVERRIDES`, Playwright recording every message the game frames receive; two
+  players and two bots):
+  - both games got `config.table = { settings, hostSeat: 0, referee: 'okey' }` and a first
+    `GHA_REFEREE_STATE` with `view: null`;
+  - the guest's `start` was refused `not-host`, the host's dealt (`ok`, rev 1); both pages then
+    showed hand 0 with a 15-tile rack for the dealer and 14 for the other, the same revs;
+  - four turns of draw and discard with the bots answering, each act `ok` with the next rev, an
+    out-of-turn draw refused `not-your-turn`, `next` refused `hand-not-over`, `timeout` refused
+    `too-early`; the two racks never shared a tile and the view held counts only;
+  - left alone, the next seat's page claimed the overdue turn about 35.5 s after it began (30 s,
+    the grace and the margin): the referee played it with `auto` moves and the state reached both
+    games;
+  - a reload of the guest's page brought the current state into the new game;
+  - with the switch off, `config.table` had no `referee`, an act was answered `disabled`, no state
+    was sent and no referee node was written.
+  The local emulators keep the functions' Realtime Database namespace (`demo-ayvago`) apart from
+  the web app's (`demo-ayvago-default-rtdb`), so for this check the web build was pointed at
+  `demo-ayvago` (and the rules loaded there) and the change was reverted afterwards; nothing of it
+  is committed.
+
+Still open: slice D (the studio's Okey as a thin client for refereed tables: the 2.10 adapter,
+the rules file copied, `start` / `move` / `next` / `timeout` through `refereeAct`), then the owner
+turns the switch on; then a decision on ranking online Okey. The local emulator namespace mismatch
+above is worth a separate fix if more database callables get browser checks.

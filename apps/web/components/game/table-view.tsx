@@ -29,6 +29,15 @@ import {
   tableReady,
 } from '@/lib/netcode/table-data';
 import {
+  okeyRefereeEnabled,
+  tableActInput,
+  tableReferee,
+  refereeStateMessage,
+  timeoutClaimDelay,
+  type RefereePart,
+} from '@/lib/netcode/referee-data';
+import { callTableAct, watchReferee } from '@/lib/netcode/referee';
+import {
   addBot,
   claimHost,
   clearHostLeft,
@@ -71,6 +80,9 @@ const NAME_WAIT_MS = 3000;
 const LEAVE_GRACE_MS = 4000;
 // The auto-start countdown on screen.
 const TICK_MS = 500;
+// A timeout claim the referee found a little early is asked again this much later, a few times.
+const TIMEOUT_RETRY_MS = 2000;
+const TIMEOUT_TRIES = 3;
 
 /**
  * A game table for up to four (docs/adr/0015-tables-for-four-with-bots.md): open or join, invite
@@ -133,6 +145,12 @@ export function TableView(props: TableViewProps) {
   const isHost = !!table && !!uid && table.hostUid === uid;
   const mySeat = table && uid ? seatOf(table, uid) : -1;
   const playing = table?.status === 'playing' && mySeat >= 0;
+  // Server-dealt Okey (protocol 2.10, docs/adr/0033): behind NEXT_PUBLIC_OKEY_REFEREE.
+  const referee = tableReferee(gameId, okeyRefereeEnabled());
+  // The referee's public view as last read, and the last GHA_REFEREE_STATE (a reloaded game gets
+  // it again when it attaches).
+  const [refereeView, setRefereeView] = useState<RefereePart | null>(null);
+  const refereeStateRef = useRef<PlatformMessage | null>(null);
   const tableRef = useRef<Table | null>(null);
   tableRef.current = table;
 
@@ -143,10 +161,17 @@ export function TableView(props: TableViewProps) {
     view.kind === 'table' && mySeat >= 0 && !leaving ? (playing ? 'playing' : 'table') : null,
   );
 
-  // Messages for the game wait until it has its seat (GHA_START).
+  // Messages for the game wait until it has its seat (GHA_START). Of the referee's states only
+  // the latest waits (each one is the whole match).
   const deliver = useCallback((message: PlatformMessage) => {
-    if (posterRef.current) posterRef.current(message);
-    else queueRef.current.push(message);
+    if (posterRef.current) {
+      posterRef.current(message);
+      return;
+    }
+    if (message.type === 'GHA_REFEREE_STATE') {
+      queueRef.current = queueRef.current.filter((queued) => queued.type !== 'GHA_REFEREE_STATE');
+    }
+    queueRef.current.push(message);
   }, []);
 
   // Every player needs an identity; a guest account is made on the spot.
@@ -414,6 +439,53 @@ export function TableView(props: TableViewProps) {
     };
   }, [playing, tableCode, uid, mySeat, deliver]);
 
+  // Protocol 2.10: the referee's view and this seat's rack go to the game while it runs.
+  useEffect(() => {
+    if (!playing || !referee || !tableCode || mySeat < 0) return;
+    let cancelled = false;
+    let stop: (() => void) | null = null;
+    watchReferee(tableCode, mySeat, ({ view, rack }) => {
+      if (cancelled) return;
+      const message = refereeStateMessage(view, rack, mySeat);
+      refereeStateRef.current = message;
+      setRefereeView(view);
+      deliver(message);
+    })
+      .then((unsubscribe) => (cancelled ? unsubscribe() : (stop = unsubscribe)))
+      .catch((error) => console.warn('[netcode] referee watch failed', error));
+    return () => {
+      cancelled = true;
+      stop?.();
+      refereeStateRef.current = null;
+    };
+  }, [playing, referee, tableCode, mySeat, deliver]);
+
+  // ADR 0033 §4: a turn past its clock and the grace is claimed by the pages at the table (the
+  // seat after the one on turn first, the others a little later). Any change of the view (a
+  // move, another page's claim) cancels the pending claim; a late duplicate is only refused.
+  useEffect(() => {
+    if (!playing || !referee || !tableCode) return;
+    const delay = timeoutClaimDelay(refereeView?.value ?? null, mySeat, serverNow(), size);
+    if (delay === null) return;
+    let cancelled = false;
+    let tries = 0;
+    let timer = 0;
+    const claim = () => {
+      tries += 1;
+      void callTableAct({ code: tableCode, act: 'timeout' }).then((answer) => {
+        if (cancelled || answer.ok || answer.reason !== 'too-early' || tries >= TIMEOUT_TRIES) {
+          return;
+        }
+        timer = window.setTimeout(claim, TIMEOUT_RETRY_MS);
+      });
+    };
+    timer = window.setTimeout(claim, delay);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [playing, referee, tableCode, refereeView, mySeat, size]);
+
   // Tell the game when another player leaves (after a grace period) or comes back. A new page
   // session means a reload: their game restarted, so it counts as leaving and joining again.
   const sessionsRef = useRef<Record<number, string | null>>({});
@@ -477,20 +549,35 @@ export function TableView(props: TableViewProps) {
       seat: {
         isHost: host === mySeat,
         peerName: '',
-        table: { index: mySeat, seats, settings: current.settings, hostSeat: host },
+        table: {
+          index: mySeat,
+          seats,
+          settings: current.settings,
+          hostSeat: host,
+          ...(referee ? { referee } : {}),
+        },
       },
       character: me?.kind === 'player' ? me.character : null,
       send: (json) => channelRef.current?.send(json),
       attach(post) {
         posterRef.current = post;
-        queueRef.current.splice(0).forEach(post);
+        const queued = queueRef.current.splice(0);
+        queued.forEach(post);
+        // A reloaded game: the referee's match as it stands now.
+        const state = refereeStateRef.current;
+        if (state && !queued.includes(state)) post(state);
         return () => {
           if (posterRef.current === post) posterRef.current = null;
         };
       },
+      // The code is this page's table and the seat the caller's own (the callable looks it up):
+      // nothing in the act comes from the game but the act itself.
+      ...(referee
+        ? { refereeAct: (message) => callTableAct(tableActInput(current.code, message)) }
+        : {}),
     };
     // The binding changes only when the seats do.
-  }, [seatsKey, mySeat]);
+  }, [seatsKey, mySeat, referee]);
 
   // Protocol 2.7: the game hears about a new host while it runs.
   const hostSeatNow = playing && table ? hostSeat(table) : -1;
