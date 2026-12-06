@@ -59,6 +59,9 @@ Okey with server-side dealing" as the next step. The owner asked to start it.
    - **B:** Realtime Database paths (`tableGame/{code}`: public view; `tableHands/{code}/{seat}`:
      readable only by the uid in that seat; the secret state where no client can read it), the
      rules with emulator tests, and the callable that runs the referee in a transaction.
+     *As built (slice 5.64):* one node per table, `tableReferee/{code}`, holds `state` (never
+     readable), `view` (seated players) and `racks/{seat}` (that seat's player), so a single
+     transaction changes all three; the callable is `tableAct`.
    - **C:** protocol 2.10: new `GHA_*` messages so a game can receive the public view and its rack
      and send moves through the platform; the adapter, the bridge and the table page, behind a
      flag.

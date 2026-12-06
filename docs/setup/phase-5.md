@@ -718,3 +718,11 @@ without a filter, which needs no index.
 `packages/shared` with their tests; nothing deploys differently and online tables play as before.
 The owner steps for the database, the callable and the studio arrive with slices B–D
 ([ADR 0033](../adr/0033-server-dealt-okey.md) §7).
+
+## 5.64 Server-dealt Okey: the database node and the referee callable
+1. ⏳ **Merge.** GitHub Actions deploys the Realtime Database rules (the new `tableReferee` node and
+   its index) and the functions (the new `tableAct` callable; `cleanupRooms` also clears referee
+   nodes) on merge, as for every rules and functions change. Check that the "Deploy Firestore and
+   Realtime Database rules" and "Deploy Cloud Functions" runs are green.
+2. Nothing else: no secret, variable or index outside the rules file, and nothing calls the
+   function until slice C.

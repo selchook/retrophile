@@ -28,6 +28,7 @@ import {
   finishSession as finish,
   startSession as start,
 } from './sessions';
+import { deleteOldReferees, tableAct as act } from './table-referee';
 import { reserveUsername as reserve } from './usernames';
 import { castVote as vote } from './votes';
 
@@ -51,6 +52,12 @@ export const finishSession = onCall(finish);
 export const abandonSession = onCall(abandon);
 
 export const castVote = onCall(vote);
+
+/**
+ * The Okey referee (slice 5.64, docs/adr/0033-server-dealt-okey.md): deals an online Okey
+ * table's match and applies every move in a transaction on tableReferee/{code}.
+ */
+export const tableAct = onCall(act);
 
 /** Rewarded ads: a ticket before the ad, the grant after it, capped per day (Phase 3, ADR 0023). */
 export const grantAdReward = onCall(adReward);
@@ -153,7 +160,8 @@ export const cleanupRooms = onSchedule({ schedule: 'every 60 minutes' }, async (
   const deleted = await deleteOldRooms(cutoff);
   const tables = await deleteOldTables(cutoff);
   const lobby = await deleteStaleLobbyData(cutoff);
-  logger.info('Old online rooms and tables deleted', { deleted, tables, ...lobby });
+  const referee = await deleteOldReferees(cutoff);
+  logger.info('Old online rooms and tables deleted', { deleted, tables, ...lobby, referee });
 });
 
 // The Functions emulator fires database triggers only in us-central1. Local development opts in

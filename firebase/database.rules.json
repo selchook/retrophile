@@ -171,6 +171,24 @@
         }
       }
     },
+    "tableReferee": {
+      ".indexOn": ["createdAt"],
+      "$code": {
+        ".read": false,
+        ".write": false,
+        "state": {
+          ".read": false
+        },
+        "view": {
+          ".read": "auth != null && (root.child('tables').child($code).child('seats').child('0').child('uid').val() === auth.uid || root.child('tables').child($code).child('seats').child('1').child('uid').val() === auth.uid || root.child('tables').child($code).child('seats').child('2').child('uid').val() === auth.uid || root.child('tables').child($code).child('seats').child('3').child('uid').val() === auth.uid)"
+        },
+        "racks": {
+          "$seat": {
+            ".read": "auth != null && $seat.matches(/^[0-3]$/) && root.child('tables').child($code).child('seats').child($seat).child('uid').val() === auth.uid"
+          }
+        }
+      }
+    },
     "lobby": {
       "$gameId": {
         "tables": {
