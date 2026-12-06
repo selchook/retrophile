@@ -7,7 +7,9 @@ import {
   buildStartConfig,
   isTrustedGameMessage,
   originOf,
+  MAX_REFEREE_MOVE_SIZE,
   parseGameMessage,
+  refereeResult,
   relayableMove,
 } from './bridge';
 
@@ -319,6 +321,127 @@ describe('buildStartConfig table settings (protocol 2.7)', () => {
     expect(
       buildStartConfig(base, { isHost: true, peerName: '', table: { index: 0, seats } }).table,
     ).toBeUndefined();
+  });
+});
+
+describe('server referee (protocol 2.10)', () => {
+  const act = (fields: Record<string, unknown>) =>
+    parseGameMessage({ type: 'GHA_REFEREE_ACT', ...fields });
+
+  it('reads the four acts with the game’s request id', () => {
+    expect(act({ id: 1, act: 'start' })).toEqual({ type: 'refereeAct', id: 1, act: 'start' });
+    expect(act({ id: 'r-7', act: 'timeout' })).toEqual({
+      type: 'refereeAct',
+      id: 'r-7',
+      act: 'timeout',
+    });
+    expect(act({ id: 2, act: 'move', move: { a: 'discard', id: 41 } })).toEqual({
+      type: 'refereeAct',
+      id: 2,
+      act: 'move',
+      move: { a: 'discard', id: 41 },
+    });
+    expect(act({ id: 3, act: 'next', hand: 4 })).toEqual({
+      type: 'refereeAct',
+      id: 3,
+      act: 'next',
+      hand: 4,
+    });
+  });
+
+  it('keeps only the fields of the act: never a code or a seat from the game', () => {
+    expect(
+      act({ id: 1, act: 'start', code: 'ABCDEF', seat: 3, move: { a: 'draw' }, hand: 2 }),
+    ).toEqual({ type: 'refereeAct', id: 1, act: 'start' });
+    expect(act({ id: 2, act: 'move', move: { a: 'draw' }, hand: 1, code: 'X' })).toEqual({
+      type: 'refereeAct',
+      id: 2,
+      act: 'move',
+      move: { a: 'draw' },
+    });
+    expect(act({ id: 3, act: 'next', hand: 0, move: { a: 'draw' } })).toEqual({
+      type: 'refereeAct',
+      id: 3,
+      act: 'next',
+      hand: 0,
+    });
+  });
+
+  it('rejects bad shapes', () => {
+    const bad: Record<string, unknown>[] = [
+      { act: 'start' },
+      { id: '', act: 'start' },
+      { id: 'x'.repeat(65), act: 'start' },
+      { id: 1.5, act: 'start' },
+      { id: null, act: 'start' },
+      { id: { n: 1 }, act: 'start' },
+      { id: 1 },
+      { id: 1, act: 'fly' },
+      { id: 1, act: 'START' },
+      { id: 1, act: 'move' },
+      { id: 1, act: 'move', move: 'draw' },
+      { id: 1, act: 'move', move: ['draw'] },
+      { id: 1, act: 'move', move: null },
+      { id: 1, act: 'move', move: { blob: 'x'.repeat(MAX_REFEREE_MOVE_SIZE) } },
+      { id: 1, act: 'next' },
+      { id: 1, act: 'next', hand: -1 },
+      { id: 1, act: 'next', hand: 1.5 },
+      { id: 1, act: 'next', hand: '2' },
+      { id: 1, act: 'next', hand: 1001 },
+    ];
+    for (const fields of bad) expect(act(fields), JSON.stringify(fields)).toBeNull();
+    const cyclic: Record<string, unknown> = { a: 'draw' };
+    cyclic.self = cyclic;
+    expect(act({ id: 1, act: 'move', move: cyclic })).toBeNull();
+  });
+
+  it('answers with the id, a reason for every refusal and a valid rev only', () => {
+    expect(refereeResult(4, { ok: true, rev: 9 })).toEqual({
+      type: 'GHA_REFEREE_RESULT',
+      id: 4,
+      ok: true,
+      rev: 9,
+    });
+    expect(refereeResult('a', { ok: false, reason: 'not-your-turn', rev: 3 })).toEqual({
+      type: 'GHA_REFEREE_RESULT',
+      id: 'a',
+      ok: false,
+      reason: 'not-your-turn',
+      rev: 3,
+    });
+    expect(refereeResult(5, { ok: false, rev: -1 })).toEqual({
+      type: 'GHA_REFEREE_RESULT',
+      id: 5,
+      ok: false,
+      reason: 'failed',
+    });
+  });
+
+  it('tells the game a table is refereed through config.table', () => {
+    const config = buildStartConfig(
+      { theme: 'minimal', colorMode: 'light', tokens: {}, locale: 'en', adsEnabled: false },
+      {
+        isHost: true,
+        peerName: '',
+        table: {
+          index: 0,
+          seats: [
+            { name: 'Ayşe', bot: false },
+            { name: 'Bot 1', bot: true },
+            { name: 'Bot 2', bot: true },
+            { name: 'Bot 3', bot: true },
+          ],
+          settings: { hands: 5, turnSeconds: 30, bots: true },
+          hostSeat: 0,
+          referee: 'okey',
+        },
+      },
+    );
+    expect(config.table).toEqual({
+      settings: { hands: 5, turnSeconds: 30, bots: true },
+      hostSeat: 0,
+      referee: 'okey',
+    });
   });
 });
 

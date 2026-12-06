@@ -726,3 +726,18 @@ The owner steps for the database, the callable and the studio arrive with slices
    Realtime Database rules" and "Deploy Cloud Functions" runs are green.
 2. Nothing else: no secret, variable or index outside the rules file, and nothing calls the
    function until slice C.
+
+## 5.65 Server-dealt Okey: protocol 2.10 and the table page
+1. ⏳ **Merge.** GitHub Actions deploys the functions on merge (`tableAct` now deals the next
+   match after one ended and remembers which table a match belongs to), as for every functions
+   change; Vercel deploys the web app. No rules, index or secret changes. Check that the "Deploy
+   Cloud Functions" run is green.
+2. **Leave `NEXT_PUBLIC_OKEY_REFEREE` unset for now.** The switch is off by default, and off
+   nothing changes: Okey tables keep playing as today.
+3. ⏳ **Studio, after the merge** (`selchook/ayvago-games`, slice D): copy the 2.10 adapter
+   (`packages/platform-adapter/src/adapter.ts`) over `src/core/ayvago/adapter.ts` verbatim (the
+   studio's CI fails until it matches); Okey then becomes a thin client for refereed tables.
+4. ⏳ **Only once the studio's Okey speaks 2.10 and is deployed:** Vercel → the project → Settings →
+   Environment Variables → add `NEXT_PUBLIC_OKEY_REFEREE` = `1` (Production, and Preview if you
+   test there), then redeploy (the value is read at build time). To turn it off again, remove the
+   variable and redeploy.

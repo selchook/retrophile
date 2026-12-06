@@ -26,6 +26,7 @@ import { fail } from './errors';
 //
 //   tableReferee/{code}
 //     createdAt        when the match was dealt (server ms); the hourly cleanup reads it
+//     table            tables/{code}/createdAt of the table the match was dealt for (slice 5.65)
 //     state            the whole OkeyState as JSON: seed, every rack, the pile. No client reads it.
 //     view             { data, rev }: okeyPublicView as JSON; every seated uid reads it
 //     racks/{seat}     { data, rev }: okeyRackView of that seat as JSON; only that seat's uid
@@ -138,6 +139,12 @@ function syncAway(s: OkeyState, seats: RefereeSeat[], online: Set<string>, calle
 
 export type RefereeContext = {
   callerSeat: number;
+  /**
+   * tables/{code}/createdAt: which table the stored match belongs to. A table plays one session
+   * (it never goes back to `open`), so a match stored for another value is from an earlier table
+   * that had the same code and counts as no match.
+   */
+  table: number;
   seats: RefereeSeat[];
   online: Set<string>;
   settings: TableSettings;
@@ -151,30 +158,39 @@ export type RefereeStep = {
   changed: boolean;
   /** null: the act was applied (or had already been). */
   refusal: string | null;
+  /** A new match was dealt (the first, or one after a match that ended). */
+  dealt: boolean;
 };
+
+function dealMatch(ctx: RefereeContext): OkeyState {
+  const s = newOkeyMatch({
+    seed: ctx.seed,
+    bots: ctx.seats.map((seat) => seat.bot),
+    handsPerMatch: ctx.settings.hands,
+    turnSeconds: ctx.settings.turnSeconds,
+    now: ctx.now,
+  });
+  syncAway(s, ctx.seats, ctx.online, ctx.callerSeat);
+  playBots(s, ctx.now);
+  return s;
+}
 
 /**
  * One act against the stored match (pure; the transaction runs it, possibly more than once).
- * Away seats are synced and played first; a refused act keeps that progress but nothing of its
- * own.
+ * `start` deals a match when there is none or the stored one is over (`done`: the table plays
+ * another match); otherwise it changes nothing, so two starts deal once. Away seats are synced
+ * and played first; a refused act keeps that progress but nothing of its own.
  */
 export function refereeStep(
   current: OkeyState | null,
   input: TableActInput,
   ctx: RefereeContext,
 ): RefereeStep {
-  if (!current) {
-    if (input.act !== 'start') return { state: null, changed: false, refusal: 'no-match' };
-    const s = newOkeyMatch({
-      seed: ctx.seed,
-      bots: ctx.seats.map((seat) => seat.bot),
-      handsPerMatch: ctx.settings.hands,
-      turnSeconds: ctx.settings.turnSeconds,
-      now: ctx.now,
-    });
-    syncAway(s, ctx.seats, ctx.online, ctx.callerSeat);
-    playBots(s, ctx.now);
-    return { state: s, changed: true, refusal: null };
+  if (!current || (input.act === 'start' && current.phase === 'done')) {
+    if (input.act !== 'start') {
+      return { state: null, changed: false, refusal: 'no-match', dealt: false };
+    }
+    return { state: dealMatch(ctx), changed: true, refusal: null, dealt: true };
   }
 
   const before = JSON.stringify(current);
@@ -208,22 +224,36 @@ export function refereeStep(
   }
   if (!result.ok) s = JSON.parse(synced) as OkeyState;
   const after = JSON.stringify(s);
-  return { state: s, changed: after !== before, refusal: result.ok ? null : result.reason };
+  return {
+    state: s,
+    changed: after !== before,
+    refusal: result.ok ? null : result.reason,
+    dealt: false,
+  };
 }
 
 type RefereeRecord = {
   createdAt: number;
+  table: number;
   state: string;
   view: { data: string; rev: number };
   racks: Record<string, { data: string; rev: number }>;
 };
 
-function readRecord(value: unknown): { state: OkeyState | null; rev: number; createdAt: number } {
+/**
+ * The stored match of the table created at `table` (tables/{code}/createdAt); a match stored
+ * for another table with the same code, or without that mark, reads as none. `rev` always
+ * continues, so the views a client already has stay older than the next one.
+ */
+export function readRecord(
+  value: unknown,
+  table: number,
+): { state: OkeyState | null; rev: number; createdAt: number } {
   const v = asRecord(value);
   const view = asRecord(v?.view);
   const rev = typeof view?.rev === 'number' ? view.rev : 0;
   const createdAt = typeof v?.createdAt === 'number' ? v.createdAt : 0;
-  if (typeof v?.state !== 'string') return { state: null, rev, createdAt };
+  if (typeof v?.state !== 'string' || v.table !== table) return { state: null, rev, createdAt };
   try {
     const state = JSON.parse(v.state) as OkeyState;
     return { state: state?.v === 1 ? state : null, rev, createdAt };
@@ -232,13 +262,14 @@ function readRecord(value: unknown): { state: OkeyState | null; rev: number; cre
   }
 }
 
-function writeRecord(s: OkeyState, rev: number, createdAt: number): RefereeRecord {
+function writeRecord(s: OkeyState, rev: number, createdAt: number, table: number): RefereeRecord {
   const racks: RefereeRecord['racks'] = {};
   for (let seat = 0; seat < OKEY_SEATS; seat++) {
     racks[String(seat)] = { data: JSON.stringify(okeyRackView(s, seat)), rev };
   }
   return {
     createdAt,
+    table,
     state: JSON.stringify(s),
     view: { data: JSON.stringify(okeyPublicView(s)), rev },
     racks,
@@ -271,7 +302,8 @@ async function countAct(uid: string, now: number): Promise<void> {
 
 /**
  * tableAct({ code, act, move?, hand? }) → { ok: true, rev }
- *   start    the host deals the match once the table plays (again: nothing changes)
+ *   start    the host deals the match once the table plays; again while it runs: nothing
+ *            changes; after the match ended (`done`): the next match
  *   move     the caller's move from their own seat: { a: 'draw' | 'take' } or
  *            { a: 'discard' | 'finish', id }
  *   timeout  anyone seated: the seat on turn is past its clock and the grace; the referee plays it
@@ -298,6 +330,7 @@ export async function tableAct(request: CallableRequest<unknown>): Promise<Table
 
   const ctx: RefereeContext = {
     callerSeat,
+    table: typeof table.createdAt === 'number' ? table.createdAt : 0,
     seats,
     online: new Set(Object.keys(asRecord(table.online) ?? {})),
     settings: readTableSettings(table.settings),
@@ -316,16 +349,17 @@ export async function tableAct(request: CallableRequest<unknown>): Promise<Table
     .ref(`tableReferee/${input.code}`)
     .transaction(
       (current: unknown) => {
-        const stored = readRecord(current);
+        const stored = readRecord(current, ctx.table);
         const step = refereeStep(stored.state, input, ctx);
         refusal = step.refusal;
-        created = !stored.state && !!step.state;
+        created = step.dealt;
         if (!step.changed || !step.state) {
           rev = stored.rev;
           return current ?? null;
         }
         rev = stored.rev + 1;
-        return writeRecord(step.state, rev, stored.createdAt || now);
+        // A new match is dealt now: the cleanup counts its two hours from here.
+        return writeRecord(step.state, rev, step.dealt ? now : stored.createdAt || now, ctx.table);
       },
       undefined,
       false,

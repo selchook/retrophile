@@ -17,3 +17,11 @@ export * from './tables';
 export * from './presence';
 export * from './ads';
 export * from './guide';
+// The Okey referee stays out of the index (its names, such as `deal`, are Okey's own); the web
+// app needs only the timeout grace and the shape of the public view (slice 5.65).
+export {
+  OKEY_TIMEOUT_GRACE_MS,
+  type OkeyPhase,
+  type OkeyPublicView,
+  type OkeyRackView,
+} from './okey/referee';

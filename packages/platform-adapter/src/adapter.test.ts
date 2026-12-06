@@ -103,7 +103,7 @@ describe('createPlatformAdapter', () => {
   it('sends GHA_READY to the platform origin only and adopts GHA_START', async () => {
     const { adapter, posted } = await connected();
     expect(posted[0]).toEqual({
-      message: { type: 'GHA_READY', gameId: 'orbsurge', adapter: '2.9.0' },
+      message: { type: 'GHA_READY', gameId: 'orbsurge', adapter: '2.10.0' },
       origin: PLATFORM,
     });
     expect(adapter.name).toBe('ayvago');
@@ -491,5 +491,180 @@ describe('server best (protocol 2.4)', () => {
     const host = fakeEnv({ embedded: false });
     const adapter = await createPlatformAdapter({ gameId: 'orbsurge', env: host.env });
     expect(adapter.config).toBeNull();
+  });
+});
+
+describe('server referee (protocol 2.10)', () => {
+  const REFEREED: StartConfig = {
+    ...START,
+    mode: 'multiplayer',
+    isHost: false,
+    playerIndex: 1,
+    playerCount: 4,
+    seats: [
+      { name: 'Ayşe', bot: false },
+      { name: 'Mehmet', bot: false },
+      { name: 'Bot 1', bot: true },
+      { name: 'Bot 2', bot: true },
+    ],
+    table: {
+      settings: { hands: 5, turnSeconds: 30, bots: true },
+      hostSeat: 0,
+      referee: 'okey',
+    },
+  };
+  const VIEW = { v: 1, hand: 0, turn: 1, phase: 'draw', discards: [[], [], [], []] };
+  const RACK = { hand: 0, rack: [3, 17, 42] };
+
+  it('exposes the referee kind of a refereed table only', async () => {
+    expect((await connected(REFEREED)).adapter.multiplayer.referee).toBe('okey');
+    expect((await connected(REFEREED)).adapter.config?.table?.referee).toBe('okey');
+    const plain = { ...REFEREED, table: { ...REFEREED.table!, referee: undefined } };
+    delete plain.table.referee;
+    expect((await connected(plain)).adapter.multiplayer.referee).toBeNull();
+    expect((await connected()).adapter.multiplayer.referee).toBeNull();
+    const offline = await createPlatformAdapter({
+      gameId: 'okey',
+      env: fakeEnv({ embedded: false }).env,
+    });
+    expect(offline.multiplayer.referee).toBeNull();
+    expect(offline.multiplayer.refereeState).toBeNull();
+    await expect(offline.multiplayer.refereeAct('start')).resolves.toEqual({
+      ok: false,
+      reason: 'disabled',
+    });
+  });
+
+  it('drops a malformed referee kind but keeps the table', async () => {
+    for (const referee of [7, 'Okey', '', 'x'.repeat(30), { kind: 'okey' }]) {
+      const { adapter } = await connected({
+        ...REFEREED,
+        table: { ...REFEREED.table!, referee: referee as never },
+      });
+      expect(adapter.multiplayer.referee, String(referee)).toBeNull();
+      expect(adapter.multiplayer.table?.settings.hands).toBe(5);
+      expect(adapter.config?.table && 'referee' in adapter.config.table).toBe(false);
+    }
+  });
+
+  it('sends acts with a request id and resolves each with its own result', async () => {
+    const { adapter, posted, deliver } = await connected(REFEREED);
+    const start = adapter.multiplayer.refereeAct('start');
+    const draw = adapter.multiplayer.refereeAct('move', { move: { a: 'draw' } });
+    const next = adapter.multiplayer.refereeAct('next', { hand: 2, move: { a: 'x' } });
+    const timeout = adapter.multiplayer.refereeAct('timeout', { hand: 4 });
+    const sent = posted.slice(1).map((p) => p.message);
+    expect(sent).toEqual([
+      { type: 'GHA_REFEREE_ACT', id: 1, act: 'start' },
+      { type: 'GHA_REFEREE_ACT', id: 2, act: 'move', move: { a: 'draw' } },
+      { type: 'GHA_REFEREE_ACT', id: 3, act: 'next', hand: 2 },
+      { type: 'GHA_REFEREE_ACT', id: 4, act: 'timeout' },
+    ]);
+    expect(posted.every((p) => p.origin === PLATFORM)).toBe(true);
+
+    deliver({ type: 'GHA_REFEREE_RESULT', id: 2, ok: false, reason: 'not-your-turn', rev: 7 });
+    deliver({ type: 'GHA_REFEREE_RESULT', id: 1, ok: true, rev: 6 });
+    // Another origin, an unknown id and a second answer for the same id change nothing.
+    deliver({ type: 'GHA_REFEREE_RESULT', id: 3, ok: true }, 'https://evil.example');
+    deliver({ type: 'GHA_REFEREE_RESULT', id: 99, ok: true });
+    deliver({ type: 'GHA_REFEREE_RESULT', id: 1, ok: false, reason: 'late' });
+    deliver({ type: 'GHA_REFEREE_RESULT', id: 3, ok: 'yes', rev: -1 });
+    deliver({ type: 'GHA_REFEREE_RESULT', id: 4, ok: true, reason: 7, rev: 1.5 });
+    await expect(start).resolves.toEqual({ ok: true, rev: 6 });
+    await expect(draw).resolves.toEqual({ ok: false, reason: 'not-your-turn', rev: 7 });
+    // A refusal always has a reason; a malformed rev or reason is left out.
+    await expect(next).resolves.toEqual({ ok: false, reason: 'failed' });
+    await expect(timeout).resolves.toEqual({ ok: true });
+  });
+
+  it('refuses malformed acts without asking the platform', async () => {
+    const { adapter, posted } = await connected(REFEREED);
+    const cases: Array<[Parameters<typeof adapter.multiplayer.refereeAct>, string]> = [
+      [['move'], 'bad-move'],
+      [['move', { move: [1, 2] as never }], 'bad-move'],
+      [['move', { move: { blob: 'x'.repeat(2000) } }], 'bad-move'],
+      [['next'], 'bad-hand'],
+      [['next', { hand: -1 }], 'bad-hand'],
+      [['next', { hand: 1.5 }], 'bad-hand'],
+      [['fly' as never], 'bad-act'],
+    ];
+    for (const [args, reason] of cases) {
+      await expect(adapter.multiplayer.refereeAct(...args)).resolves.toEqual({
+        ok: false,
+        reason,
+      });
+    }
+    expect(posted.some((p) => p.message.type === 'GHA_REFEREE_ACT')).toBe(false);
+  });
+
+  it('is disabled without a referee', async () => {
+    const { adapter, posted } = await connected({
+      ...REFEREED,
+      table: { ...REFEREED.table!, referee: undefined },
+    });
+    await expect(adapter.multiplayer.refereeAct('start')).resolves.toEqual({
+      ok: false,
+      reason: 'disabled',
+    });
+    expect(posted.some((p) => p.message.type === 'GHA_REFEREE_ACT')).toBe(false);
+  });
+
+  it('gives up on an act the platform never answers', async () => {
+    vi.useFakeTimers();
+    const host = fakeEnv();
+    const pending = createPlatformAdapter({ gameId: 'okey', env: host.env, refereeTimeoutMs: 800 });
+    host.deliver({ type: 'GHA_START', config: REFEREED });
+    const adapter = await pending;
+    const act = adapter.multiplayer.refereeAct('timeout');
+    vi.advanceTimersByTime(800);
+    await expect(act).resolves.toEqual({ ok: false, reason: 'no-answer' });
+    vi.useRealTimers();
+  });
+
+  it('delivers the view and the own rack, and keeps the latest', async () => {
+    const { adapter, deliver } = await connected(REFEREED);
+    const states: unknown[] = [];
+    adapter.multiplayer.onRefereeState((state) => states.push(state));
+    expect(adapter.multiplayer.refereeState).toBeNull();
+    deliver({ type: 'GHA_REFEREE_STATE', view: null, viewRev: 0, rack: null, rackRev: 0, seat: 1 });
+    deliver({ type: 'GHA_REFEREE_STATE', view: VIEW, viewRev: 3, rack: RACK, rackRev: 3, seat: 1 });
+    deliver(
+      { type: 'GHA_REFEREE_STATE', view: VIEW, viewRev: 4, rack: RACK, rackRev: 4, seat: 1 },
+      'https://evil.example',
+    );
+    expect(states).toEqual([
+      { view: null, viewRev: 0, rack: null, rackRev: 0, seat: 1 },
+      { view: VIEW, viewRev: 3, rack: RACK, rackRev: 3, seat: 1 },
+    ]);
+    expect(adapter.multiplayer.refereeState).toEqual(states[1]);
+  });
+
+  it('sanitises the shape of a state', async () => {
+    const { adapter, deliver } = await connected(REFEREED);
+    deliver({
+      type: 'GHA_REFEREE_STATE',
+      view: [1],
+      viewRev: -2,
+      rack: 'x',
+      rackRev: 1.5,
+      seat: 9,
+    });
+    expect(adapter.multiplayer.refereeState).toEqual({
+      view: null,
+      viewRev: 0,
+      rack: null,
+      rackRev: 0,
+      seat: 1,
+    });
+  });
+
+  it('ignores states at tables without a referee', async () => {
+    const plain = { ...REFEREED, table: { ...REFEREED.table!, referee: undefined } };
+    const { adapter, deliver } = await connected(plain);
+    const states: unknown[] = [];
+    adapter.multiplayer.onRefereeState((state) => states.push(state));
+    deliver({ type: 'GHA_REFEREE_STATE', view: VIEW, viewRev: 3, rack: RACK, rackRev: 3, seat: 1 });
+    expect(states).toEqual([]);
+    expect(adapter.multiplayer.refereeState).toBeNull();
   });
 });

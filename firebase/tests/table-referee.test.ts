@@ -147,6 +147,57 @@ describe('tableAct start', () => {
     expect((await rtdb().ref(`tableReferee/${CODE}`).get()).val()).toEqual(before.val());
   });
 
+  it('deals the next match once the match ended, once (slice 5.65)', async () => {
+    const { host, mert } = await started();
+    const first = await state();
+    // A done match: "next" after the last hand ended it.
+    await setState((s) => {
+      s.phase = 'done';
+      s.hand = s.handsPerMatch - 1;
+      s.scores = [4, 0, 2, 0];
+    });
+    const node = (await rtdb().ref(`tableReferee/${CODE}`).get()).val() as { createdAt: number };
+    await rtdb()
+      .ref(`tableReferee/${CODE}/createdAt`)
+      .set(node.createdAt - 60_000);
+    expect(await outcome(act(mert, { act: 'start' }))).toBe('not-host');
+    expect(await outcome(act(mert, { act: 'move', move: { a: 'draw' } }))).toBe('match-over');
+
+    await expect(act(host, { act: 'start' })).resolves.toEqual({ ok: true, rev: 2 });
+    const next = await state();
+    expect(next.hand).toBe(0);
+    expect(next.scores).toEqual([0, 0, 0, 0]);
+    expect(next.phase === 'draw' || next.phase === 'discard' || next.phase === 'over').toBe(true);
+    // A fresh secret seed (equal only by a 1 in 2^32 chance).
+    expect(next.seed).not.toBe(first.seed);
+    expect((await view()).rev).toBe(2);
+    expect((await rack(0)).rev).toBe(2);
+    // The cleanup counts the new match from now.
+    const dealt = (await rtdb().ref(`tableReferee/${CODE}/createdAt`).get()).val() as number;
+    expect(dealt).toBeGreaterThan(node.createdAt - 60_000);
+
+    // The second start for the same session (another page, a retry) deals nothing.
+    await expect(act(host, { act: 'start' })).resolves.toEqual({ ok: true, rev: 2 });
+    expect((await state()).seed).toBe(next.seed);
+  });
+
+  it('counts a match of an earlier table with the same code as none (slice 5.65)', async () => {
+    const { host, mert } = await started();
+    const table = (await rtdb().ref(`tables/${CODE}/createdAt`).get()).val() as number;
+    expect((await rtdb().ref(`tableReferee/${CODE}/table`).get()).val()).toBe(table);
+    const old = await state();
+    // The table was deleted and a new one got the same code before the cleanup ran.
+    await rtdb()
+      .ref(`tables/${CODE}/createdAt`)
+      .set(table + 1000);
+    expect(await outcome(act(mert, { act: 'move', move: { a: 'draw' } }))).toBe('no-match');
+    expect(await outcome(act(mert, { act: 'timeout' }))).toBe('no-match');
+    await expect(act(host, { act: 'start' })).resolves.toEqual({ ok: true, rev: 2 });
+    expect((await state()).seed).not.toBe(old.seed);
+    expect((await rtdb().ref(`tableReferee/${CODE}/table`).get()).val()).toBe(table + 1000);
+    await expect(act(host, { act: 'start' })).resolves.toEqual({ ok: true, rev: 2 });
+  });
+
   it('refuses moves before the match is dealt', async () => {
     const host = await guest();
     const mert = await guest();

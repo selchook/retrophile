@@ -10,9 +10,12 @@ import {
   isTrustedGameMessage,
   originOf,
   parseGameMessage,
+  refereeResult,
   relayableMove,
   type MatchSeat,
   type PlatformMessage,
+  type RefereeAct,
+  type RefereeMove,
 } from '@/lib/gha/bridge';
 import { adManager } from '@/lib/ads/client';
 import { formatScore, type ScoreFormat } from '@/lib/format';
@@ -68,6 +71,15 @@ export type MatchBinding = {
   character: string | null;
   send(json: string): void;
   attach(post: (message: PlatformMessage) => void): () => void;
+  /**
+   * Protocol 2.10: sends the game's act to the table's server referee and resolves with its
+   * answer. Absent when the server does not referee this table: acts are refused (`disabled`).
+   */
+  refereeAct?(message: {
+    act: RefereeAct;
+    move?: RefereeMove;
+    hand?: number;
+  }): Promise<{ ok: boolean; reason?: string; rev?: number }>;
 };
 
 export type GamePlayerProps = {
@@ -229,6 +241,15 @@ export function GamePlayer(props: GamePlayerProps) {
         case 'moveOut': {
           const json = match ? relayableMove(message.data) : null;
           if (json) match?.send(json);
+          break;
+        }
+        case 'refereeAct': {
+          // Protocol 2.10: only a refereed table has someone to ask; the answer echoes the id.
+          const id = message.id;
+          const answer = match?.refereeAct
+            ? match.refereeAct(message)
+            : Promise.resolve({ ok: false, reason: 'disabled' });
+          void answer.then((result) => post(refereeResult(id, result)));
           break;
         }
         case 'sessionStart':
