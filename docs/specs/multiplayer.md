@@ -388,6 +388,10 @@ users/{uid}.hideOnline                    boolean ("Show me as online" off)
 - Friends, invites to two-player rooms, and a site-wide "N online" count (ADR 0021 "Next").
 - An unordered channel for real-time games (the ordered channel is enough for two-player pong at
   20–30 updates per second).
+- A server referee for Okey tables (the server deals, keeps the racks and the pile, checks every
+  move and plays the bots): decided in [ADR 0033](../adr/0033-server-dealt-okey.md); the engine
+  exists (slice 5.63), the database paths, the callable, protocol 2.10 and the studio's client do
+  not yet. Until then a table is run by its host's browser as §7a describes.
 
 ## 8. Implementation status
 Shipped in Phase 4 ([plan](../plan/phase-4.md)): everything in §2–§6. Slice 4.1 built rooms and
@@ -417,4 +421,7 @@ game's art and the code as a chip, Create (or Settings) / Invite / Play steps, t
 with Copy link / Copy code / Share, player cards with presence and level facing off with "VS" (a
 seat grid at four-seat tables), the table settings as segmented controls and the host's lobby
 switches, a match bar over the game, error cards with the way on, and a polished leave dialog. The
-flow in §2–§7e is unchanged.
+flow in §2–§7e is unchanged. Slice 5.63
+([plan](../plan/phase-5.md#563-server-dealt-okey-the-referee-engine--code)) added the Okey rules
+and the server referee engine to `packages/shared` (ADR 0033, part A); online tables do not use it
+yet (§7).
