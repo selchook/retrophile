@@ -15,7 +15,8 @@
   [ADR 0026](../adr/0026-two-seat-tables.md),
   [ADR 0028](../adr/0028-social-sign-in-providers.md),
   [ADR 0029](../adr/0029-adaptive-orientation.md),
-  [ADR 0030](../adr/0030-badge-rarity-and-backfill.md)
+  [ADR 0030](../adr/0030-badge-rarity-and-backfill.md),
+  [ADR 0033](../adr/0033-server-dealt-okey.md)
 
 **Done when:** a returning player finds their progress, rewards and choices (character, cosmetics)
 on every device and in every game that supports them.
@@ -91,6 +92,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.60 | Contact page polish: the list pages' hero with a large email card (the `PRIVACY_CONTACT` address as a `mailto:` link, a "Copy address" button with "Copied" feedback, a selection fallback and a polite live region) and "reply within a few days" / "English or Turkish" chips; five topic cards whose "Write to us" opens the mail app with a localized subject (and a short template for bugs); a bug report checklist; do-it-yourself cards for data, ad and cookie choices, theme and language, and About; still email only (owner request) | ✅ code |
 | 5.61 | Privacy and terms pages polish: one shared legal layout for Privacy and Terms of use, with a hero (icon tile, title, the "Last updated" date as a chip, the intro), "At a glance" cards that restate the text and link to its sections, an "On this page" table of contents (a sticky column with the current section marked on desktops, a `<details>` list on smaller screens), the sections as cards with icon tiles, a button to the profile's "Your data", the ad choice in a settings card, a link from the terms' ads section to `/privacy#ads`, and a contact card with a mailto button and the contact page; the legal text, the anchors and the dates are unchanged (owner request) | ✅ code |
 | 5.62 | Mode boards: a game may list 2–4 boards in its manifest (`boards`), each with its own weekly and all-time leaderboard, personal bests and archives; a run names its board in `GHA_END` and games get every board's best in `GHA_START` (protocol 2.9); a board switch on the game page and the full leaderboard page; the fixture game has two boards (owner request, [ADR 0032](../adr/0032-mode-boards.md)) | ✅ code · ⏳ merge deploys rules and functions, then the studio |
+| 5.63 | Server-dealt Okey, part A: the Okey rules move to `packages/shared/src/okey/` as the original copy, and a pure referee engine (deal, check and apply moves, bots, away seats, turn timeouts, public and per-seat views) with tests; no behaviour change yet (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · nothing to set up |
 
 ## 5.1 Player characters ✅
 
@@ -4542,3 +4544,50 @@ Still open: ⏳ the studio's part (adapter 2.9, `boards` for Last Convoy and Put
 `endGame`), then the catalog sync. No cross-game player ranking exists yet; when one comes it
 should read the default boards (ADR 0032 §6).
 
+
+## 5.63 Server-dealt Okey: the referee engine ✅ code
+Online Okey tables are run by the host's browser: every seat derives the deal from a shared seed,
+so anyone can read every rack and the centre pile, and the host's browser plays the bots. The
+owner asked to start dealing on the server. Decision:
+[ADR 0033](../adr/0033-server-dealt-okey.md) (four slices; this is part A, the engine).
+
+- **Rules** (`packages/shared/src/okey/rules.ts`): the studio's Okey rules (`games/okey/logic.ts`:
+  tiles, deal, finishing analysis, seven pairs, the okey as a joker, the spare okey, hand points,
+  the bots) copied over and made strict-mode clean. This file is now the original; the studio will
+  copy it (slice D).
+- **Referee** (`packages/shared/src/okey/referee.ts`), pure and deterministic apart from the
+  bots' random source the caller passes:
+  - `newOkeyMatch({ seed, bots, handsPerMatch, turnSeconds, now })` deals the first hand (5 or
+    11 hands per match, `OKEY_HANDS`; the start dealer from the seed; hand seeds as in the studio
+    game, so solo and online deals match);
+  - `applyOkeyMove(state, seat, move, now)` checks and applies `draw`, `take`, `discard <tile>`
+    and `finish <tile>`, refusing with a reason (`not-your-turn`, `wrong-phase`, `no-discard`,
+    `not-in-rack`, `not-finished`, `hand-over`, `match-over`); an empty centre pile ends the hand
+    with no winner; a finish takes the best finish (the spare okey thrown when it can be) and
+    scores it;
+  - `nextOkeyHand` deals the next hand or ends the match;
+  - `playOkeyBots` plays bot and away seats until a present player is on turn (moves for away
+    players are marked `auto`); `setOkeyAway` hands a seat to the referee and back;
+  - `timeoutOkeyTurn` plays an overdue turn once the clock and `OKEY_TIMEOUT_GRACE_MS` (5 s) have
+    passed, refusing earlier claims (`too-early`);
+  - `okeyPublicView` (no seed, no racks, the pile as a count, the winner's rack once a hand is won)
+    and `okeyRackView` (one seat's rack).
+- Not exported from the package index (its names, such as `deal`, are Okey's own); the functions
+  will import the files by path as they do the rest of the shared code.
+
+Deviations: none in behaviour; nothing reads the engine yet. The Realtime Database paths, the
+rules, the callable, protocol 2.10 and the studio client are slices B–D (ADR 0033 §7).
+
+Tests:
+- `packages/shared/src/okey/rules.test.ts` (new): the studio's rule checks (finishes with and
+  without the okey, seven pairs, the spare okey thrown for double points, false jokers, 12-13-1
+  runs, bots always throw a spare okey to finish over 40 seeded hands).
+- `packages/shared/src/okey/referee.test.ts` (new, 16): deal sizes and seeds, the public view
+  hides the seed and racks, rack view, refusals, draw / take / discard flows, a scored finish with
+  the okey, a false finish refused, an empty pile ending the hand, next hand and match end, whole
+  bot matches with all 106 tiles accounted for after every hand, bots stopping at a present
+  player, `auto` moves for away seats, and timeouts refused before the grace and played after it.
+- Full runs: shared 182 passed; `pnpm format:check` and `pnpm typecheck` pass.
+
+Still open: slices B (database, rules, callable), C (protocol 2.10, bridge, table page) and D
+(studio thin client), then a decision on ranking online Okey.

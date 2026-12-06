@@ -612,6 +612,8 @@ Slice plan and status: [Phase 5 plan](phase-5.md) · owner steps: [Phase 5 setup
 - [x] Contact page polish: the list pages' hero with an email card (copy with a fallback and a live region), topic cards that open the mail app with a localized subject, a bug report checklist and do-it-yourself links; still email only (5.60)
 - [x] Privacy and terms pages polish: one legal layout with a hero and date chip, "At a glance" cards, an "On this page" table of contents (sticky with the current section on desktops), sections as cards with icons, the ad choice in a settings card and a contact card; the legal text and anchors unchanged (slice 5.61)
 - [x] Mode boards: a game may list 2–4 boards in its manifest (`boards`), each with its own weekly and all-time leaderboard; runs name their board in `GHA_END` and games get every board's best in `GHA_START` (protocol 2.9); a board switch on the game page and the full leaderboard page (slice 5.62, [ADR 0032](../adr/0032-mode-boards.md))
+- [x] Server-dealt Okey, part A: the Okey rules in `packages/shared` as the original copy and a pure referee engine (deal, moves, bots, away seats, timeouts, public and per-seat views) with tests (slice 5.63, [ADR 0033](../adr/0033-server-dealt-okey.md))
+- [ ] Server-dealt Okey, parts B–D: database paths, rules and the referee callable; protocol 2.10 and the table page; the studio's thin client (ADR 0033 §7)
 
 ### Phase 6 — Developer program (4–6 weeks)
 - [ ] Developer accounts (custom claim), agreement, `ayvago.json` validator

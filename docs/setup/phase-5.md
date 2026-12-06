@@ -712,3 +712,9 @@ without a filter, which needs no index.
    going to its one board, as today.
 3. Nothing else: existing scores stay on each game's default board; no migration.
 
+
+## 5.63 Server-dealt Okey: the referee engine
+**Nothing to set up.** This slice adds the Okey rules and the referee engine to
+`packages/shared` with their tests; nothing deploys differently and online tables play as before.
+The owner steps for the database, the callable and the studio arrive with slices B–D
+([ADR 0033](../adr/0033-server-dealt-okey.md) §7).
