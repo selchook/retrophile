@@ -93,6 +93,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.61 | Privacy and terms pages polish: one shared legal layout for Privacy and Terms of use, with a hero (icon tile, title, the "Last updated" date as a chip, the intro), "At a glance" cards that restate the text and link to its sections, an "On this page" table of contents (a sticky column with the current section marked on desktops, a `<details>` list on smaller screens), the sections as cards with icon tiles, a button to the profile's "Your data", the ad choice in a settings card, a link from the terms' ads section to `/privacy#ads`, and a contact card with a mailto button and the contact page; the legal text, the anchors and the dates are unchanged (owner request) | ✅ code |
 | 5.62 | Mode boards: a game may list 2–4 boards in its manifest (`boards`), each with its own weekly and all-time leaderboard, personal bests and archives; a run names its board in `GHA_END` and games get every board's best in `GHA_START` (protocol 2.9); a board switch on the game page and the full leaderboard page; the fixture game has two boards (owner request, [ADR 0032](../adr/0032-mode-boards.md)) | ✅ code · ⏳ merge deploys rules and functions, then the studio |
 | 5.63 | Server-dealt Okey, part A: the Okey rules move to `packages/shared/src/okey/` as the original copy, and a pure referee engine (deal, check and apply moves, bots, away seats, turn timeouts, public and per-seat views) with tests; no behaviour change yet (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · nothing to set up |
+| 5.64 | Server-dealt Okey, part B: one Realtime Database node per table, `tableReferee/{code}` (the secret state, the public view for seated players, each rack for its seat's player), written only by the new `tableAct` callable, which deals the match, applies moves, timeouts and next hands, and plays bots and away seats in one transaction; rules with emulator tests; nothing calls it yet (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · ⏳ merge deploys the database rules and the function |
 
 ## 5.1 Player characters ✅
 
@@ -4591,3 +4592,69 @@ Tests:
 
 Still open: slices B (database, rules, callable), C (protocol 2.10, bridge, table page) and D
 (studio thin client), then a decision on ranking online Okey.
+
+## 5.64 Server-dealt Okey: the database node and the referee callable ✅ code
+Part B of [ADR 0033](../adr/0033-server-dealt-okey.md): the referee engine of slice 5.63 now runs
+on the server. Nothing on the client calls it yet (protocol 2.10 and the table page are slice C),
+so online tables still play as before.
+
+- **Database node** `tableReferee/{code}` (`firebase/database.rules.json`), one per table and
+  written only by the function:
+  - `state`: the whole `OkeyState` as JSON (the seed, every rack, the pile); `.read: false` for
+    everyone, the host and the seated players included;
+  - `view`: `{ data, rev }`, `okeyPublicView` as JSON, readable by any uid seated at
+    `tables/{code}` (the same seat check as `tableMoves`);
+  - `racks/{seat}`: `{ data, rev }`, `okeyRackView` of that seat as JSON, readable only when
+    `tables/{code}/seats/{seat}/uid` is the reader's uid;
+  - `createdAt` (when the match was dealt; indexed for the cleanup).
+  No client writes anywhere under it. JSON strings keep RTDB's array quirks out; `rev` grows by one
+  on every change and is the same in the view and every rack.
+- **Callable `tableAct({ code, act, move?, hand? })`** (`firebase/functions/src/table-referee.ts`,
+  europe-west1, `requirePlayer`, validated input, 60 acts per player per minute in
+  `tableActRate/{uid}`, structured logs):
+  - `start`: the host of a playing Okey table (`gameId` `okey`) deals the match once (seed from
+    `crypto.randomInt`, bots from the seats, hands and turn time from `settings` with the
+    `lobby` defaults); a second start changes nothing;
+  - `move`: `draw`, `take`, `discard id` or `finish id` from the caller's seat, looked up in
+    `seats`, never taken from the input;
+  - `timeout`: anyone seated; the engine checks the server clock against the turn time and grace;
+  - `next`: anyone seated once the hand is over; `hand` is the hand the caller saw end, so a late
+    second press does nothing.
+  Before each act, human seats with no uid or whose uid is not in `tables/{code}/online` are
+  marked away (and back when they return); bots and away seats are played after every act. The
+  bots' random source comes from the state (seed, log length, hand), so a transaction that runs
+  again plays the same moves. State, view and racks change in one admin transaction on
+  `tableReferee/{code}`. Refusals are `failed-precondition` with the engine's reason (and the
+  current `rev`); table checks refuse with `no-table`, `not-okey`, `not-playing`, `not-seated`,
+  `not-host`, `no-match`.
+- **Cleanup:** `cleanupRooms` deletes a table's referee node with the table, referee nodes of
+  matches dealt over two hours ago (a table its host deleted leaves one behind) and act counters
+  an hour after their minute.
+
+Deviations:
+- ADR 0033 §7 named two paths (`tableGame`, `tableHands`); one node keeps state, view and racks in
+  one transaction. The ADR records the refinement.
+- `next` may come from any seated player, not only the host, so a table goes on when the host is
+  away; the hand number makes it idempotent.
+- The caller's own seat always counts as present: a player who acts is at the table even when
+  their presence entry lags behind, so the referee never plays their turn under them.
+- A refused act still keeps the away-seat sync it ran first (bots answering for a player who
+  left); a `timeout` claim whose away seat was just played answers ok.
+
+Tests:
+- `firebase/tests/table-referee-rules.test.ts` (new, 5): the state, the whole node and all racks
+  unreadable to everyone (host and seated players included); the view for seated uids only; each
+  rack only for its seat's uid (not another seated player, not the host, not a bot seat); no client
+  write anywhere under the node; act counters out of reach.
+- `firebase/tests/table-referee.test.ts` (new, 12): start (no table, not Okey, not playing, not
+  the host, not seated, then dealt; idempotent; moves before the deal refused), a full flow of two
+  people and two bots over four turns with the bots answering, refusals (not your turn, not
+  seated, a tile from another rack, wrong phase, bad input) changing nothing, no rack, pile or seed
+  in the view, the rate limit, `timeout` too early and after the clock, `next` after a hand ended
+  on an empty pile (and a second press doing nothing), an away seat played with `auto` moves and
+  given back, a seat left empty played, and the cleanup.
+- Full runs: firebase 289 passed, 3 skipped (21 files); `pnpm format:check`, `pnpm typecheck` and
+  `pnpm test` pass.
+
+Still open: slices C (protocol 2.10, bridge and table page behind a flag) and D (the studio's thin
+client), then a decision on ranking online Okey.

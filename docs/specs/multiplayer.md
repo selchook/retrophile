@@ -40,6 +40,10 @@ signals/{code}/{toUid}  { from, kind: hello|offer|answer|ice, data }   ← WebRT
 relay/{code}/{pushId}   { from, data }                                 ← fallback channel, consumed by the recipient
 ```
 
+Tables for up to four keep their own paths (§7a–§7e): `tables/{code}`, `tableMoves/{code}`, the
+lobby's paths and, since slice 5.64, the server referee's `tableReferee/{code}` for Okey (written
+only by the `tableAct` callable; §7a).
+
 Rules (`firebase/database.rules.json`, emulator tests in `firebase/tests/database.test.ts`):
 - Signed-in players read a room by its code; nobody can list rooms.
 - The host creates the room with an empty guest seat; the first other player claims it. Seats
@@ -120,6 +124,24 @@ Rules (`firebase/database.rules.json`, emulator tests in `firebase/tests/databas
   - `GHA_PEER_LEAVE.seat` and `GHA_PEER_JOIN.seat`;
   - the adapter's `multiplayer.seats` and seat-aware callbacks.
 - The host's game plays the bot seats and sends their moves.
+- **Server-dealt Okey (slice 5.64, [ADR 0033](../adr/0033-server-dealt-okey.md)).** An Okey table
+  can instead be refereed by the server. Nothing uses it yet: protocol 2.10 and the table page
+  (slice C) and the studio's client (slice D) follow.
+  - `tableReferee/{code}` is written only by the `tableAct` callable, all of it in one transaction:
+    `state` (the whole match as JSON: the seed, every rack, the pile; no client reads it),
+    `view` (`{ data, rev }`: the public view as JSON, readable by the uids seated at
+    `tables/{code}`), `racks/{seat}` (`{ data, rev }`: that seat's rack, readable only by the uid
+    in that seat) and `createdAt`. `rev` grows on every change and is the same in the view and
+    every rack.
+  - `tableAct({ code, act, move?, hand? })`: `start` (host only, a playing Okey table; deals once,
+    again is a no-op), `move` (`draw`, `take`, `discard id`, `finish id`, from the caller's seat
+    as `seats` says), `timeout` (anyone seated, once the turn is past its clock and the 5 s grace)
+    and `next` (anyone seated, once the hand is over; `hand` is the hand the caller saw end, so a
+    second press does nothing). Before each act, human seats without a uid or whose uid is not in
+    `online` are away and played by the referee (the caller's own seat counts as present); bots
+    and away seats are played after every act. Refusals are `failed-precondition` with the
+    engine's reason (`not-your-turn`, `wrong-phase`, `not-in-rack`, `too-early` …); a player has
+    60 acts a minute (`tableActRate/{uid}`, no client access).
 
 **Two-seat tables (Tavla).** Decision and reasons: [ADR 0026](../adr/0026-two-seat-tables.md).
 - A two-player game the studio flags (`SeedGame.tables`, from `"multiplayer": 2` in the game's
@@ -390,8 +412,9 @@ users/{uid}.hideOnline                    boolean ("Show me as online" off)
   20–30 updates per second).
 - A server referee for Okey tables (the server deals, keeps the racks and the pile, checks every
   move and plays the bots): decided in [ADR 0033](../adr/0033-server-dealt-okey.md); the engine
-  exists (slice 5.63), the database paths, the callable, protocol 2.10 and the studio's client do
-  not yet. Until then a table is run by its host's browser as §7a describes.
+  (slice 5.63), the `tableReferee` node and the `tableAct` callable (slice 5.64, §7a) exist;
+  protocol 2.10 and the studio's client do not yet. Until then a table is run by its host's
+  browser as §7a describes.
 
 ## 8. Implementation status
 Shipped in Phase 4 ([plan](../plan/phase-4.md)): everything in §2–§6. Slice 4.1 built rooms and
@@ -423,5 +446,7 @@ seat grid at four-seat tables), the table settings as segmented controls and the
 switches, a match bar over the game, error cards with the way on, and a polished leave dialog. The
 flow in §2–§7e is unchanged. Slice 5.63
 ([plan](../plan/phase-5.md#563-server-dealt-okey-the-referee-engine--code)) added the Okey rules
-and the server referee engine to `packages/shared` (ADR 0033, part A); online tables do not use it
-yet (§7).
+and the server referee engine to `packages/shared` (ADR 0033, part A); slice 5.64
+([plan](../plan/phase-5.md#564-server-dealt-okey-the-database-node-and-the-referee-callable--code))
+added the `tableReferee/{code}` node, its rules and the `tableAct` callable (part B, §7a). Online
+tables do not use them yet (§7).
