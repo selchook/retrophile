@@ -103,6 +103,27 @@ export function tableActInput(
 export type RefereeAnswer = { ok: boolean; reason?: string; rev?: number };
 
 /**
+ * The page's own answer to a game's `timeout` claim, or null to ask the referee. While the turn on
+ * the page's view is still inside its clock and the grace (`now`: the server's clock as far as the
+ * page knows it), the referee would only refuse the claim as `too-early`, so the page answers so
+ * itself. This is the game's backup claim reaching the page just after another claim played the
+ * overdue turn: the page's view already shows the next turn (slice 5.67).
+ */
+export function earlyTimeoutAnswer(
+  view: Record<string, unknown> | null,
+  rev: number | undefined,
+  now: number,
+): RefereeAnswer | null {
+  if (!view) return null;
+  const { phase, turnStartedAt, turnMs } = view;
+  if (phase !== 'draw' && phase !== 'discard') return null;
+  if (typeof turnStartedAt !== 'number' || !Number.isFinite(turnStartedAt)) return null;
+  if (typeof turnMs !== 'number' || !Number.isFinite(turnMs) || turnMs <= 0) return null;
+  if (now - turnStartedAt >= turnMs + OKEY_TIMEOUT_GRACE_MS) return null;
+  return { ok: false, reason: 'too-early', ...(rev === undefined ? {} : { rev }) };
+}
+
+/**
  * A failed `tableAct` call as the game hears it: the referee's reason (`not-your-turn`,
  * `too-early` …) and the match's revision from the error's details, else the error code
  * without its `functions/` prefix (`unavailable`, `deadline-exceeded` …), else `failed`.

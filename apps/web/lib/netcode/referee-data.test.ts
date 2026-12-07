@@ -8,6 +8,7 @@ import {
   refereeStateMessage,
   tableActInput,
   claimedTurnStart,
+  earlyTimeoutAnswer,
   tableReferee,
   timeoutClaimDelay,
   TIMEOUT_CLAIM_MARGIN_MS,
@@ -185,5 +186,31 @@ describe('timeoutClaimDelay', () => {
     expect(timeoutClaimDelay({ ...view, turn: 4 }, 2, 0)).toBeNull();
     expect(timeoutClaimDelay({ ...view, turnStartedAt: '1' }, 2, 0)).toBeNull();
     expect(timeoutClaimDelay({ ...view, turnMs: 0 }, 2, 0)).toBeNull();
+  });
+});
+
+describe('earlyTimeoutAnswer', () => {
+  const view = { phase: 'discard', turn: 2, turnStartedAt: 100_000, turnMs: 15_000 };
+  const deadline = 100_000 + 15_000 + OKEY_TIMEOUT_GRACE_MS;
+
+  it('answers too-early while the turn on the view is inside its clock and the grace', () => {
+    expect(earlyTimeoutAnswer(view, 16, 100_400)).toEqual({
+      ok: false,
+      reason: 'too-early',
+      rev: 16,
+    });
+    expect(earlyTimeoutAnswer(view, undefined, deadline - 1)).toEqual({
+      ok: false,
+      reason: 'too-early',
+    });
+  });
+
+  it('leaves an overdue turn, a finished hand and unusable views to the referee', () => {
+    expect(earlyTimeoutAnswer(view, 16, deadline)).toBeNull();
+    expect(earlyTimeoutAnswer({ ...view, phase: 'over' }, 16, 100_400)).toBeNull();
+    expect(earlyTimeoutAnswer({ ...view, phase: 'done' }, 16, 100_400)).toBeNull();
+    expect(earlyTimeoutAnswer(null, 16, 100_400)).toBeNull();
+    expect(earlyTimeoutAnswer({ ...view, turnStartedAt: 'x' }, 16, 100_400)).toBeNull();
+    expect(earlyTimeoutAnswer({ ...view, turnMs: 0 }, 16, 100_400)).toBeNull();
   });
 });

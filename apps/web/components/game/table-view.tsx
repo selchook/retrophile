@@ -35,6 +35,7 @@ import {
   refereeStateMessage,
   timeoutClaimDelay,
   claimedTurnStart,
+  earlyTimeoutAnswer,
   type RefereePart,
 } from '@/lib/netcode/referee-data';
 import { callTableAct, watchReferee } from '@/lib/netcode/referee';
@@ -153,8 +154,8 @@ export function TableView(props: TableViewProps) {
   const [refereeView, setRefereeView] = useState<RefereePart | null>(null);
   const refereeStateRef = useRef<PlatformMessage | null>(null);
   // The latest referee view, for acts the game sends (a timeout claim names the turn it means).
-  const refereeViewRef = useRef<Record<string, unknown> | null>(null);
-  refereeViewRef.current = refereeView?.value ?? null;
+  const refereeViewRef = useRef<RefereePart | null>(null);
+  refereeViewRef.current = refereeView;
   const tableRef = useRef<Table | null>(null);
   tableRef.current = table;
 
@@ -583,8 +584,16 @@ export function TableView(props: TableViewProps) {
       // nothing in the act comes from the game but the act itself.
       ...(referee
         ? {
-            refereeAct: (message) =>
-              callTableAct(tableActInput(current.code, message, refereeViewRef.current)),
+            refereeAct: (message) => {
+              const view = refereeViewRef.current;
+              // a claim for a turn the page sees still running: the referee's answer, without it
+              const early =
+                message.act === 'timeout'
+                  ? earlyTimeoutAnswer(view?.value ?? null, view?.rev, serverNow())
+                  : null;
+              if (early) return Promise.resolve(early);
+              return callTableAct(tableActInput(current.code, message, view?.value ?? null));
+            },
           }
         : {}),
     };
