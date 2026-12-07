@@ -3087,6 +3087,112 @@
         }
       ]
     },
+    "foosball": {
+      "about": {
+        "en": "Foosball puts a bright toy table in front of you in 3D. You stand behind your own goal and work the red team: a goalkeeper, two defenders, five midfielders and three strikers on four chrome rods. Slide a rod to line a man up with the ball, then spin it to kick: a tap is a quick flick, and holding winds the men back for a harder shot. The first to 5 goals wins.\n\nThe game picks the rods best placed for the ball, and you can switch at any time. The ball rolls, bounces off the walls and corners and clacks off the men like on a real table, and gets a gentle nudge if it stops out of reach.\n\nThe computer starts gently and gets better with every goal you score, up to level 5. You can also play a friend online, each of you seeing your own goal at the bottom.",
+        "tr": "Langırt, renkli bir oyuncak masayı üç boyutlu olarak önüne getirir. Kendi kalenin arkasında durup kırmızı takımı yönetirsin: dört krom çubukta bir kaleci, iki defans, beş orta saha ve üç forvet. Bir çubuğu kaydırıp oyuncuyu topun hizasına getir, sonra çubuğu döndürerek vur: kısa dokunuş hafif bir vuruştur, basılı tutmak ise oyuncuları geri çekip şutu sertleştirir. 5 golü ilk atan kazanır.\n\nOyun topa en uygun çubukları senin için seçer; istediğin an başka çubuğa geçebilirsin. Top, gerçek bir masadaki gibi yuvarlanır, kenarlardan ve köşelerden seker, oyunculara çarpıp tıkırdar; ulaşılamayan bir yerde durursa masa onu hafifçe sarsar.\n\nBilgisayar yumuşak başlar ve attığın her golle 5. seviyeye kadar güçlenir. Bir arkadaşınla çevrimiçi de oynayabilirsin; ikiniz de kendi kalenizi altta görürsünüz."
+      },
+      "howToPlay": [
+        {
+          "en": "The ball drops onto the centre spot and rolls toward the side that conceded the last goal (yours at the start).",
+          "tr": "Top orta noktaya düşer ve son golü yiyen tarafa doğru yuvarlanır (maçın başında seninkine)."
+        },
+        {
+          "en": "The two rods you steer glow, with orange arrows on the rails. Slide them so a man stands in line with the ball.",
+          "tr": "Yönettiğin iki çubuk parlar ve kenarlarda turuncu oklarla işaretlenir. Onları kaydırıp bir oyuncuyu topun hizasına getir."
+        },
+        {
+          "en": "Kick when the ball reaches the men's feet; hold to wind up a hard shot. Where the ball meets the foot and the rod's slide set the angle.",
+          "tr": "Top oyuncunun ayağına gelince vur; sert şut için basılı tut. Topun ayağa nereden değdiği ve çubuğun kayışı açıyı belirler."
+        },
+        {
+          "en": "Keep a keeper or defender in the ball's path to block shots at your goal.",
+          "tr": "Kalene gelen şutları durdurmak için kaleci ya da defansı topun yolunda tut."
+        },
+        {
+          "en": "The first to 5 goals wins; the chip beside the score shows the computer's level.",
+          "tr": "5 golü ilk atan kazanır; skorun yanındaki kutu bilgisayarın seviyesini gösterir."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Left and Right arrows or A and D slide the rods. Space kicks: tap for a flick, hold for a power shot. Up and Down arrows or W and S switch to the rod in front or behind. Esc or P pauses.",
+          "tr": "Sol ve sağ ok tuşları ya da A ve D çubukları kaydırır. Boşluk tuşu vurur: kısa bas hafif vuruş, basılı tut sert şut. Yukarı ve aşağı ok tuşları ya da W ve S öndeki ya da arkadaki çubuğa geçer. Esc ya da P duraklatır."
+        },
+        "touch": {
+          "en": "Drag anywhere on the table to slide the rods, and tap the table for a quick kick. Hold the ball button at the bottom right and let go for a power shot; the arrows button above it switches to the next rod.",
+          "tr": "Çubukları kaydırmak için masada herhangi bir yerde parmağını sürükle, hızlı bir vuruş için masaya dokun. Sert şut için sağ alttaki top düğmesini basılı tutup bırak; üstündeki ok düğmesi bir sonraki çubuğa geçer."
+        }
+      },
+      "tips": [
+        {
+          "en": "A slow ball in front of your men is the best chance for a power shot: wind up fully for a POWER SHOT bonus of up to 50.",
+          "tr": "Oyuncularının önünde yavaş giden top, sert şut için en iyi fırsattır: sonuna kadar gerdir, 50 puana kadar SERT ŞUT bonusu kazan."
+        },
+        {
+          "en": "Slide the rod as you kick to bend the shot toward a corner. The computer's keeper guards the middle best.",
+          "tr": "Şutu bir köşeye yöneltmek için vururken çubuğu kaydır. Bilgisayarın kalecisi en iyi ortayı korur."
+        },
+        {
+          "en": "Do not chase every ball. Keep your keeper and defenders in line with it: stopping a fast shot is a SAVE worth 15.",
+          "tr": "Her topun peşinden koşma. Kaleci ve defansını topun hizasında tut: hızlı bir şutu durdurmak 15 puanlık KURTARIŞ sayılır."
+        },
+        {
+          "en": "Scoring straight from your keeper or defence is a LONG SHOT worth 50 extra.",
+          "tr": "Doğrudan kalecinden ya da defansından attığın gol, 50 puan fazla getiren UZAKTAN GOL sayılır."
+        }
+      ],
+      "features": [
+        {
+          "en": "A full 3D foosball table with 22 toy figures",
+          "tr": "22 oyuncak figürlü, tam üç boyutlu bir langırt masası"
+        },
+        {
+          "en": "Real ball physics: spin-driven kicks, walls, corners and blocks",
+          "tr": "Gerçekçi top fiziği: dönüşle güç kazanan vuruşlar, kenarlar, köşeler ve bloklar"
+        },
+        {
+          "en": "A computer opponent that climbs five levels as you score",
+          "tr": "Sen gol attıkça beş seviye yükselen bir bilgisayar rakip"
+        },
+        {
+          "en": "Online matches against a friend, and Easy and Normal against the computer",
+          "tr": "Bir arkadaşa karşı çevrimiçi maçlar; bilgisayara karşı Kolay ve Normal"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puan nasıl hesaplanıyor?"
+          },
+          "a": {
+            "en": "Each goal you score is worth 100 plus 25 per computer level above 1, plus up to 50 for a hard shot or 50 for a long shot. Saves add 15 each, up to 10 per match. Winning adds 500 and another 100 for each goal the computer fell short of 5.",
+            "tr": "Attığın her gol 100 puan ve bilgisayarın 1'in üzerindeki her seviyesi için 25 puan eder; sert şut 50 puana kadar, uzaktan gol 50 puan ekler. Her kurtarış 15 puandır, maç başına en fazla 10 kez. Maçı kazanmak 500 puan ve bilgisayarın 5'e ulaşamadığı her gol için 100 puan daha getirir."
+          }
+        },
+        {
+          "q": {
+            "en": "What is the difference between Easy and Normal?",
+            "tr": "Kolay ile Normal arasındaki fark nedir?"
+          },
+          "a": {
+            "en": "On Easy the computer reacts later, lines up less precisely, slides more slowly and stops improving halfway up its levels. Easy matches are practice and do not count for your best score.",
+            "tr": "Kolay seviyede bilgisayar daha geç tepki verir, daha az isabetli hizalanır, daha yavaş kayar ve seviyelerinin yarısında gelişmeyi bırakır. Kolay maçlar antrenman sayılır ve en iyi skoruna eklenmez."
+          }
+        },
+        {
+          "q": {
+            "en": "How do I play with a friend?",
+            "tr": "Bir arkadaşımla nasıl oynarım?"
+          },
+          "a": {
+            "en": "Create a room on Ayvago and send your friend the invite link. You each see your own goal at the bottom, and quick chat lets you cheer each other on.",
+            "tr": "Ayvago'da bir oda oluştur ve davet bağlantısını arkadaşına gönder. İkiniz de kendi kalenizi altta görürsünüz; hızlı mesajlarla birbirinizi tebrik edebilirsiniz."
+          }
+        }
+      ]
+    },
     "fruit-slash": {
       "about": {
         "en": "Fruit Slash is a swipe game on a wooden chopping board. Melons, oranges, apples, lemons, kiwis and plums are tossed up from below, hang for a moment and fall back. Swipe through them with a glowing blade and they split in two with a splash of juice. The blade only cuts while it is moving fast, so slow dragging does nothing.\n\nThe tosses come in waves that grow quicker and fuller. From wave 3 bombs with lit fuses fly up among the fruit, and one touch of the blade on a bomb ends the game on the spot. Some waves arrive as a stream, one fruit after another across the board, and every sixth wave is a FRUIT FRENZY: a big volley of fruit with no bombs at all.\n\nTwo special fruits appear later: a golden star fruit from wave 4, worth five times a normal fruit, and an ice fruit from wave 5 that slows time for a few seconds. Letting three ordinary fruits fall uncut also ends the run; the X marks at the top right count your misses.",
@@ -10981,6 +11087,120 @@
           "a": {
             "en": "Yes to both. On Easy the rival barely looks ahead, often plays a random move and stops after three levels; those runs are not ranked. Online, open a room on ayvago.com: the starting player takes white and moves first. Each move has 30 seconds; when the clock runs out, a random legal move (the longest capture when one is due) plays for you, and if your friend's game stops answering 10 seconds past their clock, you win.",
             "tr": "İkisi de var. Kolay'da rakip ileriyi pek hesaplamaz, sık sık rastgele oynar ve üç seviyede kalır; bu oyunlar sıralamaya girmez. Çevrimiçi oynamak için ayvago.com'da bir oda aç: başlayan oyuncu beyazı alır ve ilk hamleyi yapar. Her hamle için 30 saniyen var; süre dolarsa senin yerine kurala uygun rastgele bir hamle (taş almak zorunluysa en çok taş alan hamle) oynanır, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın."
+          }
+        }
+      ]
+    },
+    "twin-corridor": {
+      "about": {
+        "en": "Twin Corridor is a calm 3D puzzle game about two twins who cross a corridor of 22 small rooms together. Each room is a little knot of pressure plates and doors, crates to push, coloured gates switched by a lever, and beams of light you bend with mirrors until a crystal wakes up. One twin alone can never get through: one holds a door while the other walks past, one pulls the lever while the other waits in the gateway.\n\nThere are no lives, no timer and no way to lose. Every step can be undone and every room can be reset, so you can try ideas freely. Each room has a par, the fewest steps that solve it, and finishing at or under it earns three stars. Play both twins yourself and swap between them, or invite a friend online and take one twin each. Progress is saved after every room, so you can walk the corridor over several sittings.",
+        "tr": "İkiz Koridor, iki kardeşin 22 küçük odadan oluşan bir koridoru birlikte geçtiği sakin bir 3D bulmaca oyunu. Her oda ayrı bir düğüm: basınç plakaları ve kapılar, itilecek sandıklar, bir kolla değişen renkli kapılar ve aynalarla bükülüp bir kristali uyandıran ışık hüzmeleri. Kardeşlerden biri tek başına asla geçemez; biri kapıyı tutarken öteki geçer, biri kolu çekerken öteki kapının içinde bekler.\n\nCan yok, süre yok, kaybetmek de yok. Her adımı geri alabilir, her odayı baştan kurabilirsin; fikirlerini gönül rahatlığıyla dene. Her odanın bir hedefi var: odayı çözen en az adım sayısı. Hedefte ya da altında bitirirsen üç yıldız alırsın. İki kardeşi de kendin yönetip aralarında geçiş yapabilir ya da bir arkadaşını çevrimiçi çağırıp birer kardeşi alabilirsiniz. İlerlemen her odadan sonra kaydedilir, koridoru birkaç oturumda yürüyebilirsin."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY. If you stopped mid-corridor, choose CONTINUE to return to your saved room or NEW RUN to start again.",
+          "tr": "OYNA'ya bas. Koridorun ortasında bıraktıysan kayıtlı odana dönmek için DEVAM ET'i, yeniden başlamak için BAŞTAN BAŞLA'yı seç."
+        },
+        {
+          "en": "Move the active twin one tile at a time. Walk into a crate to push it; you can never pull one, so think before you push it against a wall.",
+          "tr": "Seçili kardeşi her seferinde bir kare yürüt. Sandığı itmek için üstüne yürü; sandık hiç çekilemez, duvara dayamadan önce iyi düşün."
+        },
+        {
+          "en": "Plates hold their doors open while a twin or a crate stands on them. A lever swaps the rose and teal gates. Face a mirror and use it to turn the light; when every crystal glows, the lilac glass doors open.",
+          "tr": "Plakalar, üstünde bir kardeş ya da sandık durdukça kapılarını açık tutar. Kol, pembe ve turkuaz kapıları değiştirir. Aynaya dönüp kullanınca ışık yön değiştirir; bütün kristaller parlayınca leylak rengi cam kapılar açılır."
+        },
+        {
+          "en": "Bring both twins onto the two glowing exit tiles. The room is scored, the twins walk through the arch and the next room begins.",
+          "tr": "İki kardeşi de parlayan iki çıkış karesine getir. Oda puanlanır, kardeşler kemerin altından geçer ve sıradaki oda başlar."
+        },
+        {
+          "en": "Solve room 22 to finish the corridor. Playing alone, END RUN (pressed twice) ends the run early with your points.",
+          "tr": "Koridoru bitirmek için 22. odayı çöz. Tek başına oynarken BİTİR düğmesine iki kez basarak yolculuğu o ana kadarki puanınla erken bitirebilirsin."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Arrow keys or WASD walk and push, Space or E uses the lever or mirror you face, Q or Tab swaps twins, Z undoes a step, R resets the room, Esc pauses.",
+          "tr": "Ok tuşları ya da WASD yürür ve iter, Boşluk ya da E baktığın kolu veya aynayı kullanır, Q ya da Tab kardeş değiştirir, Z bir adımı geri alır, R odayı baştan kurar, Esc duraklatır."
+        },
+        "touch": {
+          "en": "Drag on the left half of the screen to step. On the right, the hand button uses a lever or mirror, the two-arrow button swaps twins and the round arrow undoes a step; hold it to reset the room.",
+          "tr": "Adım atmak için ekranın sol yarısında sürükle. Sağdaki el düğmesi kolu ya da aynayı kullanır, iki oklu düğme kardeş değiştirir, yuvarlak ok bir adımı geri alır; basılı tutarsan oda baştan kurulur."
+        }
+      },
+      "tips": [
+        {
+          "en": "Undo is free and gives the step back, so a wrong push never costs you a star.",
+          "tr": "Geri almak bedava: adımı da geri verir, yanlış bir itiş yıldızlarına hiçbir şeye mal olmaz."
+        },
+        {
+          "en": "A crate can stand in for a twin on a plate, which frees both twins to move on.",
+          "tr": "Bir sandık plakada kardeşin yerini tutabilir; böylece iki kardeş de yoluna devam eder."
+        },
+        {
+          "en": "A gate or door never closes on someone standing in it. Park a twin in a gateway before pulling the lever.",
+          "tr": "Kapı, içinde duran birinin üstüne asla kapanmaz. Kolu çekmeden önce bir kardeşi kapı aralığına yerleştir."
+        },
+        {
+          "en": "Crates and closed doors stop the light. Trace the beam from the emitter before turning mirrors.",
+          "tr": "Sandıklar ve kapalı kapılar ışığı durdurur. Aynaları çevirmeden önce hüzmeyi kaynaktan itibaren izle."
+        }
+      ],
+      "features": [
+        {
+          "en": "22 handcrafted rooms with a gentle learning curve",
+          "tr": "Yumuşak bir öğrenme eğrisiyle 22 elde tasarlanmış oda"
+        },
+        {
+          "en": "Plates, crates, colour gates, mirrors and crystals",
+          "tr": "Plakalar, sandıklar, renkli kapılar, aynalar ve kristaller"
+        },
+        {
+          "en": "Online co-op: one twin each",
+          "tr": "Çevrimiçi ortak oyun: herkese bir kardeş"
+        },
+        {
+          "en": "Unlimited undo and reset, no lives and no timer",
+          "tr": "Sınırsız geri alma ve baştan kurma, can yok, süre yok"
+        },
+        {
+          "en": "Your platform character as one of the twins",
+          "tr": "Platformdaki karakterin kardeşlerden biri olarak"
+        },
+        {
+          "en": "Progress saved after every room",
+          "tr": "İlerleme her odadan sonra kaydedilir"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Can I play with a friend?",
+            "tr": "Bir arkadaşımla oynayabilir miyim?"
+          },
+          "a": {
+            "en": "Yes. Start an online room and each of you controls one twin; both screens always show the same room. If your partner leaves, your run ends with the points you earned together. Every room can also be solved alone.",
+            "tr": "Evet. Çevrimiçi bir oda açın, ikiniz de birer kardeşi yönetin; iki ekranda da hep aynı oda görünür. Ortağın ayrılırsa yolculuk birlikte kazandığınız puanla biter. Her oda tek başına da çözülebilir."
+          }
+        },
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puan nasıl kazanılır?"
+          },
+          "a": {
+            "en": "Every solved room gives 100 points. Finishing within one and a half times its par adds 50 and two stars; at or under par adds 50 more and three stars. The best possible run is 4400 points.",
+            "tr": "Çözülen her oda 100 puan verir. Hedefin bir buçuk katı içinde bitirirsen 50 puan ve iki yıldız eklenir; hedefte ya da altında bitirirsen 50 puan daha ve üç yıldız gelir. En iyi yolculuk 4400 puandır."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I get stuck in a room?",
+            "tr": "Bir odada takılıp kalabilir miyim?"
+          },
+          "a": {
+            "en": "Never for good. Undo takes back any step and reset puts the room back as it started, without losing the points from earlier rooms.",
+            "tr": "Kalıcı olarak asla. Geri alma her adımı geri getirir, baştan kurma ise odayı başladığı hâle döndürür; önceki odaların puanı da kaybolmaz."
           }
         }
       ]
