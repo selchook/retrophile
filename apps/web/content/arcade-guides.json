@@ -633,8 +633,8 @@
     },
     "backgammon": {
       "about": {
-        "en": "Backgammon is played here the way tavla is played in Turkey: fifteen checkers each, the usual starting position, two dice and no doubling cube. Both sides race their checkers around the board in opposite directions, gather all fifteen in their home board and then bear them off. The first to bear off every checker wins the game.\n\nA match runs to 5 points. A game is worth 1 point, or 2 for a gammon (mars in Turkish), when the loser has not borne off a single checker. Before the first game each side throws one die and the higher number starts with a fresh roll; after that, the winner of each game opens the next.\n\nThe computer opponent climbs a ladder of five names, from Rookie through Amateur, Café Regular and Pro to Grandmaster, one step after every game you take from it. Online, you can play a friend from an ayvago.com room, with quick chat.",
-        "tr": "Tavla burada Türkiye'de oynandığı gibi: her oyuncuya on beş taş, alışılmış diziliş, iki zar ve katlama küpü yok. İki taraf taşlarını tahtanın etrafında ters yönlerde yürütür, on beşini de kendi evine toplar ve sonra dışarı çıkarır. Bütün taşlarını ilk çıkaran oyunu kazanır.\n\nMaç 5 puanlıktır. Kazanılan oyun 1 puan, rakip tek taş bile toplayamadan bitirilirse mars olur ve 2 puan eder. İlk oyundan önce iki taraf birer zar atar; büyük gelen yeni bir zar atarak başlar. Sonraki her oyunu bir önceki oyunun galibi açar.\n\nBilgisayar rakip beş basamaklı bir merdiveni çıkar: Acemi, Heveskâr, Kahveci, Usta ve Tavla Üstadı. Ondan aldığın her oyunda bir basamak yükselir. ayvago.com'da bir oda kurup arkadaşınla hızlı sohbetli çevrimiçi maç da yapabilirsin."
+        "en": "Backgammon is played here the way tavla is played in Turkey: fifteen checkers each, the usual starting position, two dice and no doubling cube. Both sides race their checkers around the board in opposite directions, gather all fifteen in their home board and then bear them off. The first to bear off every checker wins the game.\n\nA match runs to 5 points. A game is worth 1 point, or 2 for a gammon (mars in Turkish), when the loser has not borne off a single checker. Against the computer, each side throws one die before the first game and the higher number starts with a fresh roll; online, the host opens the first game. After that, the winner of each game opens the next.\n\nThe computer opponent climbs a ladder of five names, from Rookie through Amateur, Café Regular and Pro to Grandmaster, one step after every game you take from it. Online, you can play a friend from an ayvago.com room, with quick chat.",
+        "tr": "Tavla burada Türkiye'de oynandığı gibi: her oyuncuya on beş taş, alışılmış diziliş, iki zar ve katlama küpü yok. İki taraf taşlarını tahtanın etrafında ters yönlerde yürütür, on beşini de kendi evine toplar ve sonra dışarı çıkarır. Bütün taşlarını ilk çıkaran oyunu kazanır.\n\nMaç 5 puanlıktır. Kazanılan oyun 1 puan, rakip tek taş bile toplayamadan bitirilirse mars olur ve 2 puan eder. Bilgisayara karşı ilk oyundan önce iki taraf birer zar atar; büyük gelen yeni bir zar atarak başlar. Çevrimiçi maçta ilk oyunu oda sahibi açar. Sonraki her oyunu bir önceki oyunun galibi açar.\n\nBilgisayar rakip beş basamaklı bir merdiveni çıkar: Acemi, Heveskâr, Kahveci, Usta ve Tavla Üstadı. Ondan aldığın her oyunda bir basamak yükselir. ayvago.com'da bir oda kurup arkadaşınla hızlı sohbetli çevrimiçi maç da yapabilirsin."
       },
       "howToPlay": [
         {
@@ -733,6 +733,16 @@
           "a": {
             "en": "Yes. On Easy the computer never gets past Amateur and plays looser moves. Easy matches do not count for the leaderboard.",
             "tr": "Evet. Kolay'da bilgisayar Heveskâr seviyesinin üstüne çıkmaz ve daha gevşek oynar. Kolay maçlar sıralamaya girmez."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I play with a friend?",
+            "tr": "Arkadaşımla oynayabilir miyim?"
+          },
+          "a": {
+            "en": "Yes, online. Open a two-seat table on ayvago.com and share the invite; the host opens the first game. Each turn has 60 seconds (or the table's time per turn); when the clock runs out, the rest of your turn is played for you with random legal moves, and if your friend's game stops answering 10 seconds past their clock, you win.",
+            "tr": "Evet, çevrimiçi. ayvago.com'da iki kişilik bir masa açıp daveti paylaş; ilk oyunu masa sahibi açar. Her sıra için 60 saniyen var (ya da masanın sıra süresi); süre dolarsa kalan hamlelerin senin yerine rastgele ama kurala uygun biçimde oynanır, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın."
           }
         }
       ]
@@ -845,8 +855,8 @@
     },
     "block-drop": {
       "about": {
-        "en": "Block Drop is a falling-block puzzle in a classic well ten columns wide and twenty rows deep. Seven kinds of pieces come down one at a time; you slide and rotate each one into place, and every row filled from wall to wall disappears. The game ends when the stack leaves no room for the next piece.\n\nIt plays by the modern rules that reward planning. Pieces come from a shuffled bag of all seven, so the one you need is never far away. A ghost outline shows where the piece will land, the NEXT panel shows three pieces ahead, and HOLD keeps one aside for later. Pieces kick off the walls when rotated, and a piece resting on the stack still gives you half a second to slide it.\n\nEvery 10 lines the level rises and the well changes colour. At level 1 a piece falls one row per second; by level 11 it crosses the whole well in under a second.",
-        "tr": "Blok Düşür, on sütun genişliğinde ve yirmi satır derinliğinde klasik bir kuyuda oynanan düşen blok bulmacası. Yedi çeşit parça tek tek iner; her birini kaydırıp döndürerek yerine oturtursun, duvardan duvara dolan her satır silinir. Yığın sıradaki parçaya yer bırakmadığında oyun biter.\n\nOyun, plan yapanı ödüllendiren modern kurallarla oynanır. Parçalar yedisini de içeren karışık bir torbadan gelir, aradığın parça hiçbir zaman uzakta kalmaz. Silik bir gölge parçanın ineceği yeri, SIRADAKİ paneli sonraki üç parçayı gösterir; SAKLA ile bir parçayı sonraya ayırırsın. Parçalar duvara dayalıyken de itilerek döner ve yığına değen parçayı kilitlenmeden önce yarım saniye daha kaydırabilirsin.\n\nHer 10 satırda seviye atlarsın, kuyunun rengi değişir. 1. seviyede parça saniyede bir satır iner; 11. seviyede kuyuyu baştan sona bir saniyeden kısa sürede geçer."
+        "en": "Block Drop is a falling-block puzzle in a classic well ten columns wide and twenty rows deep. Seven kinds of pieces come down one at a time; you slide and rotate each one into place, and every row filled from wall to wall disappears. The game ends when the stack leaves no room for the next piece.\n\nIt plays by the modern rules that reward planning. Pieces come from a shuffled bag of all seven, so the one you need is never far away. A ghost outline shows where the piece will land, the NEXT panel shows three pieces ahead, and HOLD keeps one aside for later. Pieces kick off the walls when rotated, and a piece resting on the stack still gives you half a second to slide it.\n\nEvery 10 lines the level rises and the well changes colour. At level 1 a piece falls one row per second; by level 11 it crosses the whole well in under a second, and past level 12 it keeps getting a little faster while the time a resting piece waits before locking shrinks toward a third of a second.",
+        "tr": "Blok Düşür, on sütun genişliğinde ve yirmi satır derinliğinde klasik bir kuyuda oynanan düşen blok bulmacası. Yedi çeşit parça tek tek iner; her birini kaydırıp döndürerek yerine oturtursun, duvardan duvara dolan her satır silinir. Yığın sıradaki parçaya yer bırakmadığında oyun biter.\n\nOyun, plan yapanı ödüllendiren modern kurallarla oynanır. Parçalar yedisini de içeren karışık bir torbadan gelir, aradığın parça hiçbir zaman uzakta kalmaz. Silik bir gölge parçanın ineceği yeri, SIRADAKİ paneli sonraki üç parçayı gösterir; SAKLA ile bir parçayı sonraya ayırırsın. Parçalar duvara dayalıyken de itilerek döner ve yığına değen parçayı kilitlenmeden önce yarım saniye daha kaydırabilirsin.\n\nHer 10 satırda seviye atlarsın, kuyunun rengi değişir. 1. seviyede parça saniyede bir satır iner; 11. seviyede kuyuyu baştan sona bir saniyeden kısa sürede geçer. 12. seviyeden sonra da biraz daha hızlanmaya devam eder, yığına değen parçanın kilitlenmeden önce beklediği süre de saniyenin üçte birine doğru kısalır."
       },
       "howToPlay": [
         {
@@ -982,8 +992,8 @@
           "tr": "Ok tuşları ya da W A S D ile yürürsün; Boşluk, Z ya da Enter bomba bırakır. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch the left half and drag to walk with the stick that appears there. The BOMB button on the right drops a bomb.",
-          "tr": "Sol yarıya bas ve sürükle; orada beliren çubukla yürürsün. Sağdaki BOMBA düğmesi bomba bırakır."
+          "en": "Touch the left half and drag to walk with the stick that appears there. The bomb button on the right drops a bomb.",
+          "tr": "Sol yarıya bas ve sürükle; orada beliren çubukla yürürsün. Sağdaki bomba düğmesi bomba bırakır."
         }
       },
       "tips": [
@@ -1147,8 +1157,8 @@
             "tr": "Puanlar nasıl kazanılır?"
           },
           "a": {
-            "en": "+40 per passenger, +150 for a PERFECT or +60 for a GOOD docking, 5 per second left at a trip's end, +100 per gold star, +300 per mission and +1000 for the whole shift.",
-            "tr": "Her yolcu +40, MÜKEMMEL yanaşma +150, İYİ yanaşma +60, seferin sonunda kalan her saniye 5, her altın yıldız +100, her görev +300, vardiyanın tamamı +1000 puan."
+            "en": "+40 per passenger, +150 for a PERFECT or +60 for a GOOD docking, 5 per second left at a trip's end (8 with the time bonus card), +100 per gold star, +300 per mission and +1000 for the whole shift.",
+            "tr": "Her yolcu +40, MÜKEMMEL yanaşma +150, İYİ yanaşma +60, seferin sonunda kalan her saniye 5 (süre bonusu kartıyla 8), her altın yıldız +100, her görev +300, vardiyanın tamamı +1000 puan."
           }
         },
         {
@@ -1503,8 +1513,8 @@
     },
     "cave-copter": {
       "about": {
-        "en": "Cave Copter is a one-button distance game. Your helicopter flies on its own through a winding tunnel; the only thing you decide is height. Holding down lifts the copter, letting go lets it sink, and both build up gradually, so you steer with short presses rather than sudden jerks.\n\nThe cave begins wide and slow. As you go further the tunnel narrows from about two-thirds of the screen to well under a third, it bends more sharply, the scroll speed more than doubles and rock spikes hang from the ceiling or rise from the floor more often. Every 400 metres you enter a new zone with its own look: brown rock, mossy green, ice, snow and glowing red, then around again.\n\nThe copter can take three bumps. After each one it blinks for about two seconds and the walls push it back instead of hurting it. The third bump brings it down.",
-        "tr": "Mağara Helikopteri, tek tuşla oynanan bir mesafe oyunu. Helikopterin kıvrımlı bir tünelde kendi kendine ilerler; senin tek kararın yükseklik. Basılı tutunca helikopter yükselir, bırakınca alçalır; ikisi de yavaş yavaş hız kazanır, yani ani hamlelerle değil kısa basışlarla yön verirsin.\n\nMağara geniş ve yavaş başlar. İlerledikçe tünel ekranın yaklaşık üçte ikisinden üçte birin epey altına kadar daralır, kıvrımlar sertleşir, kayma hızı iki katından fazla artar ve tavandan sarkan ya da yerden yükselen kaya sivrileri sıklaşır. Her 400 metrede kendi görünümü olan yeni bir BÖLGE'ye girersin: kahverengi kaya, yosunlu yeşil, buz, kar ve kızıl ışıltı, sonra yeniden başa.\n\nHelikopter üç çarpmaya dayanır. Her çarpmadan sonra yaklaşık iki saniye yanıp söner; bu sürede duvarlar ona zarar vermez, onu geri iter. Üçüncü çarpmada helikopter düşer."
+        "en": "Cave Copter is a one-button distance game. Your helicopter flies on its own through a winding tunnel; the only thing you decide is height. Holding down lifts the copter, letting go lets it sink, and both build up gradually, so you steer with short presses rather than sudden jerks.\n\nThe cave begins wide and slow. As you go further the tunnel narrows from about two-thirds of the screen to well under a third, it bends more sharply, the scroll speed more than doubles and rock spikes hang from the ceiling or rise from the floor more often. A spike always leaves room to slip past: where the tunnel gets narrowest, the spikes get shorter and fewer. Every 400 metres you enter a new zone with its own look: brown rock, mossy green, ice, snow and glowing red, then around again.\n\nThe copter can take three bumps. After each one it blinks for about two seconds and the walls push it back instead of hurting it. The third bump brings it down.",
+        "tr": "Mağara Helikopteri, tek tuşla oynanan bir mesafe oyunu. Helikopterin kıvrımlı bir tünelde kendi kendine ilerler; senin tek kararın yükseklik. Basılı tutunca helikopter yükselir, bırakınca alçalır; ikisi de yavaş yavaş hız kazanır, yani ani hamlelerle değil kısa basışlarla yön verirsin.\n\nMağara geniş ve yavaş başlar. İlerledikçe tünel ekranın yaklaşık üçte ikisinden üçte birin epey altına kadar daralır, kıvrımlar sertleşir, kayma hızı iki katından fazla artar ve tavandan sarkan ya da yerden yükselen kaya sivrileri sıklaşır. Bir sivrinin yanında her zaman geçecek yer kalır: tünelin en dar yerlerinde sivriler kısalır ve seyrekleşir. Her 400 metrede kendi görünümü olan yeni bir BÖLGE'ye girersin: kahverengi kaya, yosunlu yeşil, buz, kar ve kızıl ışıltı, sonra yeniden başa.\n\nHelikopter üç çarpmaya dayanır. Her çarpmadan sonra yaklaşık iki saniye yanıp söner; bu sürede duvarlar ona zarar vermez, onu geri iter. Üçüncü çarpmada helikopter düşer."
       },
       "howToPlay": [
         {
@@ -1834,8 +1844,8 @@
           "tr": "Yıldızı yakalarsan yedi saniyelik MIKNATIS paraları ve mücevherleri (bombaları değil) sepetine çeker; kalp ise kaybettiğin bir canı geri verir."
         },
         {
-          "en": "Every 15 catches you reach a new level. The run ends when the third bomb lands in your basket.",
-          "tr": "Her 15 yakalamada yeni bir seviyeye geçersin. Üçüncü bomba sepetine düştüğünde oyun biter."
+          "en": "Every 15 catches you reach a new level. Every bomb in your basket costs one of your three lives, a heart gives one back, and the run ends when the last life is gone.",
+          "tr": "Her 15 yakalamada yeni bir seviyeye geçersin. Sepetine düşen her bomba üç canından birini götürür, kalp bir can geri verir; son can gidince oyun biter."
         }
       ],
       "controls": {
@@ -2327,8 +2337,8 @@
     },
     "connect-four": {
       "about": {
-        "en": "Connect Four is played on an upright board seven columns wide and six rows high. You drop red chips, the opponent drops yellow ones, and each chip falls to the lowest free hole of its column. Four of your colour in a line, across, up or on a diagonal, wins the round. A full board with no line is a draw.\n\nSolo, the game is a run against a computer that keeps learning. You have 3 lives. Every round you win moves the rival up one step, from Rookie through Easy, Medium, Tough, Hard and Expert to Legend, which searches nine moves ahead. Every round you lose costs a life, and the run ends when the last one is gone. You open the odd-numbered rounds and the computer opens the even ones.\n\nOnline, two people on ayvago.com play a single game: the host plays red, turns alternate, and the first line of four decides it.",
-        "tr": "Dört Bağla, yedi sütun genişliğinde ve altı sıra yüksekliğinde dik bir tahtada oynanır. Sen kırmızı pul, rakibin sarı pul bırakır; her pul sütunundaki en alttaki boş deliğe düşer. Kendi renginden dört pulu yatay, dikey ya da çapraz bir çizgiye dizen eli kazanır. Tahta dolar da kimse dört dizemezse el berabere biter.\n\nTek başına oynarken karşında giderek akıllanan bir bilgisayar var. 3 canın olur. Kazandığın her el rakibi bir basamak yükseltir: Acemi, Kolay, Orta, Zorlu, Zor, Uzman ve dokuz hamle ileriyi hesaplayan Efsane. Kaybettiğin her el bir cana mal olur, son can gidince oyun biter. Tek sayılı elleri sen, çift sayılı elleri bilgisayar açar.\n\nÇevrimiçi modda ayvago.com'da iki kişi tek bir oyun oynar: oda sahibi kırmızıyla oynar, sıra karşılıklı ilerler ve ilk dörtlüyü kuran kazanır."
+        "en": "Connect Four is played on an upright board seven columns wide and six rows high. You drop red chips, the opponent drops yellow ones, and each chip falls to the lowest free hole of its column. Four of your colour in a line, across, up or on a diagonal, wins the round. A full board with no line is a draw.\n\nSolo, the game is a run against a computer that keeps learning. You have 3 lives. Every round you win moves the rival up one step, from Rookie through Easy, Medium, Tough, Hard and Expert to Legend, which searches up to nine moves ahead, as deep as your device can go in a moment. Every round you lose costs a life, and the run ends when the last one is gone. You open the odd-numbered rounds and the computer opens the even ones.\n\nOnline, two people on ayvago.com play a single game: the host plays red, turns alternate, and the first line of four decides it.",
+        "tr": "Dört Bağla, yedi sütun genişliğinde ve altı sıra yüksekliğinde dik bir tahtada oynanır. Sen kırmızı pul, rakibin sarı pul bırakır; her pul sütunundaki en alttaki boş deliğe düşer. Kendi renginden dört pulu yatay, dikey ya da çapraz bir çizgiye dizen eli kazanır. Tahta dolar da kimse dört dizemezse el berabere biter.\n\nTek başına oynarken karşında giderek akıllanan bir bilgisayar var. 3 canın olur. Kazandığın her el rakibi bir basamak yükseltir: Acemi, Kolay, Orta, Zorlu, Zor, Uzman ve cihazın kısa bir anda yetiştirebildiği kadar, dokuz hamleye kadar ileriyi hesaplayan Efsane. Kaybettiğin her el bir cana mal olur, son can gidince oyun biter. Tek sayılı elleri sen, çift sayılı elleri bilgisayar açar.\n\nÇevrimiçi modda ayvago.com'da iki kişi tek bir oyun oynar: oda sahibi kırmızıyla oynar, sıra karşılıklı ilerler ve ilk dörtlüyü kuran kazanır."
       },
       "howToPlay": [
         {
@@ -2425,16 +2435,16 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes, online. One of you opens a room on ayvago.com and shares the invite; the host plays red. After the game the host can call a rematch.",
-            "tr": "Evet, çevrimiçi. Biriniz ayvago.com'da oda açıp davet bağlantısını paylaşır; oda sahibi kırmızıyla oynar. Oyun bitince oda sahibi rövanş başlatabilir."
+            "en": "Yes, online. One of you opens a room on ayvago.com and shares the invite; the host plays red. Each move has 30 seconds; when the clock runs out, a random column drops for you, and if your friend's game stops answering 10 seconds past their clock, you win. After the game the host can call a rematch.",
+            "tr": "Evet, çevrimiçi. Biriniz ayvago.com'da oda açıp davet bağlantısını paylaşır; oda sahibi kırmızıyla oynar. Her hamle için 30 saniyen var; süre dolarsa senin yerine rastgele bir sütuna taş düşer, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın. Oyun bitince oda sahibi rövanş başlatabilir."
           }
         }
       ]
     },
     "crypt-crawler": {
       "about": {
-        "en": "Crypt Crawler is a 3D action dungeon crawler that takes you one floor deeper into a cursed crypt at a time. Each floor is a new layout of connected rooms, five at first and up to nine further down. Step into a fighting room and the doors slam shut until every enemy is dead: slimes and skeletons first, then spearmen, ghosts, zombies, orcs and vampires.\n\nEvery floor has a shrine offering three of ten blessings, such as Keen Blade, Orbiting Blade, Vampire Blade or Iron Guard, each with several levels. From floor 2 there is a trap room of spikes and saws, and often a vault behind a golden door whose key waits in a chest on the same floor. Every third floor ends with a guardian: the Bone King, the Orc Warlord, the Vampire Lord, then stronger versions again.\n\nYou start with five hearts and every hit costs one. Your score is 200 per floor cleared plus the gold you collect, and the gold also goes to the bank for lasting camp upgrades.",
-        "tr": "Mahzen Avcısı, seni lanetli bir mahzenin her seferinde bir kat daha derinine indiren 3D bir aksiyon zindan oyunu. Her kat birbirine bağlı odalardan oluşan yeni bir plandır; başta beş oda vardır, derinlerde dokuza çıkar. Savaş odasına girince kapılar kapanır ve tüm düşmanlar ölmeden açılmaz: önce balçıklar ve iskeletler, sonra mızraklılar, hayaletler, zombiler, orklar ve vampirler.\n\nHer katta on güçten üçünü sunan bir sunak bulunur: Keskin Kılıç, Dönen Bıçak, Vampir Kılıcı, Demir Kalkan gibi; her birinin birkaç seviyesi vardır. 2. kattan itibaren dikenli ve testereli bir tuzak odası çıkar; çoğu zaman altın bir kapının ardında bir hazine odası da olur, anahtarı aynı kattaki bir sandıktadır. Her üç katta bir muhafız bekler: Kemik Kral, Ork Savaş Beyi, Vampir Lordu, sonra hepsinin daha güçlü hâlleri.\n\nBeş canla başlarsın, her darbe bir can götürür. Puanın, geçtiğin her kat için 200 artı topladığın altındır; altın kasaya da girer ve kampta kalıcı güçlere harcanır."
+        "en": "Crypt Crawler is a 3D action dungeon crawler that takes you one floor deeper into a cursed crypt at a time. Each floor is a new layout of connected rooms, five at first and up to nine further down. Step into a fighting room and the doors slam shut until every enemy is dead: slimes and skeletons first, then spearmen, ghosts, zombies, orcs and vampires.\n\nEvery floor has a rune stone offering three of ten powers, such as Keen Blade, Orbiting Blade, Vampire Blade or Iron Guard, each with several levels. From floor 2 there is a trap room of spikes and saws, and often a vault behind a golden door whose key waits in a chest on the same floor. Every third floor ends with a guardian: the Bone King, the Orc Warlord, the Vampire Lord, then stronger versions again.\n\nYou start with five hearts and every hit costs one. Your score is 200 per floor cleared plus the gold you collect, and the gold also goes to the bank for lasting camp upgrades.",
+        "tr": "Mahzen Avcısı, seni lanetli bir mahzenin her seferinde bir kat daha derinine indiren 3D bir aksiyon zindan oyunu. Her kat birbirine bağlı odalardan oluşan yeni bir plandır; başta beş oda vardır, derinlerde dokuza çıkar. Savaş odasına girince kapılar kapanır ve tüm düşmanlar ölmeden açılmaz: önce balçıklar ve iskeletler, sonra mızraklılar, hayaletler, zombiler, orklar ve vampirler.\n\nHer katta on güçten üçünü sunan bir rün taşı bulunur: Keskin Kılıç, Dönen Bıçak, Vampir Kılıcı, Demir Kalkan gibi; her birinin birkaç seviyesi vardır. 2. kattan itibaren dikenli ve testereli bir tuzak odası çıkar; çoğu zaman altın bir kapının ardında bir hazine odası da olur, anahtarı aynı kattaki bir sandıktadır. Her üç katta bir muhafız bekler: Kemik Kral, Ork Savaş Beyi, Vampir Lordu, sonra hepsinin daha güçlü hâlleri.\n\nBeş canla başlarsın, her darbe bir can götürür. Puanın, geçtiğin her kat için 200 artı topladığın altındır; altın kasaya da girer ve kampta kalıcı güçlere harcanır."
       },
       "howToPlay": [
         {
@@ -2450,18 +2460,18 @@
           "tr": "Kırmızı işaretlere dikkat et: gelecek saldırının nereye ineceğini gösterirler, dolmadan oradan çekil."
         },
         {
-          "en": "Smash pots and barrels, open chests, step on the shrine's glowing ring to pick a blessing, and take the stairs once the exit room is clear.",
-          "tr": "Küpleri ve fıçıları kır, sandıkları aç, güç seçmek için sunaktaki parlayan halkaya bas; çıkış odası temizlenince merdivenden aşağı in."
+          "en": "Smash pots and barrels, open chests, step on the rune stone's glowing ring to pick a power, and take the stairs once the exit room is clear.",
+          "tr": "Küpleri ve fıçıları kır, sandıkları aç, güç seçmek için rün taşındaki parlayan halkaya bas; çıkış odası temizlenince merdivenden aşağı in."
         },
         {
-          "en": "When your hearts run out, your gold goes to the bank. Spend it at the camp before the next run.",
-          "tr": "Canların bitince altının kasaya geçer. Bir sonraki seferden önce onu kampta harca."
+          "en": "When your hearts run out, or you leave a run early, your gold goes to the bank. Spend it at the camp before the next run.",
+          "tr": "Canların bitince ya da seferi erken bırakınca altının kasaya geçer. Bir sonraki seferden önce onu kampta harca."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "WASD or the arrows walk. Space, Z, Enter or J attacks, or click to swing at the mouse cursor; hold to charge the spin. Shift, X, K or right click dashes. At a shrine, 1–3 pick a blessing.",
-          "tr": "WASD ya da oklarla yürürsün. Boşluk, Z, Enter ya da J saldırır; fareyle tıklarsan kılıç imlecin yönüne savrulur, basılı tutunca dönüş darbesi dolar. Shift, X, K ya da sağ tık atılır. Sunakta 1–3 ile güç seçilir."
+          "en": "WASD or the arrows walk. Space, Z, Enter or J attacks, or click to swing at the mouse cursor; hold to charge the spin. Shift, X, K or right click dashes. At a rune stone, 1–3 pick a power.",
+          "tr": "WASD ya da oklarla yürürsün. Boşluk, Z, Enter ya da J saldırır; fareyle tıklarsan kılıç imlecin yönüne savrulur, basılı tutunca dönüş darbesi dolar. Shift, X, K ya da sağ tık atılır. Rün taşında 1–3 ile güç seçilir."
         },
         "touch": {
           "en": "Touch and drag on the left half of the screen to walk. The sword button swings at the nearest enemy; hold it for the spin. The dash button (an arrow) is beside it.",
@@ -2488,12 +2498,12 @@
       ],
       "features": [
         {
-          "en": "A new floor layout every time, with fighting, shrine, trap and vault rooms",
-          "tr": "Her seferinde yeni kat planı; savaş, sunak, tuzak ve hazine odaları"
+          "en": "A new floor layout every time, with fighting, rune stone, trap and vault rooms",
+          "tr": "Her seferinde yeni kat planı; savaş, rün taşı, tuzak ve hazine odaları"
         },
         {
-          "en": "Ten shrine blessings that stack within a run",
-          "tr": "Sefer içinde üst üste binen on sunak gücü"
+          "en": "Ten rune stone powers that stack within a run",
+          "tr": "Sefer içinde üst üste binen on rün taşı gücü"
         },
         {
           "en": "Three guardian bosses, one on every third floor",
@@ -2511,8 +2521,8 @@
             "tr": "Seferler arasında ne kalıcı?"
           },
           "a": {
-            "en": "Gold and what it buys at the camp: Vigor (+1 starting heart), Master Smith (+10% damage), Treasure Hunter (+15% gold), Light Boots (faster dash) and Blessing (a random blessing at the start). Shrine blessings last one run.",
-            "tr": "Altın ve kampta onunla aldıkların: Dayanıklılık (+1 başlangıç canı), Usta Demirci (+%10 hasar), Hazine Avcısı (+%15 altın), Hafif Çizmeler (daha sık atılma) ve Kutsama (başlangıçta rastgele bir güç). Sunak güçleri tek sefer sürer."
+            "en": "Gold and what it buys at the camp: Vigor (+1 starting heart), Master Smith (+10% damage), Treasure Hunter (+15% gold), Light Boots (faster dash) and Head Start (a random power at the start). Rune stone powers last one run.",
+            "tr": "Altın ve kampta onunla aldıkların: Dayanıklılık (+1 başlangıç canı), Usta Demirci (+%10 hasar), Hazine Avcısı (+%15 altın), Hafif Çizmeler (daha sık atılma) ve İyi Başlangıç (başlangıçta rastgele bir güç). Rün taşı güçleri tek sefer sürer."
           }
         },
         {
@@ -2539,7 +2549,7 @@
     },
     "crystal-keep": {
       "about": {
-        "en": "Crystal Keep is a 3D tower defence game. Zombies march down a winding path and UFOs fly over it, all heading for the crystal keep. You build on the grass beside the path: the Ballista fires fast arrows at ground and air, the Cannon's blast shells punch through armour, the Catapult lobs boulders over a wide area, and the Turret's rapid fire hits flying enemies hardest. Every tower has three levels and targets the first, strongest or closest enemy.\n\nAfter every third wave and after each boss you pick one of three power cards, such as Critical Strikes or Chain Reaction, which last until the map ends. The keep strikes back too, with powers such as the Meteor.\n\nThe campaign has three maps: Green Valley with 12 waves, River Crossing with 14 and Snowy Pass with 15, each closing on a boss wave. Cleared maps earn Crystal Shards for the Talent board, where new powers are unlocked.",
+        "en": "Crystal Keep is a 3D tower defence game. Zombies march down a winding path and UFOs fly over it, all heading for the crystal keep. You build on the grass beside the path: the Ballista fires fast arrows at ground and air, the Cannon's blast shells punch through armour, the Catapult lobs boulders over a wide area, and the Turret's rapid fire hits flying enemies hardest. Every tower has three levels and targets the first, strongest or closest enemy.\n\nAfter every third wave and after each boss you pick one of three power cards, such as Critical Strikes or Chain Reaction, which last until the map ends. The keep strikes back too, with powers such as the Meteor.\n\nThe campaign has three maps: Green Valley with 12 waves, River Crossing with 14 and Frozen Pass with 15, each closing on a boss wave. Cleared maps earn Crystal Shards for the Talent board, where new powers are unlocked.",
         "tr": "Kristal Kale, 3B bir kule savunma oyunu. Zombiler dolambaçlı yoldan yürür, UFO'lar yolun üstünden uçar; hepsi kristal kaleye gider. Sen yolun kenarındaki çimenlere kule kurarsın: Balista yere ve havaya hızlı ok atar, Top'un patlayan güllesi zırhı deler, Mancınık geniş bir alana kaya fırlatır, Taret'in seri atışı ise en çok uçan düşmanlara işler. Her kulenin üç seviyesi vardır ve İLK, EN GÜÇLÜ ya da EN YAKIN düşmanı hedefler.\n\nHer üç dalgada bir ve her boss'tan sonra üç güç kartından birini seçersin; Kritik Vuruş ya da Zincirleme Patlama gibi kartlar harita bitene kadar sürer. Kale de Göktaşı gibi güçlerle karşılık verir.\n\nSefer üç haritadan oluşur: 12 dalgalı Yeşil Vadi, 14 dalgalı Nehir Geçidi ve 15 dalgalı Karlı Geçit; her biri bir boss dalgasıyla kapanır. Bitirdiğin haritalar, yeni güçlerin açıldığı Yetenek panosu için Kristal Parçası kazandırır."
       },
       "howToPlay": [
@@ -2704,8 +2714,8 @@
           "tr": "Eski Şehir, Nehir Kıyısı (10 yıldız) ve Tepebaşı'nda (24 yıldız) 18 vardiya"
         },
         {
-          "en": "Endless Rush, where every delivery adds time",
-          "tr": "Her teslimatın süre kazandırdığı Sonsuz Telaş"
+          "en": "Endless Rush, where every delivery adds time, with its own leaderboard beside the shifts'",
+          "tr": "Her teslimatın süre kazandırdığı, vardiyalardan ayrı kendi sıralaması olan Sonsuz Telaş"
         },
         {
           "en": "Garage upgrades: Engine, Handling, Capacity and Padding",
@@ -2751,8 +2761,8 @@
     },
     "dots-and-boxes": {
       "about": {
-        "en": "Dots and Boxes is the pencil-and-paper classic, played on a grid of 6×6 dots: 60 lines to draw and 25 boxes to win. Two players take turns joining two neighbouring dots. Whoever draws the fourth side of a box claims it and must move again, so one turn can sweep up a whole chain of boxes. When all 25 are taken, the player with more boxes wins the round.\n\nOn your own you climb a ladder of computer rivals, one step for every round you win: Rookie, Easy, Sly, Chainer and Master. Rookie sometimes leaves boxes on the table, Easy takes everything but can hand you a third side, and Sly never gives a box away while a safe line is left. Chainer and Master know the chain game: they give up the last two boxes of a chain to keep control, and they work out the final moves exactly. You have three lives; a lost round costs one, a draw costs nothing.\n\nYou can also play a friend online through an ayvago.com room.",
-        "tr": "Kutu Kapmaca, kâğıt kalemle oynanan klasik oyunun 6×6 noktalı hâli: çizilecek 60 çizgi, kapılacak 25 kutu. İki oyuncu sırayla yan yana iki noktayı birleştirir. Bir kutunun dördüncü kenarını çizen kutuyu alır ve bir daha oynar; böylece tek bir turda koca bir kutu zincirini toplamak mümkündür. 25 kutunun hepsi alınınca daha çok kutusu olan eli kazanır.\n\nTek başına oynarken her kazandığın elde bir basamak çıkarak bilgisayar rakiplerini aşarsın: Acemi, Kolay, Kurnaz, Zincirci ve Usta. Acemi bazen açıktaki kutuları almaz, Kolay hepsini alır ama sana üçüncü kenarı verebilir, Kurnaz ise güvenli çizgi kaldıkça hiç kutu vermez. Zincirci ve Usta zincir oyununu bilir: kontrolü elde tutmak için zincirin son iki kutusundan vazgeçer, son hamleleri de eksiksiz hesaplar. Üç canın var; kaybedilen el bir can götürür, beraberlik bir şey götürmez.\n\nayvago.com'da bir oda açıp bir arkadaşınla çevrimiçi de oynayabilirsin."
+        "en": "Dots and Boxes is the pencil-and-paper classic, played on a grid of 6×6 dots: 60 lines to draw and 25 boxes to win. Two players take turns joining two neighbouring dots. Whoever draws the fourth side of a box claims it and must move again, so one turn can sweep up a whole chain of boxes. When all 25 are taken, the player with more boxes wins the round.\n\nOn your own you climb a ladder of computer rivals, one step for every round you win: Rookie, Easy, Sly, Chainer and Master. Rookie sometimes leaves boxes on the table, Easy takes everything but can hand you a third side, and Sly never gives a box away while a safe line is left. Chainer and Master know the chain game: they give up the last two boxes of a chain to keep control, and they work out the final moves exactly. Beat Master and you are the champion: the run ends in a win. You have three lives and a lost round costs one. With 25 boxes a round can never end level.\n\nYou can also play a friend online through an ayvago.com room.",
+        "tr": "Kutu Kapmaca, kâğıt kalemle oynanan klasik oyunun 6×6 noktalı hâli: çizilecek 60 çizgi, kapılacak 25 kutu. İki oyuncu sırayla yan yana iki noktayı birleştirir. Bir kutunun dördüncü kenarını çizen kutuyu alır ve bir daha oynar; böylece tek bir turda koca bir kutu zincirini toplamak mümkündür. 25 kutunun hepsi alınınca daha çok kutusu olan eli kazanır.\n\nTek başına oynarken her kazandığın elde bir basamak çıkarak bilgisayar rakiplerini aşarsın: Acemi, Kolay, Kurnaz, Zincirci ve Usta. Acemi bazen açıktaki kutuları almaz, Kolay hepsini alır ama sana üçüncü kenarı verebilir, Kurnaz ise güvenli çizgi kaldıkça hiç kutu vermez. Zincirci ve Usta zincir oyununu bilir: kontrolü elde tutmak için zincirin son iki kutusundan vazgeçer, son hamleleri de eksiksiz hesaplar. Usta'yı yenersen şampiyon olursun ve oyunu kazanırsın. Üç canın var ve kaybedilen her el bir can götürür. 25 kutu olduğu için bir el asla berabere bitmez.\n\nayvago.com'da bir oda açıp bir arkadaşınla çevrimiçi de oynayabilirsin."
       },
       "howToPlay": [
         {
@@ -2768,8 +2778,8 @@
           "tr": "Eli kimin başlatacağı her elde değişir. 25 kutunun hepsi alınınca kutusu çok olan kazanır."
         },
         {
-          "en": "Win to meet the next rival and grow your streak. Lose and a life goes; with no lives left the run is over.",
-          "tr": "Kazanırsan sıradaki rakibe geçer, serini uzatırsın. Kaybedersen bir can gider; can kalmayınca oyun biter."
+          "en": "Win to meet the next rival and grow your streak; beat Master and you are the champion, which wins the run. Lose and a life goes; with no lives left the run is over.",
+          "tr": "Kazanırsan sıradaki rakibe geçer, serini uzatırsın; Usta'yı da yenersen şampiyon olur, oyunu kazanırsın. Kaybedersen bir can gider; can kalmayınca oyun biter."
         }
       ],
       "controls": {
@@ -2829,8 +2839,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Create a room on ayvago.com and send the invite link. An online match is one round of 25 boxes, then the host can call a rematch. Online games cannot be paused.",
-            "tr": "Evet. ayvago.com'da bir oda kur ve davet bağlantısını gönder. Çevrimiçi maç 25 kutuluk tek bir eldir, sonra odayı kuran rövanş isteyebilir. Çevrimiçi oyun duraklatılamaz."
+            "en": "Yes. Create a room on ayvago.com and send the invite link. An online match is one round of 25 boxes, then the host can call a rematch. Each move has 30 seconds, and closing a box starts a fresh 30 for your extra line; when the clock runs out, a random free line is drawn for you, and if your friend's game stops answering 10 seconds past their clock, you win. Online games cannot be paused.",
+            "tr": "Evet. ayvago.com'da bir oda kur ve davet bağlantısını gönder. Çevrimiçi maç 25 kutuluk tek bir eldir, sonra odayı kuran rövanş isteyebilir. Her hamle için 30 saniyen var, kutu kapatınca ek çizgin için süre yeniden 30 saniyeden başlar; süre dolarsa senin yerine rastgele boş bir çizgi çekilir, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın. Çevrimiçi oyun duraklatılamaz."
           }
         },
         {
@@ -2839,8 +2849,8 @@
             "tr": "Kolay modu var mı?"
           },
           "a": {
-            "en": "Yes. Pick EASY on the menu for a shorter ladder of three rivals, Novice, Rookie and Apprentice, that often leave boxes on offer and hand out third sides; even the last of them plays below the normal ladder's Easy. Easy runs do not count for the leaderboard.",
-            "tr": "Evet. Menüden KOLAY'ı seçersen, sık sık kutu bırakan ve üçüncü kenarı veren üç rakipten oluşan daha kısa bir merdiven gelir: Çaylak, Acemi ve Çırak. Sonuncusu bile normal merdivendeki Kolay'dan zayıf oynar. Kolay oyunlar sıralamaya girmez."
+            "en": "Yes. Pick EASY on the menu for a shorter ladder of three rivals, Novice, Rookie and Apprentice, that often leave boxes on offer and hand out third sides; even the last of them plays below the normal ladder's Easy, and beating Apprentice wins the run. Easy runs do not count for the leaderboard.",
+            "tr": "Evet. Menüden KOLAY'ı seçersen, sık sık kutu bırakan ve üçüncü kenarı veren üç rakipten oluşan daha kısa bir merdiven gelir: Çaylak, Acemi ve Çırak. Sonuncusu bile normal merdivendeki Kolay'dan zayıf oynar; Çırak'ı yenince oyunu kazanırsın. Kolay oyunlar sıralamaya girmez."
           }
         },
         {
@@ -2878,8 +2888,8 @@
           "tr": "Her bölümün üç yıldızı var: herkesi kurtarmak, hiç görülmemek ve hedef süreyi geçmemek. Paralar, yıldızlar ve gizli altın sandık sığınakta işe yarar."
         },
         {
-          "en": "Normal gives three hearts a level, Easy five. The run ends when the hearts run out or you press END RUN on the map.",
-          "tr": "Normal'de her bölümde üç, Kolay'da beş canın olur. Canların bittiğinde ya da haritada BİTİR'e bastığında koşu sona erer."
+          "en": "Normal gives three hearts a level, Easy five. The run ends when the hearts run out, when you press END RUN on the map or when you clear level 20. Only a run that clears all 20 levels counts as a victory; level 20 alone keeps its score.",
+          "tr": "Normal'de her bölümde üç, Kolay'da beş canın olur. Canların bittiğinde, haritada BİTİR'e bastığında ya da 20. bölümü geçtiğinde koşu sona erer. Yalnızca 20 bölümün hepsini aynı koşuda geçmek zafer sayılır; tek başına 20. bölüm puanını korur."
         }
       ],
       "controls": {
@@ -3036,8 +3046,8 @@
           "tr": "2. bölümden itibaren balon balıkları, kaçan balıklar ve saldıran köpekbalıkları"
         },
         {
-          "en": "A growth target that rises every level",
-          "tr": "Her bölümde büyüyen bir boy hedefi"
+          "en": "A growth target that rises every level up to level 10",
+          "tr": "10. bölüme kadar her bölümde büyüyen bir boy hedefi"
         },
         {
           "en": "Landscape reef with analogue swimming",
@@ -3389,8 +3399,8 @@
             "tr": "Telefonda oynanır mı?"
           },
           "a": {
-            "en": "Yes, held sideways. Every event uses at most two big thumb buttons, plus dragging to aim in archery.",
-            "tr": "Evet, telefonu yan tutarak. Her yarışta en fazla iki büyük başparmak düğmesi kullanılır, okçulukta bir de nişan için sürükleme."
+            "en": "Yes, held upright: on a phone every event is laid out in portrait. Every event uses at most two big thumb buttons, plus dragging to aim in archery.",
+            "tr": "Evet, telefonu dik tutarak: telefonda her yarış dikey düzende oynanır. Her yarışta en fazla iki büyük başparmak düğmesi kullanılır, okçulukta bir de nişan için sürükleme."
           }
         }
       ]
@@ -3495,8 +3505,8 @@
             "tr": "Bir arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Open a room on ayvago.com and share the link. You play a single game; the starting player takes black, and the host can offer a rematch at the end.",
-            "tr": "Evet. ayvago.com'da bir oda açıp bağlantıyı paylaş. Tek bir oyun oynanır; başlayan oyuncu siyahı alır, sonunda oda sahibi rövanş önerebilir."
+            "en": "Yes. Open a room on ayvago.com and share the link. You play a single game and the starting player takes black. Each move has 30 seconds; when the clock runs out, a stone is placed for you, and if your friend's game stops answering 10 seconds past their clock, you win. The host can offer a rematch at the end.",
+            "tr": "Evet. ayvago.com'da bir oda açıp bağlantıyı paylaş. Tek bir oyun oynanır ve başlayan oyuncu siyahı alır. Her hamle için 30 saniyen var; süre dolarsa senin yerine bir taş konur, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın. Sonunda oda sahibi rövanş önerebilir."
           }
         }
       ]
@@ -3601,8 +3611,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Open a room on ayvago.com and share the invite. The starting player is red, the other is blue and may swap after the first stone.",
-            "tr": "Evet. ayvago.com'da bir oda açıp daveti paylaş. Başlayan oyuncu kırmızı olur, diğeri mavidir ve ilk taştan sonra değiştirebilir."
+            "en": "Yes. Open a room on ayvago.com and share the invite. The starting player is red, the other is blue and may swap after the first stone. Each move has 30 seconds; when the clock runs out, a stone goes on a random empty cell for you, and if your friend's game stops answering 10 seconds past their clock, you win.",
+            "tr": "Evet. ayvago.com'da bir oda açıp daveti paylaş. Başlayan oyuncu kırmızı olur, diğeri mavidir ve ilk taştan sonra değiştirebilir. Her hamle için 30 saniyen var; süre dolarsa senin yerine rastgele boş bir hücreye taş konur, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın."
           }
         }
       ]
@@ -3719,8 +3729,8 @@
     },
     "hex-realm": {
       "about": {
-        "en": "Hex Realm is a 3D action RPG in two layers. On the hex map you walk your hero from tile to tile as the fog lifts, meeting camps, ambushes and random encounters. Fights drop you into a real-time arena where you move freely, chain combos, roll out of danger and use your skills.\n\nYou play one of six classes: Warrior, Rogue, Ranger, Monk, Cleric or Wizard, each with three combos and two skills, and you can switch class at the inn. The village of Meadowbrook is home: an inn to rest and save, a market for potions, a smithy that upgrades gear up to +5, a notice board with quests, and the Shrine of Powers, where Sigils and gold strengthen your skills and finishers.\n\nSix quests lead from Bandit Chief Rask to Grukk the Mine Troll, Morvane the Dark and finally Lord Varek in the Dark Castle; after him come the Endless Rift and New Game+.",
-        "tr": "Altıgen Diyar, iki katmanlı bir 3B aksiyon RPG. Altıgen haritada kahramanını kareden kareye yürütürsün; ilerledikçe sis açılır, vahşi topraklarda kamplar, pusular ve rastgele karşılaşmalar bekler. Savaş başladığında oyun gerçek zamanlı bir arenaya geçer: orada serbestçe dolaşır, kombo zincirler, tehlikeden yuvarlanarak kaçar ve yeteneklerini kullanırsın.\n\nAltı sınıftan birini oynarsın: Savaşçı, Suikastçı, Korucu, Keşiş, Rahip ya da Büyücü. Her birinin üç kombosu ve iki yeteneği vardır; sınıfını handa değiştirebilirsin. Üssün Çayırköy: dinlenip kaydettiğin han, iksir aldığın pazar, eşyaları +5'e kadar güçlendiren demirci, görevlerin asıldığı ilan tahtası ve Mühür ile altın karşılığında yeteneklerini ve bitirişlerini güçlendiren Güçler Tapınağı burada.\n\nAltı görev seni Haydut Reisi Rask'tan Maden Trolü Grukk'a, Kara Morvane'ye ve sonunda Kara Kale'deki Lord Varek'e götürür; ondan sonra Sonsuz Yarık ve YENİ OYUN+ seni bekler."
+        "en": "Hex Realm is a 3D action RPG in two layers. On the hex map you walk your hero from tile to tile as the fog lifts, meeting camps, ambushes and random encounters. Fights drop you into a real-time arena where you move freely, chain combos, roll out of danger and use your skills.\n\nYou play one of six classes: Warrior, Rogue, Ranger, Brawler, Sage or Wizard, each with three combos and two skills, and you can switch class at the inn. The village of Meadowbrook is home: an inn to rest and save, a market for potions, a smithy that upgrades gear up to +5, a notice board with quests, and the Hall of Powers, where Sigils and gold strengthen your skills and finishers.\n\nSix quests lead from Bandit Chief Rask to Grukk the Mine Troll, Morvane the Dark and finally Lord Varek in the Dark Castle; after him come the Endless Rift and New Game+.",
+        "tr": "Altıgen Diyar, iki katmanlı bir 3B aksiyon RPG. Altıgen haritada kahramanını kareden kareye yürütürsün; ilerledikçe sis açılır, vahşi topraklarda kamplar, pusular ve rastgele karşılaşmalar bekler. Savaş başladığında oyun gerçek zamanlı bir arenaya geçer: orada serbestçe dolaşır, kombo zincirler, tehlikeden yuvarlanarak kaçar ve yeteneklerini kullanırsın.\n\nAltı sınıftan birini oynarsın: Savaşçı, Suikastçı, Korucu, Dövüşçü, Bilge ya da Büyücü. Her birinin üç kombosu ve iki yeteneği vardır; sınıfını handa değiştirebilirsin. Üssün Çayırköy: dinlenip kaydettiğin han, iksir aldığın pazar, eşyaları +5'e kadar güçlendiren demirci, görevlerin asıldığı ilan tahtası ve Mühür ile altın karşılığında yeteneklerini ve bitirişlerini güçlendiren Güçler Salonu burada.\n\nAltı görev seni Haydut Reisi Rask'tan Maden Trolü Grukk'a, Kara Morvane'ye ve sonunda Kara Kale'deki Lord Varek'e götürür; ondan sonra Sonsuz Yarık ve YENİ OYUN+ seni bekler."
       },
       "howToPlay": [
         {
@@ -3825,8 +3835,8 @@
     },
     "hoop-shot": {
       "about": {
-        "en": "Hoop Shot is a three-point contest seen from the shooter's eyes. Five racks of five balls stand around the arc, at the left corner, left wing, top of the key, right wing and right corner, and the camera walks you from one to the next. A made basket counts one point toward the round's target, and the last ball of every rack, the MONEY BALL, counts two, so a round has 30 points on offer.\n\nEvery shot is a timing test. Hold to start the power meter, which swings up and down, and release while it sits in the green band; slide sideways to adjust the aim. The ball flies with real spin, so it can rattle around the rim, kiss off the backboard or drop clean through the net.\n\nRound 1 gives you 62 seconds to make 9 points. Each round after that the clock gets shorter, the target climbs and the meter swings faster, and in the first rounds the green band also narrows and your aim wavers more while you charge. From round 8 on the rules hold steady: 46 seconds for 19 points. Miss a target, or let the buzzer beat you, and you are knocked out.",
-        "tr": "Basket Atışı, şutörün gözünden izlenen bir üçlük yarışması. Üç sayı çizgisinin çevresinde beşer toplu beş raf durur: sol köşe, sol kanat, tepe, sağ kanat ve sağ köşe; kamera seni birinden ötekine taşır. Giren her top turun hedefine bir sayı yazar; her rafın son topu olan PARA TOPU ise iki sayıdır, yani bir turda toplam 30 sayı alınabilir.\n\nHer atış bir zamanlama sınavı. Basılı tutunca güç çubuğu aşağı yukarı gidip gelmeye başlar; yeşil bölgedeyken bırak, nişanı düzeltmek için de yana kaydır. Top gerçek bir dönüşle uçar: çemberde dans edebilir, tahtadan sekebilir ya da filelere dokunmadan geçebilir.\n\n1. turda 9 sayı için 62 saniyen var. Sonraki her turda süre kısalır, hedef yükselir ve güç çubuğu hızlanır; ilk turlarda yeşil bölge de daralır ve topu doldururken nişanın daha çok titrer. 8. turdan itibaren kurallar sabit kalır: 19 sayı için 46 saniye. Hedefi tutturamazsan ya da süre biterse ELENDİN."
+        "en": "Hoop Shot is a three-point contest seen from the shooter's eyes. Five racks of five balls stand around the arc, at the left corner, left wing, top of the key, right wing and right corner, and the camera walks you from one to the next. A made basket counts one point toward the round's target, and the last ball of every rack, the MONEY BALL, counts two, so a round has 30 points on offer.\n\nEvery shot is a timing test. Hold to start the power meter, which swings up and down, and release while it sits in the green band; slide sideways to adjust the aim. The ball flies with real spin, so it can rattle around the rim, kiss off the backboard or drop clean through the net.\n\nRound 1 gives you 62 seconds to make 9 points. Each round after that the clock gets shorter, the target climbs and the meter swings faster, and in the first rounds the green band also narrows and your aim wavers more while you charge. From round 9 on the rules hold steady: 46 seconds for 21 points. Miss a target, or let the buzzer beat you, and you are knocked out.",
+        "tr": "Basket Atışı, şutörün gözünden izlenen bir üçlük yarışması. Üç sayı çizgisinin çevresinde beşer toplu beş raf durur: sol köşe, sol kanat, tepe, sağ kanat ve sağ köşe; kamera seni birinden ötekine taşır. Giren her top turun hedefine bir sayı yazar; her rafın son topu olan PARA TOPU ise iki sayıdır, yani bir turda toplam 30 sayı alınabilir.\n\nHer atış bir zamanlama sınavı. Basılı tutunca güç çubuğu aşağı yukarı gidip gelmeye başlar; yeşil bölgedeyken bırak, nişanı düzeltmek için de yana kaydır. Top gerçek bir dönüşle uçar: çemberde dans edebilir, tahtadan sekebilir ya da filelere dokunmadan geçebilir.\n\n1. turda 9 sayı için 62 saniyen var. Sonraki her turda süre kısalır, hedef yükselir ve güç çubuğu hızlanır; ilk turlarda yeşil bölge de daralır ve topu doldururken nişanın daha çok titrer. 9. turdan itibaren kurallar sabit kalır: 21 sayı için 46 saniye. Hedefi tutturamazsan ya da süre biterse ELENDİN."
       },
       "howToPlay": [
         {
@@ -4225,8 +4235,8 @@
             "tr": "Puan nasıl kazanılır?"
           },
           "a": {
-            "en": "Zombies give 10 to 45 points and bosses 1500 to 4200; items, rescues and each drive add more. In Last Stand a cleared wave adds 100 points per wave number. In a campaign run each mission counts once: replaying a mission you already won in that run adds only what beats your best result on it.",
-            "tr": "Zombiler 10 ile 45, boss'lar 1500 ile 4200 puan verir; eşyalar, kurtarmalar ve her sürüş ek puan getirir. Son Savunma'da temizlenen dalga, numarasının 100 katı puan verir. Bir kampanya koşusunda her görev bir kez sayılır: aynı koşuda zaten kazandığın bir görevi yeniden oynamak, yalnızca o görevdeki en iyi sonucunu aştığın kadar puan ekler."
+            "en": "Zombies give 10 to 45 points and bosses 1500 to 4200; items, rescues and each drive add more. In Last Stand a cleared wave adds 100 points per wave number. In a campaign run each mission counts once: replaying a mission you already won in that run adds only what beats your best result on it. Campaign and Last Stand have separate leaderboards on ayvago.com.",
+            "tr": "Zombiler 10 ile 45, boss'lar 1500 ile 4200 puan verir; eşyalar, kurtarmalar ve her sürüş ek puan getirir. Son Savunma'da temizlenen dalga, numarasının 100 katı puan verir. Bir kampanya koşusunda her görev bir kez sayılır: aynı koşuda zaten kazandığın bir görevi yeniden oynamak, yalnızca o görevdeki en iyi sonucunu aştığın kadar puan ekler. Kampanya ve Son Savunma'nın ayvago.com'da ayrı sıralamaları var."
           }
         },
         {
@@ -4565,8 +4575,8 @@
             "tr": "Kolay modu var mı?"
           },
           "a": {
-            "en": "Yes. On Easy the cycles ride 8 to 14 cells a second instead of 9 to 18, the rivals think like simpler riders (the Ghost plays like the Normal Hunter) and sometimes react late. Easy runs are practice and stay off the leaderboard.",
-            "tr": "Evet. Kolay'da motorlar saniyede 9 ila 18 yerine 8 ila 14 hücre gider, rakipler daha basit sürücüler gibi düşünür (Hayalet, Normal'deki Avcı gibi oynar) ve bazen geç tepki verir. Kolay oyunlar antrenman sayılır, sıralamaya girmez."
+            "en": "Yes. On Easy the cycles ride 8 to 12 cells a second instead of 9 to almost 17, the rivals think like simpler riders (the Ghost plays like the Normal Hunter) and sometimes react late. Easy runs are practice and stay off the leaderboard.",
+            "tr": "Evet. Kolay'da motorlar saniyede 9 ila 17'ye yakın yerine 8 ila 12 hücre gider, rakipler daha basit sürücüler gibi düşünür (Hayalet, Normal'deki Avcı gibi oynar) ve bazen geç tepki verir. Kolay oyunlar antrenman sayılır, sıralamaya girmez."
           }
         }
       ]
@@ -4840,8 +4850,8 @@
           "tr": "Yana kaymayı yüksekteyken sıfırla. Kaymanın tersine eğil, kısa bir ateşle, sonra düzel; hızı ve açıyı son saniyede düzeltmeye çalışmak genelde EĞİK ya da ÇOK HIZLI ile biter."
         },
         {
-          "en": "A PERFECT landing (vertical speed about 12 or less, horizontal 6 or less, almost exactly upright) doubles the pad points and refuels 450 instead of 300. A calm x3 landing can beat a rushed x5.",
-          "tr": "MÜKEMMEL iniş (dikey hız yaklaşık 12 ya da altı, yatay 6 ya da altı, neredeyse tam dik) pist puanını ikiye katlar ve depoya 300 yerine 450 yakıt koyar. Sakin bir x3 inişi aceleyle yapılmış bir x5'i geçebilir."
+          "en": "A PERFECT landing (vertical speed about 12 or less, horizontal 6 or less, almost exactly upright) doubles the pad points and adds 150 fuel to the refill (300 to 450, growing with gravity). A calm x3 landing can beat a rushed x5.",
+          "tr": "MÜKEMMEL iniş (dikey hız yaklaşık 12 ya da altı, yatay 6 ya da altı, neredeyse tam dik) pist puanını ikiye katlar ve iniş yakıtına (yerçekimiyle artarak 300 ile 450 arası) 150 birim ekler. Sakin bir x3 inişi aceleyle yapılmış bir x5'i geçebilir."
         },
         {
           "en": "From level 3, check the WIND chip at the bottom before you descend. It pushes all the time, so keep a slight tilt into it.",
@@ -4897,8 +4907,8 @@
             "tr": "Yakıt bitince ne oluyor?"
           },
           "a": {
-            "en": "OUT OF FUEL appears and the engine stops; you can still rotate but not slow down. After a crash the tank is topped up to at least 400 units for the next try.",
-            "tr": "YAKIT BİTTİ yazar ve motor susar; modülü hâlâ döndürebilirsin ama yavaşlayamazsın. Kazadan sonra depo, yeni deneme için en az 400 birime tamamlanır."
+            "en": "OUT OF FUEL appears and the engine stops; you can still rotate but not slow down. After a crash the tank is topped up to at least 400 units (570 at full gravity) for the next try.",
+            "tr": "YAKIT BİTTİ yazar ve motor susar; modülü hâlâ döndürebilirsin ama yavaşlayamazsın. Kazadan sonra depo, yeni deneme için en az 400 birime (yerçekimi en güçlüyken 570) tamamlanır."
           }
         }
       ]
@@ -5007,8 +5017,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Create a room on ayvago.com and share the invite. Each of you sees your own pits at the bottom of the board.",
-            "tr": "Evet. ayvago.com'da bir oda kurup daveti paylaş. İkiniz de kendi kuyularınızı tahtanın altında görürsünüz."
+            "en": "Yes. Create a room on ayvago.com and share the invite. Each of you sees your own pits at the bottom of the board. Each move has 30 seconds; when the clock runs out, a random pit of yours with stones is sown for you, and if your friend's game stops answering 10 seconds past their clock, you win.",
+            "tr": "Evet. ayvago.com'da bir oda kurup daveti paylaş. İkiniz de kendi kuyularınızı tahtanın altında görürsünüz. Her hamle için 30 saniyen var; süre dolarsa senin yerine taşı olan rastgele bir kuyundaki taşlar dağıtılır, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın."
           }
         }
       ]
@@ -5219,8 +5229,8 @@
     },
     "memory-match": {
       "about": {
-        "en": "Memory Match is the classic pairs game, played with round animal faces against a clock. A grid of face-down cards holds two of each animal. Flip two cards: if they match they stay up, if not they turn back over after a moment. Clear the board before the time bar empties and the next level deals a bigger one.\n\nEvery level opens with a short MEMORIZE! peek: all the cards turn face up for a second or two, then flip back and the clock starts. The board grows from 12 cards (3×4) at level 1 to 16, 20, 24 and 30, and from level 6 on it is a full 6×6 grid of 18 pairs drawn from 30 animals. The time per pair shrinks every level and the peek gets shorter. A cleared board earns up to three stars for using few moves; when the clock runs out, the missing pairs are shown and the game ends.\n\nOnline you can play a friend on the same 24-card board, taking turns with no clock. Whoever finds more pairs wins.",
-        "tr": "Hafıza Kartları, yuvarlak hayvan yüzleriyle ve saate karşı oynanan klasik eşleştirme oyunu. Kapalı kartlardan oluşan tahtada her hayvandan iki tane var. İki kart çevir: aynıysalar açık kalırlar, değilse bir an sonra yeniden kapanırlar. Süre çubuğu bitmeden tahtayı temizlersen sıradaki bölüm daha büyük bir tahtayla gelir.\n\nHer bölüm kısa bir EZBERLE! anıyla başlar: bütün kartlar bir iki saniyeliğine açılır, sonra kapanır ve süre işlemeye başlar. Tahta 1. bölümdeki 12 karttan (3×4) 16, 20, 24 ve 30 karta büyür; 6. bölümden sonra 30 hayvan arasından seçilen 18 çiftlik tam bir 6×6 ızgara olur. Çift başına süre her bölümde kısalır, ezber anı da azalır. Temizlenen tahta, az hamleyle bitirdiysen üç yıldıza kadar kazandırır; süre biterse bulunamayan çiftler gösterilir ve oyun biter.\n\nÇevrimiçi modda bir arkadaşınla aynı 24 kartlık tahtada, süre olmadan sırayla oynarsın. Daha çok çift bulan kazanır."
+        "en": "Memory Match is the classic pairs game, played with round animal faces against a clock. A grid of face-down cards holds two of each animal. Flip two cards: if they match they stay up, if not they turn back over after a moment. Clear the board before the time bar empties and the next level deals a bigger one.\n\nEvery level opens with a short MEMORIZE! peek: all the cards turn face up for a second or two, then flip back and the clock starts. The board grows from 12 cards (3×4) at level 1 to 16, 20, 24 and 30, and from level 6 on it is a full 6×6 grid of 18 pairs drawn from 30 animals. The time per pair shrinks every level and the peek gets shorter. A cleared board earns up to three stars for using few moves; when the clock runs out, the missing pairs are shown and the game ends.\n\nOnline you can play a friend on the same 24-card board, taking turns with 15 seconds for each card. Whoever finds more pairs wins.",
+        "tr": "Hafıza Kartları, yuvarlak hayvan yüzleriyle ve saate karşı oynanan klasik eşleştirme oyunu. Kapalı kartlardan oluşan tahtada her hayvandan iki tane var. İki kart çevir: aynıysalar açık kalırlar, değilse bir an sonra yeniden kapanırlar. Süre çubuğu bitmeden tahtayı temizlersen sıradaki bölüm daha büyük bir tahtayla gelir.\n\nHer bölüm kısa bir EZBERLE! anıyla başlar: bütün kartlar bir iki saniyeliğine açılır, sonra kapanır ve süre işlemeye başlar. Tahta 1. bölümdeki 12 karttan (3×4) 16, 20, 24 ve 30 karta büyür; 6. bölümden sonra 30 hayvan arasından seçilen 18 çiftlik tam bir 6×6 ızgara olur. Çift başına süre her bölümde kısalır, ezber anı da azalır. Temizlenen tahta, az hamleyle bitirdiysen üç yıldıza kadar kazandırır; süre biterse bulunamayan çiftler gösterilir ve oyun biter.\n\nÇevrimiçi modda bir arkadaşınla aynı 24 kartlık tahtada, her kart için 15 saniyeyle sırayla oynarsın. Daha çok çift bulan kazanır."
       },
       "howToPlay": [
         {
@@ -5297,8 +5307,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes, online. Create a room on ayvago.com and send your friend the invite link. You both get the same 4×6 board of 12 pairs, with no clock and no peek. Finding a pair keeps your turn, a miss passes it, and whoever has more pairs at the end wins; 6 to 6 is a draw.",
-            "tr": "Evet, çevrimiçi. ayvago.com'da bir oda kur ve davet bağlantısını arkadaşına gönder. İkiniz de 12 çiftlik aynı 4×6 tahtayı görürsünüz; süre ve ezber anı yoktur. Çift bulan sırayı korur, ıskalayan sırayı devreder; sonunda daha çok çifti olan kazanır, 6'ya 6 berabere biter."
+            "en": "Yes, online. Create a room on ayvago.com and send your friend the invite link. You both get the same 4×6 board of 12 pairs, with no peek. Each card must be flipped within 15 seconds, or the game flips a random one for you. Finding a pair keeps your turn, a miss passes it, and whoever has more pairs at the end wins; 6 to 6 is a draw. If your friend's game stops answering and their clock has been out for 10 more seconds, you win the match.",
+            "tr": "Evet, çevrimiçi. ayvago.com'da bir oda kur ve davet bağlantısını arkadaşına gönder. İkiniz de 12 çiftlik aynı 4×6 tahtayı görürsünüz; ezber anı yoktur. Her kartı 15 saniye içinde çevirmelisin, yoksa oyun senin yerine rastgele bir kart çevirir. Çift bulan sırayı korur, ıskalayan sırayı devreder; sonunda daha çok çifti olan kazanır, 6'ya 6 berabere biter. Arkadaşının oyunu yanıt vermez ve süresi dolduktan sonra 10 saniye daha geçerse maçı sen kazanırsın."
           }
         },
         {
@@ -5482,8 +5492,8 @@
       ],
       "features": [
         {
-          "en": "Easy, Medium and Hard, each with its own best time",
-          "tr": "Her birinin kendi en iyi süresi olan Kolay, Orta ve Zor"
+          "en": "Easy, Medium and Hard, with a best clear time kept for every field size and mine count",
+          "tr": "Kolay, Orta ve Zor; her tarla boyutu ve mayın sayısı için ayrı tutulan en iyi temizleme süresi"
         },
         {
           "en": "Endless fields with more mines and less time",
@@ -5735,8 +5745,8 @@
             "tr": "Puan nasıl kazanılır?"
           },
           "a": {
-            "en": "Crystals, rescues, deliveries, the alien, generators, long jumps and clean landings score; each finished mission adds bonuses for stars, time and taking no damage. Within one run each mission counts once, at your best result: replaying it adds only what beats that.",
-            "tr": "Kristaller, kurtarmalar, teslimatlar, uzaylı, jeneratörler, uzun atlayışlar ve temiz inişler puan getirir; biten her görev yıldızlar, süre ve hasarsızlık için bonus ekler. Bir seferde her görev bir kez, en iyi sonucunla sayılır: tekrar oynadığında yalnızca o sonucu aşan puan eklenir."
+            "en": "Crystals, rescues, deliveries, the alien, generators, long jumps and clean landings score (jumps and landings up to 5,000 points per mission); each finished mission adds bonuses for stars, time and taking no damage. Within one run each mission counts once, at your best result: replaying it adds only what beats that.",
+            "tr": "Kristaller, kurtarmalar, teslimatlar, uzaylı, jeneratörler, uzun atlayışlar ve temiz inişler puan getirir (atlayış ve inişler görev başına en çok 5.000 puan); biten her görev yıldızlar, süre ve hasarsızlık için bonus ekler. Bir seferde her görev bir kez, en iyi sonucunla sayılır: tekrar oynadığında yalnızca o sonucu aşan puan eklenir."
           }
         },
         {
@@ -5753,8 +5763,8 @@
     },
     "mud-rally": {
       "about": {
-        "en": "Mud Rally is a monster-truck championship on dirt arenas that fit on a single screen. You drive the blue truck against red, yellow and green rivals over four laps, through mud pits, slippery puddles, humps and ramps that send the trucks flying. Watch from above or switch to the in-car view with its speedometer and rev counter. Every lap has checkpoints, and a lap that skips one does not count.\n\nBetween races you stop at the garage. Prize money ($10,000 for a win, $6,000 for second, $3,000 for third, 15% more each race) and the coins you grab on track buy engine, tire, shock and nitro upgrades, five levels each. Six tracks take turns, from Dust Bowl to Zigzag Valley, and the rivals get faster every race.\n\nFinishing last costs a life. You have three, or four on Easy, and the championship ends when they run out. Your score is all the money you earned; spending it in the garage never takes anything off.",
-        "tr": "Çamur Rallisi, tek ekrana sığan toprak pistlerde geçen bir canavar kamyon şampiyonası. Mavi kamyonla kırmızı, sarı ve yeşil rakiplere karşı dört tur atarsın; yolda çamur çukurları, kaygan su birikintileri, tümsekler ve kamyonları havaya uçuran rampalar var. Yarışı yukarıdan izleyebilir ya da hız ve devir göstergeli araç içi görünüme geçebilirsin. Her turda kontrol noktaları bulunur; birini atlarsan o tur sayılmaz.\n\nYarış aralarında garaja uğrarsın. Ödül parası (birinciye $10.000, ikinciye $6.000, üçüncüye $3.000; her yarışta %15 artar) ve pistte topladığın paralar MOTOR, LASTİK, AMORTİSÖR ve NİTRO geliştirmelerine gider, her birinin beş seviyesi var. Toz Çanağı'ndan Zikzak Vadisi'ne altı pist sırayla gelir ve rakipler her yarışta biraz daha hızlanır.\n\nSonuncu olursan bir can gider. Üç canın var, Kolay'da dört; canlar bitince şampiyona sona erer. Skorun, kazandığın paranın tamamıdır; garajda harcadıkların skordan düşülmez."
+        "en": "Mud Rally is a monster-truck championship on dirt arenas that fit on a single screen. You drive the blue truck against red, yellow and green rivals over four laps, through mud pits, slippery puddles, humps and ramps that send the trucks flying. You start in the in-car view with its speedometer and rev counter and can switch to watching from above; the game remembers your choice. Every lap has checkpoints, and a lap that skips one does not count.\n\nBetween races you stop at the garage. Prize money ($10,000 for a win, $6,000 for second, $3,000 for third, 15% more each race) and the coins you grab on track buy engine, tire, shock and nitro upgrades, five levels each. Six tracks take turns, from Dust Bowl to Zigzag Valley, and the rivals get faster every race.\n\nFinishing last costs a life. You have three, or four on Easy, and the championship ends when they run out. Your score is all the money you earned; spending it in the garage never takes anything off.",
+        "tr": "Çamur Rallisi, tek ekrana sığan toprak pistlerde geçen bir canavar kamyon şampiyonası. Mavi kamyonla kırmızı, sarı ve yeşil rakiplere karşı dört tur atarsın; yolda çamur çukurları, kaygan su birikintileri, tümsekler ve kamyonları havaya uçuran rampalar var. Yarışa hız ve devir göstergeli araç içi görünümle başlarsın, istersen yukarıdan izlemeye geçebilirsin; oyun seçimini hatırlar. Her turda kontrol noktaları bulunur; birini atlarsan o tur sayılmaz.\n\nYarış aralarında garaja uğrarsın. Ödül parası (birinciye $10.000, ikinciye $6.000, üçüncüye $3.000; her yarışta %15 artar) ve pistte topladığın paralar MOTOR, LASTİK, AMORTİSÖR ve NİTRO geliştirmelerine gider, her birinin beş seviyesi var. Toz Çanağı'ndan Zikzak Vadisi'ne altı pist sırayla gelir ve rakipler her yarışta biraz daha hızlanır.\n\nSonuncu olursan bir can gider. Üç canın var, Kolay'da dört; canlar bitince şampiyona sona erer. Skorun, kazandığın paranın tamamıdır; garajda harcadıkların skordan düşülmez."
       },
       "howToPlay": [
         {
@@ -6165,8 +6175,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Open a room on ayvago.com and send the invite. The starting player gets the light stones and moves first.",
-            "tr": "Evet. ayvago.com'da bir oda açıp daveti gönder. Başlayan oyuncu açık renkli taşları alır ve ilk hamleyi yapar."
+            "en": "Yes. Open a room on ayvago.com and send the invite. The starting player gets the light stones and moves first. Each move has 30 seconds; when the clock runs out, the game plays a random move for you. If your rival's game stops answering and their clock has been out for 10 more seconds, you win the game.",
+            "tr": "Evet. ayvago.com'da bir oda açıp daveti gönder. Başlayan oyuncu açık renkli taşları alır ve ilk hamleyi yapar. Her hamle için 30 saniyen var; süre dolarsa oyun senin yerine rastgele bir hamle yapar. Rakibin oyunu yanıt vermez ve süresi dolduktan sonra 10 saniye daha geçerse oyunu sen kazanırsın."
           }
         }
       ]
@@ -6367,6 +6377,16 @@
         },
         {
           "q": {
+            "en": "What happens if my connection drops at an online table?",
+            "tr": "Çevrimiçi masada bağlantım koparsa ne olur?"
+          },
+          "a": {
+            "en": "Your seat is not left empty: until you are back, your turns are played for you, by a bot or by the table's server. Open the table again and you sit straight back down in the same hand, with your own tiles.",
+            "tr": "Koltuğun boş kalmaz: sen dönene kadar hamlelerin bir bot ya da masanın sunucusu tarafından yapılır. Masayı yeniden açtığında aynı ele, kendi taşlarınla hemen geri oturursun."
+          }
+        },
+        {
+          "q": {
             "en": "Is there an easy mode?",
             "tr": "Kolay modu var mı?"
           },
@@ -6389,8 +6409,8 @@
     },
     "orbit-hop": {
       "about": {
-        "en": "Orbit Hop is a one-button space game about timing. Your little ship circles a planet on its orbit. Launch it and it shoots off in a straight line, in the direction it was travelling at that instant. If the line crosses another planet's orbit, the ship is caught there and starts circling again, and the camera climbs to show the planets above.\n\nThere is one ship and no second try. Miss every orbit and the ship drifts off the screen, lost in space; fly into a planet's surface and it crashes. The PLANETS counter shows how many new worlds you have reached.\n\nEvery six new planets the level rises. The ship orbits and launches faster, orbits get smaller and the planets sit further apart. From the eighth planet some orbits are drawn in red: once you are on one it shrinks toward the planet and burns the ship up if you stay too long. A few planets later, some start sliding from side to side, and from level 2 comets streak across the screen after a warning sign flashes at its edge.",
-        "tr": "Yörünge Atlayışı, zamanlamaya dayanan tek tuşlu bir uzay oyunu. Küçük gemin bir gezegenin yörüngesinde döner. Fırlattığında, o anda gittiği yönde dümdüz uçar. Bu çizgi başka bir gezegenin yörüngesini keserse gemi oraya yakalanır ve yeniden dönmeye başlar; kamera da yukarıdaki gezegenleri göstermek için tırmanır.\n\nTek bir gemin var, ikinci şans yok. Hiçbir yörüngeye yakalanamazsan gemi ekrandan çıkar ve uzayda kaybolursun; bir gezegenin yüzeyine çarparsan kaza yaparsın. GEZEGEN sayacı kaç yeni dünyaya ulaştığını gösterir.\n\nHer altı yeni gezegende seviye yükselir. Gemi daha hızlı döner ve fırlar, yörüngeler küçülür, gezegenler birbirinden uzaklaşır. Sekizinci gezegenden itibaren bazı yörüngeler kırmızı çizilir: üstüne geçtiğinde gezegene doğru daralır ve fazla kalırsan gemiyi yakar. Birkaç gezegen sonra bazıları sağa sola kaymaya başlar; 2. seviyeden itibaren de ekranın kenarında bir uyarı işareti yanıp söndükten sonra kuyruklu yıldızlar ekranı boydan boya geçer."
+        "en": "Orbit Hop is a one-button space game about timing. Your little ship circles a planet on its orbit. Launch it and it shoots off in a straight line, in the direction it was travelling at that instant. If the line crosses another planet's orbit, the ship is caught there and starts circling again, and the camera climbs to show the planets above.\n\nThere is one ship and no second try. Miss every orbit and the ship drifts off the screen, lost in space. Flying at a planet is safe: its orbit always catches the ship first. The PLANETS counter shows how many new worlds you have reached.\n\nEvery six new planets the level rises. The ship orbits and launches faster, orbits get smaller and the planets sit further apart. From the eighth planet some orbits are drawn in red: once you are on one it shrinks toward the planet and burns the ship up if you stay too long. A few planets later, some start sliding from side to side, and from level 2 comets streak across the screen after a warning sign flashes at its edge.",
+        "tr": "Yörünge Atlayışı, zamanlamaya dayanan tek tuşlu bir uzay oyunu. Küçük gemin bir gezegenin yörüngesinde döner. Fırlattığında, o anda gittiği yönde dümdüz uçar. Bu çizgi başka bir gezegenin yörüngesini keserse gemi oraya yakalanır ve yeniden dönmeye başlar; kamera da yukarıdaki gezegenleri göstermek için tırmanır.\n\nTek bir gemin var, ikinci şans yok. Hiçbir yörüngeye yakalanamazsan gemi ekrandan çıkar ve uzayda kaybolursun. Bir gezegene doğru uçmak tehlikeli değildir: gemi yüzeye varmadan yörünge onu yakalar. GEZEGEN sayacı kaç yeni dünyaya ulaştığını gösterir.\n\nHer altı yeni gezegende seviye yükselir. Gemi daha hızlı döner ve fırlar, yörüngeler küçülür, gezegenler birbirinden uzaklaşır. Sekizinci gezegenden itibaren bazı yörüngeler kırmızı çizilir: üstüne geçtiğinde gezegene doğru daralır ve fazla kalırsan gemiyi yakar. Birkaç gezegen sonra bazıları sağa sola kaymaya başlar; 2. seviyeden itibaren de ekranın kenarında bir uyarı işareti yanıp söndükten sonra kuyruklu yıldızlar ekranı boydan boya geçer."
       },
       "howToPlay": [
         {
@@ -6434,8 +6454,8 @@
           "tr": "Kırmızı yörünge başta yaklaşık üç turda, ilerleyen seviyelerde iki turdan kısa sürede kapanır; sona doğru gemi kırmızı yanıp söner. Kusursuz çizgiyi bekleme, ilk iyi fırsatta çık."
         },
         {
-          "en": "Comets never cross at the height of the planet you are circling, so the danger is in flight. When a warning sign flashes, wait a lap before launching across its line.",
-          "tr": "Kuyruklu yıldızlar etrafında döndüğün gezegenin hizasından hiç geçmez; tehlike uçuştayken başlar. Uyarı işareti yanıp sönünce onun hizasından geçecek bir atış için bir tur bekle."
+          "en": "Comets never cross at the height of the planet you are circling, not even as they drift, so the danger is in flight. When a warning sign flashes, wait a lap before launching across its line.",
+          "tr": "Kuyruklu yıldızlar, kayarken bile, etrafında döndüğün gezegenin hizasından hiç geçmez; tehlike uçuştayken başlar. Uyarı işareti yanıp sönünce onun hizasından geçecek bir atış için bir tur bekle."
         }
       ],
       "features": [
@@ -6473,8 +6493,8 @@
             "tr": "Oyun nasıl biter?"
           },
           "a": {
-            "en": "In one of four ways: LOST IN SPACE! when the ship leaves the screen, CRASHED! when it hits a planet, ORBIT COLLAPSED! when a red orbit shrinks onto its planet, and COMET HIT!. There are no extra lives.",
-            "tr": "Dört yoldan biriyle: gemi ekrandan çıkarsa UZAYDA KAYBOLDUN!, bir gezegene çarparsa ÇARPTIN!, kırmızı yörünge gezegenin üstüne kapanırsa YÖRÜNGE ÇÖKTÜ!, kuyruklu yıldız çarparsa KUYRUKLU YILDIZ!. Ek can yoktur."
+            "en": "In one of three ways: LOST IN SPACE! when the ship leaves the screen, ORBIT COLLAPSED! when a red orbit shrinks onto its planet, and COMET HIT!. There are no extra lives.",
+            "tr": "Üç yoldan biriyle: gemi ekrandan çıkarsa UZAYDA KAYBOLDUN!, kırmızı yörünge gezegenin üstüne kapanırsa YÖRÜNGE ÇÖKTÜ!, kuyruklu yıldız çarparsa KUYRUKLU YILDIZ!. Ek can yoktur."
           }
         },
         {
@@ -6677,8 +6697,8 @@
             "tr": "Çevrimiçi maç nasıl oynanıyor?"
           },
           "a": {
-            "en": "You take turns, five kicks each, then sudden death. For every kick the shooter aims and the keeper picks one of six dive zones, both within 10 seconds, and the kick plays out once both have chosen.",
-            "tr": "Sırayla beşer penaltı atılır, sonra ani ölüm gelir. Her atışta şutör nişan alır, kaleci altı atlama bölgesinden birini seçer; ikisi de 10 saniye içinde. İki taraf da seçince atış oynanır."
+            "en": "You take turns, five kicks each, then sudden death. For every kick the shooter aims and the keeper picks one of six dive zones, both within 10 seconds, and the kick plays out once both have chosen. If your friend's game stops answering and their clock has been out for 10 more seconds, you win the match.",
+            "tr": "Sırayla beşer penaltı atılır, sonra ani ölüm gelir. Her atışta şutör nişan alır, kaleci altı atlama bölgesinden birini seçer; ikisi de 10 saniye içinde. İki taraf da seçince atış oynanır. Arkadaşının oyunu yanıt vermez ve süresi dolduktan sonra 10 saniye daha geçerse maçı sen kazanırsın."
           }
         },
         {
@@ -6695,13 +6715,13 @@
     },
     "pinball": {
       "about": {
-        "en": "Pinball is a tall, scrolling pinball machine with five tables to work through: Neon Nights, Deep Blue, Jungle Temple, Fire Forge and Star Gate. Each has its own layout of ramps, orbit lanes, bumpers, drop-target banks and upper flippers, plus a trick of its own: a whirlpool that pulls the ball in and flings it out, temple idols, a cannon that fires the ball straight up, a wormhole and a black hole.\n\nYou start with three balls. Every table has a target score shown in the panel at the bottom; reach it and the ball is lifted off to the next table, you get an extra ball and the new table stays open for later runs, so you can start from any table you have reached. After Star Gate the tour starts over with higher targets, and every table you clear makes the ball fall a little heavier and the ball save shorter.\n\nAlongside the target, each table lists two or three missions, such as three ramps and two orbits on Neon Nights. Finish all of them for a JACKPOT worth a quarter of the table's target; then they start again, a little longer each time.",
-        "tr": "Tilt, yukarı aşağı kayan uzun bir langırt makinesi ve sırayla açılan beş masası var: NEON GECE, DERİN MAVİ, ORMAN TAPINAĞI, ATEŞ FIRINI ve YILDIZ GEÇİDİ. Her masanın kendi rampaları, yörünge yolları, tamponları, düşen hedef setleri ve üst paletleri, bir de kendine özgü bir numarası var: topu içine çekip fırlatan girdap, tapınak putları, topu dümdüz yukarı ateşleyen top atar, solucan deliği ve kara delik.\n\nOyuna üç topla başlarsın. Her masanın alttaki panelde görünen bir hedef puanı vardır; ona ulaşınca top bir sonraki masaya taşınır, bir ekstra top kazanırsın ve yeni masa sonraki oyunlar için de açık kalır, yani ulaştığın herhangi bir masadan başlayabilirsin. YILDIZ GEÇİDİ'nden sonra tur daha yüksek hedeflerle yeniden başlar; geçtiğin her masada top biraz daha ağır düşer, top koruma süresi de kısalır.\n\nHer masada hedefin yanında iki ya da üç görev yazar; örneğin NEON GECE'de üç RAMPA ve iki YÖRÜNGE. Hepsini bitirince masanın hedefinin dörtte biri kadar JACKPOT kazanırsın; ardından görevler her seferinde biraz daha uzun olarak yeniden başlar."
+        "en": "Pinball is a tall, scrolling pinball machine with five tables to work through: Neon Nights, Deep Blue, Jungle Ruins, Fire Forge and Star Gate. Each has its own layout of ramps, orbit lanes, bumpers, drop-target banks and upper flippers, plus a trick of its own: a whirlpool that pulls the ball in and flings it out, treasure holes that catch the ball, a cannon that fires the ball straight up, a wormhole and a black hole.\n\nYou start with three balls. Every table has a target score shown in the panel at the bottom; reach it and the ball is lifted off to the next table, you get an extra ball and the new table stays open for later runs, so you can start from any table you have reached. After Star Gate the tour starts over with higher targets, and every table you clear makes the ball fall a little heavier and the ball save shorter.\n\nAlongside the target, each table lists two or three missions, such as three ramps and two orbits on Neon Nights. Finish all of them for a JACKPOT worth a quarter of the table's target; then they start again, a little longer each time.",
+        "tr": "Tilt, yukarı aşağı kayan uzun bir langırt makinesi ve sırayla açılan beş masası var: NEON GECE, DERİN MAVİ, ORMAN HARABESİ, ATEŞ FIRINI ve YILDIZ GEÇİDİ. Her masanın kendi rampaları, yörünge yolları, tamponları, düşen hedef setleri ve üst paletleri, bir de kendine özgü bir numarası var: topu içine çekip fırlatan girdap, topu yakalayan hazine delikleri, topu dümdüz yukarı ateşleyen top atar, solucan deliği ve kara delik.\n\nOyuna üç topla başlarsın. Her masanın alttaki panelde görünen bir hedef puanı vardır; ona ulaşınca top bir sonraki masaya taşınır, bir ekstra top kazanırsın ve yeni masa sonraki oyunlar için de açık kalır, yani ulaştığın herhangi bir masadan başlayabilirsin. YILDIZ GEÇİDİ'nden sonra tur daha yüksek hedeflerle yeniden başlar; geçtiğin her masada top biraz daha ağır düşer, top koruma süresi de kısalır.\n\nHer masada hedefin yanında iki ya da üç görev yazar; örneğin NEON GECE'de üç RAMPA ve iki YÖRÜNGE. Hepsini bitirince masanın hedefinin dörtte biri kadar JACKPOT kazanırsın; ardından görevler her seferinde biraz daha uzun olarak yeniden başlar."
       },
       "howToPlay": [
         {
-          "en": "Once you have opened more than one table, pick where to start. Then hold LAUNCH and release it: the longer you hold, the harder the plunger fires the ball.",
-          "tr": "Birden fazla masa açtıysan nereden başlayacağını seç. Sonra FIRLAT'ı basılı tutup bırak: ne kadar uzun tutarsan yay topu o kadar sert fırlatır."
+          "en": "Once you have opened more than one table, pick where to start. Then hold the launch button (the spring, bottom right) or Space and release it: the longer you hold, the harder the plunger fires the ball.",
+          "tr": "Birden fazla masa açtıysan nereden başlayacağını seç. Sonra fırlatma düğmesini (sağ alttaki yay) ya da Boşluk'u basılı tutup bırak: ne kadar uzun tutarsan yay topu o kadar sert fırlatır."
         },
         {
           "en": "Keep the ball alive with the flippers. Each side's control also works the upper flippers on that side.",
@@ -6722,8 +6742,8 @@
           "tr": "Sol paletler ←, Z ya da A; sağ paletler →, / ya da D ile çalışır. Yayı çekmek için Boşluk'u, ↓'yi ya da S'yi basılı tut, fırlatmak için bırak. ↑, X ya da N masayı sallar. Masa seçiminde ↑ ↓ ile seç, Enter ile başla. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch the left or right half of the table for that side's flippers; two thumbs work both at once. Hold and release the LAUNCH button to fire the ball, and tap NUDGE to shake the table.",
-          "tr": "Paletler için masanın sol ya da sağ yarısına dokun; iki başparmakla ikisini aynı anda kullanabilirsin. Topu atmak için FIRLAT düğmesini basılı tutup bırak, masayı sarsmak için SALLA'ya dokun."
+          "en": "Touch the left or right half of the table for that side's flippers; two thumbs work both at once. Hold and release the spring button at the bottom right to fire the ball, and tap the shaking-machine button at the bottom left to nudge the table.",
+          "tr": "Paletler için masanın sol ya da sağ yarısına dokun; iki başparmakla ikisini aynı anda kullanabilirsin. Topu atmak için sağ alttaki yay düğmesini basılı tutup bırak, masayı sarsmak için sol alttaki sallanan makine düğmesine dokun."
         }
       },
       "tips": [
@@ -6736,8 +6756,8 @@
           "tr": "Top bonusunu en hızlı rampalar, yörüngeler ve delikler büyütür: rampa başına 2.000, yörünge başına 1.500, delik başına 1.000; çarpanla çarpılır ve top kaçınca ödenir."
         },
         {
-          "en": "Nudge sparingly. The meter on the NUDGE button drains slowly; at the second quick nudge DANGER! appears and the third tilts the machine, killing the flippers and the ball bonus.",
-          "tr": "Masayı idareli salla. SALLA düğmesindeki gösterge yavaş boşalır; arka arkaya ikinci sarsıntıda DİKKAT! yazar, üçüncüsü makineyi TILT'e sokar, paletler kilitlenir ve top bonusu yanar."
+          "en": "Nudge sparingly. The ring on the nudge button drains slowly; at the second quick nudge DANGER! appears and the third tilts the machine, killing the flippers and the ball bonus.",
+          "tr": "Masayı idareli salla. Sallama düğmesindeki halka yavaş boşalır; arka arkaya ikinci sarsıntıda DİKKAT! yazar, üçüncüsü makineyi TILT'e sokar, paletler kilitlenir ve top bonusu yanar."
         },
         {
           "en": "Every ball starts with a short BALL SAVE. Use those seconds to go for risky shots; a ball lost while it is lit comes straight back.",
@@ -6765,8 +6785,8 @@
             "tr": "Diğer masaları nasıl açarım?"
           },
           "a": {
-            "en": "Reach a table's target score in a game. The next table opens at once, the ball moves on to it, and from then on it is on the table picker too.",
-            "tr": "Bir oyunda masanın hedef puanına ulaş. Sıradaki masa hemen açılır, top oraya geçer ve o andan sonra masa seçiminde de yer alır."
+            "en": "Reach a table's target score in a game. The next table opens at once, the ball moves on to it, and from then on it is on the table picker too. Your best score on ayvago.com opens tables as well, on any device: table 2 at 25,000, table 3 at 75,000, table 4 at 155,000 and table 5 at 275,000.",
+            "tr": "Bir oyunda masanın hedef puanına ulaş. Sıradaki masa hemen açılır, top oraya geçer ve o andan sonra masa seçiminde de yer alır. ayvago.com'daki en iyi puanın da her cihazda masa açar: 25.000 ile 2. masa, 75.000 ile 3. masa, 155.000 ile 4. masa, 275.000 ile 5. masa."
           }
         },
         {
@@ -6830,8 +6850,8 @@
       },
       "tips": [
         {
-          "en": "Open the water early. Every second left on the countdown when you press FLOW NOW is worth 10 × the level as an EARLY BONUS.",
-          "tr": "Suyu erken aç. SUYU AÇ'a bastığında geri sayımda kalan her saniye, ERKEN BONUSU olarak 10 × bölüm puan eder."
+          "en": "Open the water early. Every second left on the countdown when you press FLOW NOW is worth 10 × the level as an EARLY BONUS, paid when the water reaches the drain.",
+          "tr": "Suyu erken aç. SUYU AÇ'a bastığında geri sayımda kalan her saniye, ERKEN BONUSU olarak 10 × bölüm puan eder; bonus, su gidere ulaşınca ödenir."
         },
         {
           "en": "You don't need the whole route before opening the water. Set the first pipes from the tank, open early and finish the far end while the water travels; the water is faster on later levels, so leave less to do.",
@@ -7319,8 +7339,8 @@
     },
     "putt-park": {
       "about": {
-        "en": "Putt Park is 3D mini golf on two floating courses. The Meadow Course (holes 1–9) starts gently with bumps, ramps, an island green, a windmill and a gap jump; the Castle Course (holes 10–18) adds twin tunnels, a moat, sliding gates, a sweeping bar, ramparts and a final par 5 in the King's Court. Pick one course or play all 18 holes in a row.\n\nEach hole opens with a card showing its name, par, stroke limit and a short tip from the designer. You putt as many times as you need, but every hole has a limit of par plus four strokes; reach it without sinking the ball and the hole ends with no points. Rolling into the water or off the course costs a penalty stroke and puts the ball back where you last hit it.\n\nPoints follow golf's own names: 100 for par, 150 for a birdie, 200 for an eagle, 250 for an albatross and 300 for a hole in one, down to 60 for a bogey, 30 for a double bogey and 10 for anything worse. A scorecard after each hole keeps the running total.",
-        "tr": "Golf Parkı, havada süzülen iki parkurda oynanan üç boyutlu mini golf. Çayır Parkuru (1–9. delikler) tümsekler, rampalar, ada yeşili, yel değirmeni ve bir boşluk atlamasıyla yumuşak başlar; Kale Parkuru (10–18. delikler) ikiz tüneller, hendek, sürgülü kapılar, süpüren bir çubuk, surlar ve Kral Avlusu'ndaki par 5'lik finali ekler. Bir parkur seçebilir ya da 18 deliğin hepsini arka arkaya oynayabilirsin.\n\nHer delik adını, parını, vuruş sınırını ve tasarımcının kısa bir ipucunu gösteren bir kartla açılır. İstediğin kadar vurabilirsin, ama her deliğin par artı dört vuruşluk bir sınırı vardır; topu sokmadan sınıra ulaşırsan delik puansız biter. Suya düşmek ya da saha dışına çıkmak bir ceza vuruşu yazar ve top son vurduğun yere geri döner.\n\nPuanlar golfün kendi terimlerini izler: par 100, birdie 150, eagle 200, albatros 250, tek vuruşta delik 300 puan; bogey 60, çift bogey 30, daha kötüsü 10 puan. Her delikten sonra skor kartı toplamı gösterir."
+        "en": "Putt Park is 3D mini golf on two floating courses. The Meadow Course (holes 1–9) starts gently with bumps, ramps, an island green, a windmill and a gap jump; the Castle Course (holes 10–18) adds twin tunnels, a moat, sliding gates, a sweeping bar, ramparts and a final par 5 in the King's Court. Pick one course or play all 18 holes in a row.\n\nEach hole opens with a card showing its name, par, stroke limit and a short tip from the designer. You putt as many times as you need, but every hole has a limit of par plus four strokes; reach it without sinking the ball and the hole ends with no points. Rolling into the water or off the course costs a penalty stroke and puts the ball back where you last hit it.\n\nPoints follow golf's own names: 100 for par, 150 for a birdie, 200 for an eagle, 250 for an albatross and 300 for a hole in one, down to 60 for a bogey, 30 for a double bogey and 10 for anything worse. A scorecard after each hole keeps the running total. Finish the round in its total par or fewer strokes and it counts as a win; over par you still keep every point.",
+        "tr": "Golf Parkı, havada süzülen iki parkurda oynanan üç boyutlu mini golf. Çayır Parkuru (1–9. delikler) tümsekler, rampalar, ada yeşili, yel değirmeni ve bir boşluk atlamasıyla yumuşak başlar; Kale Parkuru (10–18. delikler) ikiz tüneller, hendek, sürgülü kapılar, süpüren bir çubuk, surlar ve Kral Avlusu'ndaki par 5'lik finali ekler. Bir parkur seçebilir ya da 18 deliğin hepsini arka arkaya oynayabilirsin.\n\nHer delik adını, parını, vuruş sınırını ve tasarımcının kısa bir ipucunu gösteren bir kartla açılır. İstediğin kadar vurabilirsin, ama her deliğin par artı dört vuruşluk bir sınırı vardır; topu sokmadan sınıra ulaşırsan delik puansız biter. Suya düşmek ya da saha dışına çıkmak bir ceza vuruşu yazar ve top son vurduğun yere geri döner.\n\nPuanlar golfün kendi terimlerini izler: par 100, birdie 150, eagle 200, albatros 250, tek vuruşta delik 300 puan; bogey 60, çift bogey 30, daha kötüsü 10 puan. Her delikten sonra skor kartı toplamı gösterir. Turu toplam parı kadar ya da daha az vuruşla bitirirsen galibiyet sayılır; parın üstünde bitirsen de bütün puanların kalır."
       },
       "howToPlay": [
         {
@@ -7413,8 +7433,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Putt Park is single-player, but your best round goes on the leaderboard on ayvago.com, so you can compare scores.",
-            "tr": "Golf Parkı tek kişilik, ama en iyi turun ayvago.com'daki sıralamaya girer; skorlarınızı karşılaştırabilirsiniz."
+            "en": "Putt Park is single-player, but your best round goes on its course's leaderboard on ayvago.com: All 18 Holes, the Meadow Course and the Castle Course each have their own, so you compare scores with rounds like yours.",
+            "tr": "Golf Parkı tek kişilik, ama en iyi turun ayvago.com'da kendi parkurunun sıralamasına girer: 18 Delik, Çayır Parkuru ve Kale Parkuru'nun her birinin ayrı sıralaması var; böylece skorunu aynı turu oynayanlarla karşılaştırırsın."
           }
         }
       ]
@@ -7633,8 +7653,8 @@
             "tr": "Bir kaya tam önüme düşebilir mi?"
           },
           "a": {
-            "en": "No. Rocks never fall on the six cells straight ahead of the head or on the outermost row of cells, so a level-up never ends the run by itself.",
-            "tr": "Hayır. Kayalar başın tam önündeki altı hücreye ve en dış hücre sırasına hiç düşmez; seviye atlamak tek başına oyunu bitirmez."
+            "en": "No. Rocks never fall on the cells your head is about to cross, the six straight ahead and the six along a turn you have already pressed, or on the outermost row of cells, so a level-up never ends the run by itself.",
+            "tr": "Hayır. Kayalar başının birazdan gireceği hücrelere, yani tam önündeki altı hücreye ve önceden bastığın bir dönüşün yolundaki altı hücreye, bir de en dış hücre sırasına hiç düşmez; seviye atlamak tek başına oyunu bitirmez."
           }
         },
         {
@@ -7749,8 +7769,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Open a room on ayvago.com and share the invite. The starting player takes black and moves first; your score is the number of discs you end with.",
-            "tr": "Evet. ayvago.com'da bir oda açıp daveti paylaş. Başlayan oyuncu siyahı alır ve ilk hamleyi yapar; skorun, oyun sonunda sende kalan taş sayısıdır."
+            "en": "Yes. Open a room on ayvago.com and share the invite. The starting player takes black and moves first. Each move has 30 seconds; when the clock runs out, a random legal square is played for you, and if your friend's game stops answering 10 seconds past their clock, you win. Your score is the number of discs you end with.",
+            "tr": "Evet. ayvago.com'da bir oda açıp daveti paylaş. Başlayan oyuncu siyahı alır ve ilk hamleyi yapar. Her hamle için 30 saniyen var; süre dolarsa senin yerine rastgele geçerli bir kareye oynanır, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın. Skorun, oyun sonunda sende kalan taş sayısıdır."
           }
         }
       ]
@@ -7969,8 +7989,8 @@
     },
     "rope-swing": {
       "about": {
-        "en": "Rope Swing is an endless runner through a cave between a rocky ceiling and broken ground, played sideways. Your hero, the character you picked on ayvago.com, runs forward on their own. Your one control is the rope: hold to fire it forward and up at the ceiling, swing on it, and let go to fly over the next pit.\n\nThe rope always leaves at the same steep angle and only reaches so far. If no ceiling is in reach it falls back with a MISSED!, and the game tries again as long as you keep holding. Fired from the ground, the hook yanks the hero into the air at once. Pits drop you out of the world, spikes on the ground and on the ceiling are deadly, and running into the side of a higher ledge knocks you back.\n\nThe cave gets meaner the further you go. Over the first 1,600 metres the hero runs faster, pits widen, ledges shorten and spikes turn up more often, and a banner marks every 250 metres. Your score is the distance in metres plus 10 for every coin.",
-        "tr": "İp Salıncağı, kayalık bir tavanla parçalı bir zemin arasındaki mağarada geçen, yatay ekranda oynanan sonsuz bir koşu oyunu. Kahramanın, yani ayvago.com'da seçtiğin karakter, kendi kendine ileri koşar. Elindeki tek kontrol ip: basılı tutunca ip ileri ve yukarı, tavana fırlar; ona tutunup sallanırsın, bırakınca bir sonraki çukurun üstünden uçarsın.\n\nİp her zaman aynı dik açıyla çıkar ve belli bir uzaklığa kadar yetişir. Menzilde tavan yoksa TUTMADI! yazar ve ip geri düşer; basılı tutmaya devam ettikçe oyun yeniden dener. Yerdeyken atılan kanca kahramanı hemen havaya çeker. Çukurlar seni oyundan düşürür, yerdeki ve tavandaki dikenler öldürür, daha yüksek bir çıkıntının yan duvarına çarpmak da seni geri savurur.\n\nİlerledikçe mağara zorlaşır. İlk 1.600 metre boyunca kahraman hızlanır, çukurlar genişler, çıkıntılar kısalır, dikenler sıklaşır; her 250 metrede bir pankart bunu duyurur. Skorun, metre cinsinden mesafe artı her altın için 10 puandır."
+        "en": "Rope Swing is an endless runner through a cave between a rocky ceiling and broken ground, played sideways. Your hero, the character you picked on ayvago.com, runs forward on their own. Your one control is the rope: hold to fire it forward and up at the ceiling, swing on it, and let go to fly over the next pit.\n\nThe rope always leaves at the same steep angle and only reaches so far. If no ceiling is in reach it falls back with a MISSED!, and the game tries again as long as you keep holding. Fired from the ground, the hook yanks the hero into the air at once. Pits drop you out of the world, spikes on the ground and on the ceiling are deadly, and running into the side of a higher ledge knocks you back.\n\nThe cave gets meaner the further you go. Over the first 1,600 metres the hero runs faster, pits widen, ledges shorten and spikes turn up more often. A banner marks every 250 metres: SPEEDING UP! while the climb lasts, then TOP SPEED! once it is over. Your score is the distance in metres plus 10 for every coin.",
+        "tr": "İp Salıncağı, kayalık bir tavanla parçalı bir zemin arasındaki mağarada geçen, yatay ekranda oynanan sonsuz bir koşu oyunu. Kahramanın, yani ayvago.com'da seçtiğin karakter, kendi kendine ileri koşar. Elindeki tek kontrol ip: basılı tutunca ip ileri ve yukarı, tavana fırlar; ona tutunup sallanırsın, bırakınca bir sonraki çukurun üstünden uçarsın.\n\nİp her zaman aynı dik açıyla çıkar ve belli bir uzaklığa kadar yetişir. Menzilde tavan yoksa TUTMADI! yazar ve ip geri düşer; basılı tutmaya devam ettikçe oyun yeniden dener. Yerdeyken atılan kanca kahramanı hemen havaya çeker. Çukurlar seni oyundan düşürür, yerdeki ve tavandaki dikenler öldürür, daha yüksek bir çıkıntının yan duvarına çarpmak da seni geri savurur.\n\nİlerledikçe mağara zorlaşır. İlk 1.600 metre boyunca kahraman hızlanır, çukurlar genişler, çıkıntılar kısalır, dikenler sıklaşır. Her 250 metrede bir pankart çıkar: hız artarken HIZLANIYOR!, artış bitince de SON SÜRAT! yazar. Skorun, metre cinsinden mesafe artı her altın için 10 puandır."
       },
       "howToPlay": [
         {
@@ -8032,8 +8052,8 @@
           "tr": "Çukurlar, çıkıntılar ve altta üstte dikenlerle dolu sonsuz bir mağara"
         },
         {
-          "en": "Speed that rises with distance, announced every 250 metres",
-          "tr": "Mesafeyle artan ve her 250 metrede duyurulan hız"
+          "en": "Speed that rises over the first 1,600 metres, with a banner every 250 metres",
+          "tr": "İlk 1.600 metrede artan hız ve her 250 metrede bir pankart"
         },
         {
           "en": "One-button controls on keyboard and touch",
@@ -8173,8 +8193,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Open a room on ayvago.com and share the invite. Both of you deploy at the same time; if the 75-second clock runs out, your fleet is locked in as it stands.",
-            "tr": "Evet. ayvago.com'da bir oda açıp daveti paylaş. İkiniz aynı anda filonuzu dizersiniz; 75 saniyelik süre biterse filon o anki hâliyle onaylanır."
+            "en": "Yes. Open a room on ayvago.com and share the invite. Both of you deploy at the same time; if the 75-second clock runs out, your fleet is locked in as it stands. Then each shot has 30 seconds; when the clock runs out, a shot goes out at a random square you have not tried, and if your friend's game stops answering 10 seconds past their clock, you win.",
+            "tr": "Evet. ayvago.com'da bir oda açıp daveti paylaş. İkiniz aynı anda filonuzu dizersiniz; 75 saniyelik süre biterse filon o anki hâliyle onaylanır. Sonra her atış için 30 saniyen var; süre dolarsa senin yerine henüz atış yapmadığın rastgele bir kareye atış yapılır, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın."
           }
         }
       ]
@@ -8287,8 +8307,8 @@
     },
     "shooting-gallery": {
       "about": {
-        "en": "Shooting Gallery brings a fairground stall to the screen: a wooden counter, red curtains and three rows of tin targets sliding past on sticks. Round targets run along the back, ducks through the middle and more ducks bob along on the water at the front, each row faster than the one behind it.\n\nEvery round lasts 30 seconds and sets a goal: 180 points in round 1 and 110 more in each round after. Reaching the goal does not end the round, so you can keep adding points until the clock stops; if the goal is still out of reach at zero, it is TIME UP and the game is over. The rifle holds six shots, and a reload takes just under a second.\n\nThe stall changes as you go. All rows slide 14% faster each round. From round 2, small bullseyes worth 60 points race along the back row, and from round 3 the back-row targets drop behind the grass now and then. Hits in a row raise a multiplier, and an accuracy bonus rewards clean shooting at the end of every cleared round.",
-        "tr": "Atış Poligonu bir panayır tezgâhını ekrana taşıyor: ahşap tezgâh, kırmızı perdeler ve çubuklar üstünde kayan üç sıra teneke hedef. Arkada yuvarlak hedefler, ortada ördekler, önde de suyun üstünde sallanan ördekler geçer; her sıra arkasındakinden hızlıdır.\n\nHer tur 30 saniye sürer ve bir hedef koyar: 1. turda 180 puan, sonraki her turda 110 puan daha. Hedefe ulaşmak turu bitirmez; süre dolana kadar puan eklemeye devam edebilirsin. Süre sıfırlandığında hedefe hâlâ ulaşamadıysan SÜRE BİTTİ yazar ve oyun biter. Tüfek altı mermi alır, şarjör doldurmak bir saniyeden biraz kısa sürer.\n\nİlerledikçe tezgâh değişir. Her turda bütün sıralar %14 hızlanır. 2. turdan itibaren arka sırada 60 puanlık küçük, hızlı hedefler koşar; 3. turdan itibaren arka sıradaki hedefler arada bir çimenin arkasına saklanır. Art arda isabetler çarpanı yükseltir, geçilen her turun sonunda da isabet bonusu temiz atışı ödüllendirir."
+        "en": "Shooting Gallery brings a fairground stall to the screen: a wooden counter, red curtains and three rows of tin targets sliding past on sticks. Round targets run along the back, ducks through the middle and more ducks bob along on the water at the front, each row faster than the one behind it.\n\nEvery round lasts 30 seconds and sets a goal: 180 points in round 1 and 110 more in each round after. Reaching the goal does not end the round, so you can keep adding points until the clock stops; if the goal is still out of reach at zero, it is TIME UP and the game is over. The rifle holds six shots, and a reload takes just under a second.\n\nThe stall changes as you go. All rows slide faster every round up to round 8 (by 14% of their first speed each time), where they settle at about twice the speed of round 1. From round 2, small bullseyes worth 60 points race along the back row, and from round 3 the back-row targets drop behind the grass now and then. Hits in a row raise a multiplier, and an accuracy bonus rewards clean shooting at the end of every cleared round.",
+        "tr": "Atış Poligonu bir panayır tezgâhını ekrana taşıyor: ahşap tezgâh, kırmızı perdeler ve çubuklar üstünde kayan üç sıra teneke hedef. Arkada yuvarlak hedefler, ortada ördekler, önde de suyun üstünde sallanan ördekler geçer; her sıra arkasındakinden hızlıdır.\n\nHer tur 30 saniye sürer ve bir hedef koyar: 1. turda 180 puan, sonraki her turda 110 puan daha. Hedefe ulaşmak turu bitirmez; süre dolana kadar puan eklemeye devam edebilirsin. Süre sıfırlandığında hedefe hâlâ ulaşamadıysan SÜRE BİTTİ yazar ve oyun biter. Tüfek altı mermi alır, şarjör doldurmak bir saniyeden biraz kısa sürer.\n\nİlerledikçe tezgâh değişir. Bütün sıralar 8. tura kadar her turda ilk hızlarının %14'ü kadar hızlanır ve orada 1. turun yaklaşık iki katı hızda sabitlenir. 2. turdan itibaren arka sırada 60 puanlık küçük, hızlı hedefler koşar; 3. turdan itibaren arka sıradaki hedefler arada bir çimenin arkasına saklanır. Art arda isabetler çarpanı yükseltir, geçilen her turun sonunda da isabet bonusu temiz atışı ödüllendirir."
       },
       "howToPlay": [
         {
@@ -8358,8 +8378,8 @@
           "tr": "Üç saniye kazandıran altın ördekler"
         },
         {
-          "en": "Higher goals and faster rows every round",
-          "tr": "Her turda daha yüksek hedef ve daha hızlı sıralar"
+          "en": "Higher goals every round, faster rows up to round 8",
+          "tr": "Her turda daha yüksek hedef, 8. tura kadar daha hızlı sıralar"
         }
       ],
       "faq": [
@@ -8503,8 +8523,8 @@
     },
     "skull-isle": {
       "about": {
-        "en": "Skull Isle is a 3D pirate brawler in two halves. On land you clear an island wave by wave in close combat: chain sword swings into a spinning finisher, roll out of the red warning circles, fire your pistol and lob powder kegs into the crowd. Between islands you take the helm, set the sails and trade broadsides with skeleton rowboats, enemy sloops and, on later stormy routes, a ghost ship.\n\nThe voyage runs through five islands: Sandy Cove, Skeleton Docks, Kraken Bay, Cursed Village and Bone Reef. The Kraken waits on the third and Captain Bonebeard on the fifth; after that the islands come round again on a tougher lap, as long as you last. Gulls circling offshore mark hidden islets you can swim out to for extra treasure, but sharks hunt swimmers.\n\nYou sail as Anne, Henry, Mako or Sharky, each with a different strength. Barbarossa, with 130 health and Ernest the parrot, joins when you beat the Kraken or buy him with doubloons.",
-        "tr": "Kurukafa Adası iki yarıdan oluşan 3B bir korsan dövüş oyunu. Karada bir adayı dalga dalga yakın dövüşle temizlersin: kılıç vuruşlarını dönen bir bitirişe bağlar, kırmızı uyarı dairelerinden yuvarlanarak çıkar, tabancanı ateşler ve kalabalığın ortasına barut fıçısı fırlatırsın. Adalar arasında dümene geçer, yelkenleri ayarlar ve iskelet sandallarıyla, düşman şalupalarıyla, sonraki fırtınalı rotalarda da bir hayalet gemiyle borda ateşi değişirsin.\n\nYolculuk beş adadan geçer: Kumsal Koyu, İskelet İskelesi, Kraken Körfezi, Lanetli Köy ve Kemik Resifi. Üçüncü adada Kraken, beşincide Kaptan Kemiksakal bekler; sonra adalar, dayanabildiğin sürece daha zorlu bir turla yeniden gelir. Açıkta dönen martılar, yüzerek gidip ek hazine alabileceğin gizli adacıkları gösterir; ama köpekbalıkları yüzücüleri avlar.\n\nAnne, Henry, Mako ya da Sharky olarak yelken açarsın; her birinin ayrı bir gücü vardır. 130 canlı Barbarossa ve papağanı Ernest, Kraken'ı yenince ya da dublonla satın alınca seninle gelir."
+        "en": "Skull Isle is a 3D pirate brawler in two halves. On land you clear an island wave by wave in close combat with three sword combos: a tap chain that ends in a spinning slash, a held, armoured Keel Splitter that cleaves through a brute's guard, and a Boarding Lunge straight out of a roll. Roll out of the red warning circles, fire your pistol and lob powder kegs into the crowd. Between islands you take the helm, set the sails and trade broadsides with skeleton rowboats, enemy sloops and, on later stormy routes, a ghost ship.\n\nThe voyage runs through five islands: Sandy Cove, Skeleton Docks, Kraken Bay, Cursed Village and Bone Reef. The Kraken waits on the third and Captain Bonebeard on the fifth; after that the islands come round again on a tougher lap, as long as you last. Gulls circling offshore mark hidden islets you can swim out to for extra treasure, but sharks hunt swimmers.\n\nYou sail as Anne, Henry, Mako or Sharky, each with a different strength. Barbarossa, with 130 health and Ernest the parrot, joins when you beat the Kraken or buy him with doubloons.",
+        "tr": "Kurukafa Adası iki yarıdan oluşan 3B bir korsan dövüş oyunu. Karada bir adayı dalga dalga, üç kılıç kombosuyla yakın dövüşerek temizlersin: dönen bir kesikle biten dokunuş zinciri, basılı tutulan ve iri düşmanların savunmasını kıran zırhlı Omurga Yaran, bir de yuvarlanmanın hemen ardından gelen Rampa Hamlesi. Kırmızı uyarı dairelerinden yuvarlanarak çıkar, tabancanı ateşler ve kalabalığın ortasına barut fıçısı fırlatırsın. Adalar arasında dümene geçer, yelkenleri ayarlar ve iskelet sandallarıyla, düşman şalupalarıyla, sonraki fırtınalı rotalarda da bir hayalet gemiyle borda ateşi değişirsin.\n\nYolculuk beş adadan geçer: Kumsal Koyu, İskelet İskelesi, Kraken Körfezi, Lanetli Köy ve Kemik Resifi. Üçüncü adada Kraken, beşincide Kaptan Kemiksakal bekler; sonra adalar, dayanabildiğin sürece daha zorlu bir turla yeniden gelir. Açıkta dönen martılar, yüzerek gidip ek hazine alabileceğin gizli adacıkları gösterir; ama köpekbalıkları yüzücüleri avlar.\n\nAnne, Henry, Mako ya da Sharky olarak yelken açarsın; her birinin ayrı bir gücü vardır. 130 canlı Barbarossa ve papağanı Ernest, Kraken'ı yenince ya da dublonla satın alınca seninle gelir."
       },
       "howToPlay": [
         {
@@ -8512,12 +8532,16 @@
           "tr": "Her adada iskelet dalgalarını yen. Atılan kafataslarından top ateşine kadar her saldırı önce kırmızıyla gösterilir."
         },
         {
+          "en": "Three combos, in a fight: tap ATTACK three times for the spinning chain; tap twice, then hold it to charge the Keel Splitter (you take half damage while it winds up); attack right after a roll for the Boarding Lunge. Out of a fight, ATTACK is one clean swing.",
+          "tr": "Dövüşte üç kombo var: dönen zincir için SALDIRI'ya üç kez dokun; iki kez dokunup basılı tutarak Omurga Yaran'ı doldur (dolarken yarı hasar alırsın); yuvarlandıktan hemen sonra saldırınca Rampa Hamlesi çıkar. Dövüş dışında SALDIRI tek ve temiz bir vuruştur."
+        },
+        {
           "en": "Hits fill your special meter. One pip fires a pistol shot; from the third island on, two full pips call a cannon barrage.",
           "tr": "Vuruşların özel göstergeyi doldurur. Bir dolu bölme tabanca atışı yapar; üçüncü adadan itibaren iki dolu bölme top yağmuru çağırır."
         },
         {
-          "en": "When the island is plundered, spend its gold at the Dock Shop on your crew or your ship. After a boss island you also pick one boon for the rest of the voyage.",
-          "tr": "Ada yağmalanınca altınını İskele Dükkânı'nda tayfana ya da gemine harca. Boss adasından sonra yolculuğun geri kalanı için bir lütuf da seçersin."
+          "en": "When the island is plundered, spend its gold at the Dock Shop on your crew or your ship, then pick one of three boons for the rest of the voyage. Boons are common, rare, epic or legendary, a boss island deals rarer ones, and you may reroll the three once.",
+          "tr": "Ada yağmalanınca altınını İskele Dükkânı'nda tayfana ya da gemine harca, sonra yolculuğun geri kalanı için üç lütuftan birini seç. Lütuflar sıradan, nadir, destansı ya da efsanevidir; boss adası daha nadirlerini dağıtır ve üçlüyü bir kez yenileyebilirsin."
         },
         {
           "en": "Choose Calm Waters (fewer foes, less loot) or the Stormy Passage (more of both, plus a treasure chest), then sail. Your hull carries over between legs; if the ship sinks you lose some gold and swim ashore.",
@@ -8550,6 +8574,10 @@
         {
           "en": "Spend doubloons on the Treasure Map between runs. Powder Monkey starts each voyage with two kegs and Cannon Drill opens the barrage from the first island.",
           "tr": "Oyunlar arasında dublonlarını Hazine Haritası'na harca. Barut Çocuğu her yolculuğa 2 fıçıyla başlatır, Top Talimi top yağmurunu ilk adadan açar."
+        },
+        {
+          "en": "Brutes shrug off the tap chain: break their guard with the Keel Splitter. Black Pearls from bosses, elites, hidden islets and the ghost ship buy the Armoury's ranks II and III, which change how a move works.",
+          "tr": "İriler dokunuş zincirine aldırmaz: savunmalarını Omurga Yaran'la kır. Bosslardan, seçkin düşmanlardan, gizli adacıklardan ve hayalet gemiden gelen Kara İnciler, Cephanelik'te bir hamlenin işleyişini değiştiren II. ve III. rütbeleri alır."
         }
       ],
       "features": [
@@ -8562,12 +8590,12 @@
           "tr": "Beş ada, Kraken, Kaptan Kemiksakal ve bir hayalet gemi"
         },
         {
-          "en": "Five pirates, crew and ship upgrades, and ten boons",
-          "tr": "Beş korsan, tayfa ve gemi geliştirmeleri, on lütuf"
+          "en": "Five pirates, three sword combos, crew and ship upgrades, and 26 boons in four rarities",
+          "tr": "Beş korsan, üç kılıç kombosu, tayfa ve gemi geliştirmeleri, dört nadirlikte 26 lütuf"
         },
         {
-          "en": "A Treasure Map of lasting upgrades paid in doubloons",
-          "tr": "Dublonla alınan kalıcı geliştirmelerle dolu bir Hazine Haritası"
+          "en": "A Treasure Map of lasting upgrades and an Armoury of ranks that change your finishers and skills",
+          "tr": "Kalıcı geliştirmelerle dolu bir Hazine Haritası ve bitirişlerini, becerilerini değiştiren rütbeler sunan bir Cephanelik"
         }
       ],
       "faq": [
@@ -8707,8 +8735,8 @@
     },
     "sky-road": {
       "about": {
-        "en": "Sky Road is a 3D endless drive along a road of floating blocks high above the clouds. The road is three lanes wide and has no railings: blocks drop out of the lanes, whole rows give way to gaps, and crates and spike traps stand in the way. Your car never slows down, so the only choices are where to steer and when to jump.\n\nThe track is laid out in stretches as you drive: a straight with a line of coins, a section where one or two lanes fall away, a run of obstacles, or a gap across the whole road with coins hanging along the jump's arc. The further you get, the wider the gaps, the more lanes disappear and the more often obstacles come two to a row.\n\nYou start with three hearts. Hitting a crate or spikes costs one, and so does driving off the edge; after a fall the car drops back onto the next solid stretch. Every 250 metres a SPEED UP! sign marks a new level, and the car keeps gaining speed for roughly the first 800 metres.",
-        "tr": "Gök Yolu, bulutların çok üstünde, havada asılı bloklardan yapılmış bir yolda geçen 3B sonsuz bir sürüş oyunu. Yol üç şerit genişliğinde ve korkuluğu yok: şeritlerden bloklar eksilir, bazı sıralar tamamen boşluğa dönüşür, önüne kasalar ve diken tuzakları çıkar. Araban hiç yavaşlamaz; sana kalan tek iş, nereye döneceğine ve ne zaman zıplayacağına karar vermek.\n\nPist sen sürdükçe parça parça döşenir: altın dizili bir düzlük, bir ya da iki şeridin düşüp gittiği bir bölüm, engellerle dolu bir kısım ya da yolu baştan sona kesen bir boşluk; boşluğun üstünde altınlar zıplamanın yayını çizer. İlerledikçe boşluklar genişler, daha çok şerit kaybolur ve engeller daha sık ikişer ikişer gelir.\n\nÜç kalple başlarsın. Kasaya ya da dikene çarpmak bir kalp götürür, yoldan düşmek de öyle; düştükten sonra araba bir sonraki sağlam bölüme yeniden iner. Her 250 metrede HIZ ARTIYOR! yazısı yeni bir seviyeyi duyurur; araba yaklaşık ilk 800 metre boyunca hızlanmaya devam eder."
+        "en": "Sky Road is a 3D endless drive along a road of floating blocks high above the clouds. The road is three lanes wide and has no railings: blocks drop out of the lanes, whole rows give way to gaps, and crates and spike traps stand in the way. Your car never slows down, so the only choices are where to steer and when to jump.\n\nThe track is laid out in stretches as you drive: a straight with a line of coins, a section where one or two lanes fall away, a run of obstacles, or a gap across the whole road with coins hanging along the jump's arc. The further you get, the wider the gaps, the more lanes disappear and the more often obstacles come two to a row.\n\nYou start with three hearts. Hitting a crate or spikes costs one, and so does driving off the edge; after a fall the car drops back onto the next solid stretch. Every 250 metres a new level begins. While the car is still gaining speed, over roughly the first 800 metres, a SPEED UP! sign marks it; at 1,000 metres TOP SPEED! tells you the car has reached its fastest, and after that the sign just shows the level.",
+        "tr": "Gök Yolu, bulutların çok üstünde, havada asılı bloklardan yapılmış bir yolda geçen 3B sonsuz bir sürüş oyunu. Yol üç şerit genişliğinde ve korkuluğu yok: şeritlerden bloklar eksilir, bazı sıralar tamamen boşluğa dönüşür, önüne kasalar ve diken tuzakları çıkar. Araban hiç yavaşlamaz; sana kalan tek iş, nereye döneceğine ve ne zaman zıplayacağına karar vermek.\n\nPist sen sürdükçe parça parça döşenir: altın dizili bir düzlük, bir ya da iki şeridin düşüp gittiği bir bölüm, engellerle dolu bir kısım ya da yolu baştan sona kesen bir boşluk; boşluğun üstünde altınlar zıplamanın yayını çizer. İlerledikçe boşluklar genişler, daha çok şerit kaybolur ve engeller daha sık ikişer ikişer gelir.\n\nÜç kalple başlarsın. Kasaya ya da dikene çarpmak bir kalp götürür, yoldan düşmek de öyle; düştükten sonra araba bir sonraki sağlam bölüme yeniden iner. Her 250 metrede yeni bir seviye başlar. Araba yaklaşık ilk 800 metre boyunca hızlanır ve bu sürede yeni seviyeyi HIZ ARTIYOR! yazısı duyurur; 1.000 metrede SON SÜRAT! yazısı arabanın en yüksek hıza ulaştığını söyler, sonrasında yazı yalnızca seviyeyi gösterir."
       },
       "howToPlay": [
         {
@@ -8826,14 +8854,14 @@
           "tr": "Karoları satır satır 1, 2, 3 … diye sırala. Yerine oturmuş karolar daha parlak görünür."
         },
         {
-          "en": "When the order is complete, the last number drops into the corner and SOLVED! shows your moves and time. The next, bigger size follows until 5×5 is done.",
-          "tr": "Sıra tamamlanınca son sayı köşeye düşer ve ÇÖZÜLDÜ! hamleni ve süreni gösterir. Ardından bir büyük boyut gelir, 5×5 bitene kadar."
+          "en": "When the order is complete, the last number drops into the corner and SOLVED! shows your moves and time. The next, bigger size follows until 5×5 is done. To stop early and keep your points, press END RUN under the board twice.",
+          "tr": "Sıra tamamlanınca son sayı köşeye düşer ve ÇÖZÜLDÜ! hamleni ve süreni gösterir. Ardından bir büyük boyut gelir, 5×5 bitene kadar. Erken bırakıp puanlarını korumak için tahtanın altındaki OYUNU BİTİR düğmesine iki kez bas."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Arrow keys or WASD push the tile next to the gap in that direction. On the size screen press 1, 2 or 3, or use ↑/↓ and Space or Enter. Esc or P pauses.",
-          "tr": "Ok tuşları ya da WASD, boşluğun yanındaki karoyu o yöne iter. Boyut ekranında 1, 2 ya da 3'e bas, ya da ↑/↓ ile Boşluk veya Enter kullan. Esc ya da P duraklatır."
+          "en": "Arrow keys or WASD push the tile next to the gap in that direction. On the size screen press 1, 2 or 3, or use ↑/↓ and Space or Enter. During a run, E, Enter or Space pressed twice ends it and keeps the points. Esc or P pauses.",
+          "tr": "Ok tuşları ya da WASD, boşluğun yanındaki karoyu o yöne iter. Boyut ekranında 1, 2 ya da 3'e bas, ya da ↑/↓ ile Boşluk veya Enter kullan. Oyun sürerken E, Enter ya da Boşluk'a iki kez basmak oyunu bitirir ve puanları korur. Esc ya da P duraklatır."
         },
         "touch": {
           "en": "Tap any tile in line with the gap to slide the whole line, or swipe on the board to push one tile.",
@@ -8911,8 +8939,8 @@
     },
     "snack-shack": {
       "about": {
-        "en": "Snack Shack is a 3D cooking rush in a tiny diner. Customers sit at the bar and order one to four items; when the stools are full they queue by the door. Each has a patience meter, and you cook and serve with one tap per station. A patty goes on the grill and, once done, onto a plate in a bun. Drinks and ice cream are filled, fries come out of the fryer in batches, and veggies turn a plain burger into a deluxe one.\n\nThe kitchen grows day by day: burgers and sodas on day 1, fries on day 2, deluxe burgers on day 3, hot dogs on day 4 and ice cream on day 5. Each day runs longer, customers come more often, order more and wait less.\n\nEvery customer who storms off costs a heart. You start with four, and the shack closes when they run out. A day where most customers leave happy earns stars, bonus tips and sometimes a heart back.",
-        "tr": "Lezzet Durağı, minik bir lokantada geçen 3D bir yemek telaşı. Müşteriler bara oturup bir ile dört arası ürün ister; tabureler doluysa kapının yanında sıraya girerler. Her birinin bir sabır çubuğu vardır; sen de istasyon başına tek dokunuşla pişirip servis edersin. Köfte ızgaraya konur, pişince ekmeğiyle tabağa geçer. İçecek ve dondurma doldurulur, patates fritözden porsiyon porsiyon çıkar, salata da sade burgeri süper burgere çevirir.\n\nMutfak her gün büyür: 1. gün burger ve gazoz, 2. gün patates, 3. gün süper burger, 4. gün sosisli, 5. gün dondurma gelir. Her gün biraz daha uzun sürer; müşteriler daha sık gelir, daha çok ister ve daha az bekler.\n\nKızıp giden her müşteri bir can götürür. Dört canla başlarsın, canlar bitince lokanta kapanır. Müşterilerin çoğunu mutlu gönderdiğin gün yıldız, bonus bahşiş ve bazen geri gelen bir can kazandırır."
+        "en": "Snack Shack is a 3D cooking rush in a tiny diner. Customers sit at the bar and order one to four items; when the stools are full they queue by the door. Each has a patience meter, and you cook and serve with one tap per station. A patty goes on the grill and, once done, onto a plate in a bun. Drinks and ice cream are filled, fries come out of the fryer in batches, and veggies turn a plain burger into a deluxe one when a customer has ordered a deluxe.\n\nThe kitchen grows day by day: burgers and sodas on day 1, fries on day 2, deluxe burgers on day 3, hot dogs on day 4 and ice cream on day 5. Each day runs longer, customers come more often, order more and wait less.\n\nEvery customer who storms off costs a heart. You start with four, and the shack closes when they run out. A day where most customers leave happy earns stars, bonus tips and sometimes a heart back.",
+        "tr": "Lezzet Durağı, minik bir lokantada geçen 3D bir yemek telaşı. Müşteriler bara oturup bir ile dört arası ürün ister; tabureler doluysa kapının yanında sıraya girerler. Her birinin bir sabır çubuğu vardır; sen de istasyon başına tek dokunuşla pişirip servis edersin. Köfte ızgaraya konur, pişince ekmeğiyle tabağa geçer. İçecek ve dondurma doldurulur, patates fritözden porsiyon porsiyon çıkar, salata da bir müşteri süper burger istediğinde sade burgeri süper burgere çevirir.\n\nMutfak her gün büyür: 1. gün burger ve gazoz, 2. gün patates, 3. gün süper burger, 4. gün sosisli, 5. gün dondurma gelir. Her gün biraz daha uzun sürer; müşteriler daha sık gelir, daha çok ister ve daha az bekler.\n\nKızıp giden her müşteri bir can götürür. Dört canla başlarsın, canlar bitince lokanta kapanır. Müşterilerin çoğunu mutlu gönderdiğin gün yıldız, bonus bahşiş ve bazen geri gelen bir can kazandırır."
       },
       "howToPlay": [
         {
@@ -9128,7 +9156,7 @@
     "sokoban": {
       "about": {
         "en": "Box Pusher is classic Sokoban in 20 handmade levels. You are a warehouse worker in a walled room full of crates and marked target spots. Walk around and push the crates until every one of them stands on a target. You can only push, never pull, and only one crate at a time, so a crate shoved into a corner stays there for good.\n\nThe levels start with a single crate in a corridor and build up to rooms with three, four and, in one level, seven crates and tight passages. Every level was checked by a solver, and its PAR is the fewest moves that solve it. Each step counts as a move, not only the pushes. Finish at par for three stars. The walls and floors change look every five levels.\n\nThere is no clock and there are no lives. Undo takes back one step at a time with no limit, and restart puts the level back the way it began. Clear level 20 and the run ends with a win.",
-        "tr": "Kutu İtici, 20 el yapımı bölümle klasik Sokoban. Sandıklarla ve işaretli hedef noktalarla dolu, duvarlarla çevrili bir depoda çalışan bir işçisin. Etrafta dolaşıp sandıkları itersin, ta ki hepsi birer hedefin üstünde durana kadar. Sandığı yalnızca itebilirsin, asla çekemezsin ve bir seferde yalnızca bir sandık itebilirsin; köşeye sıkışan sandık orada kalır.\n\nBölümler koridordaki tek bir sandıkla başlar, dar geçitli ve üç, dört, bir bölümde de yedi sandıklı odalara kadar büyür. Her bölüm bir çözücüyle denenmiştir ve HEDEF, onu çözen en az hamle sayısıdır. Yalnızca itişler değil, atılan her adım bir hamle sayılır. HEDEF'te bitirirsen üç yıldız alırsın. Duvarların ve zeminin görünümü her beş bölümde değişir.\n\nSüre de can da yoktur. Geri alma adımları sınırsız biçimde tek tek geri alır, yeniden başlatma da bölümü ilk hâline döndürür. 20. bölümü bitirdiğinde oyun zaferle sona erer."
+        "tr": "Kutu İtici, 20 el yapımı bölümle klasik Sokoban. Sandıklarla ve işaretli hedef noktalarla dolu, duvarlarla çevrili bir depoda çalışan bir işçisin. Etrafta dolaşıp sandıkları itersin, ta ki hepsi birer hedefin üstünde durana kadar. Sandığı yalnızca itebilirsin, asla çekemezsin ve bir seferde yalnızca bir sandık itebilirsin; köşeye sıkışan sandık orada kalır.\n\nBölümler koridordaki tek bir sandıkla başlar, dar geçitli ve üç, dört, bir bölümde de yedi sandıklı odalara kadar büyür. Her bölüm bir çözücüyle denenmiştir ve İDEAL, onu çözen en az hamle sayısıdır. Yalnızca itişler değil, atılan her adım bir hamle sayılır. İDEAL'de bitirirsen üç yıldız alırsın. Duvarların ve zeminin görünümü her beş bölümde değişir.\n\nSüre de can da yoktur. Geri alma adımları sınırsız biçimde tek tek geri alır, yeniden başlatma da bölümü ilk hâline döndürür. 20. bölümü bitirdiğinde oyun zaferle sona erer."
       },
       "howToPlay": [
         {
@@ -9141,21 +9169,21 @@
         },
         {
           "en": "Keep an eye on MOVES and PAR in the chip at the top; the count turns orange once you are over par.",
-          "tr": "Üstteki göstergede HAMLE ve HEDEF'i takip et; HEDEF'i geçince sayı turuncuya döner."
+          "tr": "Üstteki göstergede HAMLE ve İDEAL'i takip et; İDEAL'i geçince sayı turuncuya döner."
         },
         {
-          "en": "When the last crate is in place you get one to three stars and the next level starts. Clear all 20 to win.",
-          "tr": "Son sandık yerine oturunca bir ile üç arası yıldız alırsın ve sıradaki bölüm başlar. 20 bölümü de bitirirsen kazanırsın."
+          "en": "When the last crate is in place you get one to three stars and the next level starts. Clear all 20 to win. Once you have cleared a level, END RUN at the bottom left (pressed twice) ends the game and keeps your points.",
+          "tr": "Son sandık yerine oturunca bir ile üç arası yıldız alırsın ve sıradaki bölüm başlar. 20 bölümü de bitirirsen kazanırsın. Bir bölümü bitirdikten sonra sol alttaki OYUNU BİTİR düğmesine iki kez basarsan oyun biter ve puanların korunur."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Arrow keys or WASD walk and push. Z, U or Backspace undoes a step, R restarts the level. Esc or P pauses.",
-          "tr": "Ok tuşları ya da WASD ile yürü ve it. Z, U ya da Backspace bir adımı geri alır, R bölümü baştan başlatır. Esc ya da P duraklatır."
+          "en": "Arrow keys or WASD walk and push. Z, U or Backspace undoes a step, R restarts the level. E, Enter or Space pressed twice ends the run and keeps the points. Esc or P pauses.",
+          "tr": "Ok tuşları ya da WASD ile yürü ve it. Z, U ya da Backspace bir adımı geri alır, R bölümü baştan başlatır. E, Enter ya da Boşluk'a iki kez basmak oyunu bitirir ve puanları korur. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch anywhere and drag to bring up a stick: a push takes one step, and holding it keeps you walking. The two buttons at the bottom right are undo and restart.",
-          "tr": "Ekranda herhangi bir yere bas ve sürükle, bir kumanda kolu çıkar: itince bir adım atarsın, basılı tutarsan yürümeye devam edersin. Sağ alttaki iki düğme geri alma ve yeniden başlatmadır."
+          "en": "Touch anywhere and drag to bring up a stick: a push takes one step, and holding it keeps you walking. The two buttons at the bottom right are undo and restart; END RUN at the bottom left ends the game and keeps your points.",
+          "tr": "Ekranda herhangi bir yere bas ve sürükle, bir kumanda kolu çıkar: itince bir adım atarsın, basılı tutarsan yürümeye devam edersin. Sağ alttaki iki düğme geri alma ve yeniden başlatmadır; sol alttaki OYUNU BİTİR oyunu bitirir ve puanlarını korur."
         }
       },
       "tips": [
@@ -9173,7 +9201,7 @@
         },
         {
           "en": "Stars count only your final moves: three at par, two up to one and a half times par, one otherwise. Points follow the same idea: 100 + 10 × the level number, plus up to 400 that shrink the further you go over par.",
-          "tr": "Yıldızlar yalnızca son hamle sayına bakar: HEDEF'te üç, HEDEF'in bir buçuk katına kadar iki, üstünde bir. Puan da aynı mantıkla: 100 + 10 × bölüm numarası, buna HEDEF'i aştıkça azalan en fazla 400 puan eklenir."
+          "tr": "Yıldızlar yalnızca son hamle sayına bakar: İDEAL'de üç, İDEAL'in bir buçuk katına kadar iki, üstünde bir. Puan da aynı mantıkla: 100 + 10 × bölüm numarası, buna İDEAL'i aştıkça azalan en fazla 400 puan eklenir."
         }
       ],
       "features": [
@@ -9183,7 +9211,7 @@
         },
         {
           "en": "A par from each level's best solution and a three-star rating",
-          "tr": "Her bölümün en iyi çözümünden gelen HEDEF ve üç yıldızlı değerlendirme"
+          "tr": "Her bölümün en iyi çözümünden gelen İDEAL ve üç yıldızlı değerlendirme"
         },
         {
           "en": "Unlimited undo and one-key restart",
@@ -9221,8 +9249,8 @@
             "tr": "Bölüm seçebilir miyim?"
           },
           "a": {
-            "en": "No. Every game starts at level 1 and goes through the 20 levels in order, so the score of a full run is the sum of all twenty.",
-            "tr": "Hayır. Her oyun 1. bölümden başlar ve 20 bölümü sırayla oynatır; tam bir oyunun skoru yirmi bölümün toplamıdır."
+            "en": "No. Every game starts at level 1 and goes through the 20 levels in order, so the score of a full run is the sum of all twenty. If you need to stop, END RUN keeps the points of the levels you cleared.",
+            "tr": "Hayır. Her oyun 1. bölümden başlar ve 20 bölümü sırayla oynatır; tam bir oyunun skoru yirmi bölümün toplamıdır. Bırakman gerekirse OYUNU BİTİR, bitirdiğin bölümlerin puanlarını korur."
           }
         }
       ]
@@ -9307,8 +9335,8 @@
             "tr": "Puan nasıl hesaplanıyor?"
           },
           "a": {
-            "en": "A card to a foundation scores 10, from the waste to a column 5 and every card turned face up 5. Taking a card back from a foundation costs 15 and each new pass 50. A solved deal adds 500 plus a time bonus that starts at 1,500 and drops by 2 every second.",
-            "tr": "Yığına giden kart 10, açık yığından sütuna giden kart 5, açılan her kapalı kart 5 puan getirir. Yığından kart geri almak 15, her yeni tur 50 puan götürür. Çözülen el 500 puan ve 1.500'den başlayıp her saniye 2 azalan bir süre bonusu ekler."
+            "en": "A card to a foundation scores 10, from the waste to a column 5 and every card turned face up 5. Taking a card back from a foundation costs 15, each new pass 50 and each hint 5. A solved deal adds 500 plus a time bonus that starts at 1,500 and drops by 2 every second.",
+            "tr": "Yığına giden kart 10, açık yığından sütuna giden kart 5, açılan her kapalı kart 5 puan getirir. Yığından kart geri almak 15, her yeni tur 50, her ipucu 5 puan götürür. Çözülen el 500 puan ve 1.500'den başlayıp her saniye 2 azalan bir süre bonusu ekler."
           }
         },
         {
@@ -9317,8 +9345,8 @@
             "tr": "Her el çözülebilir mi?"
           },
           "a": {
-            "en": "No. Deals are random shuffles, and some cannot be won. When no useful move or draw remains, the game says NO MOVES LEFT and the deal ends with the points you have.",
-            "tr": "Hayır. Eller rastgele karıştırılır ve bazıları kazanılamaz. Yararlı hamle ya da çekilecek kart kalmayınca oyun HAMLE KALMADI der ve el o ana kadarki puanla biter."
+            "en": "No. Deals are random shuffles, and some cannot be won. When no draw remains and no series of moves can turn up a card, play the waste card or add to a foundation, the game says NO MOVES LEFT and the deal ends with the points you have.",
+            "tr": "Hayır. Eller rastgele karıştırılır ve bazıları kazanılamaz. Çekilecek kart kalmayınca ve hiçbir hamle dizisi kapalı bir kartı açamıyor, açık yığındaki kartı oynayamıyor ya da yığınlara kart ekleyemiyorsa oyun HAMLE KALMADI der ve el o ana kadarki puanla biter."
           }
         },
         {
@@ -9327,8 +9355,8 @@
             "tr": "Geri almak puan götürür mü?"
           },
           "a": {
-            "en": "No. Undo restores the score along with the cards, so the points from the move you took back are simply removed.",
-            "tr": "Hayır. Geri alma kartlarla birlikte puanı da eski hâline getirir; geri aldığın hamlenin puanı yalnızca silinir."
+            "en": "No. Undo restores the score along with the cards, so the points from the move you took back are simply removed. Hints are the exception: their 5-point cost stays paid.",
+            "tr": "Hayır. Geri alma kartlarla birlikte puanı da eski hâline getirir; geri aldığın hamlenin puanı yalnızca silinir. İpuçları bunun dışındadır: ödediğin 5 puan geri gelmez."
           }
         }
       ]
@@ -9348,8 +9376,8 @@
           "tr": "Ekranın alttaki üçte ikilik kısmında dolaşarak atışlarını düşmanların altına getir, onların ateşinden uzak dur."
         },
         {
-          "en": "Shoot down every ship and meteor to clear the wave. Ramming an enemy costs a life just like being shot.",
-          "tr": "Dalgayı bitirmek için bütün gemileri ve göktaşlarını vur. Bir düşmana çarpmak da vurulmak gibi bir can götürür."
+          "en": "A wave is over when every ship and meteor is shot down or has flown off the bottom; only the ones you shoot score. Ramming an enemy costs a life just like being shot.",
+          "tr": "Bütün gemiler ve göktaşları vurulunca ya da ekranın altından çıkıp gidince dalga biter; yalnızca vurdukların puan getirir. Bir düşmana çarpmak da vurulmak gibi bir can götürür."
         },
         {
           "en": "Fly into falling power-ups to collect them. The run ends when your last life is gone.",
@@ -9657,8 +9685,8 @@
     },
     "strike-alley": {
       "about": {
-        "en": "Strike Alley is 3D ten-pin bowling: one full game of ten frames on lane 7 of a neon alley, scored by the real rules up to the perfect 300. There is no power bar. You aim like a bowler: the lane is 39 boards wide, numbered from the right gutter, and you choose the board where the ball touches down at the foul line and a target board at the seven arrows 15 feet down the lane. The ball's line runs through both.\n\nThe ball skids through the oil on the first 12 metres, then grips the dry back end and hooks. Speed runs from about 19 to 35 km/h, and spin goes from a big left hook to a backup ball. The pins knock into each other with real physics, so the same hit can leave different pins.\n\nThe oil wears shorter every frame, so the ball hooks a little earlier as the game goes on; the game warns you in frames 4 and 7.",
-        "tr": "Strike Salonu, üç boyutlu bowling: neon ışıklı bir salonun 7. pistinde on frame'lik tam bir oyun, gerçek kurallarla 300'lük kusursuz oyuna kadar puanlanır. Güç çubuğu yoktur. Bowlingci gibi nişan alırsın: pist sağ kanaldan başlayarak numaralanan 39 tahta genişliğindedir; topun faul çizgisinde yere değeceği tahtayı ve 15 fit ilerideki yedi okun hizasında bir hedef tahtayı seçersin. Topun çizgisi ikisinden de geçer.\n\nTop ilk 12 metredeki yağda kayar, sonra kuru bölüme tutunup döner. Hız yaklaşık 19 ile 35 km/sa arasındadır; falso sola sert dönüşten ters falsoya kadar ayarlanır. Lobutlar gerçek fizikle birbirine çarpar, aynı vuruş farklı lobutlar bırakabilir.\n\nYağ her frame'de biraz kısalır; oyun ilerledikçe top daha erken döner, oyun da seni 4. ve 7. frame'de uyarır."
+        "en": "Strike Alley is 3D ten-pin bowling: one full game of ten frames on lane 7 of a neon alley, scored by the real rules up to the perfect 300; 150 or more makes the game a win. There is no power bar. You aim like a bowler: the lane is 39 boards wide, numbered from the right gutter, and you choose the board where the ball touches down at the foul line and a target board at the seven arrows 15 feet down the lane. The ball's line runs through both.\n\nThe ball skids through the oil on the first 12 metres, then grips the dry back end and hooks. Speed runs from about 19 to 35 km/h, and spin goes from a big left hook to a backup ball. The pins knock into each other with real physics, so the same hit can leave different pins.\n\nThe oil wears shorter every frame, so the ball hooks a little earlier as the game goes on; the game warns you in frames 4 and 7.",
+        "tr": "Strike Salonu, üç boyutlu bowling: neon ışıklı bir salonun 7. pistinde on frame'lik tam bir oyun, gerçek kurallarla 300'lük kusursuz oyuna kadar puanlanır; 150 ve üzeri oyunu kazandırır. Güç çubuğu yoktur. Bowlingci gibi nişan alırsın: pist sağ kanaldan başlayarak numaralanan 39 tahta genişliğindedir; topun faul çizgisinde yere değeceği tahtayı ve 15 fit ilerideki yedi okun hizasında bir hedef tahtayı seçersin. Topun çizgisi ikisinden de geçer.\n\nTop ilk 12 metredeki yağda kayar, sonra kuru bölüme tutunup döner. Hız yaklaşık 19 ile 35 km/sa arasındadır; falso sola sert dönüşten ters falsoya kadar ayarlanır. Lobutlar gerçek fizikle birbirine çarpar, aynı vuruş farklı lobutlar bırakabilir.\n\nYağ her frame'de biraz kısalır; oyun ilerledikçe top daha erken döner, oyun da seni 4. ve 7. frame'de uyarır."
       },
       "howToPlay": [
         {
@@ -9733,6 +9761,16 @@
           "a": {
             "en": "A strike counts 10 plus the next two balls, a spare 10 plus the next ball, any other frame the pins knocked down. A strike or spare in the tenth frame earns bonus balls, so twelve strikes make 300.",
             "tr": "Strike, 10 artı sonraki iki atışı; spare, 10 artı sonraki atışı sayar; diğer frame'ler devrilen lobut kadardır. Onuncu frame'de strike ya da spare bonus atış getirir; on iki strike 300 eder."
+          }
+        },
+        {
+          "q": {
+            "en": "When does a game count as a win?",
+            "tr": "Bir oyun ne zaman galibiyet sayılır?"
+          },
+          "a": {
+            "en": "A finished game of 150 pins or more, a solid amateur score, is a win: GREAT GAME! A game under 150 still keeps its score as GAME COMPLETE, but it is not a win.",
+            "tr": "150 ve üzeri lobutla biten oyun, iyi bir amatör skoru, galibiyettir: HARİKA OYUN! 150'nin altında biten oyun OYUN TAMAMLANDI olarak skorunu korur ama galibiyet sayılmaz."
           }
         },
         {
@@ -9870,8 +9908,8 @@
       },
       "howToPlay": [
         {
-          "en": "Wait for the 3-2-1 countdown. At GO, one wrestler's dash is ready at once and the other's needs a second to charge: you get the head start in the first bout, and after that it goes to whoever lost the last bout.",
-          "tr": "3-2-1 geri sayımını bekle. BAŞLA dendiğinde bir güreşçinin hücumu hemen hazırdır, diğerininki bir saniyede dolar: ilk turda öncelik sendedir, sonrasında bir önceki turu kaybedene geçer."
+          "en": "Wait for the 3-2-1 countdown. At GO, one wrestler's dash is ready at once and the other's needs a second to charge: you get the head start in the first bout, and after that whoever won the last bout keeps it.",
+          "tr": "3-2-1 geri sayımını bekle. BAŞLA dendiğinde bir güreşçinin hücumu hemen hazırdır, diğerininki bir saniyede dolar: ilk turda öncelik sendedir, sonrasında bir önceki turu kazananda kalır."
         },
         {
           "en": "Walk into your rival to lean on them, and DASH when you are lined up to send them flying. A dash lasts a fraction of a second and then needs 1.5 seconds to recharge.",
@@ -10065,8 +10103,8 @@
             "tr": "Telefonda oynanır mı?"
           },
           "a": {
-            "en": "Yes. Hold the phone sideways, because the bar is laid out in landscape. Everything works with taps.",
-            "tr": "Evet. Bar yatay olduğu için telefonu yan tut; her şey dokunarak oynanır."
+            "en": "Yes. On a phone the bar is laid out upright, with the plates on two rows and the menu along the bottom, so hold the phone the usual way. Everything works with taps.",
+            "tr": "Evet. Telefonda bar dik yerleşir: tabaklar iki sıra hâlinde, menü de altta durur, yani telefonu normal tutman yeterli. Her şey dokunarak oynanır."
           }
         }
       ]
@@ -10410,8 +10448,8 @@
       },
       "howToPlay": [
         {
-          "en": "At the start of a round the camera shows both tanks. Against the computer you fire first in round 1; after that, whoever lost the last round starts.",
-          "tr": "Tur başında kamera iki tankı da gösterir. Bilgisayara karşı 1. turda ilk atış senindir; sonrasında bir önceki turu kaybeden başlar."
+          "en": "At the start of a round the camera shows both tanks. Against the computer you fire first in round 1; after that, whoever won the last round starts.",
+          "tr": "Tur başında kamera iki tankı da gösterir. Bilgisayara karşı 1. turda ilk atış senindir; sonrasında bir önceki turu kazanan başlar."
         },
         {
           "en": "On your turn, check the WIND chip, set the barrel's angle and, if you like, drive a little to either side.",
@@ -10499,8 +10537,8 @@
             "tr": "Bir arkadaşıma karşı oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes, online through a room on ayvago.com. Both screens show the same valley and the same wind, and each turn has a 25-second clock; if it runs out, the tank fires on its own.",
-            "tr": "Evet, ayvago.com'da kurulan bir odadan çevrimiçi. İki ekranda da aynı vadi ve aynı rüzgâr görünür; her sıranın 25 saniyelik süresi vardır, süre biterse tank kendiliğinden ateş eder."
+            "en": "Yes, online through a room on ayvago.com. Both screens show the same valley and the same wind, and each turn has a 25-second clock; if it runs out, the tank fires on its own. If the rival's game stops answering and their clock has been out for 10 more seconds, you win the match. Online each tank you destroy is worth 100 points, and winning the match adds 300.",
+            "tr": "Evet, ayvago.com'da kurulan bir odadan çevrimiçi. İki ekranda da aynı vadi ve aynı rüzgâr görünür; her sıranın 25 saniyelik süresi vardır, süre biterse tank kendiliğinden ateş eder. Rakibin oyunu yanıt vermez ve süresi dolduktan sonra 10 saniye daha geçerse maçı sen kazanırsın. Çevrimiçi maçta yok ettiğin her tank 100 puan, maçı kazanmak 300 puan daha getirir."
           }
         }
       ]
@@ -10921,8 +10959,8 @@
             "tr": "Oyun ne zaman berabere biter?"
           },
           "a": {
-            "en": "When 50 moves in a row are made by damas without any capture or man move, or when each side is down to a single dama.",
-            "tr": "Art arda 50 hamle boyunca yalnızca dama oynanıp hiç taş alınmazsa ya da iki tarafın da elinde tek bir dama kalırsa."
+            "en": "In three cases, solo and online alike: after 50 moves in a row (25 by each side) with no capture and no man stepping forward (sideways steps and dama moves do not count as progress); when the same position comes up a third time with the same side to move; or when each side is down to a single dama.",
+            "tr": "Tek kişilik ve çevrimiçi oyunda üç durumda: art arda 50 hamle (her taraf 25) boyunca hiç taş alınmaz ve hiçbir taş ileri gitmezse (yana adımlar ve dama hamleleri ilerleme sayılmaz); aynı taraf oynayacakken tahtada aynı konum üçüncü kez oluşursa; ya da iki tarafın da elinde tek bir dama kalırsa."
           }
         },
         {
@@ -10941,8 +10979,8 @@
             "tr": "Kolay modu var mı, arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes to both. On Easy the rival barely looks ahead, often plays a random move and stops after three levels; those runs are not ranked. Online, open a room on ayvago.com: the starting player takes white and moves first.",
-            "tr": "İkisi de var. Kolay'da rakip ileriyi pek hesaplamaz, sık sık rastgele oynar ve üç seviyede kalır; bu oyunlar sıralamaya girmez. Çevrimiçi oynamak için ayvago.com'da bir oda aç: başlayan oyuncu beyazı alır ve ilk hamleyi yapar."
+            "en": "Yes to both. On Easy the rival barely looks ahead, often plays a random move and stops after three levels; those runs are not ranked. Online, open a room on ayvago.com: the starting player takes white and moves first. Each move has 30 seconds; when the clock runs out, a random legal move (the longest capture when one is due) plays for you, and if your friend's game stops answering 10 seconds past their clock, you win.",
+            "tr": "İkisi de var. Kolay'da rakip ileriyi pek hesaplamaz, sık sık rastgele oynar ve üç seviyede kalır; bu oyunlar sıralamaya girmez. Çevrimiçi oynamak için ayvago.com'da bir oda aç: başlayan oyuncu beyazı alır ve ilk hamleyi yapar. Her hamle için 30 saniyen var; süre dolarsa senin yerine kurala uygun rastgele bir hamle (taş almak zorunluysa en çok taş alan hamle) oynanır, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın."
           }
         }
       ]
@@ -11153,8 +11191,8 @@
             "tr": "Arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Create a room on ayvago.com and share the invite. The starting player is X and moves first, and the host can call a rematch afterwards.",
-            "tr": "Evet. ayvago.com'da bir oda kurup daveti paylaş. Başlayan oyuncu X olur ve ilk hamleyi yapar; sonunda oda sahibi rövanş isteyebilir."
+            "en": "Yes. Create a room on ayvago.com and share the invite. The starting player is X and moves first. Each move has 30 seconds; when the clock runs out, a random free square in the board you were sent to is marked for you, and if your friend's game stops answering 10 seconds past their clock, you win. The host can call a rematch afterwards.",
+            "tr": "Evet. ayvago.com'da bir oda kurup daveti paylaş. Başlayan oyuncu X olur ve ilk hamleyi yapar. Her hamle için 30 saniyen var; süre dolarsa senin yerine gönderildiğin tahtada rastgele boş bir kareye işaret konur, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın. Sonunda oda sahibi rövanş isteyebilir."
           }
         }
       ]
@@ -11500,8 +11538,8 @@
           "tr": "Sürünün düşürdüğü güçlendirmeleri ve mini bossların bıraktığı, içinde bir ile üç arası bedava geliştirme olan altın sandıkları kap."
         },
         {
-          "en": "Last until dawn to win the night, or fall and take what you earned back to the camp.",
-          "tr": "Geceyi kazanmak için şafağa kadar dayan; düşersen kazandığın altınlarla kampa dönersin."
+          "en": "Last until dawn to win the night, or fall and take what you earned back to the camp. Until your first dawn the horde is weaker, so a good first night can be won before the camp has anything.",
+          "tr": "Geceyi kazanmak için şafağa kadar dayan; düşersen kazandığın altınlarla kampa dönersin. İlk şafağını görene dek sürü daha zayıftır; iyi oynanan bir ilk gece, kampta hiçbir şey almadan da kazanılabilir."
         }
       ],
       "controls": {
