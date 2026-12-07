@@ -180,7 +180,9 @@ Rules (`firebase/database.rules.json`, emulator tests in `firebase/tests/databas
     the seat after the one on turn sends `timeout`, each further seat 1.5 s later; any change of
     the view cancels a pending claim, and a claim refused as `too-early` is asked again twice,
     2 s apart. Since slice 5.66 every claim names its turn (`at`: the view's `turnStartedAt`, also
-    added to a `timeout` the game sends), so a claim for a turn already played is answered as done. Leaving or closing the page stops the subscriptions. The game owns `start` and
+    added to a `timeout` the game sends), so a claim for a turn already played is answered as done.
+    Since slice 5.67 the page answers a `timeout` from the game itself (`too-early`, without
+    calling `tableAct`) while the turn on its view is still inside its clock and the grace. Leaving or closing the page stops the subscriptions. The game owns `start` and
     `next`; the page never deals.
 
 **Two-seat tables (Tavla).** Decision and reasons: [ADR 0026](../adr/0026-two-seat-tables.md).

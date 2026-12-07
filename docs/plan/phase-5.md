@@ -96,6 +96,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.64 | Server-dealt Okey, part B: one Realtime Database node per table, `tableReferee/{code}` (the secret state, the public view for seated players, each rack for its seat's player), written only by the new `tableAct` callable, which deals the match, applies moves, timeouts and next hands, and plays bots and away seats in one transaction; rules with emulator tests; nothing calls it yet (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · ⏳ merge deploys the database rules and the function |
 | 5.65 | Server-dealt Okey, part C: protocol 2.10 (`config.table.referee`, `GHA_REFEREE_ACT` → `GHA_REFEREE_RESULT`, `GHA_REFEREE_STATE` with the public view and the player's own rack), adapter 2.10.0, the bridge and the table page (subscriptions, acts through `tableAct`, timeout claims by the page), all behind `NEXT_PUBLIC_OKEY_REFEREE` (off by default); `tableAct start` deals the next match after one ended; the fixture game shows the referee (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · ⏳ merge deploys the function; the switch waits for the studio (slice D) |
 | 5.66 | Quiet timeout claims at refereed Okey tables: a `timeout` claim names the turn it means (`at`, the view's `turnStartedAt`), and a claim for a turn already played is answered as done instead of refused, so the second page's claim and the game's backup claim no longer fail (found in the live test of 5.63–5.65) | ✅ code · ⏳ merge deploys the function |
+| 5.67 | A game's late timeout claim answered by the page: while the turn on the page's referee view is still inside its clock and the grace, the table page answers a `timeout` the game sends as `too-early` itself instead of calling `tableAct` (found in the live re-test of 5.66) | ✅ code · ⏳ merge deploys the web app |
 
 ## 5.1 Player characters ✅
 
@@ -4801,3 +4802,29 @@ Tests: `firebase/tests/table-referee.test.ts` (+1: a second claim for a played t
 leaves `rev` alone; malformed `at` refused), `apps/web/lib/netcode/referee-data.test.ts` (+2:
 `at` from the view on timeout claims only; `claimedTurnStart`). Full runs: web 739, firebase 292
 passed (3 skipped); `pnpm format:check` and `pnpm typecheck` pass.
+
+## 5.67 A game's late timeout claim answered by the page ✅ code
+The live re-test after 5.66 (two guests and two bots at a private table on ayvago.com, a whole
+hand, a timeout and the next hand) still left one `tableAct` 400 per overdue turn. The page's
+own claim played the turn (`at` named it, so a second page's claim was answered as done), but
+the game's backup claim reached the page a moment later. By then the page's view showed the
+*next* turn, so 5.66 put that turn's start in `at`, and the referee rightly answered
+`too-early`.
+
+- **`earlyTimeoutAnswer`** (`lib/netcode/referee-data.ts`): while the turn on the page's view is
+  in `draw` or `discard` and still inside `turnMs` + the 5 s grace by the server's clock as the
+  page knows it, a game's `timeout` is answered `{ ok: false, reason: 'too-early', rev }` (the
+  view's revision) without calling `tableAct`. This is the answer the referee would give. An
+  overdue turn, a finished hand or match, or a view the page cannot read still goes to the
+  referee.
+- **The table page** checks it before it forwards a `timeout` from the game. It keeps the latest
+  referee part (view and revision) in a ref for that. Its own claims are unchanged.
+- The game is not changed by this slice: it still sends `GHA_REFEREE_ACT { act: 'timeout' }`.
+  The same re-test found a quick second draw while the rack trailed the view (`wrong-phase`).
+  The studio's Okey now waits until its screen shows an accepted move (selchook/ayvago-games,
+  Okey 1.5.4).
+
+Tests: `apps/web/lib/netcode/referee-data.test.ts` (+2: `too-early` inside the clock and the
+grace, with and without a revision; overdue turns, finished hands and unusable views go to the
+referee).
+
