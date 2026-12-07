@@ -80,7 +80,7 @@ export function restoreThemeFromCookies(): void {
   const mode = readCookie(MODE_COOKIE);
   // A retired theme (retro) shows its replacement (arcade).
   root.setAttribute('data-theme', normalizeThemeId(theme) ?? DEFAULT_THEME);
-  // No saved mode: the default (light); a saved "system" follows the OS.
+  // No saved mode: the default (dark); a saved "system" follows the OS.
   if (mode === 'light' || mode === 'dark') root.setAttribute('data-mode', mode);
   else if (mode === 'system') root.removeAttribute('data-mode');
   else root.setAttribute('data-mode', DEFAULT_MODE);

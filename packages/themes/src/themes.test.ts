@@ -154,13 +154,13 @@ describe('themeBootstrapScript', () => {
       new Function('document', themeBootstrapScript)({ documentElement: root, cookie });
       return attrs;
     };
-    expect(run('')).toEqual({ 'data-theme': 'cartoon', 'data-mode': 'light' });
+    expect(run('')).toEqual({ 'data-theme': 'minimal', 'data-mode': 'dark' });
     expect(run('ayvago-theme=minimal; ayvago-mode=system')).toEqual({ 'data-theme': 'minimal' });
     expect(run('ayvago-theme=arcade; ayvago-mode=dark')).toEqual({
       'data-theme': 'arcade',
       'data-mode': 'dark',
     });
-    expect(run('ayvago-theme=retro')).toEqual({ 'data-theme': 'arcade', 'data-mode': 'light' });
+    expect(run('ayvago-theme=retro')).toEqual({ 'data-theme': 'arcade', 'data-mode': 'dark' });
   });
 
   it('lets every theme override the default theme on :root', () => {
@@ -182,10 +182,10 @@ describe('retired themes', () => {
     expect(normalizeThemeId(undefined)).toBeNull();
   });
 
-  it('defaults to the Cartoon theme in light colours (slice 5.59)', () => {
-    expect(DEFAULT_THEME).toBe('cartoon');
-    expect(DEFAULT_MODE).toBe('light');
-    expect(THEMES.cartoon.modes).toContain(DEFAULT_MODE);
+  it('defaults to the Minimal theme in dark colours (slice 5.68)', () => {
+    expect(DEFAULT_THEME).toBe('minimal');
+    expect(DEFAULT_MODE).toBe('dark');
+    expect(THEMES.minimal.modes).toContain(DEFAULT_MODE);
     expect(themeBootstrapScript).toContain('"retro":"arcade"');
   });
 });

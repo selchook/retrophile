@@ -97,6 +97,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.65 | Server-dealt Okey, part C: protocol 2.10 (`config.table.referee`, `GHA_REFEREE_ACT` → `GHA_REFEREE_RESULT`, `GHA_REFEREE_STATE` with the public view and the player's own rack), adapter 2.10.0, the bridge and the table page (subscriptions, acts through `tableAct`, timeout claims by the page), all behind `NEXT_PUBLIC_OKEY_REFEREE` (off by default); `tableAct start` deals the next match after one ended; the fixture game shows the referee (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · ⏳ merge deploys the function; the switch waits for the studio (slice D) |
 | 5.66 | Quiet timeout claims at refereed Okey tables: a `timeout` claim names the turn it means (`at`, the view's `turnStartedAt`), and a claim for a turn already played is answered as done instead of refused, so the second page's claim and the game's backup claim no longer fail (found in the live test of 5.63–5.65) | ✅ code · ⏳ merge deploys the function |
 | 5.67 | A game's late timeout claim answered by the page: while the turn on the page's referee view is still inside its clock and the grace, the table page answers a `timeout` the game sends as `too-early` itself instead of calling `tableAct` (found in the live re-test of 5.66) | ✅ code · ⏳ merge deploys the web app |
+| 5.68 | Minimal in dark colours is the default theme for new visitors (no saved choice): the server renders `data-theme="minimal" data-mode="dark"`, a saved "system" still follows the OS, every saved choice wins ([ADR 0034](../adr/0034-minimal-dark-default.md); owner request) | ✅ code |
 
 ## 5.1 Player characters ✅
 
@@ -4827,4 +4828,24 @@ the game's backup claim reached the page a moment later. By then the page's view
 Tests: `apps/web/lib/netcode/referee-data.test.ts` (+2: `too-early` inside the clock and the
 grace, with and without a revision; overdue turns, finished hands and unusable views go to the
 referee).
+
+## 5.68 Minimal dark is the default theme ✅ code
+The owner asked for Minimal in its dark colours to be the default theme, replacing Cartoon light
+(slice 5.59). Decision: [ADR 0034](../adr/0034-minimal-dark-default.md).
+
+- **Tokens** (`packages/themes/src/tokens.ts`): `DEFAULT_THEME` is `minimal`, `DEFAULT_MODE` is
+  `dark`. `buildThemeCss` puts the default theme on `:root`, so Minimal is the base block and its
+  dark colours apply through `data-mode="dark"`.
+- **First paint:** the `[locale]` layout renders `<html data-theme="minimal" data-mode="dark">`
+  from the constants; the head script applies saved cookies as before (a saved `system` removes
+  `data-mode`). `restoreThemeFromCookies` falls back to `DEFAULT_MODE` (dark) without a mode
+  cookie; `ThemeControls` starts from Minimal / Dark before it reads `<html>`.
+- **Who sees the change:** only visitors who never picked a theme in this browser, and signed-in
+  players without a theme on their profile. Saved choices win.
+- Games, the PWA manifest and the theme-colour script read the active theme and follow it.
+
+**Tests:** `packages/themes` checks the new default (Minimal has a dark mode) and the head script
+without cookies (→ minimal dark) and with only a retired retro cookie (→ arcade, dark mode); the other cookie cases are unchanged.
+
+**Open:** none.
 

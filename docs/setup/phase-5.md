@@ -750,3 +750,6 @@ The owner steps for the database, the callable and the studio arrive with slices
 ## 5.67 A game's late timeout claim answered by the page
 1. ⏳ **Merge.** Vercel deploys the web app. No functions, rules, index, secret or variable
    changes; `NEXT_PUBLIC_OKEY_REFEREE` stays on.
+
+## 5.68 Minimal dark is the default theme
+**Nothing to set up.** Merging deploys the web app. Visitors who already picked a theme keep it.
