@@ -1,6 +1,6 @@
 # ADR 0031 — Cartoon in light colours is the default theme
 
-- Status: Accepted (2026-12-04)
+- Status: Accepted (2026-12-04); superseded by [ADR 0034](0034-minimal-dark-default.md) (2026-12-07)
 - Supersedes: the default-theme part of [ADR 0014](0014-three-themes-minimal-default.md)
 - Related: [UI and themes spec](../specs/ui-and-themes.md), [Phase 5 plan](../plan/phase-5.md) (slice 5.59)
 
