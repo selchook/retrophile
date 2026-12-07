@@ -559,3 +559,16 @@ export const MonitorIcon = (p: IconProps) => (
     <path d="M8 20h8M12 16v4" />
   </Icon>
 );
+
+/**
+ * A phone (`data-phone` group), which the phone landscape mode's rotate hint turns sideways
+ * (slice 5.69).
+ */
+export const RotatePhoneIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <g data-phone="">
+      <rect x="6.5" y="2.5" width="11" height="19" rx="2" />
+      <path d="M10.5 18.5h3" />
+    </g>
+  </Icon>
+);

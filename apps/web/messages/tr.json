@@ -239,7 +239,9 @@
     "unmute": "Sesi aç",
     "share": "Paylaş",
     "linkCopied": "Bağlantı kopyalandı",
-    "frameTitle": "{title} oyunu"
+    "frameTitle": "{title} oyunu",
+    "rotateTitle": "Telefonunu yan çevir",
+    "rotateBody": "Bu oyun yatay oynanır."
   },
   "library": {
     "favoritesTitle": "Favoriler",

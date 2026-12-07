@@ -63,9 +63,150 @@
 }
 
 .stage[data-fullscreen='true'] {
+  --exit-gutter: 60px;
   max-height: none;
   height: 100dvh;
   aspect-ratio: auto;
+}
+
+/* Phone landscape mode, in-page (slice 5.69): where the browser has no element fullscreen (iPhone
+   Safari) or refuses it, the same stage element covers the viewport above the site chrome. The
+   game and the cover keep inside the safe area (notch, home indicator); the black stage fills the
+   rest. The page under it does not scroll (html[data-stage-fill] in globals.css). */
+.stage[data-phone-landscape='page'] {
+  --exit-gutter: 60px;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  width: 100dvw;
+  height: 100dvh;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+/* An iframe does not stretch between its insets (it keeps its 300×150 default), so the size is
+   spelled out. */
+.stage[data-phone-landscape='page'] :is(.frame, .overlay) {
+  top: env(safe-area-inset-top);
+  left: env(safe-area-inset-left);
+  width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));
+  height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+
+/* Held sideways, the game leaves a gutter on the left for the exit button (both modes), so the
+   button never covers the game's own corner controls (a chat or score button). Phones are wider
+   than 16:9, so the gutter takes the room the game would letterbox anyway. */
+@media (orientation: landscape) {
+  .stage:is([data-phone-landscape='page'], [data-phone-landscape='fullscreen']) .frame {
+    top: env(safe-area-inset-top);
+    left: calc(env(safe-area-inset-left) + var(--exit-gutter));
+    width: calc(100% - env(safe-area-inset-left) - var(--exit-gutter) - env(safe-area-inset-right));
+    height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
+
+/* The phone landscape mode's exit button (both modes): top left, clear of the pause button most
+   games keep top right, 44 px, quiet over the game and solid when pressed. */
+.landscapeExit {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: calc(env(safe-area-inset-left) + 8px);
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  opacity: 0.8;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.landscapeExit:is(:hover, :active, :focus-visible) {
+  opacity: 1;
+  background: rgb(0 0 0 / 0.75);
+}
+
+.landscapeExit:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+[data-theme='arcade'] .landscapeExit {
+  border-radius: 0;
+}
+
+/* The rotate hint (slice 5.69): while the phone is upright it covers the game, which keeps running
+   (solo games are paused) underneath. On the dark stage in every theme, like the cover's scrim. */
+.rotateHint {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: calc(env(safe-area-inset-top) + 64px) 32px calc(env(safe-area-inset-bottom) + 32px);
+  text-align: center;
+  color: #fff;
+  background: rgb(0 0 0 / 0.88);
+  backdrop-filter: blur(8px);
+}
+
+.rotateIcon {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--accent);
+}
+
+/* The phone turns sideways, rests, and turns back. */
+.rotateIcon [data-phone] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rotate-hint 2.8s ease-in-out infinite;
+}
+
+.rotateTitle {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  text-transform: var(--display-transform);
+}
+
+.rotateBody {
+  margin: 0;
+  max-width: 28ch;
+  color: rgb(255 255 255 / 0.8);
+}
+
+@keyframes rotate-hint {
+  0%,
+  20%,
+  95%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45%,
+  75% {
+    transform: rotate(-90deg);
+  }
+}
+
+/* Without motion the phone is shown already sideways. */
+@media (prefers-reduced-motion: reduce) {
+  .rotateIcon [data-phone] {
+    animation: none;
+    transform: rotate(-90deg);
+  }
 }
 
 .frame {

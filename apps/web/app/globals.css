@@ -78,6 +78,14 @@ button {
   font: inherit;
 }
 
+/* The player's in-page full-screen mode (slice 5.69) covers the viewport: the page under it stays
+   still. */
+html[data-stage-fill],
+html[data-stage-fill] body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

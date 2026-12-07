@@ -239,7 +239,9 @@
     "unmute": "Unmute",
     "share": "Share",
     "linkCopied": "Link copied",
-    "frameTitle": "{title} game"
+    "frameTitle": "{title} game",
+    "rotateTitle": "Turn your phone sideways",
+    "rotateBody": "This game plays in landscape."
   },
   "library": {
     "favoritesTitle": "Favorites",

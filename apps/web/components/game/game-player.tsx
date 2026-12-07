@@ -20,12 +20,18 @@ import {
 import { adManager } from '@/lib/ads/client';
 import { formatScore, type ScoreFormat } from '@/lib/format';
 import {
+  enterPhoneLandscape,
   lockLandscape,
   locksInFullscreen,
+  pausesGame,
+  playsLandscapeOnPhone,
+  showsRotateHint,
   stageOrientation,
   unlockOrientation,
+  type PhoneLandscapeMode,
 } from '@/lib/orientation';
 import { useIsPhone } from '@/lib/use-is-phone';
+import { usePortraitViewport } from '@/lib/use-portrait-viewport';
 import { applyProgress, chosenCharacter, ensureGuest, useAccount } from '@/lib/account/store';
 import { isPersonalBest, type StartBests } from '@/lib/leaderboard/best';
 import {
@@ -50,6 +56,7 @@ import {
   VolumeIcon,
 } from '../icons';
 import { FavoriteButton } from './favorite-button';
+import { PhoneLandscapeChrome } from './phone-landscape';
 import { RunRewards } from './run-rewards';
 import { VoteButtons } from './vote-buttons';
 import styles from './game.module.css';
@@ -120,6 +127,8 @@ export function GamePlayer(props: GamePlayerProps) {
   // tablets (slice 5.34); landscape until hydration on every device.
   const phone = useIsPhone();
   const stage = stageOrientation(orientation, phone);
+  // Landscape games on a phone fill the screen sideways once started (slice 5.69).
+  const landscapeOnPhone = playsLandscapeOnPhone(orientation, phone);
 
   const frameRef = useRef<HTMLIFrameElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -146,6 +155,12 @@ export function GamePlayer(props: GamePlayerProps) {
   const [muted, setMuted] = useState(false);
   const [theater, setTheater] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  // The phone landscape mode (slice 5.69): the browser's fullscreen, or the in-page mode where it
+  // is missing or refused. Only attributes on the stage change; the iframe is never remounted.
+  const [landscapeMode, setLandscapeMode] = useState<PhoneLandscapeMode>('off');
+  const portraitViewport = usePortraitViewport();
+  const rotateHint = showsRotateHint(landscapeMode, portraitViewport);
+  const [hidden, setHidden] = useState(false);
   // The last run's score; `practice` marks a run played on Easy (protocol 2.6, never ranked).
   const [result, setResult] = useState<{
     score: number;
@@ -389,15 +404,32 @@ export function GamePlayer(props: GamePlayerProps) {
     return match.attach(post);
   }, [match, connected, post]);
 
-  // Pause the game while the tab is hidden (solo only: an online round runs for both players).
+  // Pause the game while the tab is hidden or the rotate hint covers it, and resume it after
+  // (solo only: an online round runs for every player).
   useEffect(() => {
-    if (phase !== 'playing' || match) return;
     function onVisibility() {
-      post({ type: document.hidden ? 'GHA_PAUSE' : 'GHA_RESUME' });
+      setHidden(document.hidden);
     }
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
-  }, [phase, post, match]);
+  }, []);
+  const paused = pausesGame({
+    online: Boolean(match),
+    playing: phase === 'playing',
+    hidden,
+    rotateHint,
+  });
+  const pausedRef = useRef(false);
+  useEffect(() => {
+    if (phase !== 'playing' || match) {
+      // A new game window (reload) starts unpaused; nothing is sent to it.
+      pausedRef.current = false;
+      return;
+    }
+    if (paused === pausedRef.current) return;
+    pausedRef.current = paused;
+    post({ type: paused ? 'GHA_PAUSE' : 'GHA_RESUME' });
+  }, [paused, phase, match, post]);
 
   // Forward theme switches to the running game.
   useEffect(() => {
@@ -428,12 +460,53 @@ export function GamePlayer(props: GamePlayerProps) {
     function onFullscreen() {
       const on = document.fullscreenElement === stageRef.current;
       setFullscreen(on);
-      // Leaving fullscreen another way (Esc, the system back gesture) releases the orientation too.
-      if (!on) unlockOrientation();
+      // Leaving fullscreen another way (Esc, the system back gesture) releases the orientation too,
+      // and ends the phone landscape mode it belonged to.
+      if (!on) {
+        unlockOrientation();
+        setLandscapeMode((mode) => (mode === 'fullscreen' ? 'off' : mode));
+      }
     }
     document.addEventListener('fullscreenchange', onFullscreen);
     return () => document.removeEventListener('fullscreenchange', onFullscreen);
   }, []);
+
+  // The in-page mode covers the viewport: the page under it does not scroll (an attribute on
+  // <html>, like theater mode), and Esc leaves it as it leaves real fullscreen.
+  useEffect(() => {
+    if (landscapeMode !== 'page') return;
+    document.documentElement.setAttribute('data-stage-fill', '');
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') setLandscapeMode('off');
+    }
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.documentElement.removeAttribute('data-stage-fill');
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [landscapeMode]);
+
+  // Leaving the page in fullscreen hands the screen back.
+  useEffect(() => {
+    const stageElement = stageRef.current;
+    return () => {
+      if (stageElement && document.fullscreenElement === stageElement) {
+        unlockOrientation();
+        void document.exitFullscreen().catch(() => {});
+      }
+    };
+  }, []);
+
+  // An online match's game opens without the cover: on a phone a landscape game fills the screen
+  // at once. The browser allows fullscreen only shortly after the player's own tap (the start);
+  // otherwise the in-page mode does it.
+  const autoEnteredRef = useRef(false);
+  useEffect(() => {
+    if (!match || !landscapeOnPhone || autoEnteredRef.current) return;
+    autoEnteredRef.current = true;
+    // enterLandscape only reads refs and state setters.
+    void enterLandscape();
+  }, [match, landscapeOnPhone]);
 
   useEffect(() => {
     if (!votePrompt) return;
@@ -447,7 +520,27 @@ export function GamePlayer(props: GamePlayerProps) {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
+  /** Phone landscape mode on: call inside the player's gesture (fullscreen needs it). */
+  async function enterLandscape() {
+    const mode = await enterPhoneLandscape(stageRef.current);
+    // A system exit before the answer arrived leaves the mode off.
+    if (mode === 'fullscreen' && document.fullscreenElement !== stageRef.current) return;
+    setLandscapeMode(mode);
+  }
+
+  /** Phone landscape mode off: the exit button, or the toolbar's fullscreen button. */
+  function exitLandscape() {
+    setLandscapeMode('off');
+    if (document.fullscreenElement) {
+      unlockOrientation();
+      void document.exitFullscreen().catch(() => {});
+    }
+  }
+
   function play() {
+    // First, while the tap still counts as the player's gesture: a landscape game on a phone
+    // fills the screen sideways (slice 5.69).
+    if (landscapeOnPhone) void enterLandscape();
     startRef.current = null;
     setConnected(false);
     setResult(null);
@@ -486,6 +579,13 @@ export function GamePlayer(props: GamePlayerProps) {
   }
 
   async function toggleFullscreen() {
+    // On a phone a landscape game's fullscreen is the phone landscape mode, which also works where
+    // the browser has no element fullscreen (iPhone Safari).
+    if (landscapeOnPhone) {
+      if (landscapeMode === 'off') await enterLandscape();
+      else exitLandscape();
+      return;
+    }
     try {
       if (document.fullscreenElement) {
         unlockOrientation();
@@ -516,6 +616,7 @@ export function GamePlayer(props: GamePlayerProps) {
   }
 
   const showFrame = phase !== 'cover';
+  const filling = fullscreen || landscapeMode !== 'off';
 
   return (
     <div className={styles.player}>
@@ -525,6 +626,7 @@ export function GamePlayer(props: GamePlayerProps) {
         data-orientation={stage}
         data-game-orientation={orientation}
         data-fullscreen={fullscreen}
+        data-phone-landscape={landscapeMode}
         data-phase={phase}
         data-bridge={connected ? 'connected' : 'none'}
       >
@@ -543,6 +645,10 @@ export function GamePlayer(props: GamePlayerProps) {
         ) : null}
 
         {phase === 'playing' ? <RunRewards progress={runProgress(runResult)} /> : null}
+
+        {landscapeMode !== 'off' ? (
+          <PhoneLandscapeChrome rotateHint={rotateHint} onExit={exitLandscape} />
+        ) : null}
 
         {phase !== 'playing' ? (
           <div className={styles.overlay}>
@@ -667,10 +773,10 @@ export function GamePlayer(props: GamePlayerProps) {
               className={styles.toolButton}
               data-primary
               onClick={toggleFullscreen}
-              aria-label={fullscreen ? t('player.exitFullscreen') : t('player.fullscreen')}
-              title={fullscreen ? t('player.exitFullscreen') : t('player.fullscreen')}
+              aria-label={filling ? t('player.exitFullscreen') : t('player.fullscreen')}
+              title={filling ? t('player.exitFullscreen') : t('player.fullscreen')}
             >
-              {fullscreen ? <CollapseIcon /> : <ExpandIcon />}
+              {filling ? <CollapseIcon /> : <ExpandIcon />}
             </button>
           </>
         )}
