@@ -3089,21 +3089,21 @@
     },
     "foosball": {
       "about": {
-        "en": "Foosball puts a bright toy table in front of you in 3D. You stand behind your own goal and work the red team: a goalkeeper, two defenders, five midfielders and three strikers on four chrome rods. Slide a rod to line a man up with the ball, then spin it to kick: a tap is a quick flick, and holding winds the men back for a harder shot. The first to 5 goals wins.\n\nThe game picks the rods best placed for the ball, and you can switch at any time. The ball rolls, bounces off the walls and corners and clacks off the men like on a real table, and gets a gentle nudge if it stops out of reach.\n\nThe computer starts gently and gets better with every goal you score, up to level 5. You can also play a friend online, each of you seeing your own goal at the bottom.",
-        "tr": "Langırt, renkli bir oyuncak masayı üç boyutlu olarak önüne getirir. Kendi kalenin arkasında durup kırmızı takımı yönetirsin: dört krom çubukta bir kaleci, iki defans, beş orta saha ve üç forvet. Bir çubuğu kaydırıp oyuncuyu topun hizasına getir, sonra çubuğu döndürerek vur: kısa dokunuş hafif bir vuruştur, basılı tutmak ise oyuncuları geri çekip şutu sertleştirir. 5 golü ilk atan kazanır.\n\nOyun topa en uygun çubukları senin için seçer; istediğin an başka çubuğa geçebilirsin. Top, gerçek bir masadaki gibi yuvarlanır, kenarlardan ve köşelerden seker, oyunculara çarpıp tıkırdar; ulaşılamayan bir yerde durursa masa onu hafifçe sarsar.\n\nBilgisayar yumuşak başlar ve attığın her golle 5. seviyeye kadar güçlenir. Bir arkadaşınla çevrimiçi de oynayabilirsin; ikiniz de kendi kalenizi altta görürsünüz."
+        "en": "Foosball puts a bright toy table in front of you in 3D. You work the red team on four chrome rods: a goalkeeper, two defenders, five midfielders and three strikers. Watch from behind your own goal or from the side like a TV broadcast. Slide a rod to line a man up with the ball, then spin it to kick: a tap is a flick, holding winds up a harder shot. The first to 5 goals wins.\n\nThe game picks the rods best placed for the ball, and you can switch at any time. The ball rolls, bounces off walls and corners and clacks off the men like on a real table.\n\nThe computer starts gently and gets better with every goal you score, up to level 5. You can also play a friend online.",
+        "tr": "Langırt, renkli bir oyuncak masayı üç boyutlu olarak önüne getirir. Dört krom çubuktaki kırmızı takımı yönetirsin: bir kaleci, iki defans, beş orta saha ve üç forvet. Maçı kendi kalenin arkasından ya da televizyon yayınındaki gibi yandan izle. Bir çubuğu kaydırıp oyuncuyu topun hizasına getir, sonra çubuğu döndürerek vur: kısa dokunuş hafif bir vuruştur, basılı tutmak şutu sertleştirir. 5 golü ilk atan kazanır.\n\nOyun topa en uygun çubukları senin için seçer; istediğin an başka çubuğa geçebilirsin. Top, gerçek bir masadaki gibi yuvarlanır, kenarlardan ve köşelerden seker, oyunculara çarpıp tıkırdar.\n\nBilgisayar yumuşak başlar ve attığın her golle 5. seviyeye kadar güçlenir. Bir arkadaşınla çevrimiçi de oynayabilirsin."
       },
       "howToPlay": [
         {
-          "en": "The ball drops onto the centre spot and rolls toward the side that conceded the last goal (yours at the start).",
-          "tr": "Top orta noktaya düşer ve son golü yiyen tarafa doğru yuvarlanır (maçın başında seninkine)."
+          "en": "The ball drops onto the centre spot and rolls toward the side that conceded last.",
+          "tr": "Top orta noktaya düşer ve son golü yiyen tarafa doğru yuvarlanır."
         },
         {
-          "en": "The two rods you steer glow, with orange arrows on the rails. Slide them so a man stands in line with the ball.",
-          "tr": "Yönettiğin iki çubuk parlar ve kenarlarda turuncu oklarla işaretlenir. Onları kaydırıp bir oyuncuyu topun hizasına getir."
+          "en": "The rods you steer glow, with orange arrows on the rails. Line a man up with the ball.",
+          "tr": "Yönettiğin çubuklar parlar ve kenarlarda turuncu oklarla işaretlenir. Bir oyuncuyu topun hizasına getir."
         },
         {
-          "en": "Kick when the ball reaches the men's feet; hold to wind up a hard shot. Where the ball meets the foot and the rod's slide set the angle.",
-          "tr": "Top oyuncunun ayağına gelince vur; sert şut için basılı tut. Topun ayağa nereden değdiği ve çubuğun kayışı açıyı belirler."
+          "en": "Kick when the ball reaches the men's feet; hold for a hard shot. Where the ball meets the foot sets the angle.",
+          "tr": "Top oyuncunun ayağına gelince vur; sert şut için basılı tut. Topun ayağa nereden değdiği açıyı belirler."
         },
         {
           "en": "Keep a keeper or defender in the ball's path to block shots at your goal.",
@@ -3112,30 +3112,34 @@
         {
           "en": "The first to 5 goals wins; the chip beside the score shows the computer's level.",
           "tr": "5 golü ilk atan kazanır; skorun yanındaki kutu bilgisayarın seviyesini gösterir."
+        },
+        {
+          "en": "Pick the camera on the menu or switch it any time: behind your goal, or TV, a side view with your goal on the left.",
+          "tr": "Kamerayı menüden seç ya da istediğin an değiştir: kalenin arkası ya da kalen solda olacak şekilde yandan TV görüntüsü."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Left and Right arrows or A and D slide the rods. Space kicks: tap for a flick, hold for a power shot. Up and Down arrows or W and S switch to the rod in front or behind. Esc or P pauses.",
-          "tr": "Sol ve sağ ok tuşları ya da A ve D çubukları kaydırır. Boşluk tuşu vurur: kısa bas hafif vuruş, basılı tut sert şut. Yukarı ve aşağı ok tuşları ya da W ve S öndeki ya da arkadaki çubuğa geçer. Esc ya da P duraklatır."
+          "en": "Behind the goal, Left and Right (A, D) slide the rods and Up and Down (W, S) switch rods; the TV view swaps the two. Space kicks, hold it for power. C switches the camera, Esc or P pauses.",
+          "tr": "Kale arkasında sol ve sağ ok (A, D) çubukları kaydırır, yukarı ve aşağı ok (W, S) çubuk değiştirir; TV kamerasında ikisi yer değiştirir. Boşluk vurur, sert şut için basılı tut. C kamerayı değiştirir, Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Drag anywhere on the table to slide the rods, and tap the table for a quick kick. Hold the ball button at the bottom right and let go for a power shot; the arrows button above it switches to the next rod.",
-          "tr": "Çubukları kaydırmak için masada herhangi bir yerde parmağını sürükle, hızlı bir vuruş için masaya dokun. Sert şut için sağ alttaki top düğmesini basılı tutup bırak; üstündeki ok düğmesi bir sonraki çubuğa geçer."
+          "en": "Drag on the table to slide the rods (sideways behind the goal, up and down in TV) and tap it to kick. Hold and release the ball button for a power shot; the arrows button switches rods, the camera button the view.",
+          "tr": "Çubukları kaydırmak için masada sürükle (kale arkasında yana, TV kamerasında yukarı-aşağı), vurmak için dokun. Sert şut için top düğmesini basılı tutup bırak; ok düğmesi çubuk, kamera düğmesi görüntü değiştirir."
         }
       },
       "tips": [
         {
-          "en": "A slow ball in front of your men is the best chance for a power shot: wind up fully for a POWER SHOT bonus of up to 50.",
-          "tr": "Oyuncularının önünde yavaş giden top, sert şut için en iyi fırsattır: sonuna kadar gerdir, 50 puana kadar SERT ŞUT bonusu kazan."
+          "en": "A slow ball in front of your men is the best chance to wind up fully for a POWER SHOT bonus of up to 50.",
+          "tr": "Oyuncularının önünde yavaş giden top, sonuna kadar gerip 50 puana kadar SERT ŞUT bonusu kazanmak için en iyi fırsattır."
         },
         {
-          "en": "Slide the rod as you kick to bend the shot toward a corner. The computer's keeper guards the middle best.",
-          "tr": "Şutu bir köşeye yöneltmek için vururken çubuğu kaydır. Bilgisayarın kalecisi en iyi ortayı korur."
+          "en": "Slide the rod while kicking to bend shots into a corner.",
+          "tr": "Şutu bir köşeye yöneltmek için vururken çubuğu kaydır."
         },
         {
-          "en": "Do not chase every ball. Keep your keeper and defenders in line with it: stopping a fast shot is a SAVE worth 15.",
-          "tr": "Her topun peşinden koşma. Kaleci ve defansını topun hizasında tut: hızlı bir şutu durdurmak 15 puanlık KURTARIŞ sayılır."
+          "en": "Do not chase every ball. Stopping a fast shot with your keeper or defence is a SAVE worth 15.",
+          "tr": "Her topun peşinden koşma. Hızlı bir şutu kaleci ya da defansla durdurmak 15 puanlık KURTARIŞ sayılır."
         },
         {
           "en": "Scoring straight from your keeper or defence is a LONG SHOT worth 50 extra.",
@@ -3146,6 +3150,10 @@
         {
           "en": "A full 3D foosball table with 22 toy figures",
           "tr": "22 oyuncak figürlü, tam üç boyutlu bir langırt masası"
+        },
+        {
+          "en": "Two cameras: behind your goal or a TV view",
+          "tr": "İki kamera: kalenin arkası ya da TV görüntüsü"
         },
         {
           "en": "Real ball physics: spin-driven kicks, walls, corners and blocks",
@@ -3167,8 +3175,8 @@
             "tr": "Puan nasıl hesaplanıyor?"
           },
           "a": {
-            "en": "Each goal you score is worth 100 plus 25 per computer level above 1, plus up to 50 for a hard shot or 50 for a long shot. Saves add 15 each, up to 10 per match. Winning adds 500 and another 100 for each goal the computer fell short of 5.",
-            "tr": "Attığın her gol 100 puan ve bilgisayarın 1'in üzerindeki her seviyesi için 25 puan eder; sert şut 50 puana kadar, uzaktan gol 50 puan ekler. Her kurtarış 15 puandır, maç başına en fazla 10 kez. Maçı kazanmak 500 puan ve bilgisayarın 5'e ulaşamadığı her gol için 100 puan daha getirir."
+            "en": "A goal is worth 100 plus 25 per computer level above 1, plus up to 50 for a hard or long shot. Saves add 15 each, up to 10 per match. Winning adds 500, plus 100 for each goal the computer fell short of 5.",
+            "tr": "Bir gol 100 puan ve bilgisayarın 1'in üzerindeki her seviyesi için 25 puan eder; sert ya da uzaktan şut 50 puana kadar ekler. Her kurtarış 15 puandır, maç başına en fazla 10 kez. Kazanmak 500 puan ve bilgisayarın 5'e ulaşamadığı her gol için 100 puan daha getirir."
           }
         },
         {
@@ -3177,8 +3185,8 @@
             "tr": "Kolay ile Normal arasındaki fark nedir?"
           },
           "a": {
-            "en": "On Easy the computer reacts later, lines up less precisely, slides more slowly and stops improving halfway up its levels. Easy matches are practice and do not count for your best score.",
-            "tr": "Kolay seviyede bilgisayar daha geç tepki verir, daha az isabetli hizalanır, daha yavaş kayar ve seviyelerinin yarısında gelişmeyi bırakır. Kolay maçlar antrenman sayılır ve en iyi skoruna eklenmez."
+            "en": "On Easy the computer reacts later, aims worse, slides slower and stops improving halfway. Easy matches are practice and do not count for your best.",
+            "tr": "Kolay seviyede bilgisayar daha geç tepki verir, daha kötü nişan alır, daha yavaş kayar ve yarı yolda gelişmeyi bırakır. Kolay maçlar antrenmandır, en iyi skoruna sayılmaz."
           }
         },
         {
@@ -3187,8 +3195,18 @@
             "tr": "Bir arkadaşımla nasıl oynarım?"
           },
           "a": {
-            "en": "Create a room on Ayvago and send your friend the invite link. You each see your own goal at the bottom, and quick chat lets you cheer each other on.",
-            "tr": "Ayvago'da bir oda oluştur ve davet bağlantısını arkadaşına gönder. İkiniz de kendi kalenizi altta görürsünüz; hızlı mesajlarla birbirinizi tebrik edebilirsiniz."
+            "en": "Create a room on Ayvago and send your friend the invite link. You each see your own goal at the bottom, or on the left in the TV view.",
+            "tr": "Ayvago'da bir oda oluştur ve davet bağlantısını arkadaşına gönder. İkiniz de kendi kalenizi altta, TV kamerasında ise solda görürsünüz."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I change the camera?",
+            "tr": "Kamerayı değiştirebilir miyim?"
+          },
+          "a": {
+            "en": "Yes: GOAL or TV under CAMERA on the menu, or C and the camera button in a match. It starts in TV on computers and tablets and behind the goal on phones.",
+            "tr": "Evet: menüde KAMERA altından KALE ya da TV, maçta ise C tuşu ve kamera düğmesi. Bilgisayar ve tabletlerde TV, telefonlarda kale arkası ile başlar."
           }
         }
       ]
@@ -11413,6 +11431,116 @@
           "a": {
             "en": "Yes. Create a room on ayvago.com and share the invite. The starting player is X and moves first. Each move has 30 seconds; when the clock runs out, a random free square in the board you were sent to is marked for you, and if your friend's game stops answering 10 seconds past their clock, you win. The host can call a rematch afterwards.",
             "tr": "Evet. ayvago.com'da bir oda kurup daveti paylaş. Başlayan oyuncu X olur ve ilk hamleyi yapar. Her hamle için 30 saniyen var; süre dolarsa senin yerine gönderildiğin tahtada rastgele boş bir kareye işaret konur, arkadaşının oyunu süresi dolduktan sonra 10 saniye daha yanıt vermezse sen kazanırsın. Sonunda oda sahibi rövanş isteyebilir."
+          }
+        }
+      ]
+    },
+    "wall-race": {
+      "about": {
+        "en": "Wall Race is a calm strategy race on a 9×9 garden board. Your pawn starts in the middle of your own edge and wins by reaching any square of the far edge. Each turn you either walk one square or plant a hedge two squares long in the grooves between the tiles to lengthen an opponent's road. A hedge may never seal anyone in, so there is always a way through, but it can turn a short dash into a long detour.\n\nPawns that meet face to face can jump over each other, and when a hedge stands behind the other pawn you slip past it diagonally. Every hedge you keep is worth points if you win, so each turn asks the same question: run or build?\n\nPlay one computer with 10 hedges each, or three computers with 5 each, on Easy or Normal, or race a friend online on ayvago.com.",
+        "tr": "Duvar Yarışı, 9×9'luk bir bahçe tahtasında oynanan sakin bir strateji yarışıdır. Piyonun kendi kenarının ortasından yola çıkar ve karşı kenardaki herhangi bir kareye ulaşınca kazanır. Her sırada ya bir kare yürürsün ya da karelerin arasındaki oluklara iki kare uzunluğunda bir çit dikip rakibinin yolunu uzatırsın. Çit kimseyi tamamen kapatamaz, her zaman bir geçit kalır; ama kısa bir koşuyu uzun bir dolambaca çevirebilir.\n\nYüz yüze gelen piyonlar birbirinin üstünden atlayabilir; öbür piyonun arkasında çit varsa onun yanından çapraz geçersin. Kazandığında elinde kalan her çit puan getirir, bu yüzden her sıra aynı soruyu sorar: koşmalı mı, duvar mı örmeli?\n\nKolay ya da Normal zorlukta, 10'ar çitle bir bilgisayara ya da 5'er çitle üç bilgisayara karşı oyna; ayvago.com'da bir arkadaşınla çevrimiçi de yarışabilirsin."
+      },
+      "howToPlay": [
+        {
+          "en": "Choose 2 PLAYERS or 4 PLAYERS and Easy or Normal on the menu, then press PLAY. You move first, from the bottom edge.",
+          "tr": "Menüde 2 OYUNCU ya da 4 OYUNCU ile Kolay ya da Normal'i seç ve OYNA'ya bas. İlk hamle senin, alt kenardan başlarsın."
+        },
+        {
+          "en": "The squares you can reach glow: one step, a jump over a facing pawn, or a diagonal past it when a hedge or the edge is behind it.",
+          "tr": "Gidebileceğin kareler parlar: bir adım, karşındaki piyonun üstünden atlayış ya da arkasında çit veya kenar varsa yanından çapraz geçiş."
+        },
+        {
+          "en": "Or plant a hedge: it covers two squares' length of a groove, across or upright. A red ghost says why a spot is refused: it overlaps or crosses another hedge, or it would cut someone off from their goal.",
+          "tr": "Ya da bir çit dik: çit, bir oluğun iki kare uzunluğunu yatay ya da dikey kaplar. Kırmızı gölge bir yerin neden olmadığını söyler: başka bir çitin üstüne biner, onu keser ya da birinin hedef yolunu kapatır."
+        },
+        {
+          "en": "The first pawn on its far edge, marked by a strip in its colour, wins.",
+          "tr": "Kendi renginde bir şeritle işaretli karşı kenara ilk varan piyon kazanır."
+        },
+        {
+          "en": "Every new row you advance and every hedge that lengthens a rival's path scores. A win adds a bonus, points for each hedge left and a speed bonus under 30 moves.",
+          "tr": "İlerlediğin her yeni sıra ve rakibin yolunu uzatan her çit puan getirir. Kazanırsan bir ödül, kalan her çit için puan ve 30 hamlenin altında hız ödülü eklenir."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Arrows or W A S D move the cursor or the hedge, Enter or Space confirms, Q or Tab switches pawn and hedge, R turns the hedge, Z undoes against the computer, H shows your shortest path, Esc pauses.",
+          "tr": "Oklar ya da W A S D imleci veya çiti kaydırır, Enter ya da Boşluk onaylar, Q ya da Tab piyon ile çit arasında geçer, R çiti döndürür, Z bilgisayara karşı geri alır, H en kısa yolu gösterir, Esc duraklatır."
+        },
+        "touch": {
+          "en": "Tap a glowing square to move. For a hedge, press the hedge button, tap a groove, tap it again to turn the hedge and press the drop button.",
+          "tr": "Yürümek için parlayan kareye dokun. Çit için çit düğmesine bas, bir oluğa dokun, çiti döndürmek için tekrar dokun ve bırakma düğmesine bas."
+        },
+        "mouse": {
+          "en": "Click a glowing square to move, or near a groove to pick up a hedge; it follows the pointer, a right click turns it and a left click plants it.",
+          "tr": "Yürümek için parlayan kareye, çit almak için bir oluğun yanına tıkla; çit fareyi izler, sağ tık döndürür, sol tık yerine diker."
+        }
+      },
+      "tips": [
+        {
+          "en": "Count both paths before you build: a hedge is worth it when it adds two or more steps to a rival's road and none to yours.",
+          "tr": "Duvar örmeden önce iki yolu da say: rakibin yoluna iki ya da daha fazla adım ekleyip seninkine hiç eklemeyen çit buna değer."
+        },
+        {
+          "en": "Save hedges for the end. A rival near the goal is easiest to stop then, and every unused hedge adds to your win bonus.",
+          "tr": "Çitleri sona sakla. Hedefe yaklaşan rakip en kolay o zaman durdurulur, kullanılmayan her çit de kazanma ödülünü büyütür."
+        },
+        {
+          "en": "Two hedges in an L make a corridor that sends a pawn far around.",
+          "tr": "L biçiminde iki çit, piyonu uzaktan dolaştıran bir koridor kurar."
+        },
+        {
+          "en": "Step in front of a rival only when the jump helps you more than them.",
+          "tr": "Bir rakibin önüne ancak atlayış sana ondan daha çok yarayacaksa çık."
+        }
+      ],
+      "features": [
+        {
+          "en": "A 3D garden board with hedges that drop into place",
+          "tr": "Çitlerin yerine düşerek oturduğu üç boyutlu bir bahçe tahtası"
+        },
+        {
+          "en": "Two players with 10 hedges each, or four with 5 each",
+          "tr": "10'ar çitli iki kişilik ya da 5'er çitli dört kişilik oyun"
+        },
+        {
+          "en": "Easy and Normal computer rivals",
+          "tr": "Kolay ve Normal bilgisayar rakipler"
+        },
+        {
+          "en": "Online races against a friend with quick chat",
+          "tr": "Hızlı sohbetle bir arkadaşına karşı çevrimiçi yarış"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Can a hedge trap a pawn for good?",
+            "tr": "Bir çit piyonu tamamen hapsedebilir mi?"
+          },
+          "a": {
+            "en": "No. The game checks every player's route first and refuses a hedge that would leave anyone without a way to their goal.",
+            "tr": "Hayır. Oyun önce her oyuncunun yolunu kontrol eder ve birini hedefine giden yoldan yoksun bırakacak çiti reddeder."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I take a move back?",
+            "tr": "Bir hamleyi geri alabilir miyim?"
+          },
+          "a": {
+            "en": "Against the computer, yes: the undo button or Z takes back your last move and the replies to it, for 50 points off the win bonus each. Online there is no undo.",
+            "tr": "Bilgisayara karşı evet: geri alma düğmesi ya da Z son hamleni ve ona verilen karşılıkları geri alır; her biri kazanma ödülünden 50 puan düşer. Çevrimiçi oyunda geri alma yoktur."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I play with friends?",
+            "tr": "Arkadaşlarımla oynayabilir miyim?"
+          },
+          "a": {
+            "en": "Online play on ayvago.com is for two, with 10 hedges each and a minute per turn. The four-player game is against three computers.",
+            "tr": "ayvago.com'daki çevrimiçi oyun iki kişiliktir; herkesin 10 çiti ve her sıra için bir dakikası olur. Dört kişilik oyun üç bilgisayara karşıdır."
           }
         }
       ]
