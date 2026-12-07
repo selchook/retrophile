@@ -51,7 +51,7 @@ const PAGE = 200;
 export type TableActInput =
   | { code: string; act: 'start' }
   | { code: string; act: 'move'; move: OkeyMove }
-  | { code: string; act: 'timeout' }
+  | { code: string; act: 'timeout'; at?: number }
   | { code: string; act: 'next'; hand: number };
 
 export type TableActResult = { ok: true; rev: number };
@@ -69,8 +69,15 @@ export function readTableActInput(data: unknown): TableActInput {
   if (!code) throw fail('invalid-argument', 'code');
   switch (v.act) {
     case 'start':
-    case 'timeout':
-      return { code, act: v.act };
+      return { code, act: 'start' };
+    case 'timeout': {
+      // Optional: the start of the turn the caller claims (the view's turnStartedAt).
+      if (v.at === undefined) return { code, act: 'timeout' };
+      if (typeof v.at !== 'number' || !Number.isSafeInteger(v.at) || v.at < 0) {
+        throw fail('invalid-argument', 'at');
+      }
+      return { code, act: 'timeout', at: v.at };
+    }
     case 'move': {
       const m = asRecord(v.move);
       if (m?.a === 'draw' || m?.a === 'take') return { code, act: 'move', move: { a: m.a } };
@@ -94,6 +101,9 @@ export function readTableActInput(data: unknown): TableActInput {
       throw fail('invalid-argument', 'act');
   }
 }
+
+/** The hand or the match has ended: no turn is running. */
+const isOver = (s: OkeyState): boolean => s.phase === 'over' || s.phase === 'done';
 
 /** A seat at the table as the referee needs it. */
 export type RefereeSeat = { uid: string | null; bot: boolean };
@@ -210,8 +220,11 @@ export function refereeStep(
       if (result.ok) playBots(s, ctx.now);
       break;
     case 'timeout':
-      // An away seat on turn was just played: the claim is answered.
-      if (!progressed) result = timeoutOkeyTurn(s, ctx.now, botRand(s));
+      // An away seat on turn was just played, or the claim names a turn that is already over
+      // (another page's claim or a move got there first): the claim is answered.
+      if (progressed) break;
+      if (input.at !== undefined && (input.at !== s.turnStartedAt || isOver(s))) break;
+      result = timeoutOkeyTurn(s, ctx.now, botRand(s));
       break;
     case 'next':
       // A hand someone else already dealt, or a match someone already ended: nothing to do.

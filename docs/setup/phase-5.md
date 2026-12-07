@@ -741,3 +741,8 @@ The owner steps for the database, the callable and the studio arrive with slices
    Environment Variables → add `NEXT_PUBLIC_OKEY_REFEREE` = `1` (Production, and Preview if you
    test there), then redeploy (the value is read at build time). To turn it off again, remove the
    variable and redeploy.
+
+## 5.66 Quiet timeout claims at refereed Okey tables
+1. ⏳ **Merge.** GitHub Actions deploys the functions (`tableAct` learns `at`); Vercel deploys the
+   web app. No rules, index, secret or variable changes; `NEXT_PUBLIC_OKEY_REFEREE` stays on.
+   Check that the "Deploy Cloud Functions" run is green.

@@ -34,6 +34,7 @@ import {
   tableReferee,
   refereeStateMessage,
   timeoutClaimDelay,
+  claimedTurnStart,
   type RefereePart,
 } from '@/lib/netcode/referee-data';
 import { callTableAct, watchReferee } from '@/lib/netcode/referee';
@@ -151,6 +152,9 @@ export function TableView(props: TableViewProps) {
   // it again when it attaches).
   const [refereeView, setRefereeView] = useState<RefereePart | null>(null);
   const refereeStateRef = useRef<PlatformMessage | null>(null);
+  // The latest referee view, for acts the game sends (a timeout claim names the turn it means).
+  const refereeViewRef = useRef<Record<string, unknown> | null>(null);
+  refereeViewRef.current = refereeView?.value ?? null;
   const tableRef = useRef<Table | null>(null);
   tableRef.current = table;
 
@@ -472,7 +476,12 @@ export function TableView(props: TableViewProps) {
     let timer = 0;
     const claim = () => {
       tries += 1;
-      void callTableAct({ code: tableCode, act: 'timeout' }).then((answer) => {
+      const at = claimedTurnStart(refereeView?.value ?? null);
+      void callTableAct({
+        code: tableCode,
+        act: 'timeout',
+        ...(at === undefined ? {} : { at }),
+      }).then((answer) => {
         if (cancelled || answer.ok || answer.reason !== 'too-early' || tries >= TIMEOUT_TRIES) {
           return;
         }
@@ -573,7 +582,10 @@ export function TableView(props: TableViewProps) {
       // The code is this page's table and the seat the caller's own (the callable looks it up):
       // nothing in the act comes from the game but the act itself.
       ...(referee
-        ? { refereeAct: (message) => callTableAct(tableActInput(current.code, message)) }
+        ? {
+            refereeAct: (message) =>
+              callTableAct(tableActInput(current.code, message, refereeViewRef.current)),
+          }
         : {}),
     };
     // The binding changes only when the seats do.

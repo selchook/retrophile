@@ -7,6 +7,7 @@ import {
   refereeFailure,
   refereeStateMessage,
   tableActInput,
+  claimedTurnStart,
   tableReferee,
   timeoutClaimDelay,
   TIMEOUT_CLAIM_MARGIN_MS,
@@ -93,6 +94,36 @@ describe('tableActInput', () => {
       act: 'next',
       hand: 2,
     });
+  });
+});
+
+describe('tableActInput for a timeout claim (slice 5.66)', () => {
+  it('names the start of the turn on the page’s view, when there is one', () => {
+    expect(tableActInput('ABC234', { act: 'timeout' }, { turnStartedAt: 1234, turn: 2 })).toEqual({
+      code: 'ABC234',
+      act: 'timeout',
+      at: 1234,
+    });
+    expect(tableActInput('ABC234', { act: 'timeout' }, null)).toEqual({
+      code: 'ABC234',
+      act: 'timeout',
+    });
+    expect(tableActInput('ABC234', { act: 'timeout' }, { turnStartedAt: 'x' })).toEqual({
+      code: 'ABC234',
+      act: 'timeout',
+    });
+    // Other acts never carry it.
+    expect(tableActInput('ABC234', { act: 'start' }, { turnStartedAt: 1234 })).toEqual({
+      code: 'ABC234',
+      act: 'start',
+    });
+  });
+
+  it('reads the turn start only when it is a finite, non-negative number', () => {
+    expect(claimedTurnStart({ turnStartedAt: 5 })).toBe(5);
+    expect(claimedTurnStart({ turnStartedAt: -1 })).toBeUndefined();
+    expect(claimedTurnStart({ turnStartedAt: Number.NaN })).toBeUndefined();
+    expect(claimedTurnStart(null)).toBeUndefined();
   });
 });
 

@@ -95,6 +95,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.63 | Server-dealt Okey, part A: the Okey rules move to `packages/shared/src/okey/` as the original copy, and a pure referee engine (deal, check and apply moves, bots, away seats, turn timeouts, public and per-seat views) with tests; no behaviour change yet (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · nothing to set up |
 | 5.64 | Server-dealt Okey, part B: one Realtime Database node per table, `tableReferee/{code}` (the secret state, the public view for seated players, each rack for its seat's player), written only by the new `tableAct` callable, which deals the match, applies moves, timeouts and next hands, and plays bots and away seats in one transaction; rules with emulator tests; nothing calls it yet (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · ⏳ merge deploys the database rules and the function |
 | 5.65 | Server-dealt Okey, part C: protocol 2.10 (`config.table.referee`, `GHA_REFEREE_ACT` → `GHA_REFEREE_RESULT`, `GHA_REFEREE_STATE` with the public view and the player's own rack), adapter 2.10.0, the bridge and the table page (subscriptions, acts through `tableAct`, timeout claims by the page), all behind `NEXT_PUBLIC_OKEY_REFEREE` (off by default); `tableAct start` deals the next match after one ended; the fixture game shows the referee (owner request, [ADR 0033](../adr/0033-server-dealt-okey.md)) | ✅ code · ⏳ merge deploys the function; the switch waits for the studio (slice D) |
+| 5.66 | Quiet timeout claims at refereed Okey tables: a `timeout` claim names the turn it means (`at`, the view's `turnStartedAt`), and a claim for a turn already played is answered as done instead of refused, so the second page's claim and the game's backup claim no longer fail (found in the live test of 5.63–5.65) | ✅ code · ⏳ merge deploys the function |
 
 ## 5.1 Player characters ✅
 
@@ -4773,3 +4774,30 @@ Still open: slice D (the studio's Okey as a thin client for refereed tables: the
 the rules file copied, `start` / `move` / `next` / `timeout` through `refereeAct`), then the owner
 turns the switch on; then a decision on ranking online Okey. The local emulator namespace mismatch
 above is worth a separate fix if more database callables get browser checks.
+
+## 5.66 Quiet timeout claims at refereed Okey tables ✅ code
+The live test of server-dealt Okey (slices 5.63–5.65, two guests and two bots at a private table
+on ayvago.com, a whole match of five hands and a rematch) worked end to end, but each overdue turn
+left two failed `tableAct` calls (HTTP 400, `too-early`) in the browser console. Tracing the calls
+showed why: the first page's claim played the turn; the second page's claim (1.5 s later, before
+its view had changed) and the game's own backup claim then reached the referee when the *next*
+turn had just begun, so they were checked against that turn's clock.
+
+- **`tableAct timeout` takes `at`** (optional, a non-negative whole number): the start of the
+  turn being claimed, the view's `turnStartedAt`. When the match's turn no longer started then,
+  or the hand or match is over, the claim is answered `{ ok: true, rev }` and changes nothing. A
+  claim without `at` behaves as before; a malformed `at` is refused (`invalid-argument`, `at`).
+- **The table page** sends `at` with its own claims and adds it to a `timeout` the game sends
+  (`tableActInput` reads it from the page's latest view, which is at least as recent as the
+  game's), so no protocol change: the game still sends `GHA_REFEREE_ACT { act: 'timeout' }`.
+- `claimedTurnStart` (`lib/netcode/referee-data.ts`) reads a usable `turnStartedAt`.
+
+The other console errors of the live test were refusals as designed (`not-your-turn` for a move
+out of turn) or came from the test's own driver (`wrong-phase`: a second draw sent before the
+first one's state arrived); the studio's Okey now waits for that state before it sends another
+move (selchook/ayvago-games, Okey 1.5.3).
+
+Tests: `firebase/tests/table-referee.test.ts` (+1: a second claim for a played turn is ok and
+leaves `rev` alone; malformed `at` refused), `apps/web/lib/netcode/referee-data.test.ts` (+2:
+`at` from the view on timeout claims only; `claimedTurnStart`). Full runs: web 739, firebase 292
+passed (3 skipped); `pnpm format:check` and `pnpm typecheck` pass.

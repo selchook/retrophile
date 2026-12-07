@@ -303,6 +303,29 @@ describe('tableAct timeout', () => {
     expect(s.turn !== seat || s.phase === 'over').toBe(true);
     expect((await view()).rev).toBe(before.rev + 1);
   });
+
+  it('answers a late claim for a turn that is already over as done (slice 5.66)', async () => {
+    const { mert, players } = await started();
+    await setState((s) => {
+      s.turnStartedAt = Date.now() - 15_000 - OKEY_TIMEOUT_GRACE_MS - 1000;
+    });
+    const claimed = (await view()).turnStartedAt;
+    const seat = (await view()).turn;
+    // The first claim plays the turn ...
+    await expect(act(players[1 - seat]!, { act: 'timeout', at: claimed })).resolves.toMatchObject({
+      ok: true,
+    });
+    const after = await view();
+    // ... a second page's claim for the same turn changes nothing and is not refused.
+    await expect(act(mert, { act: 'timeout', at: claimed })).resolves.toMatchObject({
+      ok: true,
+      rev: after.rev,
+    });
+    expect((await view()).rev).toBe(after.rev);
+    // A malformed turn start is refused before anything runs.
+    expect(await outcome(act(mert, { act: 'timeout', at: -1 }))).toBe('at');
+    expect(await outcome(act(mert, { act: 'timeout', at: '1' }))).toBe('at');
+  });
 });
 
 describe('tableAct next', () => {
