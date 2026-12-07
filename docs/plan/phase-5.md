@@ -14,7 +14,7 @@
   [ADR 0024](../adr/0024-game-card-art.md), [ADR 0025](../adr/0025-phone-menu-drawer.md),
   [ADR 0026](../adr/0026-two-seat-tables.md),
   [ADR 0028](../adr/0028-social-sign-in-providers.md),
-  [ADR 0029](../adr/0029-adaptive-orientation.md),
+  [ADR 0029](../adr/0029-adaptive-orientation.md) (amended in 5.35 and 5.69),
   [ADR 0030](../adr/0030-badge-rarity-and-backfill.md),
   [ADR 0033](../adr/0033-server-dealt-okey.md)
 
@@ -98,6 +98,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.66 | Quiet timeout claims at refereed Okey tables: a `timeout` claim names the turn it means (`at`, the view's `turnStartedAt`), and a claim for a turn already played is answered as done instead of refused, so the second page's claim and the game's backup claim no longer fail (found in the live test of 5.63–5.65) | ✅ code · ⏳ merge deploys the function |
 | 5.67 | A game's late timeout claim answered by the page: while the turn on the page's referee view is still inside its clock and the grace, the table page answers a `timeout` the game sends as `too-early` itself instead of calling `tableAct` (found in the live re-test of 5.66) | ✅ code · ⏳ merge deploys the web app |
 | 5.68 | Minimal in dark colours is the default theme for new visitors (no saved choice): the server renders `data-theme="minimal" data-mode="dark"`, a saved "system" still follows the OS, every saved choice wins ([ADR 0034](../adr/0034-minimal-dark-default.md); owner request) | ✅ code |
+| 5.69 | Landscape games play full-screen and sideways on phones: the cover's Play (and an online match's game as it opens) enters the browser's fullscreen with the landscape lock, or an in-page full-screen mode where fullscreen is missing or refused (iPhone Safari, in-app browsers); a rotate hint while the phone is upright (solo games paused under it), an exit button top left; the iframe is never remounted (owner request, [ADR 0029 amendment](../adr/0029-adaptive-orientation.md#amendment-landscape-games-fill-a-phone-slice-569)) | ✅ code |
 
 ## 5.1 Player characters ✅
 
@@ -4849,3 +4850,68 @@ without cookies (→ minimal dark) and with only a retired retro cookie (→ arc
 
 **Open:** none.
 
+## 5.69 Landscape games play full-screen and sideways on phones ✅ code
+The owner asked that games like Backgammon (Tavla) and Okey be played in landscape and full
+screen on phones. Until now a landscape game got a small 16:9 stage inside the portrait page;
+only the toolbar's fullscreen button made it fill the screen, and only on Android Chrome (iPhone
+Safari has no element fullscreen). Decision:
+[ADR 0029 amendment](../adr/0029-adaptive-orientation.md#amendment-landscape-games-fill-a-phone-slice-569).
+
+Scope: phones (`isPhone`) and manifest `orientation: 'landscape'` only. Adaptive games keep their
+portrait stage on phones, portrait games keep theirs, and desktops and tablets are unchanged.
+
+- **Start fills the screen.** The cover's Play, inside the tap, calls `enterPhoneLandscape`
+  (`lib/orientation.ts`): `requestFullscreen()` on the stage before the first await, then
+  `lockLandscape()`. On the room and table pages the game opens without a cover, so the player
+  tries the same thing as soon as it mounts; the browser only allows it shortly after the
+  player's own tap (the host's Start), otherwise the in-page mode does it.
+- **The in-page mode.** Where element fullscreen is missing (`fullscreenEnabled` false or no
+  `requestFullscreen`: iPhone Safari, some in-app browsers) or refused, the same stage element
+  gets `data-phone-landscape="page"`: fixed, inset 0, `100dvw` × `100dvh`, z-index 200 above the
+  site chrome, the game and the cover inside the safe-area insets, and `html[data-stage-fill]`
+  stops the page under it from scrolling.
+- **Rotate hint.** While either mode is on and the viewport is upright
+  (`usePortraitViewport`, `(orientation: portrait)`), a calm dark overlay with a phone that turns
+  sideways asks the player to turn the phone (`player.rotateTitle`, `player.rotateBody` in en and
+  tr). It goes as soon as the phone is landscape. A solo game is paused under it: the player sends
+  `GHA_PAUSE` when the hint appears and `GHA_RESUME` when it goes, the messages it already sends
+  while the tab is hidden (`pausesGame` combines both; online rounds are never paused). Studio
+  games open their own pause menu on `GHA_PAUSE` during a round, so the player resumes from it.
+- **Exit.** A 44 px X in the top left corner (clear of the pause button most games keep top
+  right); held sideways the game leaves a 60 px gutter on the left for it, so it never covers the
+  game's own corner buttons (Backgammon's and Okey's chat). Phones are wider than 16:9, so the
+  gutter takes room the game would letterbox anyway. Leaving fullscreen through the system (back
+  gesture, Esc) ends the mode and releases the lock; Esc also leaves the in-page mode; leaving the
+  page in fullscreen exits it.
+- **The toolbar's fullscreen button** on a phone with a landscape game now enters and leaves the
+  same mode, so it also works on iPhone (the in-page mode). Elsewhere it is unchanged.
+- **Never a remount.** Only the stage's attributes (`data-phone-landscape`: `off`, `fullscreen`
+  or `page`) and `html[data-stage-fill]` change; the iframe keeps its element, its window, the
+  GHA handshake and the run in progress.
+
+Files: `apps/web/lib/orientation.ts` (`playsLandscapeOnPhone`, `canRequestFullscreen`,
+`enterPhoneLandscape`, `showsRotateHint`, `pausesGame`), `lib/use-portrait-viewport.ts`,
+`components/game/game-player.tsx`, `components/game/phone-landscape.tsx` (exit button and rotate
+hint), `components/game/game.module.css`, `components/icons.tsx` (`RotatePhoneIcon`),
+`app/globals.css`, `messages/en.json` + `tr.json`.
+
+**Tests:** `lib/orientation.test.ts` (+14: who enters the mode, fullscreen detection, fullscreen
+then the lock, the request made synchronously, a refused lock, the in-page fallback when
+fullscreen is missing or refused, the rotate hint, pausing), `components/game/phone-landscape.test.tsx`
+(+3: the labelled exit button, the hint with its icon, Turkish). Full runs: web 758, shared 182,
+themes 22, adapter 42, firebase 292 passed (3 skipped); `pnpm format:check`, `pnpm typecheck` and
+the web build pass. Playwright against a production build with the studio's local build
+(`AYVAGO_DEV_ARCADE_ORIGIN`) on Backgammon and Okey: an emulated iPhone 13 without the
+fullscreen API (in-page mode) and a Pixel 7 (real fullscreen; headless Chromium refuses the lock,
+so the hint path was exercised), each upright and sideways, through Play, the hint, a round,
+upright again (`GHA_PAUSE`, then `GHA_RESUME`), the X, the toolbar button and a system exit or
+Esc: the iframe loaded once, kept its element and stayed connected throughout. Minimal light and
+dark, Cartoon and Arcade, English and Turkish. Desktop, iPad, an adaptive game (Astro Crew) and a
+portrait game (Air Hockey) on a phone stay out of the mode.
+
+**Open:**
+- Real devices: iPhone Safari (the in-page mode with real safe areas and the dynamic toolbar),
+  Android Chrome's lock, and in-app browsers were checked only in emulation.
+- In the in-page mode the system back gesture still navigates back (there is no fullscreen to
+  leave); the X and Esc leave the mode. Catching back would need an extra history entry that the
+  App Router's own history handling does not treat as a navigation; left for a follow-up.

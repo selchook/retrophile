@@ -753,3 +753,10 @@ The owner steps for the database, the callable and the studio arrive with slices
 
 ## 5.68 Minimal dark is the default theme
 **Nothing to set up.** Merging deploys the web app. Visitors who already picked a theme keep it.
+
+## 5.69 Landscape games play full-screen and sideways on phones
+**Nothing to set up.** Merging deploys the web app.
+1. ⏳ **Check on your phones after the deploy** (optional, recommended): open Backgammon (Tavla)
+   and Okey on an iPhone (Safari) and an Android phone (Chrome), press Play, turn the phone
+   sideways and back, use the X in the top left corner, and start an online Okey table. The
+   slice was checked in emulation only.

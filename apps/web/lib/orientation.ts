@@ -12,6 +12,13 @@
 // `screen.orientation.lock()` only works in fullscreen and only where the browser allows it
 // (Chrome on Android; iOS Safari and desktop browsers refuse). A refusal is not an error here: the
 // game simply stays in whatever orientation the device is in.
+//
+// Phone landscape mode (slice 5.69, ADR 0029 amendment): on a phone, a landscape game fills the
+// screen as soon as the player starts it (the cover's Play, or the moment an online match's game
+// opens). The stage asks for the browser's fullscreen and the landscape lock; where fullscreen is
+// missing or refused (iPhone Safari, in-app browsers) the same stage element covers the viewport
+// instead (the in-page mode). While the phone is held upright a rotate hint covers the game, and a
+// solo game is paused under it.
 
 export type GameOrientation = 'portrait' | 'landscape' | 'any';
 
@@ -103,4 +110,81 @@ export function unlockOrientation(target: OrientationControl | undefined = contr
   } catch {
     // Nothing was locked, or the browser does not support it.
   }
+}
+
+/**
+ * How a landscape game fills a phone (slice 5.69): `off` (the stage inside the page), `fullscreen`
+ * (the browser's element fullscreen, landscape locked where allowed) or `page` (the in-page
+ * full-screen mode: the same stage fixed over the whole viewport).
+ */
+export type PhoneLandscapeMode = 'off' | 'fullscreen' | 'page';
+
+/**
+ * Whether starting this game on this device enters the phone landscape mode: landscape games on a
+ * phone only. Adaptive games already run portrait on a phone, portrait games keep their stage, and
+ * desktops and tablets keep the stage inside the page.
+ */
+export function playsLandscapeOnPhone(orientation: GameOrientation, phone: boolean): boolean {
+  return phone && orientation === 'landscape';
+}
+
+/** The parts of `document` and the stage element that element fullscreen needs. */
+export interface FullscreenDocument {
+  fullscreenEnabled?: boolean;
+}
+export interface FullscreenStage {
+  requestFullscreen?: () => Promise<void> | void;
+}
+
+/**
+ * Whether the browser offers element fullscreen for the stage. iPhone Safari has none (only video
+ * fullscreen), and some in-app browsers turn it off (`fullscreenEnabled` false).
+ */
+export function canRequestFullscreen(
+  doc: FullscreenDocument | undefined,
+  stage: FullscreenStage | null | undefined,
+): boolean {
+  return Boolean(doc?.fullscreenEnabled) && typeof stage?.requestFullscreen === 'function';
+}
+
+/**
+ * Enters the phone landscape mode. Call it inside the player's gesture: `requestFullscreen` is
+ * called synchronously, before the first await. With fullscreen the device is then turned
+ * sideways (`lockLandscape`; a refused lock leaves the rotate hint to ask the player). Without it,
+ * or when the browser refuses it, the answer is the in-page mode.
+ */
+export async function enterPhoneLandscape(
+  stage: FullscreenStage | null | undefined,
+  doc: FullscreenDocument | undefined = typeof document === 'undefined' ? undefined : document,
+  target: OrientationControl | undefined = control(),
+): Promise<Exclude<PhoneLandscapeMode, 'off'>> {
+  if (stage && canRequestFullscreen(doc, stage)) {
+    try {
+      await stage.requestFullscreen!();
+      await lockLandscape(target);
+      return 'fullscreen';
+    } catch {
+      // Refused (no user gesture left, an embedded view): the in-page mode still fills the screen.
+    }
+  }
+  return 'page';
+}
+
+/** The rotate hint shows while the phone landscape mode is on and the viewport is upright. */
+export function showsRotateHint(mode: PhoneLandscapeMode, portraitViewport: boolean): boolean {
+  return mode !== 'off' && portraitViewport;
+}
+
+/**
+ * Whether the player keeps the game paused (`GHA_PAUSE`, then `GHA_RESUME` when this turns false):
+ * a solo game that is playing, while the tab is hidden or the rotate hint covers it. Online rounds
+ * run for every player and are never paused by one page.
+ */
+export function pausesGame(state: {
+  online: boolean;
+  playing: boolean;
+  hidden: boolean;
+  rotateHint: boolean;
+}): boolean {
+  return !state.online && state.playing && (state.hidden || state.rotateHint);
 }
