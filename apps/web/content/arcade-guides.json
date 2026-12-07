@@ -660,8 +660,8 @@
           "tr": "← → ya da A / D taş veya hedef seçer; Boşluk, Enter ya da ↑ taşı alır, bırakır ve hamleyi onaylar; ↓ seçimi bırakır, X ya da Backspace geri alır, C hızlı sohbeti açar. Tek kişilik maçta Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Tap the checker, then where it goes; tapping the selected checker again sends it to its first target. UNDO and DONE sit on the right-hand panel.",
-          "tr": "Önce taşa, sonra gideceği yere dokun; seçili taşa yeniden dokunursan ilk hedefine gider. GERİ AL ve TAMAM sağdaki panelde."
+          "en": "Tap the checker, then where it goes; tapping the selected checker again sends it to its first target. UNDO (an arrow back) and DONE (a check mark) are the round buttons on the right-hand panel, or under the board on a phone.",
+          "tr": "Önce taşa, sonra gideceği yere dokun; seçili taşa yeniden dokunursan ilk hedefine gider. GERİ AL (geri ok) ve TAMAM (onay işareti) sağdaki paneldeki yuvarlak düğmeler; telefonda tahtanın altındalar."
         },
         "mouse": {
           "en": "Click a checker and then its target, and use the panel buttons to undo or finish the turn.",
@@ -749,8 +749,8 @@
     },
     "block-blast": {
       "about": {
-        "en": "Block Burst is a block-fitting puzzle on an 8×8 board. Three pieces wait in the tray below it: straight bars one to five blocks long, 2×2 and 3×3 squares, 2×3 slabs, small and large corners, and short S, T and L shapes. You drag each one onto the board, and any row or column that fills from end to end bursts and frees its squares. Nothing falls and there is no clock; the only pressure is space.\n\nPieces cannot be rotated, so every shape has to go in exactly as it arrives. A new set of three is dealt only after all three are placed, and the game ends as soon as none of the pieces left in the tray fits anywhere. When it deals a set, the game tries to include at least one piece that fits.\n\nEvery 1,500 points raises the level. With each level the big pieces turn up more often: five-block bars, 3×3 squares and wide corners keep getting more common until level 7.",
-        "tr": "Blok Patlaması, 8×8'lik bir tahtada oynanan bir yerleştirme bulmacası. Tahtanın altındaki tepside üç parça bekler: birden beşe kadar bloklu düz çubuklar, 2×2 ve 3×3 kareler, 2×3'lük dikdörtgenler, küçük ve büyük köşeler, kısa S, T ve L biçimleri. Her parçayı sürükleyip tahtaya bırakırsın; baştan sona dolan her satır ya da sütun patlar ve kareleri boşalır. Yukarıdan parça düşmez, süre de yoktur; tek baskı yerin daralmasıdır.\n\nParçalar döndürülemez, her biri nasıl geldiyse öyle yerleşmek zorundadır. Üçü de tahtaya inmeden yeni parça gelmez ve tepside kalan parçaların hiçbiri sığmadığı anda oyun biter. Oyun yeni üçlüyü dağıtırken içine en az bir sığan parça koymaya çalışır.\n\nHer 1.500 puanda seviye atlarsın. Seviye yükseldikçe büyük parçalar sıklaşır: beş bloklu çubuklar, 3×3 kareler ve geniş köşeler 7. seviyeye kadar giderek daha sık gelir."
+        "en": "Block Burst is a block-fitting puzzle on an 8×8 board. Three pieces wait in the tray beside it (below it on a phone): straight bars one to five blocks long, 2×2 and 3×3 squares, 2×3 slabs, small and large corners, and short S, T and L shapes. You drag each one onto the board, and any row or column that fills from end to end bursts and frees its squares. Nothing falls and there is no clock; the only pressure is space.\n\nPieces cannot be rotated, so every shape has to go in exactly as it arrives. A new set of three is dealt only after all three are placed, and the game ends as soon as none of the pieces left in the tray fits anywhere. When it deals a set, the game tries to include at least one piece that fits.\n\nEvery 1,500 points raises the level. With each level the big pieces turn up more often: five-block bars, 3×3 squares and wide corners keep getting more common until level 7.",
+        "tr": "Blok Patlaması, 8×8'lik bir tahtada oynanan bir yerleştirme bulmacası. Tahtanın yanındaki tepside (telefonda altındaki) üç parça bekler: birden beşe kadar bloklu düz çubuklar, 2×2 ve 3×3 kareler, 2×3'lük dikdörtgenler, küçük ve büyük köşeler, kısa S, T ve L biçimleri. Her parçayı sürükleyip tahtaya bırakırsın; baştan sona dolan her satır ya da sütun patlar ve kareleri boşalır. Yukarıdan parça düşmez, süre de yoktur; tek baskı yerin daralmasıdır.\n\nParçalar döndürülemez, her biri nasıl geldiyse öyle yerleşmek zorundadır. Üçü de tahtaya inmeden yeni parça gelmez ve tepside kalan parçaların hiçbiri sığmadığı anda oyun biter. Oyun yeni üçlüyü dağıtırken içine en az bir sığan parça koymaya çalışır.\n\nHer 1.500 puanda seviye atlarsın. Seviye yükseldikçe büyük parçalar sıklaşır: beş bloklu çubuklar, 3×3 kareler ve geniş köşeler 7. seviyeye kadar giderek daha sık gelir."
       },
       "howToPlay": [
         {
@@ -3637,21 +3637,21 @@
     },
     "hex-bridge": {
       "about": {
-        "en": "Hex is a connection game on a diamond-shaped board of 11 × 11 hexagons. Red owns the top and bottom edges and moves first; blue owns the left and right edges. Players take turns filling one empty hexagon with a stone, and the first to link their own two edges with an unbroken chain wins. A full board always contains such a chain for one side, so a game of Hex can never end in a draw.\n\nMoving first is a real advantage, so the swap rule evens it out. After red's opening stone, blue may press SWAP instead of playing: the red stone is mirrored across the board's long diagonal and becomes blue, and red moves again. A strong opening is therefore one red would hate to see taken.\n\nSolo, you play a run of rounds against a computer rival with 3 lives, alternating red and blue. The rival climbs from Rookie through Apprentice, Adept, Tough and Expert to Grandmaster each time you beat it. Online, you play a friend on ayvago.com.",
-        "tr": "Hex Köprüsü, 11 × 11 altıgenden oluşan baklava biçimli bir tahtada oynanan bir bağlantı oyunu. Kırmızının kenarları üst ve alttır, ilk hamleyi kırmızı yapar; mavinin kenarları sol ve sağdır. Oyuncular sırayla boş bir altıgene taş koyar; kendi iki kenarını kesintisiz bir zincirle ilk birleştiren kazanır. Dolmuş bir tahtada mutlaka bir tarafın zinciri vardır, bu yüzden Hex'te beraberlik olmaz.\n\nİlk hamle büyük bir avantaj olduğu için değiştirme kuralı dengeyi kurar. Kırmızının ilk taşından sonra mavi taş koymak yerine DEĞİŞTİR'e basabilir: kırmızı taş tahtanın uzun köşegenine göre yansıyıp maviye döner ve sıra yeniden kırmızıya geçer. Yani iyi bir açılış, kırmızının rakibe kaptırmak istemeyeceği bir taştır.\n\nTek başına oynarken 3 canla bilgisayara karşı art arda eller oynarsın, kırmızı ve mavi sırayla değişir. Onu her yendiğinde rakip Acemi'den Çırak, Usta, Zorlu ve Uzman'a, sonunda Büyükusta'ya yükselir. Çevrimiçi modda ayvago.com'da bir arkadaşınla oynarsın."
+        "en": "Hex is a connection game on a diamond-shaped board of 11 × 11 hexagons. Red owns the top and bottom edges and moves first; blue owns the left and right edges. Players take turns filling one empty hexagon with a stone, and the first to link their own two edges with an unbroken chain wins. A full board always contains such a chain for one side, so a game of Hex can never end in a draw.\n\nMoving first is a real advantage, so the swap rule evens it out. After red's opening stone, blue may press the swap button instead of playing: the red stone is mirrored across the board's long diagonal and becomes blue, and red moves again. A strong opening is therefore one red would hate to see taken.\n\nSolo, you play a run of rounds against a computer rival with 3 lives, alternating red and blue. The rival climbs from Rookie through Apprentice, Adept, Tough and Expert to Grandmaster each time you beat it. Online, you play a friend on ayvago.com.",
+        "tr": "Hex Köprüsü, 11 × 11 altıgenden oluşan baklava biçimli bir tahtada oynanan bir bağlantı oyunu. Kırmızının kenarları üst ve alttır, ilk hamleyi kırmızı yapar; mavinin kenarları sol ve sağdır. Oyuncular sırayla boş bir altıgene taş koyar; kendi iki kenarını kesintisiz bir zincirle ilk birleştiren kazanır. Dolmuş bir tahtada mutlaka bir tarafın zinciri vardır, bu yüzden Hex'te beraberlik olmaz.\n\nİlk hamle büyük bir avantaj olduğu için değiştirme kuralı dengeyi kurar. Kırmızının ilk taşından sonra mavi taş koymak yerine değiştirme düğmesine basabilir: kırmızı taş tahtanın uzun köşegenine göre yansıyıp maviye döner ve sıra yeniden kırmızıya geçer. Yani iyi bir açılış, kırmızının rakibe kaptırmak istemeyeceği bir taştır.\n\nTek başına oynarken 3 canla bilgisayara karşı art arda eller oynarsın, kırmızı ve mavi sırayla değişir. Onu her yendiğinde rakip Acemi'den Çırak, Usta, Zorlu ve Uzman'a, sonunda Büyükusta'ya yükselir. Çevrimiçi modda ayvago.com'da bir arkadaşınla oynarsın."
       },
       "howToPlay": [
         {
-          "en": "Check your colour and goal under the board: red joins top to bottom, blue left to right.",
-          "tr": "Tahtanın altında rengine ve hedefine bak: kırmızı üstten alta, mavi soldan sağa bağlanır."
+          "en": "Check your colour and goal in the legend beside or under the board: red joins top to bottom, blue left to right.",
+          "tr": "Tahtanın yanındaki ya da altındaki açıklamada rengine ve hedefine bak: kırmızı üstten alta, mavi soldan sağa bağlanır."
         },
         {
           "en": "On your turn, aim at an empty hexagon and place a stone there. Stones never move once placed.",
           "tr": "Sıra sendeyken boş bir altıgene nişan alıp taşını koy. Konan taş bir daha yerinden oynamaz."
         },
         {
-          "en": "If you are blue and PLAY OR SWAP appears after red's first stone, decide whether to take that stone over with SWAP.",
-          "tr": "Maviysen ve kırmızının ilk taşından sonra OYNA YA DA DEĞİŞTİR yazıyorsa, DEĞİŞTİR ile o taşı alıp almayacağına karar ver."
+          "en": "If you are blue and PLAY OR SWAP appears after red's first stone, decide whether to take that stone over with the swap button (two arrows pointing opposite ways).",
+          "tr": "Maviysen ve kırmızının ilk taşından sonra OYNA YA DA DEĞİŞTİR yazıyorsa, değiştirme düğmesiyle (zıt yönlü iki ok) o taşı alıp almayacağına karar ver."
         },
         {
           "en": "Complete a chain between your two edges to win the round. Lose a round and you lose one of your 3 lives.",
@@ -3664,12 +3664,12 @@
           "tr": "Ok tuşları ya da WASD imleci gezdirir; Boşluk, Enter ya da Z taş koyar, değiştirme hakkın varken X değiştirir. Tek kişilik oyunda Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "The hexagons are small on a phone, so the first tap only aims. Tap the same hexagon again to place the stone, or tap the SWAP button.",
-          "tr": "Telefonda altıgenler küçük olduğu için ilk dokunuş yalnızca nişan alır. Taşı koymak için aynı altıgene yeniden dokun ya da DEĞİŞTİR düğmesine bas."
+          "en": "The hexagons are small on a phone, so the first tap only aims. Tap the same hexagon again to place the stone, or tap the swap button.",
+          "tr": "Telefonda altıgenler küçük olduğu için ilk dokunuş yalnızca nişan alır. Taşı koymak için aynı altıgene yeniden dokun ya da değiştirme düğmesine dokun."
         },
         "mouse": {
-          "en": "Hover to aim and click once to place; click SWAP to take red's opening stone.",
-          "tr": "Fareyle nişan al, taşı koymak için bir kez tıkla; kırmızının açılış taşını almak için DEĞİŞTİR'e tıkla."
+          "en": "Hover to aim and click once to place; click the swap button to take red's opening stone.",
+          "tr": "Fareyle nişan al, taşı koymak için bir kez tıkla; kırmızının açılış taşını almak için değiştirme düğmesine tıkla."
         }
       },
       "tips": [
@@ -5459,8 +5459,8 @@
     },
     "merge-2048": {
       "about": {
-        "en": "Merge 2048 is the sliding-number puzzle on a 4×4 grid. Each swipe pushes every tile as far as it will go in that direction. Two tiles with the same number that run into each other merge into one tile worth their sum, and after every move a new tile appears on a random empty square: a 2, or one time in ten a 4. Merge your way up through 8, 16, 32 and beyond to the 2048 tile.\n\nReaching 2048 is a win, but it does not have to be the end. A screen asks whether to CONTINUE for a higher score or FINISH there; either way the game counts as won. The game ends when the board is full and no swipe can move or merge anything.\n\nThis version gives you three undos per game. An undo takes back your last move, the points it scored included, and the button above the board shows how many are left. If the board locks up while you still have one, the game waits a moment and offers it before calling NO MOVES!",
-        "tr": "2048, 4×4'lük bir ızgarada oynanan sayı kaydırma bulmacası. Her kaydırma bütün kareleri o yönde gidebildikleri kadar iter. Aynı sayıdaki iki kare çarpışınca toplamları değerinde tek bir kareye dönüşür; her hamleden sonra boş bir yere yeni bir kare gelir: 2, ya da on seferde bir 4. 8, 16, 32 diye birleştirerek 2048 karesine kadar çıkarsın.\n\n2048'e ulaşmak oyunu kazandırır ama orada bitirmek zorunda değilsin. Bir ekran, daha yüksek skor için DEVAM mı diyeceğini yoksa BİTİR ile orada mı bırakacağını sorar; ikisinde de oyun kazanılmış sayılır. Tahta dolup hiçbir kaydırma kareleri oynatamadığında oyun biter.\n\nBu sürümde her oyunda üç geri alma hakkın var. Geri alma son hamleni, getirdiği puanla birlikte geri alır; tahtanın üstündeki düğme kaç hakkın kaldığını gösterir. Hakkın varken tahta kilitlenirse oyun HAMLE YOK! demeden önce biraz bekler ve geri almayı önerir."
+        "en": "Merge 2048 is the sliding-number puzzle on a 4×4 grid. Each swipe pushes every tile as far as it will go in that direction. Two tiles with the same number that run into each other merge into one tile worth their sum, and after every move a new tile appears on a random empty square: a 2, or one time in ten a 4. Merge your way up through 8, 16, 32 and beyond to the 2048 tile.\n\nReaching 2048 is a win, but it does not have to be the end. A screen asks whether to CONTINUE for a higher score or FINISH there; either way the game counts as won. The game ends when the board is full and no swipe can move or merge anything.\n\nThis version gives you three undos per game. An undo takes back your last move, the points it scored included, and the chip beside the undo button shows how many are left. If the board locks up while you still have one, the game waits a moment and offers it before calling NO MOVES!",
+        "tr": "2048, 4×4'lük bir ızgarada oynanan sayı kaydırma bulmacası. Her kaydırma bütün kareleri o yönde gidebildikleri kadar iter. Aynı sayıdaki iki kare çarpışınca toplamları değerinde tek bir kareye dönüşür; her hamleden sonra boş bir yere yeni bir kare gelir: 2, ya da on seferde bir 4. 8, 16, 32 diye birleştirerek 2048 karesine kadar çıkarsın.\n\n2048'e ulaşmak oyunu kazandırır ama orada bitirmek zorunda değilsin. Bir ekran, daha yüksek skor için DEVAM mı diyeceğini yoksa BİTİR ile orada mı bırakacağını sorar; ikisinde de oyun kazanılmış sayılır. Tahta dolup hiçbir kaydırma kareleri oynatamadığında oyun biter.\n\nBu sürümde her oyunda üç geri alma hakkın var. Geri alma son hamleni, getirdiği puanla birlikte geri alır; geri alma düğmesinin yanındaki gösterge kaç hakkın kaldığını gösterir. Hakkın varken tahta kilitlenirse oyun HAMLE YOK! demeden önce biraz bekler ve geri almayı önerir."
       },
       "howToPlay": [
         {
@@ -5486,8 +5486,8 @@
           "tr": "Ok tuşları ya da WASD kareleri kaydırır, Z, U ya da Backspace geri alır. 2048 ekranında Enter devam ettirir. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Swipe up, down, left or right anywhere on the screen. Tap UNDO above the board to take back a move.",
-          "tr": "Ekranın herhangi bir yerinde yukarı, aşağı, sola ya da sağa kaydır. Bir hamleyi geri almak için tahtanın üstündeki GERİ düğmesine dokun."
+          "en": "Swipe up, down, left or right anywhere on the screen. Tap the round undo button (above the board on a phone, beside it on a tablet or computer) to take back a move.",
+          "tr": "Ekranın herhangi bir yerinde yukarı, aşağı, sola ya da sağa kaydır. Bir hamleyi geri almak için yuvarlak geri alma düğmesine dokun (telefonda tahtanın üstünde, tablette ve bilgisayarda yanında)."
         }
       },
       "tips": [
@@ -5584,12 +5584,12 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "On the difficulty screen press 1, 2 or 3, or choose with ↑ ↓ and Space. In the field, the arrows or WASD move the cursor, Space, Enter or Z opens, X or F flags, and M or Tab switches between DIG and FLAG mode. Esc or P pauses.",
-          "tr": "Zorluk ekranında 1, 2 ya da 3'e bas veya ↑ ↓ ve Boşluk ile seç. Tarlada oklar ya da WASD imleci gezdirir, Boşluk, Enter ya da Z açar, X ya da F bayrak diker, M ya da Tab AÇ ile BAYRAK modu arasında geçiş yapar. Esc ya da P duraklatır."
+          "en": "On the difficulty screen press 1, 2 or 3, or choose with the arrows and Space. In the field, the arrows or WASD move the cursor, Space, Enter or Z opens, X or F flags, and M or Tab switches between DIG and FLAG mode. Esc or P pauses.",
+          "tr": "Zorluk ekranında 1, 2 ya da 3'e bas veya oklar ve Boşluk ile seç. Tarlada oklar ya da WASD imleci gezdirir, Boşluk, Enter ya da Z açar, X ya da F bayrak diker, M ya da Tab AÇ ile BAYRAK modu arasında geçiş yapar. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Tap to open a square and hold it a moment to plant or lift a flag. The button under the field switches to MODE: FLAG, where taps place flags.",
-          "tr": "Kareyi açmak için dokun, bayrak dikmek ya da kaldırmak için bir an basılı tut. Tarlanın altındaki düğme MOD: BAYRAK'a geçer; bu modda dokunuşlar bayrak diker."
+          "en": "Tap to open a square and hold it a moment to plant or lift a flag. The round shovel button switches to a flag; then taps place flags.",
+          "tr": "Kareyi açmak için dokun, bayrak dikmek ya da kaldırmak için bir an basılı tut. Yuvarlak kürek düğmesi (telefonda tarlanın altında, geniş ekranda yanında) bayrağa döner; o zaman dokunuşlar bayrak diker."
         },
         "mouse": {
           "en": "Left-click opens a square and right-click flags it. The mode button works with the mouse too.",
@@ -5628,8 +5628,8 @@
           "tr": "Her zaman bir alan açan güvenli ilk dokunuş"
         },
         {
-          "en": "Flag by long press, right-click or the FLAG mode button",
-          "tr": "Basılı tutarak, sağ tıkla ya da BAYRAK modu düğmesiyle bayrak dikme"
+          "en": "Flag by long press, right-click or the shovel / flag button",
+          "tr": "Basılı tutarak, sağ tıkla ya da kürek / bayrak düğmesiyle bayrak dikme"
         }
       ],
       "faq": [
@@ -6321,7 +6321,7 @@
         },
         {
           "en": "Switch to MARK to put an X on squares you know are empty; tap a mark again to remove it.",
-          "tr": "Boş olduğunu bildiğin karelere X koymak için İŞARET moduna geç; işareti kaldırmak için yeniden dokun."
+          "tr": "Boş olduğunu bildiğin karelere X koymak için çarpı düğmesiyle İŞARET moduna geç; işareti kaldırmak için yeniden dokun."
         },
         {
           "en": "When a row or column is complete, its clue greys out and its remaining squares are crossed for you.",
@@ -6334,12 +6334,12 @@
           "tr": "Oklar ya da WASD imleci gezdirir. Boşluk, Enter ya da Z boyar (İŞARET modunda işaretler); basılı tutup ilerlersen aynısını çizgi boyunca yaparsın. X işaret koyar ya da kaldırır, M ya da Tab BOYA ile İŞARET arasında geçiş yapar. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Tap or drag on the grid. The FILL and MARK buttons under it switch modes.",
-          "tr": "Izgaraya dokun ya da üzerinde sürükle. Altındaki BOYA ve İŞARET düğmeleri modu değiştirir."
+          "en": "Tap or drag on the grid; the square and cross buttons switch modes.",
+          "tr": "Izgaraya dokun ya da üzerinde sürükle; kare ve çarpı düğmeleri modu değiştirir."
         },
         "mouse": {
-          "en": "Click or drag across the squares, and click FILL or MARK to change mode.",
-          "tr": "Karelere tıkla ya da üzerlerinde sürükle; modu değiştirmek için BOYA ya da İŞARET'e tıkla."
+          "en": "Click or drag across the squares, and click a mode button to switch.",
+          "tr": "Karelere tıkla ya da üzerlerinde sürükle; modu değiştirmek için kare ya da çarpı düğmesine tıkla."
         }
       },
       "tips": [
@@ -8228,8 +8228,8 @@
           "tr": "FİLONU YERLEŞTİR: gemiler rastgele dizilmiş gelir. İstediğin yere sürükle, çevir ya da yeni bir dizilim için OTOMATİK'e bas."
         },
         {
-          "en": "Press READY. The enemy sea fills the screen and your own fleet shrinks to a small map below it.",
-          "tr": "HAZIR'a bas. Düşman denizi ekranı kaplar, kendi filon altta küçük bir haritaya iner."
+          "en": "Press READY. The enemy sea takes the big grid; your own fleet becomes a small map.",
+          "tr": "HAZIR'a bas. Düşman denizi büyük ızgaraya geçer, kendi filon küçük bir haritaya iner."
         },
         {
           "en": "On FIRE!, pick a square of the enemy sea. A splash is a miss; an explosion is a hit and gives you another shot.",
@@ -8342,8 +8342,8 @@
           "tr": "Süre çubuğu bitmeden kelimeyi altı tahminde bul."
         },
         {
-          "en": "When you are stuck, spend a joker: REVEAL fixes one correct letter in its place, DROP 5 greys out five letters that are not in the word.",
-          "tr": "Takılınca bir joker harca: HARF AÇ doğru bir harfi yerine sabitler, 5 HARF AT kelimede olmayan beş harfi griye çevirir."
+          "en": "When you are stuck, spend a joker: the eye (REVEAL) fixes one correct letter in its place, the eraser (DROP 5) greys out five letters that are not in the word.",
+          "tr": "Takılınca bir joker harca: göz (HARF AÇ) doğru bir harfi yerine sabitler, silgi (5 HARF AT) kelimede olmayan beş harfi griye çevirir."
         }
       ],
       "controls": {
@@ -8961,8 +8961,8 @@
     },
     "slide-puzzle": {
       "about": {
-        "en": "Slide Puzzle is the sliding-number puzzle in three sizes: 3×3 with tiles 1 to 8, 4×4 with 1 to 15 and 5×5 with 1 to 24. The tiles start scrambled around a single gap. Slide them into the gap until they read in order from 1 in the top-left corner, row by row, with the gap left in the bottom-right corner.\n\nEach tile is coloured by the row it belongs in, so a finished board runs like a rainbow from top to bottom, and a tile sitting in its own place shines brighter than the others. Every scramble is made by sliding tiles away from the solved board, so every puzzle can be solved.\n\nA run starts at the size you choose and moves up one size after each solve: from 3×3 you play three puzzles, from 5×5 just one. There is no time limit, but the move counter and the timer decide your score, and your fewest moves and best time are kept for each size.",
-        "tr": "Kaydırmalı Bulmaca, üç boyda oynanan sayı kaydırma bulmacası: 1'den 8'e karolarla 3×3, 1'den 15'e 4×4 ve 1'den 24'e 5×5. Karolar tek bir boşluğun etrafında karışık başlar. Onları boşluğa kaydırarak sol üst köşedeki 1'den başlayıp satır satır sıraya diz; boşluk sağ alt köşede kalsın.\n\nHer karo ait olduğu satırın rengini taşır; bitmiş bir tahta yukarıdan aşağı gökkuşağı gibi görünür ve kendi yerinde duran karo ötekilerden daha parlak olur. Her karışık tahta, çözülmüş hâlden karolar kaydırılarak hazırlanır; bu yüzden her bulmaca çözülebilir.\n\nOyun seçtiğin boyutta başlar ve her çözümden sonra bir üst boyuta geçer: 3×3'ten başlarsan üç, 5×5'ten başlarsan tek bir bulmaca oynarsın. Süre sınırı yok, ama skoru hamle sayacı ve süre belirler; her boyuttaki en az hamlen ve en iyi süren saklanır."
+        "en": "Slide Puzzle is the sliding-number puzzle in three sizes: 3×3 with tiles 1 to 8, 4×4 with 1 to 15 and 5×5 with 1 to 24. The tiles start scrambled around a single gap. Slide them into the gap until they read in order from 1 in the top-left corner, row by row, with the gap left in the bottom-right corner.\n\nEach tile is coloured by the row it belongs in, so a finished board runs like a rainbow from top to bottom, and a tile sitting in its own place shines brighter than the others.\n\nA run starts at the size you choose and moves up one size after each solve: from 3×3 you play three puzzles, from 5×5 just one. There is no time limit, but the move counter and the timer decide your score, and your fewest moves and best time are kept for each size.",
+        "tr": "Kaydırmalı Bulmaca, üç boyda oynanan sayı kaydırma bulmacası: 1'den 8'e karolarla 3×3, 1'den 15'e 4×4 ve 1'den 24'e 5×5. Karolar tek bir boşluğun etrafında karışık başlar. Onları boşluğa kaydırarak sol üst köşedeki 1'den başlayıp satır satır sıraya diz; boşluk sağ alt köşede kalsın.\n\nHer karo ait olduğu satırın rengini taşır; bitmiş bir tahta yukarıdan aşağı gökkuşağı gibi görünür ve kendi yerinde duran karo ötekilerden daha parlak olur.\n\nOyun seçtiğin boyutta başlar ve her çözümden sonra bir üst boyuta geçer: 3×3'ten başlarsan üç, 5×5'ten başlarsan tek bir bulmaca oynarsın. Süre sınırı yok, ama skoru hamle sayacı ve süre belirler; her boyuttaki en az hamlen ve en iyi süren saklanır."
       },
       "howToPlay": [
         {
@@ -8978,14 +8978,14 @@
           "tr": "Karoları satır satır 1, 2, 3 … diye sırala. Yerine oturmuş karolar daha parlak görünür."
         },
         {
-          "en": "When the order is complete, the last number drops into the corner and SOLVED! shows your moves and time. The next, bigger size follows until 5×5 is done. To stop early and keep your points, press END RUN under the board twice.",
-          "tr": "Sıra tamamlanınca son sayı köşeye düşer ve ÇÖZÜLDÜ! hamleni ve süreni gösterir. Ardından bir büyük boyut gelir, 5×5 bitene kadar. Erken bırakıp puanlarını korumak için tahtanın altındaki OYUNU BİTİR düğmesine iki kez bas."
+          "en": "When the order is complete, the last number drops into the corner and SOLVED! shows your moves and time. The next, bigger size follows until 5×5 is done. To stop early and keep your points, press END RUN twice.",
+          "tr": "Sıra tamamlanınca son sayı köşeye düşer ve ÇÖZÜLDÜ! hamleni ve süreni gösterir. Ardından bir büyük boyut gelir, 5×5 bitene kadar. Erken bırakıp puanlarını korumak için OYUNU BİTİR düğmesine iki kez bas."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Arrow keys or WASD push the tile next to the gap in that direction. On the size screen press 1, 2 or 3, or use ↑/↓ and Space or Enter. During a run, E, Enter or Space pressed twice ends it and keeps the points. Esc or P pauses.",
-          "tr": "Ok tuşları ya da WASD, boşluğun yanındaki karoyu o yöne iter. Boyut ekranında 1, 2 ya da 3'e bas, ya da ↑/↓ ile Boşluk veya Enter kullan. Oyun sürerken E, Enter ya da Boşluk'a iki kez basmak oyunu bitirir ve puanları korur. Esc ya da P duraklatır."
+          "en": "Arrow keys or WASD push the tile beside the gap. On the size screen press 1, 2 or 3, or the arrows and Space or Enter. E, Enter or Space twice ends a run and keeps the points. Esc or P pauses.",
+          "tr": "Ok tuşları ya da WASD, boşluğun yanındaki karoyu o yöne iter. Boyut ekranında 1, 2 ya da 3'e bas, ya da oklar ile Boşluk veya Enter kullan. Oyun sürerken E, Enter ya da Boşluk'a iki kez basmak oyunu bitirir ve puanları korur. Esc ya da P duraklatır."
         },
         "touch": {
           "en": "Tap any tile in line with the gap to slide the whole line, or swipe on the board to push one tile.",
@@ -9045,7 +9045,7 @@
             "tr": "Her bulmaca çözülebilir mi?"
           },
           "a": {
-            "en": "Yes. Half of all random arrangements of a sliding puzzle can't be solved, so the game never deals one: it scrambles by making 90 to 520 random slides from the solved board.",
+            "en": "Yes. Half of all random arrangements can't be solved, so the game scrambles by making 90 to 520 random slides from the solved board.",
             "tr": "Evet. Kaydırmalı bulmacada rastgele dizilişlerin yarısı çözülemez, bu yüzden oyun hiçbir zaman öyle bir tahta vermez: çözülmüş tahtadan 90 ile 520 arası rastgele kaydırma yaparak karıştırır."
           }
         },
@@ -9394,12 +9394,12 @@
           "tr": "Kartlara dokunarak ya da sürükleyerek sütunları renkleri değişerek aşağı, yığınları türüne göre yukarı diz."
         },
         {
-          "en": "Stuck? HINT shows a useful move and UNDO takes back the last one. Once every card is face up, AUTO FINISH plays the rest.",
-          "tr": "Takıldın mı? İPUCU yararlı bir hamle gösterir, GERİ AL son hamleyi geri alır. Bütün kartlar açılınca OTOMATİK BİTİR gerisini oynar."
+          "en": "Stuck? The bulb button (hint, H) shows a useful move and the curved arrow (undo, X) takes back the last one. Once every card is face up, the fast-forward button (auto finish, A) plays the rest.",
+          "tr": "Takıldın mı? Ampul düğmesi (ipucu, H) yararlı bir hamle gösterir, kıvrık ok (geri al, X) son hamleyi geri alır. Bütün kartlar açılınca ileri sar düğmesi (otomatik bitir, A) gerisini oynar."
         },
         {
-          "en": "The deal ends when all four foundations are full, when NO MOVES LEFT appears, or when you press GIVE UP twice.",
-          "tr": "El, dört yığın da dolunca, HAMLE KALMADI yazınca ya da PES ET'e iki kez basınca biter."
+          "en": "The deal ends when all four foundations are full, when NO MOVES LEFT appears, or when you press the flag button (give up, N) twice.",
+          "tr": "El, dört yığın da dolunca, HAMLE KALMADI yazınca ya da bayrak düğmesine (pes et, N) iki kez basınca biter."
         }
       ],
       "controls": {
@@ -9934,8 +9934,8 @@
           "tr": "Bir hücre seç, sonra tuş takımından bir rakam. Hücrenin satırı, sütunu ve kutusu gölgelenir, içindeki rakamın bütün kopyaları da parlar."
         },
         {
-          "en": "Turn NOTES on to pencil in small candidates; ERASE clears a cell's notes. A placed digit is removed from the notes in its row, column and box.",
-          "tr": "Küçük aday rakamlar yazmak için NOT'u aç; SİL bir hücrenin notlarını temizler. Yerleşen rakam, satırındaki, sütunundaki ve kutusundaki notlardan kendiliğinden silinir."
+          "en": "Tap the pencil (or press N) to pencil in small candidates; the eraser clears a cell's notes. A placed digit is removed from the notes in its row, column and box.",
+          "tr": "Küçük aday rakamlar yazmak için kaleme dokun (ya da N'ye bas); silgi bir hücrenin notlarını temizler. Yerleşen rakam, satırındaki, sütunundaki ve kutusundaki notlardan kendiliğinden silinir."
         },
         {
           "en": "Fill the grid for SOLVED! and move up to the next difficulty. Three mistakes in one puzzle end the game.",
@@ -9944,12 +9944,12 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "Arrow keys or WASD move around the grid, 1–9 enter a digit, N or Space toggles notes, H takes a hint, Backspace, Delete, 0 or X erases notes. On the difficulty screen use ↑/↓ and Enter, or 1–4. Esc or P pauses.",
-          "tr": "Ok tuşları ya da WASD ızgarada gezdirir, 1–9 rakam girer, N ya da Boşluk notu açıp kapatır, H ipucu alır; Backspace, Delete, 0 ya da X notları siler. Zorluk ekranında ↑/↓ ve Enter ya da 1–4 kullan. Esc ya da P duraklatır."
+          "en": "Arrow keys or WASD move around the grid, 1–9 enter a digit, N or Space toggles notes, H takes a hint, Backspace, Delete, 0 or X erases notes. On the difficulty screen use the arrows and Enter, or 1–4. Esc or P pauses.",
+          "tr": "Ok tuşları ya da WASD ızgarada gezdirir, 1–9 rakam girer, N ya da Boşluk notu açıp kapatır, H ipucu alır; Backspace, Delete, 0 ya da X notları siler. Zorluk ekranında oklarla düğmeler arasında gezin, Enter ile seç ya da 1–4'e bas. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Tap a cell, then a digit on the pad under the grid. The NOTES, ERASE and HINT keys sit above the digits.",
-          "tr": "Bir hücreye, ardından ızgaranın altındaki tuş takımından bir rakama dokun. NOT, SİL ve İPUCU tuşları rakamların üstünde."
+          "en": "Tap a cell, then a digit on the pad. Above the digits: the pencil for notes, the eraser and the bulb for a hint.",
+          "tr": "Bir hücreye, sonra tuş takımında bir rakama dokun. Rakamların üstünde: not için kalem, silgi ve ipucu için ampul."
         },
         "mouse": {
           "en": "Click cells and pad keys.",
@@ -11547,8 +11547,8 @@
     },
     "water-sort": {
       "about": {
-        "en": "Water Sort is a pouring puzzle. Glass tubes hold up to four layers of coloured water, mixed up at the start, and two extra tubes stand empty. Pour from tube to tube until every tube holds four layers of a single colour; a finished tube gets a cork and is out of play.\n\nTwo rules decide every pour: water only goes onto its own colour or into an empty tube, and it carries the whole run of that colour from the top, as much as fits. Every colour also has its own white symbol, so you can sort by shape as well as colour. Level 1 has three colours, and one more joins every second level, up to ten colours in twelve tubes. Every level is solvable.\n\nEach level runs against a clock and shows a PAR, a move count to aim for. You get three undos and one extra empty tube (+ TUBE) per level, and finishing without either raises your score multiplier. The game ends when the time runs out, or when no pour is left and both helps are spent.",
-        "tr": "Su Sıralama bir dökme bulmacası. Cam tüplerin her biri en fazla dört kat renkli su alır; başlangıçta renkler karışıktır ve iki tüp boş bekler. Her tüpte tek renkten dört kat kalana kadar suyu tüpten tüpe dök; tamamlanan tüpün ağzına tıpa takılır ve o tüp oyundan çıkar.\n\nHer dökümü iki kural belirler: su yalnızca kendi renginin üstüne ya da boş bir tüpe dökülür ve üstteki o renkten ne kadar varsa, sığdığı kadarı birden akar. Her rengin kendine ait beyaz bir sembolü de vardır, yani renge olduğu kadar şekle göre de sıralayabilirsin. 1. bölümde üç renk vardır, her iki bölümde bir renk eklenir ve on iki tüpte on renge kadar çıkar. Her bölüm çözülebilir.\n\nHer bölüm süreye karşı oynanır ve hedeflenecek bir hamle sayısı, yani HEDEF gösterir. Bölüm başına üç geri alma ve bir ek boş tüp (+ TÜP) hakkın vardır; ikisini de kullanmadan bitirirsen puan çarpanın artar. Süre bittiğinde ya da hiç döküm kalmayıp iki yardım da tükendiğinde oyun biter."
+        "en": "Water Sort is a pouring puzzle. Glass tubes hold up to four layers of coloured water, mixed up at the start, and two extra tubes stand empty. Pour from tube to tube until every tube holds four layers of a single colour; a finished tube gets a cork and is out of play.\n\nTwo rules decide every pour: water only goes onto its own colour or into an empty tube, and it carries the whole run of that colour from the top, as much as fits. Every colour also has its own white symbol, so you can sort by shape as well as colour. Level 1 has three colours, and one more joins every second level, up to ten colours in twelve tubes. Every level is solvable.\n\nEach level runs against a clock and shows a PAR, a move count to aim for. You get three undos and one extra empty tube per level, and finishing without either raises your score multiplier. The game ends when the time runs out, or when no pour is left and both helps are spent.",
+        "tr": "Su Sıralama bir dökme bulmacası. Cam tüplerin her biri en fazla dört kat renkli su alır; başlangıçta renkler karışıktır ve iki tüp boş bekler. Her tüpte tek renkten dört kat kalana kadar suyu tüpten tüpe dök; tamamlanan tüpün ağzına tıpa takılır ve o tüp oyundan çıkar.\n\nHer dökümü iki kural belirler: su yalnızca kendi renginin üstüne ya da boş bir tüpe dökülür ve üstteki o renkten ne kadar varsa, sığdığı kadarı birden akar. Her rengin kendine ait beyaz bir sembolü de vardır, yani renge olduğu kadar şekle göre de sıralayabilirsin. 1. bölümde üç renk vardır, her iki bölümde bir renk eklenir ve on iki tüpte on renge kadar çıkar. Her bölüm çözülebilir.\n\nHer bölüm süreye karşı oynanır ve hedeflenecek bir hamle sayısı, yani HEDEF gösterir. Bölüm başına üç geri alma ve bir ek boş tüp hakkın vardır; ikisini de kullanmadan bitirirsen puan çarpanın artar. Süre bittiğinde ya da hiç döküm kalmayıp iki yardım da tükendiğinde oyun biter."
       },
       "howToPlay": [
         {
@@ -11560,8 +11560,8 @@
           "tr": "Su yalnızca aynı rengin üstüne ya da boş tüpe dökülür. Dolu ya da tıpalı tüpe bir şey eklenmez."
         },
         {
-          "en": "Fill every tube with four layers of one colour before the bar at the top runs out to clear the level.",
-          "tr": "Üstteki süre çubuğu bitmeden her tüpü tek renkten dört katla doldurursan bölüm biter."
+          "en": "Fill every tube with four layers of one colour before the time bar runs out to clear the level.",
+          "tr": "Süre çubuğu bitmeden her tüpü tek renkten dört katla doldurursan bölüm biter."
         },
         {
           "en": "If no pour is possible, the game tells you to undo or add a tube. With no helps left it says STUCK! and the game is over.",
@@ -11574,8 +11574,8 @@
           "tr": "Ok tuşları ya da WASD sarı çerçeveyi tüpler arasında gezdirir; Boşluk ya da Enter kaldırır ve döker. Z, U ya da Backspace geri alır, X ya da T ek tüpü ekler. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Tap tubes to lift and pour. UNDO and + TUBE are the two buttons at the bottom.",
-          "tr": "Kaldırmak ve dökmek için tüplere dokun. GERİ AL ve + TÜP alttaki iki düğmedir."
+          "en": "Tap tubes to lift and pour. The two round buttons undo or add the extra tube; their chips show what is left.",
+          "tr": "Kaldırmak ve dökmek için tüplere dokun. Geri alma ve ek tüp iki yuvarlak düğmedir; her birinin altındaki etiket kaç hakkın kaldığını gösterir."
         },
         "mouse": {
           "en": "Click tubes and buttons the same way.",
@@ -11764,8 +11764,8 @@
       },
       "howToPlay": [
         {
-          "en": "Read the theme and the word list under the grid.",
-          "tr": "Temayı ve ızgaranın altındaki kelime listesini oku."
+          "en": "Read the theme and the word list beside or under the grid.",
+          "tr": "Temayı ve ızgaranın yanındaki ya da altındaki kelime listesini oku."
         },
         {
           "en": "Find a word and drag in a straight line from one end of it to the other. A correct word gets a coloured capsule and is struck off the list.",
@@ -11776,8 +11776,8 @@
           "tr": "Yanlış çizgi kırmızı yanıp söner; yalnızca kombonu kaybettirir."
         },
         {
-          "en": "Stuck? HINT circles the first letter of a word you still need, but takes 10 seconds off the clock.",
-          "tr": "Takıldın mı? İPUCU, bulman gereken bir kelimenin ilk harfini halkayla gösterir ama süreden 10 saniye düşer."
+          "en": "Stuck? The magnifying-glass button circles the first letter of a word you still need, but takes 10 seconds off the clock.",
+          "tr": "Takıldın mı? Büyüteç düğmesi, bulman gereken bir kelimenin ilk harfini halkayla gösterir ama süreden 10 saniye düşer."
         }
       ],
       "controls": {
@@ -11857,8 +11857,8 @@
             "tr": "Telefonda çalışıyor mu?"
           },
           "a": {
-            "en": "Yes. The game is built for a portrait screen and the whole search is done by sliding a finger across the letters.",
-            "tr": "Evet. Oyun dik ekran için tasarlandı; bütün arama, parmağını harflerin üzerinde kaydırarak yapılır."
+            "en": "Yes. On a phone the game plays upright, on a computer or tablet sideways with the word list beside the grid, and the whole search is done by sliding a finger across the letters.",
+            "tr": "Evet. Telefonda oyun dik ekranda, bilgisayarda ve tablette yatay ekranda, kelime listesi ızgaranın yanında oynanır; bütün arama, parmağını harflerin üzerinde kaydırarak yapılır."
           }
         }
       ]
