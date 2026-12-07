@@ -69,14 +69,34 @@ export function refereeStateMessage(
 }
 
 /** The callable's input: the table's code from the page, never from the game. */
-export type TableActInput = { code: string; act: RefereeAct; move?: RefereeMove; hand?: number };
+export type TableActInput = {
+  code: string;
+  act: RefereeAct;
+  move?: RefereeMove;
+  hand?: number;
+  /** `timeout` only: the start of the turn being claimed, so a late claim is answered as done. */
+  at?: number;
+};
+
+/** The start of the turn on a referee view, or undefined when the view has none. */
+export function claimedTurnStart(view: Record<string, unknown> | null): number | undefined {
+  const at = view?.turnStartedAt;
+  return typeof at === 'number' && Number.isFinite(at) && at >= 0 ? at : undefined;
+}
 
 export function tableActInput(
   code: string,
   message: { act: RefereeAct; move?: RefereeMove; hand?: number },
+  view: Record<string, unknown> | null = null,
 ): TableActInput {
   if (message.act === 'move') return { code, act: 'move', move: message.move ?? {} };
   if (message.act === 'next') return { code, act: 'next', hand: message.hand ?? 0 };
+  if (message.act === 'timeout') {
+    // The game claims the turn it shows; the page's view is at least as recent, so the claim
+    // names that turn's start and a claim for a turn already played is answered as done.
+    const at = claimedTurnStart(view);
+    return at === undefined ? { code, act: 'timeout' } : { code, act: 'timeout', at };
+  }
   return { code, act: message.act };
 }
 
