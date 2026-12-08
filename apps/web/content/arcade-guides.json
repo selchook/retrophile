@@ -882,8 +882,8 @@
           "tr": "← → ya da A / D kaydırır, ↓ ya da S yavaşça indirir, ↑, W ya da X saat yönünde, Z ya da Q ters yönde döndürür, Boşluk bırakır, C ya da Shift saklar. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Six buttons under the well, or gestures on the board: drag sideways to move, drag down to soft-drop, tap to rotate, flick down to hard-drop, flick up to hold.",
-          "tr": "Kuyunun altındaki altı düğmeyi ya da tahtadaki hareketleri kullan: yana sürükle kaydır, aşağı sürükle indir, dokun döndür, aşağı hızlıca kaydır bırak, yukarı kaydır sakla."
+          "en": "Six buttons under the well (on a tablet held sideways, three on each side of it), or gestures on the board: drag sideways to move, drag down to soft-drop, tap to rotate, flick down to hard-drop, flick up to hold.",
+          "tr": "Kuyunun altındaki altı düğmeyi (yan tutulan tablette kuyunun iki yanında üçer düğme) ya da tahtadaki hareketleri kullan: yana sürükle kaydır, aşağı sürükle indir, dokun döndür, aşağı hızlıca kaydır bırak, yukarı kaydır sakla."
         },
         "mouse": {
           "en": "Drag on the board as with a finger: sideways moves, down soft-drops, a click rotates, a flick down hard-drops, a flick up holds. Clicking the HOLD box also holds.",
@@ -1332,8 +1332,8 @@
           "tr": "← → ya da A / D topu çevirir, Boşluk, Enter, Z ya da ↑ ateşler, X ya da Shift yüklü balonla sıradakini değiştirir. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch the board above the cannon and drag to aim; lift your finger to fire. Tap the next bubble to the left of the cannon to swap.",
-          "tr": "Topun üstünde tahtaya dokun ve sürükleyerek nişan al; parmağını kaldırınca balon fırlar. Değiştirmek için topun solundaki sıradaki balona dokun."
+          "en": "Touch the board above the cannon and drag to aim; lift your finger to fire. Tap the next bubble to the left of the cannon to swap; on a tablet held sideways the swap button beside the board does it too.",
+          "tr": "Topun üstünde tahtaya dokun ve sürükleyerek nişan al; parmağını kaldırınca balon fırlar. Değiştirmek için topun solundaki sıradaki balona dokun; yan tutulan tablette tahtanın yanındaki değiştirme düğmesi de aynı işi görür."
         }
       },
       "tips": [
@@ -1403,8 +1403,8 @@
             "tr": "Telefonda oynanıyor mu?"
           },
           "a": {
-            "en": "Yes. It is laid out for a phone held upright: drag above the cannon to aim and let go to shoot.",
-            "tr": "Evet. Dik tutulan telefona göre tasarlandı: topun üstünde sürükleyerek nişan alır, bırakınca atarsın."
+            "en": "Yes. On a phone it fills the screen held upright: drag above the cannon to aim and let go to shoot. On computers and tablets the same board stands in the middle of a wide screen, with the score and the bullets beside it.",
+            "tr": "Evet. Telefonda dik tutulan ekranı doldurur: topun üstünde sürükleyerek nişan alır, bırakınca atarsın. Bilgisayarda ve tablette aynı tahta geniş ekranın ortasında durur, puan ve mermiler de yanında görünür."
           }
         }
       ]
@@ -1587,8 +1587,8 @@
             "tr": "Skorum nasıl hesaplanıyor?"
           },
           "a": {
-            "en": "One point per metre flown, shown in the top bar, plus 25 for every star and 100 for every new zone you reach.",
-            "tr": "Uçtuğun her metre bir puandır ve üst çubukta görünür; buna her yıldız için 25, ulaştığın her yeni bölge için 100 puan eklenir."
+            "en": "One point per metre flown (the distance readout sits in the top bar on a phone and in the left panel on a wide screen), plus 25 for every star and 100 for every new zone you reach.",
+            "tr": "Uçtuğun her metre bir puandır (mesafe göstergesi telefonda üst çubukta, geniş ekranda sol panelde durur); buna her yıldız için 25, ulaştığın her yeni bölge için 100 puan eklenir."
           }
         },
         {
@@ -6533,8 +6533,8 @@
     },
     "orbit-hop": {
       "about": {
-        "en": "Orbit Hop is a one-button space game about timing. Your little ship circles a planet on its orbit. Launch it and it shoots off in a straight line, in the direction it was travelling at that instant. If the line crosses another planet's orbit, the ship is caught there and starts circling again, and the camera climbs to show the planets above.\n\nThere is one ship and no second try. Miss every orbit and the ship drifts off the screen, lost in space. Flying at a planet is safe: its orbit always catches the ship first. The PLANETS counter shows how many new worlds you have reached.\n\nEvery six new planets the level rises. The ship orbits and launches faster, orbits get smaller and the planets sit further apart. From the eighth planet some orbits are drawn in red: once you are on one it shrinks toward the planet and burns the ship up if you stay too long. A few planets later, some start sliding from side to side, and from level 2 comets streak across the screen after a warning sign flashes at its edge.",
-        "tr": "Yörünge Atlayışı, zamanlamaya dayanan tek tuşlu bir uzay oyunu. Küçük gemin bir gezegenin yörüngesinde döner. Fırlattığında, o anda gittiği yönde dümdüz uçar. Bu çizgi başka bir gezegenin yörüngesini keserse gemi oraya yakalanır ve yeniden dönmeye başlar; kamera da yukarıdaki gezegenleri göstermek için tırmanır.\n\nTek bir gemin var, ikinci şans yok. Hiçbir yörüngeye yakalanamazsan gemi ekrandan çıkar ve uzayda kaybolursun. Bir gezegene doğru uçmak tehlikeli değildir: gemi yüzeye varmadan yörünge onu yakalar. GEZEGEN sayacı kaç yeni dünyaya ulaştığını gösterir.\n\nHer altı yeni gezegende seviye yükselir. Gemi daha hızlı döner ve fırlar, yörüngeler küçülür, gezegenler birbirinden uzaklaşır. Sekizinci gezegenden itibaren bazı yörüngeler kırmızı çizilir: üstüne geçtiğinde gezegene doğru daralır ve fazla kalırsan gemiyi yakar. Birkaç gezegen sonra bazıları sağa sola kaymaya başlar; 2. seviyeden itibaren de ekranın kenarında bir uyarı işareti yanıp söndükten sonra kuyruklu yıldızlar ekranı boydan boya geçer."
+        "en": "Orbit Hop is a one-button space game about timing. Your little ship circles a planet on its orbit. Launch it and it shoots off in a straight line, in the direction it was travelling at that instant. If the line crosses another planet's orbit, the ship is caught there and starts circling again, and the camera climbs to show the planets above.\n\nThere is one ship and no second try. Miss every orbit and the ship drifts out of view, lost in space. Flying at a planet is safe: its orbit always catches the ship first. The PLANETS counter shows how many new worlds you have reached.\n\nEvery six new planets the level rises. The ship orbits and launches faster, orbits get smaller and the planets sit further apart. From the eighth planet some orbits are drawn in red: once you are on one it shrinks toward the planet and burns the ship up if you stay too long. A few planets later, some start sliding from side to side, and from level 2 comets streak across the sky after a warning sign flashes at its edge.",
+        "tr": "Yörünge Atlayışı, zamanlamaya dayanan tek tuşlu bir uzay oyunu. Küçük gemin bir gezegenin yörüngesinde döner. Fırlattığında, o anda gittiği yönde dümdüz uçar. Bu çizgi başka bir gezegenin yörüngesini keserse gemi oraya yakalanır ve yeniden dönmeye başlar; kamera da yukarıdaki gezegenleri göstermek için tırmanır.\n\nTek bir gemin var, ikinci şans yok. Hiçbir yörüngeye yakalanamazsan gemi görüş alanından çıkar ve uzayda kaybolursun. Bir gezegene doğru uçmak tehlikeli değildir: gemi yüzeye varmadan yörünge onu yakalar. GEZEGEN sayacı kaç yeni dünyaya ulaştığını gösterir.\n\nHer altı yeni gezegende seviye yükselir. Gemi daha hızlı döner ve fırlar, yörüngeler küçülür, gezegenler birbirinden uzaklaşır. Sekizinci gezegenden itibaren bazı yörüngeler kırmızı çizilir: üstüne geçtiğinde gezegene doğru daralır ve fazla kalırsan gemiyi yakar. Birkaç gezegen sonra bazıları sağa sola kaymaya başlar; 2. seviyeden itibaren de görüş alanının kenarında bir uyarı işareti yanıp söndükten sonra kuyruklu yıldızlar gökyüzünü boydan boya geçer."
       },
       "howToPlay": [
         {
@@ -6592,8 +6592,8 @@
           "tr": "Daralan kırmızı yörüngeler ve yana kayan gezegenler"
         },
         {
-          "en": "Comets announced by a warning sign at the screen edge",
-          "tr": "Ekranın kenarındaki uyarı işaretiyle gelen kuyruklu yıldızlar"
+          "en": "Comets announced by a warning sign at the edge of the view",
+          "tr": "Görüş alanının kenarındaki uyarı işaretiyle gelen kuyruklu yıldızlar"
         },
         {
           "en": "An endless climb with a new level every six planets",
@@ -6617,8 +6617,8 @@
             "tr": "Oyun nasıl biter?"
           },
           "a": {
-            "en": "In one of three ways: LOST IN SPACE! when the ship leaves the screen, ORBIT COLLAPSED! when a red orbit shrinks onto its planet, and COMET HIT!. There are no extra lives.",
-            "tr": "Üç yoldan biriyle: gemi ekrandan çıkarsa UZAYDA KAYBOLDUN!, kırmızı yörünge gezegenin üstüne kapanırsa YÖRÜNGE ÇÖKTÜ!, kuyruklu yıldız çarparsa KUYRUKLU YILDIZ!. Ek can yoktur."
+            "en": "In one of three ways: LOST IN SPACE! when the ship leaves the view, ORBIT COLLAPSED! when a red orbit shrinks onto its planet, and COMET HIT!. There are no extra lives.",
+            "tr": "Üç yoldan biriyle: gemi görüş alanından çıkarsa UZAYDA KAYBOLDUN!, kırmızı yörünge gezegenin üstüne kapanırsa YÖRÜNGE ÇÖKTÜ!, kuyruklu yıldız çarparsa KUYRUKLU YILDIZ!. Ek can yoktur."
           }
         },
         {
@@ -6831,16 +6831,16 @@
             "tr": "Telefonda oynanır mı?"
           },
           "a": {
-            "en": "Yes. It runs in portrait and both shooting and keeping are done with one finger.",
-            "tr": "Evet. Dikey ekranda oynanır; hem şut hem kalecilik tek parmakla yapılır."
+            "en": "Yes. On a phone the pitch fills the portrait screen and both shooting and keeping are done with one finger. On a computer or tablet the same pitch sits in the middle of a landscape screen, with the stadium around it.",
+            "tr": "Evet. Telefonda saha dikey ekranı doldurur; hem şut hem kalecilik tek parmakla yapılır. Bilgisayarda ve tablette aynı saha yatay ekranın ortasında, stadyumun içinde durur."
           }
         }
       ]
     },
     "pinball": {
       "about": {
-        "en": "Pinball is a tall, scrolling pinball machine with five tables to work through: Neon Nights, Deep Blue, Jungle Ruins, Fire Forge and Star Gate. Each has its own layout of ramps, orbit lanes, bumpers, drop-target banks and upper flippers, plus a trick of its own: a whirlpool that pulls the ball in and flings it out, treasure holes that catch the ball, a cannon that fires the ball straight up, a wormhole and a black hole.\n\nYou start with three balls. Every table has a target score shown in the panel at the bottom; reach it and the ball is lifted off to the next table, you get an extra ball and the new table stays open for later runs, so you can start from any table you have reached. After Star Gate the tour starts over with higher targets, and every table you clear makes the ball fall a little heavier and the ball save shorter.\n\nAlongside the target, each table lists two or three missions, such as three ramps and two orbits on Neon Nights. Finish all of them for a JACKPOT worth a quarter of the table's target; then they start again, a little longer each time.",
-        "tr": "Tilt, yukarı aşağı kayan uzun bir langırt makinesi ve sırayla açılan beş masası var: NEON GECE, DERİN MAVİ, ORMAN HARABESİ, ATEŞ FIRINI ve YILDIZ GEÇİDİ. Her masanın kendi rampaları, yörünge yolları, tamponları, düşen hedef setleri ve üst paletleri, bir de kendine özgü bir numarası var: topu içine çekip fırlatan girdap, topu yakalayan hazine delikleri, topu dümdüz yukarı ateşleyen top atar, solucan deliği ve kara delik.\n\nOyuna üç topla başlarsın. Her masanın alttaki panelde görünen bir hedef puanı vardır; ona ulaşınca top bir sonraki masaya taşınır, bir ekstra top kazanırsın ve yeni masa sonraki oyunlar için de açık kalır, yani ulaştığın herhangi bir masadan başlayabilirsin. YILDIZ GEÇİDİ'nden sonra tur daha yüksek hedeflerle yeniden başlar; geçtiğin her masada top biraz daha ağır düşer, top koruma süresi de kısalır.\n\nHer masada hedefin yanında iki ya da üç görev yazar; örneğin NEON GECE'de üç RAMPA ve iki YÖRÜNGE. Hepsini bitirince masanın hedefinin dörtte biri kadar JACKPOT kazanırsın; ardından görevler her seferinde biraz daha uzun olarak yeniden başlar."
+        "en": "Pinball is a tall, scrolling pinball machine with five tables to work through: Neon Nights, Deep Blue, Jungle Ruins, Fire Forge and Star Gate. Each has its own layout of ramps, orbit lanes, bumpers, drop-target banks and upper flippers, plus a trick of its own: a whirlpool that pulls the ball in and flings it out, treasure holes that catch the ball, a cannon that fires the ball straight up, a wormhole and a black hole.\n\nYou start with three balls. Every table has a target score shown in the target panel; reach it and the ball is lifted off to the next table, you get an extra ball and the new table stays open for later runs, so you can start from any table you have reached. After Star Gate the tour starts over with higher targets, and every table you clear makes the ball fall a little heavier and the ball save shorter.\n\nAlongside the target, each table lists two or three missions, such as three ramps and two orbits on Neon Nights. Finish all of them for a JACKPOT worth a quarter of the table's target; then they start again, a little longer each time.",
+        "tr": "Tilt, yukarı aşağı kayan uzun bir langırt makinesi ve sırayla açılan beş masası var: NEON GECE, DERİN MAVİ, ORMAN HARABESİ, ATEŞ FIRINI ve YILDIZ GEÇİDİ. Her masanın kendi rampaları, yörünge yolları, tamponları, düşen hedef setleri ve üst paletleri, bir de kendine özgü bir numarası var: topu içine çekip fırlatan girdap, topu yakalayan hazine delikleri, topu dümdüz yukarı ateşleyen top atar, solucan deliği ve kara delik.\n\nOyuna üç topla başlarsın. Her masanın hedef panelinde görünen bir hedef puanı vardır; ona ulaşınca top bir sonraki masaya taşınır, bir ekstra top kazanırsın ve yeni masa sonraki oyunlar için de açık kalır, yani ulaştığın herhangi bir masadan başlayabilirsin. YILDIZ GEÇİDİ'nden sonra tur daha yüksek hedeflerle yeniden başlar; geçtiğin her masada top biraz daha ağır düşer, top koruma süresi de kısalır.\n\nHer masada hedefin yanında iki ya da üç görev yazar; örneğin NEON GECE'de üç RAMPA ve iki YÖRÜNGE. Hepsini bitirince masanın hedefinin dörtte biri kadar JACKPOT kazanırsın; ardından görevler her seferinde biraz daha uzun olarak yeniden başlar."
       },
       "howToPlay": [
         {
@@ -6866,8 +6866,8 @@
           "tr": "Sol paletler ←, Z ya da A; sağ paletler →, / ya da D ile çalışır. Yayı çekmek için Boşluk'u, ↓'yi ya da S'yi basılı tut, fırlatmak için bırak. ↑, X ya da N masayı sallar. Masa seçiminde ↑ ↓ ile seç, Enter ile başla. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch the left or right half of the table for that side's flippers; two thumbs work both at once. Hold and release the spring button at the bottom right to fire the ball, and tap the shaking-machine button at the bottom left to nudge the table.",
-          "tr": "Paletler için masanın sol ya da sağ yarısına dokun; iki başparmakla ikisini aynı anda kullanabilirsin. Topu atmak için sağ alttaki yay düğmesini basılı tutup bırak, masayı sarsmak için sol alttaki sallanan makine düğmesine dokun."
+          "en": "Touch the left or right half of the screen for that side's flippers; two thumbs work both at once. Hold and release the spring button at the bottom right (beside the table on a tablet held sideways) to fire the ball, and tap the shaking-machine button at the bottom left to nudge the table.",
+          "tr": "Paletler için ekranın sol ya da sağ yarısına dokun; iki başparmakla ikisini aynı anda kullanabilirsin. Topu atmak için sağ alttaki yay düğmesini (yan tutulan tablette masanın yanında) basılı tutup bırak, masayı sarsmak için sol alttaki sallanan makine düğmesine dokun."
         }
       },
       "tips": [
@@ -6929,8 +6929,8 @@
             "tr": "Telefonda oynanır mı?"
           },
           "a": {
-            "en": "Yes. It is built for a portrait screen, with the two halves of the screen as flipper buttons.",
-            "tr": "Evet. Dikey ekran için tasarlandı; ekranın iki yarısı palet düğmesi olarak çalışır."
+            "en": "Yes. On a phone it fills the screen held upright, with the two halves of the screen as flipper buttons. On computers and tablets the same table stands in the middle of a wide screen, with the display and the buttons beside it.",
+            "tr": "Evet. Telefonda dik tutulan ekranı doldurur; ekranın iki yarısı palet düğmesidir. Bilgisayarda ve tablette aynı masa geniş ekranın ortasında durur, gösterge ve düğmeler de yanında yer alır."
           }
         }
       ]
@@ -7455,8 +7455,8 @@
             "tr": "Telefonda çalışır mı?"
           },
           "a": {
-            "en": "Yes. The board is built for a portrait screen and the whole game is played with one finger.",
-            "tr": "Evet. Tahta dikey ekrana göre tasarlanmıştır ve oyunun tamamı tek parmakla oynanır."
+            "en": "Yes. On a phone the board fills the portrait screen and the whole game is played with one finger. On a computer or tablet the same board stands in the middle of a landscape screen with the scores beside it.",
+            "tr": "Evet. Telefonda tahta dikey ekranı doldurur ve oyunun tamamı tek parmakla oynanır. Bilgisayarda ve tablette aynı tahta yatay ekranın ortasında durur, puanlar yanında görünür."
           }
         }
       ]
@@ -7950,8 +7950,8 @@
           "tr": "Dalan suaygırı solar ve yaklaşık bir saniye suyun altında kalır. Üstünde durduğun solmaya başlarsa hemen sonraki sıraya zıpla."
         },
         {
-          "en": "Logs drift toward the screen edge, and riding off it counts as falling in. Line up with your home while you ride, and hop off before the edge comes close.",
-          "tr": "Kütükler ekranın kenarına doğru sürüklenir ve kenardan taşınmak suya düşmek sayılır. Taşınırken yuvanla hizalan, kenar yaklaşmadan in."
+          "en": "Logs drift toward the edge of the field, and riding off it counts as falling in. Line up with your home while you ride, and hop off before the edge comes close.",
+          "tr": "Kütükler oyun alanının kenarına doğru sürüklenir ve kenardan taşınmak suya düşmek sayılır. Taşınırken yuvanla hizalan, kenar yaklaşmadan in."
         }
       ],
       "features": [
@@ -7989,8 +7989,8 @@
             "tr": "Hangi durumlar can götürür?"
           },
           "a": {
-            "en": "A vehicle, the water, being carried off the side of the screen, landing on the hedge or a filled home, and TIME'S UP! when the bar runs out. After the third life the game is over.",
-            "tr": "Bir araç, su, ekranın kenarından dışarı taşınmak, çitin ya da dolu bir yuvanın üstüne inmek ve çubuk bitince gelen SÜRE BİTTİ!. Üçüncü candan sonra oyun biter."
+            "en": "A vehicle, the water, being carried off the side of the field, landing on the hedge or a filled home, and TIME'S UP! when the bar runs out. After the third life the game is over.",
+            "tr": "Bir araç, su, oyun alanının kenarından dışarı taşınmak, çitin ya da dolu bir yuvanın üstüne inmek ve çubuk bitince gelen SÜRE BİTTİ!. Üçüncü candan sonra oyun biter."
           }
         },
         {
@@ -8757,8 +8757,8 @@
     },
     "sky-jumper": {
       "about": {
-        "en": "Sky Jumper sends your character, the one you chose on ayvago.com, bouncing up an endless column of floating platforms. Jumping is automatic: every platform you land on throws you up again, and all you do is steer left and right. Run off one side of the screen and you come back on the other.\n\nThe score is the height you reach in metres plus everything you pick up on the way. The scenery climbs with you, from grass platforms through sand, stone and snow to cake, while the sky fades from day blue to deep night and stars come out above 1,500 metres.\n\nThe climb hardens over the first 3,000 metres: platforms spread further apart, more of them slide sideways, and cracked ones that crumble under your feet turn up more often. Past 150 metres monsters appear: flying ones you can stomp from above and spiked balls you must steer around. Springs launch you extra high, and above 300 metres a jetpack may carry you up for a few seconds. Drop below the screen or touch a monster the wrong way and the run is over.",
-        "tr": "Gök Zıplayıcı, ayvago.com'da seçtiğin karakteri havada süzülen platformlardan oluşan sonsuz bir sütunda yukarı zıplatıyor. Zıplama kendiliğinden olur: kondüğün her platform seni yeniden yukarı fırlatır, sana yalnızca sağa sola yön vermek kalır. Ekranın bir yanından çıkarsan öbür yanından girersin.\n\nSkorun, metre cinsinden ulaştığın yükseklik artı yolda topladıklarındır. Manzara da seninle tırmanır: çimen platformlardan kuma, taşa, karla kaplı platformlara ve en sonunda pastaya. Gökyüzü gündüz mavisinden koyu geceye döner, 1.500 metrenin üstünde yıldızlar çıkar.\n\nTırmanış ilk 3.000 metre boyunca zorlaşır: platformlar birbirinden uzaklaşır, daha çoğu yana kayar, ayağının altında ufalanan çatlak platformlar sıklaşır. 150 metreden sonra yaratıklar belirir: tepesine basabileceğin uçan yaratıklar ve etrafından dolaşman gereken dikenli toplar. Yaylar seni çok daha yükseğe fırlatır, 300 metrenin üstünde bir jet sırt çantası seni birkaç saniye yukarı taşıyabilir. Ekranın altına düşersen ya da bir yaratığa yanlış yerden değersen oyun biter."
+        "en": "Sky Jumper sends your character, the one you chose on ayvago.com, bouncing up an endless column of floating platforms. Jumping is automatic: every platform you land on throws you up again, and all you do is steer left and right. Run off one side of the column and you come back on the other.\n\nThe score is the height you reach in metres plus everything you pick up on the way. The scenery climbs with you, from grass platforms through sand, stone and snow to cake, while the sky fades from day blue to deep night and stars come out above 1,500 metres.\n\nThe climb hardens over the first 3,000 metres: platforms spread further apart, more of them slide sideways, and cracked ones that crumble under your feet turn up more often. Past 150 metres monsters appear: flying ones you can stomp from above and spiked balls you must steer around. Springs launch you extra high, and above 300 metres a jetpack may carry you up for a few seconds. Drop below the screen or touch a monster the wrong way and the run is over.",
+        "tr": "Gök Zıplayıcı, ayvago.com'da seçtiğin karakteri havada süzülen platformlardan oluşan sonsuz bir sütunda yukarı zıplatıyor. Zıplama kendiliğinden olur: konduğun her platform seni yeniden yukarı fırlatır, sana yalnızca sağa sola yön vermek kalır. Sütunun bir yanından çıkarsan öbür yanından girersin.\n\nSkorun, metre cinsinden ulaştığın yükseklik artı yolda topladıklarındır. Manzara da seninle tırmanır: çimen platformlardan kuma, taşa, karla kaplı platformlara ve en sonunda pastaya. Gökyüzü gündüz mavisinden koyu geceye döner, 1.500 metrenin üstünde yıldızlar çıkar.\n\nTırmanış ilk 3.000 metre boyunca zorlaşır: platformlar birbirinden uzaklaşır, daha çoğu yana kayar, ayağının altında ufalanan çatlak platformlar sıklaşır. 150 metreden sonra yaratıklar belirir: tepesine basabileceğin uçan yaratıklar ve etrafından dolaşman gereken dikenli toplar. Yaylar seni çok daha yükseğe fırlatır, 300 metrenin üstünde bir jet sırt çantası seni birkaç saniye yukarı taşıyabilir. Ekranın altına düşersen ya da bir yaratığa yanlış yerden değersen oyun biter."
       },
       "howToPlay": [
         {
@@ -8841,8 +8841,8 @@
             "tr": "Oyun nasıl biter?"
           },
           "a": {
-            "en": "YOU FELL! when you drop below the bottom of the screen, CAUGHT! when a monster touches you any way but a stomp. There are no extra lives; the next run starts from the ground.",
-            "tr": "Ekranın altına düşersen DÜŞTÜN!, bir yaratık seni ezme dışında herhangi bir şekilde yakalarsa YAKALANDIN!. Ek can yoktur; yeni oyun yerden başlar."
+            "en": "YOU FELL! when you drop below the bottom of the view, CAUGHT! when a monster touches you any way but a stomp. There are no extra lives; the next run starts from the ground.",
+            "tr": "Görüş alanının altına düşersen DÜŞTÜN!, bir yaratık seni ezme dışında herhangi bir şekilde yakalarsa YAKALANDIN!. Ek can yoktur; yeni oyun yerden başlar."
           }
         },
         {
@@ -10449,8 +10449,8 @@
             "tr": "Telefonda oynanır mı?"
           },
           "a": {
-            "en": "Yes. It is played upright with one thumb: tap anywhere to flap.",
-            "tr": "Evet. Telefon dik tutulur ve tek başparmakla oynanır: kanat çırpmak için herhangi bir yere dokun."
+            "en": "Yes. On a phone it is played upright with one thumb: tap anywhere to flap. On a computer or tablet the same flight sits in the middle of the wide screen, with your medals and the route beside it.",
+            "tr": "Evet. Telefonda dik tutulur ve tek başparmakla oynanır: kanat çırpmak için herhangi bir yere dokun. Bilgisayarda ve tablette aynı uçuş geniş ekranın ortasında yer alır; madalyaların ve rota hemen yanında görünür."
           }
         }
       ]
@@ -11670,8 +11670,8 @@
           "tr": "Bombalara dokunma. Fitilleri kıvılcım saçar ve hayvanlardan daha uzun süre yukarıda kalırlar."
         },
         {
-          "en": "Fill the bar at the top before the 30 seconds run out to clear the round and move on to the next.",
-          "tr": "Turu tamamlayıp sonrakine geçmek için 30 saniye bitmeden üstteki çubuğu doldur."
+          "en": "Fill the target bar before the 30 seconds run out to clear the round and move on to the next.",
+          "tr": "Turu tamamlayıp sonrakine geçmek için 30 saniye bitmeden hedef çubuğunu doldur."
         }
       ],
       "controls": {
