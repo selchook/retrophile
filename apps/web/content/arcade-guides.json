@@ -5251,8 +5251,8 @@
     },
     "maze-muncher": {
       "about": {
-        "en": "Maze Muncher is an arcade maze chase set deep in a mine. You steer a little digger robot through a 19 by 21 web of timbered tunnels, collecting 146 ore crystals and four big glow crystals while four cave creatures hunt you. Clear the mine and the same tunnels fill with ore again for the next level, with faster creatures.\n\nThe creatures don't think alike. The bat heads straight for you. The spider aims four tiles ahead of the way you face, to cut you off. The beetle works out its target from the bat's position, so the two close in from different sides. The worm chases only while it is far away and turns back to its corner once it gets close. They switch between chasing and scattering to their corners, and every switch makes them turn around.\n\nA glow crystal flares and the creatures curl up into stone balls and roll away: bump one then and it is stunned into a pebble that rolls back to the den. The scare lasts 6.3 seconds at level 1 and shrinks every level to 1.5 seconds. You start with three lives and earn one more at 10,000 points.",
-        "tr": "Labirent Yiyici, madenin derinliklerinde geçen salon tipi bir labirent kovalamacası. Küçük bir kazıcı robotu 19'a 21'lik, ahşap destekli tünellerde gezdirip 146 cevher kristalini ve dört büyük ışık kristalini toplarsın; bu sırada dört mağara yaratığı peşindedir. Madeni temizlediğinde aynı tüneller yeniden cevherle dolar ve sonraki seviyede yaratıklar daha hızlıdır.\n\nYaratıkların her biri farklı düşünür. Yarasa doğrudan üstüne gelir. Örümcek, önünü kesmek için baktığın yönde dört kare ilerisini hedefler. Böcek hedefini yarasanın konumuna göre seçer, böylece ikisi seni iki yandan sıkıştırır. Solucan yalnızca uzaktayken kovalar, yaklaşınca köşesine döner. Yaratıklar kovalamakla köşelerine dağılmak arasında gidip gelir ve her geçişte geri dönerler.\n\nIşık kristali parladığında yaratıklar kıvrılıp taş topa döner ve kaçar: o sırada birine çarparsan sersemleyip bir çakıl taşına dönüşür ve yuvasına yuvarlanır. Korku süresi 1. seviyede 6,3 saniyedir ve her seviyede kısalarak 1,5 saniyeye iner. Üç canla başlarsın, 10.000 puanda bir can daha kazanırsın."
+        "en": "Maze Muncher is an arcade maze chase set deep in a mine. You steer a little digger robot through a 19 by 21 web of timbered tunnels, collecting 146 ore crystals and four big glow crystals while four cave creatures hunt you. Three shafts drop through the middle of the mine, two short rail tunnels wrap round from one side to the other, and the creatures ride out of a lift cage on the left. Clear the mine and the same tunnels fill with ore again for the next level, with faster creatures.\n\nThe creatures don't think alike. The bat heads straight for you. The spider aims four tiles ahead of the way you face, to cut you off. The beetle works out its target from the bat's position, so the two close in from different sides. The worm chases only while it is far away and turns back to its corner once it gets close. They switch between chasing and scattering to their corners, and every switch makes them turn around.\n\nA glow crystal flares and the creatures curl up into stone balls and roll away: bump one then and it is stunned into a pebble that rolls back to the den. The scare lasts 6.3 seconds at level 1 and shrinks every level to 1.5 seconds. You start with three lives and earn one more at 10,000 points.",
+        "tr": "Labirent Yiyici, madenin derinliklerinde geçen salon tipi bir labirent kovalamacası. Küçük bir kazıcı robotu 19'a 21'lik, ahşap destekli tünellerde gezdirip 146 cevher kristalini ve dört büyük ışık kristalini toplarsın; bu sırada dört mağara yaratığı peşindedir. Madenin ortasından üç kuyu iner, iki kısa raylı tünel bir kenardan öbür kenara çıkar, yaratıklar ise soldaki asansör kafesinden gelir. Madeni temizlediğinde aynı tüneller yeniden cevherle dolar ve sonraki seviyede yaratıklar daha hızlıdır.\n\nYaratıkların her biri farklı düşünür. Yarasa doğrudan üstüne gelir. Örümcek, önünü kesmek için baktığın yönde dört kare ilerisini hedefler. Böcek hedefini yarasanın konumuna göre seçer, böylece ikisi seni iki yandan sıkıştırır. Solucan yalnızca uzaktayken kovalar, yaklaşınca köşesine döner. Yaratıklar kovalamakla köşelerine dağılmak arasında gidip gelir ve her geçişte geri dönerler.\n\nIşık kristali parladığında yaratıklar kıvrılıp taş topa döner ve kaçar: o sırada birine çarparsan sersemleyip bir çakıl taşına dönüşür ve yuvasına yuvarlanır. Korku süresi 1. seviyede 6,3 saniyedir ve her seviyede kısalarak 1,5 saniyeye iner. Üç canla başlarsın, 10.000 puanda bir can daha kazanırsın."
       },
       "howToPlay": [
         {
@@ -5288,8 +5288,8 @@
           "tr": "Aynı korku süresi içinde sersemletilen yaratıklar 200, 400, 800 ve 1.600 puan eder. Köşedeki ışık kristalini yolda geçerken alma; iki ya da daha fazla yaratık yakınına gelene kadar sakla."
         },
         {
-          "en": "The rail tunnel in the middle row wraps to the other side, and creatures crawl through it far slower than you. It is the best escape when you are being chased.",
-          "tr": "Ortadaki raylı tünel seni öbür tarafa çıkarır ve yaratıklar içinden senden çok daha yavaş geçer. Kovalanırken en iyi kaçış yolu budur."
+          "en": "The two rail tunnels, near the top and near the bottom, wrap round to the other side, and creatures crawl along the rails far slower than you. They are the best escape when you are being chased.",
+          "tr": "Üstteki ve alttaki iki raylı tünel seni öbür tarafa çıkarır ve yaratıklar raylarda senden çok daha yavaş ilerler. Kovalanırken en iyi kaçış yolu bunlardır."
         },
         {
           "en": "When fewer than 20 crystals remain, the bat stops going back to its corner and gets 10% faster. Plan a route for the last crystals instead of wandering.",
@@ -5314,8 +5314,8 @@
           "tr": "5.000 puana kadar değerli sekiz maden hazinesi"
         },
         {
-          "en": "A wrap-around rail tunnel and an extra life at 10,000",
-          "tr": "Öbür yana çıkan raylı tünel ve 10.000 puanda ekstra can"
+          "en": "Two wrap-around rail tunnels and an extra life at 10,000",
+          "tr": "Öbür yana çıkan iki raylı tünel ve 10.000 puanda ekstra can"
         }
       ],
       "faq": [
@@ -5335,8 +5335,8 @@
             "tr": "Hazine ne zaman çıkıyor?"
           },
           "a": {
-            "en": "Twice per level, after you collect 50 and 120 crystals, just below the creatures' den, for nine seconds. Each level has its own find (a lantern, a pickaxe, dynamite, a ruby, a gold nugget, a cart of ore, a diamond, a golden idol). It is worth 100 on level 1, then 300, 500, 700, 1,000, 2,000, 3,000 and 5,000 from level 8 on.",
-            "tr": "Her seviyede iki kez, 50 ve 120 kristal topladıktan sonra yaratıkların yuvasının hemen altında dokuz saniyeliğine çıkar. Her seviyenin kendi hazinesi vardır (fener, kazma, dinamit, yakut, altın külçesi, cevher dolu vagon, elmas, altın heykelcik). 1. seviyede 100 puan, sonra 300, 500, 700, 1.000, 2.000, 3.000, 8. seviyeden itibaren de 5.000 puan değerindedir."
+            "en": "Twice per level, after you collect 50 and 120 crystals, in the middle of the mine, where the centre shaft crosses the centre gallery, for nine seconds. Each level has its own find (a lantern, a pickaxe, dynamite, a ruby, a gold nugget, a cart of ore, a diamond, a golden idol). It is worth 100 on level 1, then 300, 500, 700, 1,000, 2,000, 3,000 and 5,000 from level 8 on.",
+            "tr": "Her seviyede iki kez, 50 ve 120 kristal topladıktan sonra madenin ortasında, ortadaki kuyunun ortadaki galeriyle kesiştiği yerde dokuz saniyeliğine çıkar. Her seviyenin kendi hazinesi vardır (fener, kazma, dinamit, yakut, altın külçesi, cevher dolu vagon, elmas, altın heykelcik). 1. seviyede 100 puan, sonra 300, 500, 700, 1.000, 2.000, 3.000, 8. seviyeden itibaren de 5.000 puan değerindedir."
           }
         },
         {
