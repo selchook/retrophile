@@ -1942,8 +1942,8 @@
           "tr": "Top uçarken rengini ileri ya da geri değiştirerek beyaz işaretin altındaki renge uydur."
         },
         {
-          "en": "The row of symbols at the bottom shows the colour order and which one the ball has now, so you can see which way is shorter.",
-          "tr": "Alttaki sembol sırası renklerin sırasını ve topun şu anki rengini gösterir; hangi yönün daha kısa olduğunu buradan görürsün."
+          "en": "The row of symbols at the bottom (in the right-hand panel on desktops and tablets) shows the colour order and which one the ball has now, so you can see which way is shorter.",
+          "tr": "Alttaki sembol sırası (bilgisayar ve tablette sağdaki panelde) renklerin sırasını ve topun şu anki rengini gösterir; hangi yönün daha kısa olduğunu buradan görürsün."
         },
         {
           "en": "Keep matching. One wrong landing ends the run, so there are no lives to spare.",
@@ -2013,8 +2013,8 @@
             "tr": "Renk körüysem oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. The ball, the bars and the colour row at the bottom all carry the colour's symbol, so matching shapes works just as well.",
-            "tr": "Evet. Top, çubuklar ve alttaki renk sırası rengin sembolünü taşır; şekilleri eşleştirmek de aynı işi görür."
+            "en": "Yes. The ball, the bars and the colour row all carry the colour's symbol, so matching shapes works just as well.",
+            "tr": "Evet. Top, çubuklar ve renk sırası rengin sembolünü taşır; şekilleri eşleştirmek de aynı işi görür."
           }
         },
         {
