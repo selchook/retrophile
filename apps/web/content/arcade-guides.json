@@ -132,8 +132,8 @@
           "tr": "← → ya da A / D gemiyi kaydırır; Boşluk, Z ya da Enter ateş eder. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Put a thumb anywhere on the left half for a floating stick (the further you push, the faster the ship moves) and hold the A button on the right to fire.",
-          "tr": "Sol yarıda herhangi bir yere dokununca yüzen bir çubuk çıkar; ne kadar itersen gemi o kadar hızlı gider. Ateş etmek için sağdaki A düğmesini basılı tut."
+          "en": "Put a thumb anywhere on the left half for a floating stick (the further you push, the faster the ship moves) and hold the red fire button (a crosshair) on the right to fire.",
+          "tr": "Sol yarıda herhangi bir yere dokununca yüzen bir çubuk çıkar; ne kadar itersen gemi o kadar hızlı gider. Ateş etmek için sağdaki kırmızı ateş düğmesini (nişangâh) basılı tut."
         }
       },
       "tips": [
@@ -340,8 +340,8 @@
           "tr": "← → ya da A / D döndürür, ↑ ya da W itki verir; Boşluk, Z ya da Enter ateş eder, X ya da Shift hiperuzaya atlar. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "The stick on the left half points the ship where you push it; push it all the way out to thrust in that direction. A on the right fires, B jumps to hyperspace.",
-          "tr": "Sol yarıdaki çubuk gemiyi ittiğin yöne çevirir; sonuna kadar itersen o yöne itki verir. Sağdaki A ateş eder, B hiperuzaya atlar."
+          "en": "The stick on the left half points the ship where you push it; push it all the way out to thrust in that direction. On the right, the red button (a crosshair) fires and the blue one (a swerving arrow) jumps to hyperspace.",
+          "tr": "Sol yarıdaki çubuk gemiyi ittiğin yöne çevirir; sonuna kadar itersen o yöne itki verir. Sağdaki kırmızı düğme (nişangâh) ateş eder, mavi düğme (kıvrılan ok) hiperuzaya atlar."
         }
       },
       "tips": [
@@ -531,8 +531,8 @@
     },
     "axe-throw": {
       "about": {
-        "en": "Axe Throw is a one-button timing game. A round log spins at the top of the screen and you throw axes up into it from below, one at a time. Each axe stays where it lands and turns with the log, so the free wood shrinks with every throw. An axe that strikes the handle of another bounces off with a clang.\n\nA stage gives you a set number of axes, shown in the column on the left: five on stage 1, one more every second stage, up to eleven. Land them all and the log bursts apart. From stage 3 some grey axes are already stuck in the wood and the log stops spinning evenly: it speeds up and slows down, reverses, or lurches. Every fifth stage is a boss target, a painted disc that spins faster with more axes to place.\n\nYou have three lives for the whole run, not per stage. Each clash costs one, and the third ends the game.",
-        "tr": "Balta Atışı, tek tuşla oynanan bir zamanlama oyunu. Ekranın üstünde yuvarlak bir kütük döner, sen de aşağıdan tek tek balta fırlatırsın. Her balta saplandığı yerde kalır ve kütükle birlikte döner; böylece her atışta boş kalan tahta azalır. Başka bir baltanın sapına çarpan balta çınlayarak geri seker.\n\nHer aşamada belli sayıda baltan olur, soldaki sütunda görünür: 1. aşamada beş tane, her iki aşamada bir fazlası, en çok on bir. Hepsini saplayınca kütük paramparça olur. 3. aşamadan itibaren tahtada önceden saplanmış gri baltalar bulunur ve kütük artık düzgün dönmez: hızlanıp yavaşlar, yön değiştirir ya da sarsılarak döner. Her beşinci aşama, daha çok balta isteyen ve daha hızlı dönen boyalı bir DEV HEDEF'tir.\n\nAşama başına değil, bütün oyun için üç canın var. Her çarpışma bir can götürür, üçüncüsünde oyun biter."
+        "en": "Axe Throw is a one-button timing game. A round log spins at the top of the screen and you throw axes up into it from below, one at a time. Each axe stays where it lands and turns with the log, so the free wood shrinks with every throw. An axe that strikes the handle of another bounces off with a clang.\n\nA stage gives you a set number of axes, shown as gold axes in the chip under your score: five on stage 1, one more every second stage, up to eleven. Land them all and the log bursts apart. From stage 3 some grey axes are already stuck in the wood and the log stops spinning evenly: it speeds up and slows down, reverses, or lurches. Every fifth stage is a boss target, a painted disc that spins faster with more axes to place.\n\nYou have three lives for the whole run, not per stage. Each clash costs one, and the third ends the game.",
+        "tr": "Balta Atışı, tek tuşla oynanan bir zamanlama oyunu. Ekranın üstünde yuvarlak bir kütük döner, sen de aşağıdan tek tek balta fırlatırsın. Her balta saplandığı yerde kalır ve kütükle birlikte döner; böylece her atışta boş kalan tahta azalır. Başka bir baltanın sapına çarpan balta çınlayarak geri seker.\n\nHer aşamada belli sayıda baltan olur, skorunun altındaki kutucukta altın baltalar olarak görünür: 1. aşamada beş tane, her iki aşamada bir fazlası, en çok on bir. Hepsini saplayınca kütük paramparça olur. 3. aşamadan itibaren tahtada önceden saplanmış gri baltalar bulunur ve kütük artık düzgün dönmez: hızlanıp yavaşlar, yön değiştirir ya da sarsılarak döner. Her beşinci aşama, daha çok balta isteyen ve daha hızlı dönen boyalı bir DEV HEDEF'tir.\n\nAşama başına değil, bütün oyun için üç canın var. Her çarpışma bir can götürür, üçüncüsünde oyun biter."
       },
       "howToPlay": [
         {
@@ -540,8 +540,8 @@
           "tr": "Kütüğün dönüşünü izle ve sana bakan boşluk temizken at. Balta kütüğün sana en yakın noktasına, alt kenarına saplanır."
         },
         {
-          "en": "Keep throwing until the column of axes on the left is empty. The log then breaks and the next stage starts.",
-          "tr": "Soldaki balta sütunu boşalana kadar atmaya devam et. Sonra kütük kırılır ve sıradaki aşama başlar."
+          "en": "Keep throwing until every gold axe in the chip under your score is spent. The log then breaks and the next stage starts.",
+          "tr": "Skorunun altındaki kutucuktaki altın baltaların hepsi bitene kadar atmaya devam et. Sonra kütük kırılır ve sıradaki aşama başlar."
         },
         {
           "en": "Hit the apples on the rim for bonus points. Throw while an apple is passing the bottom of the log.",
@@ -886,8 +886,8 @@
           "tr": "Kuyunun altındaki altı düğmeyi ya da tahtadaki hareketleri kullan: yana sürükle kaydır, aşağı sürükle indir, dokun döndür, aşağı hızlıca kaydır bırak, yukarı kaydır sakla."
         },
         "mouse": {
-          "en": "Click the buttons, or drag and click on the board as you would with a finger.",
-          "tr": "Düğmelere tıkla ya da tahtada parmakla oynar gibi sürükle ve tıkla."
+          "en": "Drag on the board as with a finger: sideways moves, down soft-drops, a click rotates, a flick down hard-drops, a flick up holds. Clicking the HOLD box also holds.",
+          "tr": "Tahtada parmakla oynar gibi sürükle: yana sürükle kaydır, aşağı sürükle indir, tıkla döndür, aşağı hızlıca çek bırak, yukarı çek sakla. SAKLA kutusuna tıklamak da saklar."
         },
         "gamepad": {
           "en": "D-pad or left stick moves (↑ rotates, ↓ soft-drops). A hard-drops, B rotates clockwise, LB or RT the other way, clicking the left stick holds, Start pauses.",
@@ -4530,8 +4530,8 @@
           "tr": "Kelimeyi yazdığında oyun tahtada ona uyan yolu bulur. Enter gönderir, Backspace harf siler, Boşluk karıştırır, 1 ya da ? ipucu verir, Esc duraklatır. Türkçede C, G, I, O, S ve U tuşları Ç, Ğ, İ, Ö, Ş ve Ü'yü de seçer."
         },
         "touch": {
-          "en": "Swipe over the letters, or tap them in order and press SEND. The buttons under the board shuffle and give hints.",
-          "tr": "Harflerin üzerinde parmağını gezdir ya da sırayla dokunup GÖNDER'e bas. Tahtanın altındaki düğmeler karıştırır ve ipucu verir."
+          "en": "Swipe over the letters, or tap them in order and press SEND. The round buttons beside SEND shuffle and give hints.",
+          "tr": "Harflerin üzerinde parmağını gezdir ya da sırayla dokunup GÖNDER'e bas. GÖNDER'in yanındaki yuvarlak düğmeler karıştırır ve ipucu verir."
         },
         "mouse": {
           "en": "Hold the button and drag across the letters, or click them in order and click SEND.",
@@ -6662,8 +6662,8 @@
           "tr": "Ok tuşları ya da WASD topu yuvarlar. Z ya da Backspace bir hamleyi geri alır, R ya da X bölümü baştan başlatır, L bölüm listesini açar. Bölüm ekranında oklarla gezin, Enter ya da Boşluk'a bas. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch anywhere and flick the stick that appears; the ball rolls that way. UNDO, RESTART and LEVELS are the buttons at the bottom, and a tap on a level tile starts that level.",
-          "tr": "Ekranda herhangi bir yere bas ve çıkan kumanda kolunu bir yöne it; top o yöne yuvarlanır. GERİ AL, BAŞTAN ve BÖLÜMLER alttaki düğmelerdir; bir bölüm karesine dokunmak o bölümü başlatır."
+          "en": "Touch anywhere and flick the stick that appears; the ball rolls that way. The round buttons undo (curved arrow), restart (circular arrow) and open the levels (map). Tap a level tile to start it.",
+          "tr": "Ekranda herhangi bir yere bas ve çıkan kumanda kolunu bir yöne it; top o yöne yuvarlanır. Yuvarlak düğmeler hamleyi geri alır (kıvrık ok), bölümü baştan başlatır (dairesel ok) ve bölüm listesini açar (harita); labirentin altında, geniş ekranda ise sağındadır. Bir bölüm karesine dokunmak o bölümü başlatır."
         }
       },
       "tips": [
@@ -6672,8 +6672,8 @@
           "tr": "Önce çıkmazlara ve yan ceplere bak. Her yuvarlanış bir duvarda biter; tek bir yoldan ulaşılabilen bir kare çoğu zaman bütün rotanın sırasını belirler."
         },
         {
-          "en": "Undo has no limit and puts the move counter back too, so try a line and step back freely. RESTART sets the moves to zero, but the bonus clock keeps running.",
-          "tr": "Geri almanın sınırı yok ve hamle sayacını da geri alır; bir yolu dene ve rahatça geri dön. BAŞTAN hamleleri sıfırlar ama bonus saati işlemeye devam eder."
+          "en": "Undo has no limit and puts the move counter back too, so try a line and step back freely. Restarting sets the moves to zero, but the bonus clock keeps running.",
+          "tr": "Geri almanın sınırı yok ve hamle sayacını da geri alır; bir yolu dene ve rahatça geri dön. Baştan başlatmak hamleleri sıfırlar ama bonus saati işlemeye devam eder."
         },
         {
           "en": "Higher levels pay more: each clear is worth 100 per star, 20 × the level number and 2 points per second left on the bonus clock. A set started at your highest unlocked level scores more than one on the first mazes.",
@@ -6729,8 +6729,8 @@
             "tr": "Serinin ortasında bölüm değiştirebilir miyim?"
           },
           "a": {
-            "en": "Yes. LEVELS (or L) takes you back to the level list, and the set and your score carry on with whichever level you pick next.",
-            "tr": "Evet. BÖLÜMLER (ya da L) seni bölüm listesine götürür; seri ve skorun, sonra seçtiğin bölümle devam eder."
+            "en": "Yes. The map button (or L) takes you back to the level list, and the set and your score carry on with whichever level you pick next.",
+            "tr": "Evet. Harita düğmesi (ya da L) seni bölüm listesine götürür; seri ve skorun, sonra seçtiğin bölümle devam eder."
           }
         }
       ]
@@ -6964,8 +6964,8 @@
           "tr": "Ok tuşları ya da WASD imleci gezdirir, Boşluk ya da Z boruyu saat yönünde, X ters yönde çevirir, F ya da Enter suyu açar. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Tap a pipe to rotate it clockwise. The FLOW NOW button is under the grid.",
-          "tr": "Saat yönünde döndürmek için boruya dokun. SUYU AÇ düğmesi ızgaranın altında."
+          "en": "Tap a pipe to rotate it clockwise. The round tap button opens the water now.",
+          "tr": "Saat yönünde döndürmek için boruya dokun. Yuvarlak musluk düğmesi suyu hemen açar (SUYU AÇ)."
         },
         "mouse": {
           "en": "Left-click turns a pipe clockwise, right-click anticlockwise.",
@@ -7693,8 +7693,8 @@
     },
     "retro-snake": {
       "about": {
-        "en": "Retro Snake is the snake game as it has always been played, on a checkerboard field 17 cells wide and 26 tall. Your snake starts four segments long and never stops moving. Eat the fruit to grow, keep your head away from your own body, and see how long you last.\n\nBefore each game you pick a mode on the CHOOSE MODE screen. In CLASSIC the edges wrap around: leave on one side and you come back on the other. In WALLS the red border kills, but every point is doubled. The game remembers the mode you played last.\n\nEvery sixth fruit raises the level and the speed: one step takes 0.16 seconds at level 1 and gets quicker each level down to 0.06 seconds at level 10. From level 3, rocks drop onto the field at each level-up, two at a time and three from level 6, and they stay for the rest of the game. Every fifth fruit also brings a golden crown that vanishes after seven seconds. There is a single life.",
-        "tr": "Retro Yılan, yılan oyununu her zaman oynandığı gibi, 17 hücre genişliğinde ve 26 hücre yüksekliğinde damalı bir alanda sunuyor. Yılanın dört parça uzunlukta başlar ve hiç durmaz. Meyve yiyerek uza, başını kendi gövdenden uzak tut ve ne kadar dayanabildiğini gör.\n\nHer oyundan önce MOD SEÇ ekranında bir mod seçersin. KLASİK modda kenarlardan karşıya geçersin: bir yandan çıkınca öbür yandan girersin. DUVARLI modda kırmızı kenar öldürür, ama her puan iki katına çıkar. Oyun en son oynadığın modu hatırlar.\n\nHer altıncı meyve seviyeyi ve hızı artırır: 1. seviyede bir adım 0,16 saniye sürer, her seviyede kısalarak 10. seviyede 0,06 saniyeye iner. 3. seviyeden itibaren her seviye atlayışında alana kayalar düşer; ikişer tane, 6. seviyeden sonra üçer tane. Kayalar oyunun sonuna kadar yerinde kalır. Her beşinci meyve ayrıca yedi saniye sonra kaybolan altın bir taç getirir. Tek bir canın var."
+        "en": "Retro Snake is the snake game as it has always been played, on a checkerboard field of 17 by 26 cells, standing upright on phones and lying on its side on computers and tablets. Your snake starts four segments long and never stops moving. Eat the fruit to grow, keep your head away from your own body, and see how long you last.\n\nBefore each game you pick a mode on the CHOOSE MODE screen. In CLASSIC the edges wrap around: leave on one side and you come back on the other. In WALLS the red border kills, but every point is doubled. The game remembers the mode you played last.\n\nEvery sixth fruit raises the level and the speed: one step takes 0.16 seconds at level 1 and gets quicker each level down to 0.06 seconds at level 10. From level 3, rocks drop onto the field at each level-up, two at a time and three from level 6, and they stay for the rest of the game. Every fifth fruit also brings a golden crown that vanishes after seven seconds. There is a single life.",
+        "tr": "Retro Yılan, yılan oyununu her zaman oynandığı gibi, 17'ye 26 hücrelik damalı bir alanda sunuyor; alan telefonda dik, bilgisayar ve tablette yan durur. Yılanın dört parça uzunlukta başlar ve hiç durmaz. Meyve yiyerek uza, başını kendi gövdenden uzak tut ve ne kadar dayanabildiğini gör.\n\nHer oyundan önce MOD SEÇ ekranında bir mod seçersin. KLASİK modda kenarlardan karşıya geçersin: bir yandan çıkınca öbür yandan girersin. DUVARLI modda kırmızı kenar öldürür, ama her puan iki katına çıkar. Oyun en son oynadığın modu hatırlar.\n\nHer altıncı meyve seviyeyi ve hızı artırır: 1. seviyede bir adım 0,16 saniye sürer, her seviyede kısalarak 10. seviyede 0,06 saniyeye iner. 3. seviyeden itibaren her seviye atlayışında alana kayalar düşer; ikişer tane, 6. seviyeden sonra üçer tane. Kayalar oyunun sonuna kadar yerinde kalır. Her beşinci meyve ayrıca yedi saniye sonra kaybolan altın bir taç getirir. Tek bir canın var."
       },
       "howToPlay": [
         {
@@ -9292,12 +9292,12 @@
           "tr": "Bütün sandıkları hedeflere it. Hedefe oturan sandık küçük bir parıltıyla renk değiştirir."
         },
         {
-          "en": "Keep an eye on MOVES and PAR in the chip at the top; the count turns orange once you are over par.",
-          "tr": "Üstteki göstergede HAMLE ve İDEAL'i takip et; İDEAL'i geçince sayı turuncuya döner."
+          "en": "Watch MOVES and PAR; the count turns orange over par.",
+          "tr": "HAMLE ve İDEAL göstergesini takip et; İDEAL'i geçince sayı turuncuya döner."
         },
         {
-          "en": "When the last crate is in place you get one to three stars and the next level starts. Clear all 20 to win. Once you have cleared a level, END RUN at the bottom left (pressed twice) ends the game and keeps your points.",
-          "tr": "Son sandık yerine oturunca bir ile üç arası yıldız alırsın ve sıradaki bölüm başlar. 20 bölümü de bitirirsen kazanırsın. Bir bölümü bitirdikten sonra sol alttaki OYUNU BİTİR düğmesine iki kez basarsan oyun biter ve puanların korunur."
+          "en": "When the last crate is in place you get one to three stars and the next level starts. Clear all 20 to win. Once you have cleared a level, END RUN (pressed twice) ends the game and keeps your points.",
+          "tr": "Son sandık yerine oturunca bir ile üç arası yıldız alırsın ve sıradaki bölüm başlar. 20 bölümü de bitirirsen kazanırsın. Bir bölümü bitirdikten sonra OYUNU BİTİR düğmesine iki kez basarsan oyun biter ve puanların korunur."
         }
       ],
       "controls": {
@@ -9306,8 +9306,8 @@
           "tr": "Ok tuşları ya da WASD ile yürü ve it. Z, U ya da Backspace bir adımı geri alır, R bölümü baştan başlatır. E, Enter ya da Boşluk'a iki kez basmak oyunu bitirir ve puanları korur. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch anywhere and drag to bring up a stick: a push takes one step, and holding it keeps you walking. The two buttons at the bottom right are undo and restart; END RUN at the bottom left ends the game and keeps your points.",
-          "tr": "Ekranda herhangi bir yere bas ve sürükle, bir kumanda kolu çıkar: itince bir adım atarsın, basılı tutarsan yürümeye devam edersin. Sağ alttaki iki düğme geri alma ve yeniden başlatmadır; sol alttaki OYUNU BİTİR oyunu bitirir ve puanlarını korur."
+          "en": "Touch anywhere and drag to bring up a stick: a push takes one step, and holding it keeps you walking. The two round buttons are undo (a curved arrow) and restart (an arrow going round); END RUN ends the game and keeps your points.",
+          "tr": "Ekranda herhangi bir yere bas ve sürükle, bir kumanda kolu çıkar: itince bir adım atarsın, basılı tutarsan yürümeye devam edersin. İki yuvarlak düğme geri alma (kıvrık ok) ve yeniden başlatmadır (dönen ok); OYUNU BİTİR oyunu bitirir ve puanlarını korur."
         }
       },
       "tips": [
@@ -9373,8 +9373,8 @@
             "tr": "Bölüm seçebilir miyim?"
           },
           "a": {
-            "en": "No. Every game starts at level 1 and goes through the 20 levels in order, so the score of a full run is the sum of all twenty. If you need to stop, END RUN keeps the points of the levels you cleared.",
-            "tr": "Hayır. Her oyun 1. bölümden başlar ve 20 bölümü sırayla oynatır; tam bir oyunun skoru yirmi bölümün toplamıdır. Bırakman gerekirse OYUNU BİTİR, bitirdiğin bölümlerin puanlarını korur."
+            "en": "No. Every game starts at level 1 and plays the 20 levels in order. If you need to stop, END RUN keeps the points of the levels you cleared.",
+            "tr": "Hayır. Her oyun 1. bölümden başlar ve 20 bölümü sırayla oynatır. Bırakman gerekirse OYUNU BİTİR, bitirdiğin bölümlerin puanlarını korur."
           }
         }
       ]
@@ -10484,8 +10484,8 @@
           "tr": "Ok tuşları imleci açık taşlar arasında gezdirir; Boşluk, Enter ya da Z taşı alır. U, X ya da Backspace GERİ AL, S ya da C KARIŞTIR'dır. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Tap a free tile to pick it. UNDO and SHUFFLE are the two buttons under the tray, each showing how many uses are left.",
-          "tr": "Almak için açık bir taşa dokun. GERİ AL ve KARIŞTIR, tepsinin altındaki iki düğmedir; üzerlerinde kalan hak sayısı yazar."
+          "en": "Tap a free tile to pick it. UNDO and SHUFFLE are the two round buttons; the chip under each shows the uses left.",
+          "tr": "Almak için açık bir taşa dokun. GERİ AL ve KARIŞTIR iki yuvarlak düğmedir; altlarındaki kutucuk kalan hakkı gösterir."
         },
         "mouse": {
           "en": "Click tiles and buttons.",
@@ -11252,8 +11252,8 @@
           "tr": "Ok tuşları ya da WASD daireyi uçurur; ışın için Boşluk, Z ya da Enter'ı basılı tut. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch the left half of the screen and drag to fly with a floating joystick; hold the A button on the right to beam.",
-          "tr": "Ekranın sol yarısına dokunup sürükleyerek beliren joystick ile uç; ışın için sağdaki A düğmesini basılı tut."
+          "en": "Touch the left half of the screen and drag to fly with a floating joystick; hold the beam button on the right (an arrow into a tray) to beam.",
+          "tr": "Ekranın sol yarısına dokunup sürükleyerek beliren joystick ile uç; hayvanları çekmek için sağdaki ışın düğmesini (tepsiye inen ok) basılı tut."
         }
       },
       "tips": [
