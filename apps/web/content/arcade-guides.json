@@ -4964,8 +4964,8 @@
           "tr": "← → ya da A / D modülü döndürür. ↑, W, Boşluk, Z ya da Enter motoru ateşler. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Drag on the left half of the screen for a stick that rotates the module (a small push turns it slowly), and hold the A button on the right to fire the engine. Pushing the stick up never burns fuel.",
-          "tr": "Ekranın sol yarısında sürükle: çıkan kumanda kolu modülü döndürür (hafif itiş yavaş döndürür). Motoru ateşlemek için sağdaki A düğmesini basılı tut. Kolu yukarı itmek yakıt harcamaz."
+          "en": "Drag on the left half of the screen for a stick that rotates the module (a small push turns it slowly), and hold the engine button on the right (a lightning bolt) to fire the engine. Pushing the stick up never burns fuel.",
+          "tr": "Ekranın sol yarısında sürükle: çıkan kumanda kolu modülü döndürür (hafif itiş yavaş döndürür). Motoru ateşlemek için sağdaki motor düğmesini (şimşek simgeli) basılı tut. Kolu yukarı itmek yakıt harcamaz."
         }
       },
       "tips": [
@@ -5251,31 +5251,31 @@
     },
     "maze-muncher": {
       "about": {
-        "en": "Maze Muncher is a maze chase in the spirit of the old arcade cabinets. You steer a yellow muncher through a 19 by 21 maze, eating 146 dots and four flashing power pellets while four ghosts hunt you. Clear the board and the same maze fills up again for the next level, with faster ghosts.\n\nThe ghosts don't think alike. Red heads straight for you. Pink aims four tiles ahead of the way you face, to cut you off. Cyan works out its target from red's position, so the two close in from different sides. Orange chases only while it is far away and turns back to its corner once it gets close. They switch between chasing and scattering to their corners, and every switch makes them turn around.\n\nA power pellet turns the ghosts blue: touch one then and it is eaten, its eyes racing back to the house. The blue spell lasts 6.3 seconds at level 1 and shrinks every level to 1.5 seconds. You start with three lives and earn one more at 10,000 points.",
-        "tr": "Labirent Yiyici, eski salon makinelerinin ruhunu taşıyan bir labirent kovalamacası. Sarı yiyiciyi 19'a 21'lik bir labirentte gezdirip 146 yemi ve yanıp sönen dört güç hapını yersin; bu sırada dört hayalet peşindedir. Tahtayı temizlediğinde aynı labirent yeniden dolar ve sonraki seviyede hayaletler daha hızlıdır.\n\nHayaletlerin her biri farklı düşünür. Kırmızı doğrudan üstüne gelir. Pembe, önünü kesmek için baktığın yönde dört kare ilerisini hedefler. Turkuaz hedefini kırmızının konumuna göre seçer, böylece ikisi seni iki yandan sıkıştırır. Turuncu yalnızca uzaktayken kovalar, yaklaşınca köşesine döner. Hayaletler kovalamakla köşelerine dağılmak arasında gidip gelir ve her geçişte geri dönerler.\n\nGüç hapı hayaletleri maviye boyar: o sırada birine dokunursan onu yersin, gözleri eve geri koşar. Mavi süre 1. seviyede 6,3 saniyedir ve her seviyede kısalarak 1,5 saniyeye iner. Üç canla başlarsın, 10.000 puanda bir can daha kazanırsın."
+        "en": "Maze Muncher is an arcade maze chase set deep in a mine. You steer a little digger robot through a 19 by 21 web of timbered tunnels, collecting 146 ore crystals and four big glow crystals while four cave creatures hunt you. Clear the mine and the same tunnels fill with ore again for the next level, with faster creatures.\n\nThe creatures don't think alike. The bat heads straight for you. The spider aims four tiles ahead of the way you face, to cut you off. The beetle works out its target from the bat's position, so the two close in from different sides. The worm chases only while it is far away and turns back to its corner once it gets close. They switch between chasing and scattering to their corners, and every switch makes them turn around.\n\nA glow crystal flares and the creatures curl up into stone balls and roll away: bump one then and it is stunned into a pebble that rolls back to the den. The scare lasts 6.3 seconds at level 1 and shrinks every level to 1.5 seconds. You start with three lives and earn one more at 10,000 points.",
+        "tr": "Labirent Yiyici, madenin derinliklerinde geçen salon tipi bir labirent kovalamacası. Küçük bir kazıcı robotu 19'a 21'lik, ahşap destekli tünellerde gezdirip 146 cevher kristalini ve dört büyük ışık kristalini toplarsın; bu sırada dört mağara yaratığı peşindedir. Madeni temizlediğinde aynı tüneller yeniden cevherle dolar ve sonraki seviyede yaratıklar daha hızlıdır.\n\nYaratıkların her biri farklı düşünür. Yarasa doğrudan üstüne gelir. Örümcek, önünü kesmek için baktığın yönde dört kare ilerisini hedefler. Böcek hedefini yarasanın konumuna göre seçer, böylece ikisi seni iki yandan sıkıştırır. Solucan yalnızca uzaktayken kovalar, yaklaşınca köşesine döner. Yaratıklar kovalamakla köşelerine dağılmak arasında gidip gelir ve her geçişte geri dönerler.\n\nIşık kristali parladığında yaratıklar kıvrılıp taş topa döner ve kaçar: o sırada birine çarparsan sersemleyip bir çakıl taşına dönüşür ve yuvasına yuvarlanır. Korku süresi 1. seviyede 6,3 saniyedir ve her seviyede kısalarak 1,5 saniyeye iner. Üç canla başlarsın, 10.000 puanda bir can daha kazanırsın."
       },
       "howToPlay": [
         {
-          "en": "After READY!, steer through the corridors. Press a direction before a junction and the muncher turns as soon as the way opens.",
-          "tr": "HAZIR! yazısından sonra koridorlarda ilerle. Kavşaktan önce yön tuşuna basarsan yiyici yol açılır açılmaz döner."
+          "en": "After READY!, steer through the tunnels. Press a direction before a junction and the robot turns as soon as the way opens.",
+          "tr": "HAZIR! yazısından sonra tünellerde ilerle. Kavşaktan önce yön tuşuna basarsan robot yol açılır açılmaz döner."
         },
         {
-          "en": "Eat every dot (10 points) and power pellet (50 points) to clear the level.",
-          "tr": "Seviyeyi bitirmek için bütün yemleri (10 puan) ve güç haplarını (50 puan) ye."
+          "en": "Collect every ore crystal (10 points) and glow crystal (50 points) to clear the level.",
+          "tr": "Seviyeyi bitirmek için bütün cevher kristallerini (10 puan) ve ışık kristallerini (50 puan) topla."
         },
         {
-          "en": "After a pellet, hunt the blue ghosts. When they start flashing white, the spell is about to end.",
-          "tr": "Güç hapından sonra mavi hayaletleri avla. Beyaz yanıp sönmeye başladıklarında süre bitmek üzeredir."
+          "en": "After a glow crystal, hunt the creatures curled into stone. When they start flashing back to their own colours, they are about to wake up.",
+          "tr": "Işık kristalinden sonra taşa dönmüş yaratıkları avla. Kendi renklerine dönüp yanıp sönmeye başladıklarında uyanmak üzeredirler."
         },
         {
-          "en": "A ghost's touch costs a life. Everyone returns to the start, but the dots you ate stay eaten.",
-          "tr": "Hayaletin dokunuşu bir can götürür. Herkes başlangıca döner ama yediğin yemler geri gelmez."
+          "en": "A creature's touch costs a life. Everyone returns to the start, but the ore you collected stays collected.",
+          "tr": "Bir yaratığın dokunuşu bir can götürür. Herkes başlangıca döner ama topladığın cevherler geri gelmez."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Arrow keys or WASD. The opposite direction turns the muncher around at once, even mid-corridor. Esc or P pauses.",
-          "tr": "Ok tuşları ya da WASD. Ters yöne basmak yiyiciyi koridorun ortasında bile anında geri çevirir. Esc ya da P duraklatır."
+          "en": "Arrow keys or WASD. The opposite direction turns the robot around at once, even mid-tunnel. Esc or P pauses.",
+          "tr": "Ok tuşları ya da WASD. Ters yöne basmak robotu tünelin ortasında bile anında geri çevirir. Esc ya da P duraklatır."
         },
         "touch": {
           "en": "Touch anywhere and drag: a stick appears under your finger, and the direction you hold waits as the next turn.",
@@ -5284,38 +5284,38 @@
       },
       "tips": [
         {
-          "en": "Eaten ghosts in one blue spell are worth 200, 400, 800 and 1,600. Save a corner pellet until two or more ghosts are close to it instead of eating it on the way past.",
-          "tr": "Aynı mavi süre içinde yenen hayaletler 200, 400, 800 ve 1.600 puan eder. Köşedeki hapı yolda geçerken yeme; iki ya da daha fazla hayalet yakınına gelene kadar sakla."
+          "en": "Creatures stunned in one scare are worth 200, 400, 800 and 1,600. Save a corner glow crystal until two or more creatures are close to it instead of collecting it on the way past.",
+          "tr": "Aynı korku süresi içinde sersemletilen yaratıklar 200, 400, 800 ve 1.600 puan eder. Köşedeki ışık kristalini yolda geçerken alma; iki ya da daha fazla yaratık yakınına gelene kadar sakla."
         },
         {
-          "en": "The tunnel in the middle row wraps to the other side, and ghosts crawl through it far slower than you. It is the best escape when you are being chased.",
-          "tr": "Ortadaki tünel seni öbür tarafa çıkarır ve hayaletler içinden senden çok daha yavaş geçer. Kovalanırken en iyi kaçış yolu budur."
+          "en": "The rail tunnel in the middle row wraps to the other side, and creatures crawl through it far slower than you. It is the best escape when you are being chased.",
+          "tr": "Ortadaki raylı tünel seni öbür tarafa çıkarır ve yaratıklar içinden senden çok daha yavaş geçer. Kovalanırken en iyi kaçış yolu budur."
         },
         {
-          "en": "When fewer than 20 dots remain, red stops going back to its corner and gets 10% faster. Plan a route for the last dots instead of wandering.",
-          "tr": "20'den az yem kaldığında kırmızı köşesine dönmeyi bırakır ve %10 hızlanır. Son yemler için gelişigüzel dolaşma, bir rota planla."
+          "en": "When fewer than 20 crystals remain, the bat stops going back to its corner and gets 10% faster. Plan a route for the last crystals instead of wandering.",
+          "tr": "20'den az kristal kaldığında yarasa köşesine dönmeyi bırakır ve %10 hızlanır. Son kristaller için gelişigüzel dolaşma, bir rota planla."
         },
         {
-          "en": "At level 1 you are a little faster than the chasing ghosts; their speed rises more each level, and by level 8 they have caught up.",
-          "tr": "1. seviyede kovalayan hayaletlerden biraz hızlısın; onların hızı her seviyede seninkinden fazla artar ve 8. seviyede sana yetişir."
+          "en": "At level 1 you are a little faster than the chasing creatures; their speed rises more each level, and by level 8 they have caught up.",
+          "tr": "1. seviyede kovalayan yaratıklardan biraz hızlısın; onların hızı her seviyede seninkinden fazla artar ve 8. seviyede sana yetişir."
         }
       ],
       "features": [
         {
-          "en": "Four ghosts with their own chase plans",
-          "tr": "Her biri kendi planıyla kovalayan dört hayalet"
+          "en": "Four cave creatures with their own chase plans",
+          "tr": "Her biri kendi planıyla kovalayan dört mağara yaratığı"
         },
         {
           "en": "Chase and scatter waves that shift with the level",
           "tr": "Seviyeye göre değişen kovalama ve dağılma dalgaları"
         },
         {
-          "en": "Eight bonus fruits worth up to 5,000 points",
-          "tr": "5.000 puana kadar değerli sekiz bonus meyve"
+          "en": "Eight bonus finds of the mine worth up to 5,000 points",
+          "tr": "5.000 puana kadar değerli sekiz maden hazinesi"
         },
         {
-          "en": "A wrap-around tunnel and an extra life at 10,000",
-          "tr": "Öbür yana çıkan tünel ve 10.000 puanda ekstra can"
+          "en": "A wrap-around rail tunnel and an extra life at 10,000",
+          "tr": "Öbür yana çıkan raylı tünel ve 10.000 puanda ekstra can"
         }
       ],
       "faq": [
@@ -5325,18 +5325,18 @@
             "tr": "Puan nasıl kazanılıyor?"
           },
           "a": {
-            "en": "Dots are 10, power pellets 50 and ghosts 200 to 1,600. Clearing a level adds 250 times the level number.",
-            "tr": "Yem 10, güç hapı 50, hayaletler 200 ile 1.600 puan arasıdır. Bir seviyeyi bitirmek seviye numarasının 250 katı kadar puan ekler."
+            "en": "Ore crystals are 10, glow crystals 50 and stunned creatures 200 to 1,600. Clearing a level adds 250 times the level number.",
+            "tr": "Cevher kristali 10, ışık kristali 50, sersemletilen yaratıklar 200 ile 1.600 puan arasıdır. Bir seviyeyi bitirmek seviye numarasının 250 katı kadar puan ekler."
           }
         },
         {
           "q": {
-            "en": "When does the fruit appear?",
-            "tr": "Meyve ne zaman çıkıyor?"
+            "en": "When does the bonus find appear?",
+            "tr": "Hazine ne zaman çıkıyor?"
           },
           "a": {
-            "en": "Twice per level, after you eat 50 and 120 dots, just below the ghost house, for nine seconds. It is worth 100 on level 1, then 300, 500, 700, 1,000, 2,000, 3,000 and 5,000 from level 8 on.",
-            "tr": "Her seviyede iki kez, 50 ve 120 yem yedikten sonra hayalet evinin hemen altında dokuz saniyeliğine çıkar. 1. seviyede 100 puan, sonra 300, 500, 700, 1.000, 2.000, 3.000, 8. seviyeden itibaren de 5.000 puan değerindedir."
+            "en": "Twice per level, after you collect 50 and 120 crystals, just below the creatures' den, for nine seconds. Each level has its own find (a lantern, a pickaxe, dynamite, a ruby, a gold nugget, a cart of ore, a diamond, a golden idol). It is worth 100 on level 1, then 300, 500, 700, 1,000, 2,000, 3,000 and 5,000 from level 8 on.",
+            "tr": "Her seviyede iki kez, 50 ve 120 kristal topladıktan sonra yaratıkların yuvasının hemen altında dokuz saniyeliğine çıkar. Her seviyenin kendi hazinesi vardır (fener, kazma, dinamit, yakut, altın külçesi, cevher dolu vagon, elmas, altın heykelcik). 1. seviyede 100 puan, sonra 300, 500, 700, 1.000, 2.000, 3.000, 8. seviyeden itibaren de 5.000 puan değerindedir."
           }
         },
         {
@@ -5345,8 +5345,8 @@
             "tr": "Kolay mod ya da iki kişilik oyun var mı?"
           },
           "a": {
-            "en": "No. Maze Muncher is single-player with one difficulty; the first levels, with the longest blue spell and the slowest ghosts, are the gentlest.",
-            "tr": "Hayır. Labirent Yiyici tek kişilik ve tek zorlukta oynanır; mavi sürenin en uzun, hayaletlerin en yavaş olduğu ilk seviyeler en kolay olanlarıdır."
+            "en": "No. Maze Muncher is single-player with one difficulty; the first levels, with the longest scare and the slowest creatures, are the gentlest.",
+            "tr": "Hayır. Labirent Yiyici tek kişilik ve tek zorlukta oynanır; korku süresinin en uzun, yaratıkların en yavaş olduğu ilk seviyeler en kolay olanlarıdır."
           }
         }
       ]
@@ -7278,8 +7278,8 @@
           "tr": "← → ya da A / D koşturur. Boşluk, Z, Enter, ↑ ya da W zıplatır; daha yüksek zıplamak için basılı tut. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Drag on the left half of the screen to move: a small push walks, a full push runs. The A button on the right jumps; hold it for height.",
-          "tr": "Hareket etmek için ekranın sol yarısında sürükle: hafif itiş yürütür, sonuna kadar itiş koşturur. Sağdaki A düğmesi zıplatır; yükseklik için basılı tut."
+          "en": "Drag on the left half of the screen to move: a small push walks, a full push runs. The jump button on the right (an up arrow) jumps; hold it for height.",
+          "tr": "Hareket etmek için ekranın sol yarısında sürükle: hafif itiş yürütür, sonuna kadar itiş koşturur. Sağdaki zıplama düğmesi (yukarı ok) zıplatır; yükseklik için basılı tut."
         }
       },
       "tips": [
@@ -10262,8 +10262,8 @@
           "tr": "Ok tuşları ya da WASD tankı sürer; namlunun kilitlendiği hedefe ateş etmek için Boşluk, Z ya da Enter'ı basılı tut. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Drag on the left half for a floating joystick. Hold the A button to fire, or tap anywhere on the right half to aim at that spot and fire.",
-          "tr": "Sol yarıda sürükleyince beliren joystick ile sür. Ateş için A düğmesini basılı tut ya da sağ yarıda bir noktaya dokunarak oraya nişan alıp ateş et."
+          "en": "Drag on the left half for a floating joystick. Hold the fire button (a crosshair) to fire, or tap anywhere on the right half to aim at that spot and fire.",
+          "tr": "Sol yarıda sürükleyince beliren joystick ile sür. Ateş için ateş düğmesini (nişangâh simgeli) basılı tut ya da sağ yarıda bir noktaya dokunarak oraya nişan alıp ateş et."
         },
         "mouse": {
           "en": "Click to aim at a spot and fire. Hold the button and the turret follows the pointer, firing as fast as it can.",
@@ -10594,8 +10594,8 @@
           "tr": "↑ ↓ ya da W / S namluyu kaldırır ve indirir, ← → ya da A / D tankı sürer. Doldurmak için Boşluk'u ya da Enter'ı basılı tut, ateşlemek için bırak. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Drag anywhere on the battlefield and the barrel points at your finger. Drag your own tank to drive it. Hold the round ATEŞ / FIRE button and release it to shoot; tap the minimap at the top to look at another part of the valley.",
-          "tr": "Savaş alanında herhangi bir yeri sürükle, namlu parmağına döner. Tankını sürüklersen ilerler. Atış için yuvarlak ATEŞ düğmesini basılı tutup bırak; vadinin başka bir yerine bakmak için üstteki küçük haritaya dokun."
+          "en": "Drag anywhere on the battlefield and the barrel points at your finger. Drag your own tank to drive it. Hold the round red button with the crosshair and release it to shoot; tap the minimap at the top to look at another part of the valley.",
+          "tr": "Savaş alanında herhangi bir yeri sürükle, namlu parmağına döner. Tankını sürüklersen ilerler. Atış için nişangahlı yuvarlak kırmızı düğmeyi basılı tutup bırak; vadinin başka bir yerine bakmak için üstteki küçük haritaya dokun."
         }
       },
       "tips": [
@@ -10802,8 +10802,8 @@
           "tr": "← → ya da A / D yönlendirir. ↑, W, Boşluk, Z ya da Enter turbo yapar; ↓ ya da S fren yapar. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "The left thumb steers with arrow buttons, an on-screen wheel or by tilting the phone. The orange BOOST pedal and the red BRAKE pedal are under the right thumb.",
-          "tr": "Sol başparmak ok düğmeleriyle, ekrandaki direksiyonla ya da telefonu eğerek yönlendirir. Turuncu TURBO ve kırmızı FREN pedalları sağ başparmağın altında."
+          "en": "The left thumb steers with arrow buttons, an on-screen wheel or by tilting the phone. The orange boost pedal and the red brake pedal are under the right thumb.",
+          "tr": "Sol başparmak ok düğmeleriyle, ekrandaki direksiyonla ya da telefonu eğerek yönlendirir. Turuncu turbo pedalı ve kırmızı fren pedalı sağ başparmağın altında."
         }
       },
       "tips": [
@@ -11142,8 +11142,8 @@
           "tr": "Ok tuşları ya da WASD yürür ve iter, Boşluk ya da E baktığın kolu veya aynayı kullanır, Q ya da Tab kardeş değiştirir, Z bir adımı geri alır, R odayı baştan kurar, Esc duraklatır."
         },
         "touch": {
-          "en": "Drag on the left half of the screen to step. On the right, the hand button uses a lever or mirror, the two-arrow button swaps twins and the round arrow undoes a step; hold it to reset the room.",
-          "tr": "Adım atmak için ekranın sol yarısında sürükle. Sağdaki el düğmesi kolu ya da aynayı kullanır, iki oklu düğme kardeş değiştirir, yuvarlak ok bir adımı geri alır; basılı tutarsan oda baştan kurulur."
+          "en": "Drag on the left half of the screen to step. On the right, the hand button uses a lever or mirror, the two-arrow button swaps twins and the curved arrow undoes a step; hold it to reset the room.",
+          "tr": "Adım atmak için ekranın sol yarısında sürükle. Sağdaki el düğmesi kolu ya da aynayı kullanır, iki oklu düğme kardeş değiştirir, kıvrık ok bir adımı geri alır; basılı tutarsan oda baştan kurulur."
         }
       },
       "tips": [
@@ -11998,8 +11998,8 @@
           "tr": "WASD ya da ok tuşları hareket ettirir; Boşluk, Z ya da Enter ateş eder. X ya da Shift OTO-NİŞAN'ı açıp kapatır; kapalıyken yürüdüğün yöne ateş edersin. Güçlendirmeyi 1, 2 ya da 3 ile veya ← → ve Enter ile seç. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Drag on the left half to move. Touch the right half to fire toward that spot, then drag like a second stick to turn your aim. The B button switches AUTO-AIM.",
-          "tr": "Hareket için sol yarıda sürükle. Sağ yarıya dokununca o noktaya ateş edersin; sonra ikinci bir çubuk gibi sürükleyerek nişanı çevir. B düğmesi OTO-NİŞAN'ı açıp kapatır."
+          "en": "Drag on the left half to move. Touch the right half to fire toward that spot, then drag like a second stick to turn your aim. The crosshair button at the bottom right switches AUTO-AIM on and off.",
+          "tr": "Hareket için sol yarıda sürükle. Sağ yarıya dokununca o noktaya ateş edersin; sonra ikinci bir çubuk gibi sürükleyerek nişanı çevir. Sağ alttaki nişangâh düğmesi OTO-NİŞAN'ı açıp kapatır."
         },
         "mouse": {
           "en": "Hold the left button to aim at the pointer and fire; let go to hand aiming back to AUTO-AIM.",
