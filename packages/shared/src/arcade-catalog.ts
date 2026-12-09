@@ -600,6 +600,31 @@ export const ARCADE_GAMES: SeedGame[] = [
     multiplayer: true,
   }),
   arcadeGame({
+    slug: 'frost-cup',
+    title: { en: 'Frost Cup', tr: 'Ayaz Kupası' },
+    description: {
+      en: 'Five events in a snowy winter cup: speed skating, ski jumping, bobsleigh, giant slalom and curling. Win medals against three rivals and climb the podium.',
+      tr: 'Karlı bir kış kupasında beş branş: sürat pateni, kayakla atlama, bobsley, büyük slalom ve curling. Üç rakibe karşı madalya topla, kürsüye çık.',
+    },
+    category: 'sports',
+    categories: ['sports', 'arcade', 'action'],
+    tags: ['multiplayer', 'frost', 'cup', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'mouse'],
+    scoring: {
+      metric: 'points',
+      order: 'desc',
+      format: 'number',
+      label: { en: 'Score', tr: 'Puan' },
+      minDurationMs: 60000,
+      maxPerSecond: 1000,
+      maxScore: 7750,
+    },
+    addedAt: '2026-12-08',
+    portraitCards: true,
+    multiplayer: true,
+  }),
+  arcadeGame({
     slug: 'fruit-slash',
     title: { en: 'Fruit Slash', tr: 'Meyve Kes' },
     description: {
