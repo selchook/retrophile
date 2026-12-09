@@ -6,7 +6,8 @@
   [UI and themes](../specs/ui-and-themes.md), [Accounts and profiles](../specs/accounts.md)
   · Owner steps: [Phase 3 setup](../setup/phase-3.md) · Decisions:
   [ADR 0023](../adr/0023-ads-behind-an-admin-switch.md),
-  [ADR 0027](../adr/0027-game-guides-as-page-content.md)
+  [ADR 0027](../adr/0027-game-guides-as-page-content.md),
+  [ADR 0035](../adr/0035-consent-banner-and-records.md)
 
 **Done when:** a `remove_ads` buyer never sees an interstitial; rewarded rewards arrive only after
 server confirmation.
@@ -25,6 +26,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 3.3 | Google Analytics revenue funnel (ad events are already dispatched as `ayvago:ad`), BigQuery export later | ⬜ |
 | 3.4 | Rewarded placements in games ("continue", "2× reward"), built in the studio (`selchook/ayvago-games`): core hooks plus five games, with protocol 2.8 carrying the continue | ✅ studio (selchook/ayvago-games#100) |
 | 3.5 | Site content for the AdSense review: the studio's written game guides rendered on the game pages (synced with the catalog), About, Terms of use and Contact pages, a hand-written intro per category, an About block on the home page, and the thin pages (leaderboards, coming-soon games) out of the index (owner request, [ADR 0027](../adr/0027-game-guides-as-page-content.md)) | ✅ code · ⏳ studio guides, Terms review, AdSense re-review |
+| 3.6 | Cookie and KVKK notice for every visitor, sliding up from the bottom (information notice and explicit consent kept apart, equal "Accept all" / "Reject optional", settings per category), replacing the ads-only notice; server-side consent records through `recordConsent` (pseudonymous consent id, no IP, 3-year TTL), the consent id on the privacy page, consent counts in the admin panel (owner request, [ADR 0035](../adr/0035-consent-banner-and-records.md)) | ✅ code · ⏳ verify the TTL policies, legal review |
 
 ## 3.1 Ad infrastructure behind an admin switch ✅ code
 
@@ -160,7 +162,8 @@ Players see no change except the new privacy page and its link at the bottom of 
   - Consent Mode v2 defaults (all denied) and `requestNonPersonalizedAds = 1` come before the tag;
   - Google's CMP asks in the EEA, the UK and Switzerland;
   - everyone else gets the platform's notice ("Allow personalised ads" / "Non-personalised
-    only") until they answer;
+    only") until they answer; since slice 3.6 that is the site-wide cookie and KVKK notice,
+    shown to every visitor whether ads are on or off ([§3.6](#36-cookie-and-kvkk-notice-with-consent-records--code));
   - the choice can be changed on `/privacy`.
 
 ### Privacy page (`/[locale]/privacy`)
@@ -437,3 +440,167 @@ Where ads can appear (no change to the ad manager in this slice):
 - ⏳ Resubmitting the sitemap and asking AdSense for a new review ([Phase 3
   setup](../setup/phase-3.md#35-site-content-for-the-adsense-review)).
 - Optional: load the AdSense tag only on content routes (see the ads audit).
+
+## 3.6 Cookie and KVKK notice with consent records ✅ code
+
+The owner asked for a slice for consent records and for a KVKK and cookie notice that comes up
+from the bottom of the screen. Decision record:
+[ADR 0035](../adr/0035-consent-banner-and-records.md).
+
+### The notice (`components/consent/consent-banner.tsx`)
+- **Who sees it.** Every visitor on the first visit, whether ads are on or off. It slides up from
+  the bottom of the screen and sits 12 px (8 px on phones) above the safe area. It is never a
+  full-screen overlay and never taller than the screen under the top bar: the text scrolls, the
+  buttons stay.
+- **Two blocks, as KVKK requires.**
+  - The information notice (aydınlatma): the controller, what is stored (language, theme,
+    session, library copy, this choice), why, no analytics, a link to the full notice
+    (`/privacy#storage`).
+  - The explicit-consent question (açık rıza) for personalised ads, under its own heading.
+- **Buttons.**
+  - "Reject optional" / "İsteğe bağlıları reddet" and "Accept all" / "Tümünü kabul et" look the
+    same.
+  - "Settings" / "Ayarlar" opens the categories: Strictly necessary (locked on), Personalised
+    advertising (a switch, off by default) and Analytics ("Not used"). It then offers "Save my
+    choices", with a line saying how the choice is recorded.
+- **Google's TCF message.** For visitors it covers (only detectable while the ad tag is live),
+  the banner waits until Google's message has been answered. It then shows only the information
+  notice with "Google privacy settings" and "Got it". There is never a second consent prompt.
+- **Game pages.** The compact form shows only while the Play cover is up and hides once a game
+  runs (the game player reports it). Rooms and tables leave the banner for the next page. Nothing
+  covers a running game's touch controls.
+- **Accessibility.**
+  - It is `role="region"` labelled by its heading, placed right after the skip link (early in
+    the tab order).
+  - Escape closes the settings or a reopened banner; it never accepts.
+  - Focus goes to the ads switch when the settings open, to the heading when the banner is
+    reopened, and back to the opener when it closes.
+  - `prefers-reduced-motion` drops the slide.
+- **The install banner** waits while the consent notice shows.
+- **Reopening.** "Cookie preferences" in the footer (`CookiePreferencesLink`; still a link to
+  `/privacy#ads` without JavaScript) and "Cookie settings" on the privacy page reopen the banner
+  with the settings open and the stored choice shown.
+- **It replaces the ads-only notice of slice 3.1** (`components/ads/ad-consent-notice.tsx` and
+  `ads.consent.*` are gone). The ad choice still goes through `chooseConsent`: Consent Mode
+  updates at once while ads are on, and the choice is kept while they are off.
+
+### Versions and the browser's state
+- **Versions** (`packages/shared/src/consent.ts`):
+  - `CONSENT_NOTICE_VERSION = '2026-12-09'`;
+  - `CONSENT_MIN_NOTICE_VERSION`: a material change raises it and every visitor is asked again;
+  - `CONSENT_TEXT_VERSION` per locale: bumped on any wording change;
+  - `CONSENT_LEGACY_NOTICE_VERSION = '2026-11-11'`: what a slice 3.1 choice counts as.
+- **Local storage:**
+  - `ayvago:consent` (`{ notice, ads, tcf, at }`);
+  - `ayvago:ad-consent` (the slice 3.1 key, still written and read; a visitor with only this key
+    keeps the choice and does not see the banner);
+  - `ayvago:consent-id`;
+  - `ayvago:consent-pending` (at most 5 unsent records).
+- **The logic** is pure and unit tested: `apps/web/lib/consent/state.ts`. The browser side is
+  `lib/consent/store.ts`.
+
+### Consent records (`recordConsent`, europe-west1)
+- **When.** Every saved choice (the banner, its settings or the privacy page) sends one record,
+  in the background. The local choice applies at once. Failures stay queued for the next visit;
+  invalid records are dropped.
+- **What is stored.** `consentRecords/{autoId}`:
+  - `consentId` (a v4 UUID from the browser);
+  - `choices { necessary: true, ads: granted | denied | cmp }`;
+  - `noticeVersion`, `textVersion`, `locale`, `source` (`banner` | `settings` | `privacy-page`);
+  - `tcf` (true, false or null);
+  - `at` (server time) and `expireAt` (+3 years, owner decision).
+
+  No uid, no IP address, no user agent.
+- **Checks.**
+  - The shared validator accepts exactly these keys and values; nothing is free text.
+  - App Check follows the admin switch (refused unverified in enforce mode). Visitors need not
+    be signed in.
+  - At most 10 records per consent id per hour (`consentRate/{consentId}`, 1-day TTL).
+- **Rules.** `consentRecords/` and `consentRate/` are closed to every client, admins included
+  (an explicit deny with emulator tests).
+- **TTL.** Policies on both `expireAt` fields are declared in `firestore.indexes.json`
+  (`fieldOverrides`, `ttl: true`), with a composite index (`choices.ads`, `at`) for the admin
+  counts.
+- **Privacy page.** It shows the visitor's consent id with a Copy button, to quote in a KVKK or
+  GDPR request; the owner finds the records by `consentId` in the console (setup doc).
+- **Admin panel.** The Ads tab shows "Consent records, last 30 days" (allowed / rejected /
+  left to Google) from `getConsentStats` (admin claim, `count()` aggregations only).
+
+### Privacy text (en and tr)
+- `storage.p1`: adds the cookie choice to the necessary storage.
+- New `storage.p3`: the notice, its buttons and categories, how to change or withdraw a choice,
+  asked again after a material change.
+- New `storage.p4`: the consent record: what is in it and why (GDPR art. 7(1) / KVKK m. 5/1),
+  no IP and no account, 3 years, the consent id for requests.
+- `ads.p2`: Google's message owns ad consent in the EEA, the UK and Switzerland, and the notice
+  gives those visitors only the information.
+- `rights.p3`: the legal basis for the records (GDPR art. 6(1)(c) with 7(1); KVKK m. 5/2-e).
+- `rights.p5` (en): the 3-year retention.
+- The page date moved to 9 December 2026.
+
+### Deviations
+- **No uid in the records**, even for signed-in visitors: the choice belongs to the browser, and
+  data minimisation wins (ADR 0035).
+- **A callable instead of a create-only rule.** Visitors write before any account exists, and a
+  rule cannot rate-limit or follow the App Check switch.
+- **The TTL policies are deployed with the indexes** by the rules workflow instead of a console
+  step; the setup doc keeps a check and a `gcloud` fallback.
+- **Online rooms and tables defer the banner** to the next page instead of showing a compact form.
+
+### Tests
+- **`packages/shared/src/consent.test.ts`** (19): a valid record and the exact fields; refused:
+  not an object, extra field, missing field, non-UUID, upper-case and oversize id, necessary off,
+  unknown ad value, extra category, free-text and oversize versions, bad text version, unknown
+  locale and source, string `tcf`; the 3-year expiry to the day; legacy and old versions.
+- **`apps/web/lib/consent/state.test.ts`** (16):
+  - never chose → banner;
+  - the legacy key is kept without asking, and the new state wins over it;
+  - an old version asks again; a damaged state falls back to the legacy key;
+  - storage that throws; `cmp` keeps an earlier ad choice;
+  - the TCF branch (`noticeMode`); placement on pages, game pages, rooms and tables;
+  - the record payload in both locales passes the server validator;
+  - one consent id per browser, a v4 id without `randomUUID`;
+  - the queue: its cap, in-order sending, kept when Firebase is down, invalid ones dropped.
+- **`components/legal/legal-pages.test.tsx`:** the new paragraphs and the new date in both
+  locales. **Footer test:** "Cookie preferences" still links to `/privacy#ads`.
+- **`firebase/tests/consent.test.ts`** (24, emulator):
+  - a signed-out visitor's record with server time and a 3-year expiry;
+  - a signed-in visitor's uid is not stored;
+  - records are appended; the `cmp` branch;
+  - 14 refused inputs: no data, extra field, IP field, missing field, made-up id, oversize id,
+    necessary off, bad ad value, extra category, oversize version, free-text version, unknown
+    locale, unknown source, bad `tcf`;
+  - the rate limit per id (other ids unaffected) and a new window;
+  - App Check enforce;
+  - `getConsentStats`: the 30-day counts per choice for admins; signed-out, guest and
+    registered callers refused;
+  - rules: client creates refused (visitor, player, admin); reads, queries, updates and deletes
+    of records and of the rate window refused.
+- **Playwright on `next start`** (screenshots: desktop 1440×900 and phone 360×740, en and tr,
+  minimal light, minimal dark, cartoon and arcade). Checked:
+  - the banner collapsed and with settings open;
+  - region and label; Escape neither dismisses nor stores; the ads switch is off by default;
+  - focus goes to the switch, and Escape collapses the settings;
+  - the banner comes right after the skip link in the tab order;
+  - saving stores the state, keeps the legacy key in step and queues a record with a v4 id;
+  - no banner after a choice;
+  - the footer link reopens it with the stored choice and focuses the heading; Escape closes it
+    and focus returns to the link;
+  - a withdrawal is stored and recorded as `settings`;
+  - legacy-key visitors get no banner, and an old version brings it back;
+  - the compact form on the game page in every theme, gone once Play starts;
+  - the privacy page's choice card with the consent id, and its "Cookie settings" button.
+- **Playwright on `next dev` against the emulators:** a choice made in the banner reaches
+  `consentRecords` with no uid, IP or user agent.
+
+### Still open
+- ⏳ **Check that the TTL policies are active** after the rules deploy
+  ([Phase 3 setup](../setup/phase-3.md#36-cookie-and-kvkk-notice-with-consent-records)).
+- ⏳ **Legal review** of the banner and privacy wording, the legal basis named for the records,
+  the 3-year retention, and whether choices should expire after a fixed period (for example 12
+  months). Until a lawyer decides, the banner asks again only when the notice version changes.
+- **The TCF branch** can only be exercised once ads are live in the EEA (the Google CMP needs the
+  real tag); it is covered by unit tests of the mode decision, not end to end.
+- **Analytics.** If it is added later (slice 3.3), it needs its own category in the banner (off
+  by default), a bumped `CONSENT_NOTICE_VERSION` and `CONSENT_MIN_NOTICE_VERSION`, and a new
+  allowed key in the record validator.

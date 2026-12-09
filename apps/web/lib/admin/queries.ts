@@ -62,6 +62,17 @@ async function call<T>(name: string, data: unknown): Promise<T> {
   return (await httpsCallable<unknown, T>(functions, name)(data)).data;
 }
 
+/** Consent records per ad choice in the last 30 days (slice 3.6, ADR 0035); counts only. */
+export type ConsentStats = {
+  days: number;
+  since: number;
+  granted: number;
+  denied: number;
+  cmp: number;
+};
+
+export const consentStats = () => call<ConsentStats>('getConsentStats', {});
+
 export const reviewFlag = (sessionId: string, action: 'approve' | 'reject' | 'ban') =>
   call<{ status: string }>('reviewScoreFlag', { sessionId, action });
 

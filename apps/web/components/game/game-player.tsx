@@ -18,6 +18,7 @@ import {
   type RefereeMove,
 } from '@/lib/gha/bridge';
 import { adManager } from '@/lib/ads/client';
+import { useConsentGameRunning } from '@/lib/consent/store';
 import { formatScore, type ScoreFormat } from '@/lib/format';
 import {
   enterPhoneLandscape,
@@ -149,6 +150,8 @@ export function GamePlayer(props: GamePlayerProps) {
   // Site presence (docs/adr/0021): on the game's page, "playing" during a solo round. Rooms and
   // tables say it themselves.
   useSiteActivity(match ? null : phase === 'playing' ? 'playing' : 'online', gameId);
+  // The cookie notice keeps off a running game's touch controls (slice 3.6, ADR 0035).
+  useConsentGameRunning(phase !== 'cover');
   const [frameKey, setFrameKey] = useState(0);
   const [slow, setSlow] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);

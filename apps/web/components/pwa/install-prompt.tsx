@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { usePathname } from '@/i18n/navigation';
+import { useConsentUi } from '@/lib/consent/store';
 import {
   DISMISSED_KEY,
   isSnoozed,
@@ -43,6 +44,8 @@ export function InstallPrompt() {
   const t = useTranslations('install');
   const pathname = usePathname();
   const { banner, edgeAndroid, ios, installed, requested } = useInstall();
+  // One bottom banner at a time: the cookie notice first (slice 3.6).
+  const consentShowing = useConsentUi().visible;
 
   useEffect(() => {
     if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
@@ -85,7 +88,7 @@ export function InstallPrompt() {
     if ((await promptInstall()) === 'dismissed') dismiss();
   }
 
-  if (banner === 'hidden' || installed) return null;
+  if (banner === 'hidden' || installed || consentShowing) return null;
   if (!requested && pathname.startsWith('/games/')) return null;
   const body = banner === 'ios' ? t('iosBody') : banner === 'manual' ? t('manualBody') : t('body');
   return (

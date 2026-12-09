@@ -12,6 +12,7 @@ import {
   getAppCheckStatus as appCheckStatusCall,
   setAppCheckMode as appCheckModeCall,
 } from './appcheck';
+import { getConsentStats as consentStatsCall, recordConsent as consentRecord } from './consent';
 import { fail } from './errors';
 import { deleteInactiveGuests, deletePlayerData, mergeGuestAccount as mergeGuest } from './guests';
 import { closeSeasons, refreshPlayerRows } from './leaderboards';
@@ -62,11 +63,19 @@ export const tableAct = onCall(act);
 /** Rewarded ads: a ticket before the ad, the grant after it, capped per day (Phase 3, ADR 0023). */
 export const grantAdReward = onCall(adReward);
 
+/**
+ * Cookie and KVKK consent records (slice 3.6, ADR 0035): one append-only, pseudonymous record per
+ * saved choice, kept three years (Firestore TTL on `expireAt`). Open to signed-out visitors.
+ */
+export const recordConsent = onCall(consentRecord);
+
 // Admin panel (requires the `admin` custom claim).
 export const reviewScoreFlag = onCall(review);
 export const setPlayerBan = onCall(ban);
 export const getAppCheckStatus = onCall(appCheckStatusCall);
 export const setAppCheckMode = onCall(appCheckModeCall);
+/** Consent records per ad choice over the last 30 days (slice 3.6), counts only. */
+export const getConsentStats = onCall(consentStatsCall);
 /** "Players and plays" report (slice 5.16): reads every play stat, so it gets more time and memory. */
 export const getPlayReport = onCall({ timeoutSeconds: 300, memory: '512MiB' }, playReportCall);
 

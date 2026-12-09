@@ -86,3 +86,49 @@
 .list li::marker {
   color: var(--accent);
 }
+
+/* The consent id on the privacy page (slice 3.6): quoted in a KVKK or GDPR request. */
+.consentId {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: var(--border-width) solid var(--border);
+}
+
+.consentIdLabel {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.consentIdRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.consentIdValue {
+  min-width: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.smallButton {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: var(--border-width) solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}

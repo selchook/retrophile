@@ -30,7 +30,7 @@ vi.mock('@/i18n/navigation', () => ({
 
 type Locale = 'en' | 'tr';
 const MESSAGES = { en, tr } as const;
-const PRIVACY_UPDATED = new Date('2026-11-20T00:00:00Z');
+const PRIVACY_UPDATED = new Date('2026-12-09T00:00:00Z');
 const TERMS_UPDATED = new Date('2026-11-19T00:00:00Z');
 
 function render(node: ReactNode, locale: Locale) {
@@ -132,9 +132,9 @@ describe.each(PAGES)('$name page', (page) => {
   });
 
   it('shows the update date as a chip', () => {
-    const date = page.name === 'privacy' ? 'November 20, 2026' : 'November 19, 2026';
+    const date = page.name === 'privacy' ? 'December 9, 2026' : 'November 19, 2026';
     expect(page.render('en')).toContain(`Last updated: ${date}`);
-    const trDate = page.name === 'privacy' ? '20 Kasım 2026' : '19 Kasım 2026';
+    const trDate = page.name === 'privacy' ? '9 Aralık 2026' : '19 Kasım 2026';
     expect(page.render('tr')).toContain(`Son güncelleme: ${trDate}`);
   });
 
@@ -143,7 +143,7 @@ describe.each(PAGES)('$name page', (page) => {
       new URL(`../../app/[locale]/${page.name}/page.tsx`, import.meta.url),
       'utf8',
     );
-    const date = page.name === 'privacy' ? '2026-11-20' : '2026-11-19';
+    const date = page.name === 'privacy' ? '2026-12-09' : '2026-11-19';
     expect(source).toContain(`const UPDATED = new Date('${date}T00:00:00Z');`);
     expect(source).toContain('export async function generateMetadata');
     expect(source).toContain(`localizedAlternates(locale, '/${page.name}')`);

@@ -5,8 +5,11 @@
 //   ad cookies and serve non-personalised ads until a consent signal arrives.
 // - Visitors from the EEA, the UK and Switzerland get Google's certified TCF v2.2 CMP (AdSense
 //   "Privacy & messaging"), which the ad tag delivers itself and which updates the signals.
-// - Everyone else (Turkey under KVKK first) gets the platform's own notice
-//   (components/ads/ad-consent-notice.tsx): personalised ads only after an explicit "Allow".
+// - Everyone else (Turkey under KVKK first) answers in the platform's cookie and KVKK notice
+//   (components/consent/consent-banner.tsx, slice 3.6, ADR 0035), shown to every visitor whether
+//   ads are on or off: personalised ads only after an explicit "Accept all" or the ads switch in
+//   its settings. That notice saves through lib/consent/store.ts, which calls chooseConsent below
+//   and records the choice on the server.
 
 export type AdConsentChoice = 'granted' | 'denied';
 
@@ -76,7 +79,11 @@ export function storedConsent(): AdConsentChoice | null {
   }
 }
 
-/** The visitor answered the platform's notice (or changed it on the privacy page). */
+/**
+ * Applies an ad choice: the legacy key (read by `storedConsent` and Consent Mode on the next load)
+ * and, once the ad tag is live, the Consent Mode update. Called through `saveConsent`
+ * (lib/consent/store.ts), which also keeps the notice version and the consent record.
+ */
 export function chooseConsent(choice: AdConsentChoice): void {
   try {
     window.localStorage.setItem(CONSENT_KEY, choice);

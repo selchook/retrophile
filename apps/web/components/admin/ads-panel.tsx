@@ -10,6 +10,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useState } from 'react';
 import { useAccount } from '@/lib/account/store';
 import { loadAdsAdmin, saveAdSettings, type AdsAdminState } from '@/lib/admin/ads';
+import { consentStats, type ConsentStats } from '@/lib/admin/queries';
 import { ADSENSE_BANNER_SLOT, ADSENSE_CLIENT, PRIVACY_CONTACT } from '@/lib/ads/config';
 import { adStatus } from '@/lib/ads/policy';
 import { firebaseEnabled } from '@/lib/firebase/client';
@@ -317,6 +318,8 @@ export function AdsPanel({ onEnabled }: { onEnabled?: (on: boolean) => void }) {
         )}
       </div>
 
+      <ConsentSummary />
+
       <ConfirmDialog
         open={confirmOn}
         busy={busy}
@@ -331,6 +334,55 @@ export function AdsPanel({ onEnabled }: { onEnabled?: (on: boolean) => void }) {
       />
       <Toast toast={toast} onClose={close} />
     </section>
+  );
+}
+
+/**
+ * Consent records of the cookie and KVKK notice (slice 3.6, ADR 0035): how many visitors allowed
+ * or refused personalised ads, or were left to Google's message, in the last 30 days. Counts only;
+ * the records themselves stay closed to every client.
+ */
+function ConsentSummary() {
+  const t = useTranslations('admin.ads.consent');
+  const format = useFormatter();
+  const [stats, setStats] = useState<ConsentStats | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!firebaseEnabled()) return;
+    let live = true;
+    consentStats()
+      .then((result) => live && setStats(result))
+      .catch((e) => {
+        console.warn('[admin] consent stats failed to load', e);
+        if (live) setFailed(true);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  return (
+    <div className={styles.audit} data-testid="consent-stats">
+      <h3 className={styles.groupTitle}>{t('title', { days: stats?.days ?? 30 })}</h3>
+      {failed ? (
+        <p className={styles.note}>{t('failed')}</p>
+      ) : stats ? (
+        <ul className={styles.auditList}>
+          {(['granted', 'denied', 'cmp'] as const).map((key) => (
+            <li key={key}>
+              <Pill tone={key === 'granted' ? 'success' : 'neutral'}>
+                {format.number(stats[key])}
+              </Pill>
+              <span>{t(key)}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Skeleton kind="rows" count={3} />
+      )}
+      <p className={styles.note}>{t('note')}</p>
+    </div>
   );
 }
 

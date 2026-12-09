@@ -236,6 +236,18 @@ service cloud.firestore {
       allow read: if isOwner(uid) || isAdmin();
     }
 
+    // Cookie and KVKK consent records (slice 3.6, docs/adr/0035-consent-banner-and-records.md):
+    // append-only proof of consent, written by the recordConsent callable only, which validates
+    // the shape, rate-limits per consent id and sets the time and the TTL expiry. No client reads,
+    // creates, changes or deletes them, admins included; the owner finds a visitor's records by
+    // consent id in the Firebase console. consentRate/ is the callable's rate window.
+    match /consentRecords/{recordId} {
+      allow read, write: if false;
+    }
+    match /consentRate/{consentId} {
+      allow read, write: if false;
+    }
+
     // voteRate/ is Functions-only: it falls through to the rule below.
 
     match /{document=**} {

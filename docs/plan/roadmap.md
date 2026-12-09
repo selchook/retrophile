@@ -150,7 +150,7 @@ Firestore has no joins and bills per document read, so frequently read data is *
 | Path | Content | Written by |
 |---|---|---|
 | `users/{uid}` | Public profile: `username`, `avatarId`, `characterId`, `theme`, `locale`, `xp`, `level`, `country`, `isGuest`, `createdAt` | Owner (restricted fields) |
-| `users/{uid}/private/account` | `birthYear`, notification preferences, consent record | Owner |
+| `users/{uid}/private/account` | `birthYear`, notification preferences, consent record (cookie consent is per browser in `consentRecords` since slice 3.6, not per account) | Owner |
 | `users/{uid}/stats/{gameId}` | `bestScore`, `plays`, `playSeconds`, `lastPlayedAt`; since slice 5.22 `starts`, `abandonedSeconds`, `onlinePlays`, `lastOnlineMatch` ([ADR 0022](../adr/0022-started-abandoned-and-online-play.md)) | **Functions only** |
 | `users/{uid}/progress/summary` | XP, level, achievements and the counters behind them (`runs`, `games`, `categories`, `bests`, `playSeconds`, `top10`, `champion`, daily XP caps); `xp` and `level` are copied onto `users/{uid}` ([ADR 0016](../adr/0016-achievements-and-xp.md)) | **Functions only** |
 | `users/{uid}/favorites/{gameId}` | Favorite | Owner |
@@ -167,6 +167,8 @@ Firestore has no joins and bills per document read, so frequently read data is *
 | `purchases/{id}` | Payment records | Functions |
 | `users/{uid}/adRewards/{id}` ✅ | Rewarded-ad tickets and grants (`status`, `gameId`, `placement`, `day`, `amount`); kept with the player so account deletion removes them (slice 3.1) | **Functions only** (owner reads) |
 | `config/ads` ✅ | The ads switch, formats, caps, test mode; public read; `history/{id}` audit entries ([ADR 0023](../adr/0023-ads-behind-an-admin-switch.md)) | Admins (rules check every field) |
+| `consentRecords/{id}` ✅ | Cookie and KVKK consent records, append-only and pseudonymous: `consentId` (random, from the browser), `choices { necessary, ads }`, `noticeVersion`, `textVersion`, `locale`, `source`, `tcf`, `at`, `expireAt` (TTL, 3 years); no uid, IP or user agent (slice 3.6, [ADR 0035](../adr/0035-consent-banner-and-records.md)) | **Functions only** (`recordConsent`); closed to every client |
+| `consentRate/{consentId}` ✅ | `recordConsent`'s rate window (10 records per id per hour; TTL 1 day) | **Functions only** |
 | `wallets/{uid}` + `/tx/{id}` | Platform currency (Phase 5) | Functions |
 | `developers/{uid}`, `submissions/{id}`, `reviews/{id}` | Developer program (Phase 6) | Owner + Functions |
 | `reports/{id}` | User reports | Anyone creates, admins read |
@@ -216,6 +218,8 @@ RTDB rules: only the two players of a room can use its signals and relay; anyone
 | `getIceServers` → `GET /api/ice-servers` ✅ | Next.js route (ID token + rate limit) | Short-lived TURN credentials from Cloudflare (§10); a web route instead of a function ([ADR 0010](../adr/0010-online-matches.md)) |
 | `matchmake` | RTDB trigger | Pairs queued players and opens a lobby |
 | `grantAdReward` ✅ | Callable (App Check like `startSession`) | Rewarded ads in two steps: `begin` opens a ticket before the ad (switch on, under the daily cap), `claim` grants it once after the ad, in one transaction (ticket 5 s – 10 min old, daily cap per player); records in `users/{uid}/adRewards`, counters in `users/{uid}/adQuota/{day}` (slice 3.1, [ADR 0023](../adr/0023-ads-behind-an-admin-switch.md)) |
+| `recordConsent` ✅ | Callable (no sign-in needed; App Check like `startSession`; 10 records per consent id per hour) | One append-only consent record per saved cookie choice in `consentRecords`, validated against the shared contract, server time and a 3-year `expireAt` for the TTL policy; never stores the uid (slice 3.6, [ADR 0035](../adr/0035-consent-banner-and-records.md)) |
+| `getConsentStats` ✅ | Callable (admin claim) | Admin panel Ads tab: consent records per ad choice over the last 30 days, `count()` aggregations only (slice 3.6) |
 | `paddleWebhook` / `lemonWebhook` | HTTPS | Signature check → `purchases` + `entitlements` |
 | `revenuecatWebhook` | HTTPS (or the official extension) | Store purchases → `entitlements` |
 | `closeLeaderboardSeason` ✅ | Scheduled (Monday 09:00 UTC) | Archives the weekly top 100, starts the new season (rewards in Phase 5); since slice 5.62 for every mode board too |
@@ -543,6 +547,7 @@ Slice plan and status: [Phase 3 plan](phase-3.md) · owner steps: [Phase 3 setup
 - [ ] Paddle/Lemon Squeezy checkout + webhook → `entitlements`; `remove_ads`
 - [ ] Google Analytics revenue funnel (BigQuery export later) — ad events are dispatched as `ayvago:ad` for it (slice 3.1)
 - [x] Site content for the AdSense review: server-rendered game guides written by the studio and synced with the catalog, About / Terms of use / Contact pages, category intros, thin pages (leaderboards, coming-soon games) out of the index ([ADR 0027](../adr/0027-game-guides-as-page-content.md)) — slice 3.5; the guides themselves come from the studio
+- [x] Cookie and KVKK notice for every visitor (bottom of the screen; information notice and explicit consent kept apart; equal accept and reject; settings per category; compact on game pages and never over a running game; one prompt at a time with Google's TCF message) and server-side consent records through `recordConsent` (pseudonymous consent id, no IP, 3-year TTL) ([ADR 0035](../adr/0035-consent-banner-and-records.md)) — slice 3.6; the TTL check and the legal review are owner steps
 - **Done when:** a `remove_ads` buyer never sees an interstitial; rewarded rewards arrive only after server confirmation.
 
 ### Phase 4 — Multiplayer (2–3 weeks) — in progress
