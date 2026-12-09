@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { CookiePreferencesLink } from '@/components/consent/cookie-preferences-link';
 import { Link } from '@/i18n/navigation';
 import { getLiveGameCount } from '@/lib/catalog';
 import { BackToTop } from './back-to-top';
@@ -12,7 +13,13 @@ import styles from './shell.module.css';
 /** The `idSuffix` of the footer's lockup, so its SVG ids never clash with the top bar's. */
 export const FOOTER_LOGO_ID = '-footer';
 
-type FooterLink = { href: string; label: string; current?: boolean };
+type FooterLink = {
+  href: string;
+  label: string;
+  current?: boolean;
+  /** "Cookie preferences": opens the consent settings (slice 3.6), else the privacy page. */
+  cookies?: boolean;
+};
 
 function LinkGroup({
   id,
@@ -37,7 +44,11 @@ function LinkGroup({
         {links.map((link) => (
           <li key={link.href}>
             {/* NavLink marks the current page; an in-page anchor (Cookie preferences) never is. */}
-            {link.current === false ? (
+            {link.cookies ? (
+              <CookiePreferencesLink className={styles.footerLink}>
+                {link.label}
+              </CookiePreferencesLink>
+            ) : link.current === false ? (
               <Link href={link.href} className={styles.footerLink}>
                 {link.label}
               </Link>
@@ -79,7 +90,7 @@ export async function SiteFooter() {
     { href: '/contact', label: t('contact') },
     { href: '/privacy', label: t('privacy') },
     { href: '/terms', label: t('terms') },
-    { href: '/privacy#ads', label: t('cookies'), current: false },
+    { href: '/privacy#ads', label: t('cookies'), current: false, cookies: true },
   ];
 
   return (

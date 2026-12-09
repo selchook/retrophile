@@ -746,6 +746,14 @@
         "blocked": "{count, plural, one {One setup step is still missing, so no ad will show until it is done.} other {# setup steps are still missing, so no ad will show until they are done.}}",
         "confirm": "Turn ads on",
         "cancel": "Cancel"
+      },
+      "consent": {
+        "title": "Consent records, last {days} days",
+        "granted": "allowed personalised ads",
+        "denied": "rejected personalised ads",
+        "cmp": "left ad consent to Google's message (EEA, UK, Switzerland)",
+        "note": "One record per saved choice in the cookie notice, its settings or the privacy page; a visitor who changes their mind counts again. Records hold a random consent ID only and are deleted after 3 years.",
+        "failed": "The consent counts could not be loaded."
       }
     },
     "intro": "Review flagged scores, follow the games and players, and switch App Check and ads.",
@@ -1376,15 +1384,8 @@
     "rewardGranted": "Reward granted",
     "rewardFailed": "The reward could not be confirmed",
     "unavailable": "No ad available right now",
-    "consent": {
-      "title": "Ads on Ayvago",
-      "body": "Ads keep Ayvago free. With your permission, our ad partner Google may use cookies to show ads that match your interests. Without it you still see ads, just not personalised ones.",
-      "more": "Privacy and KVKK",
-      "allow": "Allow personalised ads",
-      "deny": "Non-personalised only"
-    },
     "choice": {
-      "title": "Your ad choice",
+      "title": "Your cookie choice",
       "current": "Current choice: {choice}",
       "granted": "personalised ads allowed",
       "denied": "non-personalised ads only",
@@ -1392,9 +1393,56 @@
       "allow": "Allow personalised ads",
       "deny": "Non-personalised only",
       "saved": "Your choice is saved.",
-      "note": "The choice is stored in this browser.",
+      "note": "The choice is stored in this browser and recorded with your consent ID below.",
       "google": "In your region, ad consent is managed by Google's consent message. You can review or withdraw it there at any time.",
-      "googleButton": "Privacy and cookie settings"
+      "googleButton": "Privacy and cookie settings",
+      "settingsButton": "Cookie settings",
+      "idLabel": "Your consent ID",
+      "idNone": "None yet: it is created the first time you save a choice.",
+      "idNote": "Your consent records carry only this random ID. Quote it in a privacy request to see or delete them.",
+      "copy": "Copy",
+      "copied": "Copied"
+    }
+  },
+  "consent": {
+    "title": "Cookies and your data",
+    "close": "Close",
+    "infoTitle": "Privacy information",
+    "info": "Ayvago (ayvago.com) is the data controller. To run the site we keep only strictly necessary data in your browser: your language, theme, sign-in session, a copy of your library and this choice. It is needed to provide the service you use, needs no consent and is never used for ads. We have no analytics cookies.",
+    "more": "Full privacy notice",
+    "consentTitle": "Your consent: personalised ads",
+    "consentBody": "Only if you agree, our ad partner Google may use cookies to show ads based on your interests while ads run on Ayvago. If you don't, you see only non-personalised ads and nothing else changes. You can withdraw your consent at any time under “Cookie preferences” at the bottom of every page.",
+    "accept": "Accept all",
+    "reject": "Reject optional",
+    "settings": "Settings",
+    "save": "Save my choices",
+    "on": "On",
+    "off": "Off",
+    "categories": {
+      "necessary": {
+        "title": "Strictly necessary",
+        "body": "Language, theme, sign-in session, your library copy and this choice. The site needs them to work.",
+        "state": "Always on"
+      },
+      "ads": {
+        "title": "Personalised advertising",
+        "body": "Ad cookies that let Google show ads based on your interests, only while ads run. Off: non-personalised ads only."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "body": "Not used: Ayvago has no analytics or tracking cookies.",
+        "state": "Not used"
+      }
+    },
+    "recordNote": "We record your choice with a random ID, without your IP address, and keep the record for 3 years as proof of consent.",
+    "cmp": {
+      "body": "In your region, Google's consent message manages ad cookies. You can review or change your choice there at any time.",
+      "google": "Google privacy settings",
+      "ok": "Got it"
+    },
+    "compact": {
+      "info": "We keep only necessary data in your browser (language, theme, session, library).",
+      "consent": "Personalised ads only with your consent."
     }
   },
   "legal": {
@@ -1422,13 +1470,15 @@
     },
     "storage": {
       "title": "Cookies and local storage",
-      "p1": "Necessary storage keeps the site working: your language (a cookie), your theme, your sign-in session and a copy of your library in the browser. It needs no consent and is never used for advertising.",
-      "p2": "We do not use analytics cookies. Ad cookies are used only while ads are on and only with your consent (see below)."
+      "p1": "Necessary storage keeps the site working: your language (a cookie), your theme, your sign-in session, a copy of your library and your cookie choice, in the browser. It needs no consent and is never used for advertising.",
+      "p2": "We do not use analytics cookies. Ad cookies are used only while ads are on and only with your consent (see below).",
+      "p3": "On your first visit a notice at the bottom of the screen tells you about this storage and, separately, asks whether you consent to personalised ads. \"Accept all\" and \"Reject optional\" are equally easy, and \"Settings\" shows each category: strictly necessary (always on), personalised advertising (off until you turn it on); there is no analytics category because we have no analytics. You can change or withdraw your choice at any time with \"Cookie preferences\" at the bottom of every page or with the buttons in the Ads section below. If the notice changes materially, we ask again.",
+      "p4": "Each time you save a choice we keep a record of it as proof of consent (GDPR Art. 7(1)): a random consent ID created in your browser, your choice per category, the version and language of the notice you saw, where you made the choice (the notice, its settings or this page), whether Google's consent message covered you, and the time. The record does not contain your IP address, your browser details or your account, and nothing else is linked to it. Records are kept for 3 years and then deleted automatically. Your consent ID is shown in the Ads section below; quote it when you ask us to show or delete your records."
     },
     "ads": {
       "title": "Ads",
       "p1": "Ads keep Ayvago free. The Ayvago page shows them itself, through Google AdSense (H5 Games Ads); games never show ads on their own. There are three kinds: rewarded ads you choose to watch for a reward in a game, short ads between games, and a banner in the side column on large screens. There are never ads during play or in online matches.",
-      "p2": "Until you agree, we ask Google for non-personalised ads and deny ad cookies (Google Consent Mode). Visitors in the European Economic Area, the United Kingdom and Switzerland see Google's consent message (IAB TCF v2.2); everyone else sees our own notice. Personalised ads, based on cookies and your interests, are used only if you allow them. If Google's message covers you, change or withdraw your consent with the \"Privacy and cookie settings\" button below.",
+      "p2": "Until you agree, we ask Google for non-personalised ads and deny ad cookies (Google Consent Mode). Visitors in the European Economic Area, the United Kingdom and Switzerland see Google's consent message (IAB TCF v2.2), which then manages ad consent; our notice only gives them the information about necessary storage. Everyone else answers in our own notice. Personalised ads, based on cookies and your interests, are used only if you allow them. If Google's message covers you, change or withdraw your consent with the \"Privacy and cookie settings\" button below.",
       "p3": "For rewarded ads we record that a reward was granted (the time and the game) to apply the daily limit. We do not give Google your account data.",
       "p4": "How Google uses data in ads is explained at policies.google.com/technologies/ads.",
       "p5": "Ad removal (remove_ads), once it is offered, turns off the ads between games and the banner; rewarded ads stay optional."
@@ -1437,9 +1487,9 @@
       "title": "Your rights under the GDPR",
       "p1": "Controller: Ayvago (ayvago.com). This section is given under Articles 13 and 14 of the General Data Protection Regulation (EU) 2016/679 (GDPR) and applies to visitors in the European Economic Area, the United Kingdom (UK GDPR) and Switzerland.",
       "p2": "We process your personal data to run the platform and your account, keep the leaderboards fair, prevent abuse and cheating, keep the service secure and, while ads are on, to show ads and apply the ad limits.",
-      "p3": "Legal bases: performance of the service you use (Art. 6(1)(b) GDPR) for your account, scores and library; our legitimate interests in security, fair play and non-personalised ads (Art. 6(1)(f)); and your consent (Art. 6(1)(a)) for personalised ads and ad cookies, which you can withdraw on this page at any time without affecting earlier processing.",
+      "p3": "Legal bases: performance of the service you use (Art. 6(1)(b) GDPR) for your account, scores and library; our legitimate interests in security, fair play and non-personalised ads (Art. 6(1)(f)); your consent (Art. 6(1)(a)) for personalised ads and ad cookies, which you can withdraw on this page at any time without affecting earlier processing; and our legal obligation to be able to demonstrate consent (Art. 6(1)(c) with Art. 7(1)) for the consent records.",
       "p4": "Your account data is stored in the EU (Google Firebase, europe-west1, Belgium). Some of our service providers, Google (Firebase, AdSense) and Vercel, may process data outside the EEA; such transfers rely on the EU-US Data Privacy Framework or the European Commission's Standard Contractual Clauses.",
-      "p5": "We keep your data while your account exists. Unused guest accounts are deleted after 30 days, and deleting your account removes your data from our systems, except where we must keep it by law.",
+      "p5": "We keep your data while your account exists. Unused guest accounts are deleted after 30 days, and deleting your account removes your data from our systems, except where we must keep it by law. Consent records are kept for 3 years and then deleted automatically.",
       "p6": "You have the right to access your data, to rectify it, to have it erased, to restrict or object to its processing, to data portability, and to withdraw consent at any time. You also have the right to lodge a complaint with your local data protection supervisory authority.",
       "p7": "Most requests can be made on your Profile page (download or delete your data); for anything else, use the contact below."
     },

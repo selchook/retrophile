@@ -27,7 +27,7 @@ export const PRIVACY_SECTIONS = [
   { id: 'data', key: 'data', paragraphs: ['p1', 'signIn', 'p2', 'p3'] },
   // Meta's "User data deletion" instructions URL points here: keep the anchor stable.
   { id: 'delete-data', key: 'deleteData', paragraphs: ['p1', 'p2'] },
-  { id: 'storage', key: 'storage', paragraphs: ['p1', 'p2'] },
+  { id: 'storage', key: 'storage', paragraphs: ['p1', 'p2', 'p3', 'p4'] },
   // The footer's "Cookie preferences" and the settings link to /privacy#ads.
   { id: 'ads', key: 'ads', paragraphs: ['p1', 'p2', 'p3', 'p4', 'p5'] },
   // GDPR in English, KVKK in Turkish: each locale carries the law that fits its readers.

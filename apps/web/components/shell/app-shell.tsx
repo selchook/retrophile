@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { AdHost } from '../ads/ad-host';
+import { ConsentBanner } from '../consent/consent-banner';
 import { InstallPrompt } from '../pwa/install-prompt';
 import { MAIN_CONTENT_ID } from './main-id';
 import { SideNav } from './side-nav';
@@ -14,6 +15,8 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       <a href={`#${MAIN_CONTENT_ID}`} className={styles.skipLink}>
         {t('skipToContent')}
       </a>
+      {/* Cookie and KVKK notice (slice 3.6): fixed at the bottom, early in the tab order. */}
+      <ConsentBanner />
       <TopBar />
       <SideNav />
       <main id={MAIN_CONTENT_ID} className={styles.content}>

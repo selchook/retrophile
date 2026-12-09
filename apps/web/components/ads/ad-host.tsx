@@ -6,7 +6,6 @@ import { useAccount } from '@/lib/account/store';
 import { adManager, watchAdSettings, watchRemoveAds } from '@/lib/ads/client';
 import { ADSENSE_CLIENT } from '@/lib/ads/config';
 import { firebaseEnabled } from '@/lib/firebase/client';
-import { AdConsentNotice } from './ad-consent-notice';
 
 /**
  * Feeds the ad manager the live admin switch (config/ads) and the player's remove_ads
@@ -52,5 +51,6 @@ function LiveAdHost() {
     };
   }, [uid, accountKnown]);
 
-  return <AdConsentNotice />;
+  // The consent question lives in the site-wide cookie and KVKK notice (slice 3.6, ADR 0035).
+  return null;
 }

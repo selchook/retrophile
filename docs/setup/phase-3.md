@@ -2,8 +2,9 @@
 
 Legend: ✅ done · ⏳ owner action · 🤖 Claude
 
-Plan and status: [Phase 3 plan](../plan/phase-3.md) · Decision:
-[ADR 0023](../adr/0023-ads-behind-an-admin-switch.md).
+Plan and status: [Phase 3 plan](../plan/phase-3.md) · Decisions:
+[ADR 0023](../adr/0023-ads-behind-an-admin-switch.md),
+[ADR 0035](../adr/0035-consent-banner-and-records.md).
 
 ## 3.1 Ad infrastructure behind an admin switch
 
@@ -133,3 +134,69 @@ variables.
    room, table, profile, search and 404 pages, which have no content of their own. The platform's
    own placements are only on game pages.
 3. ⏳ AdSense → **Sites → ayvago.com → Request review**.
+
+## 3.6 Cookie and KVKK notice with consent records
+
+**Merging shows the new notice to every visitor at once,** with ads on or off. A visitor who
+already chose on the old ad notice or the privacy page keeps that choice and does not see it.
+
+Merging deploys these through the usual workflows:
+- 🤖 **The web app:** the cookie and KVKK notice at the bottom of the screen, "Cookie preferences"
+  in the footer that reopens it, the privacy page's new text with the visitor's consent id, and
+  "Consent records, last 30 days" in **Yönetim paneli → Reklamlar**.
+- 🤖 **"Deploy Cloud Functions":** the new callables
+  - **`recordConsent`:** open to signed-out visitors, App Check like the others;
+  - **`getConsentStats`:** admin claim.
+
+  No new secrets or IAM grants.
+- 🤖 **"Deploy Firestore and Realtime Database rules":**
+  - the closed rules for `consentRecords/` and `consentRate/`;
+  - one composite index (`consentRecords`: `choices.ads`, `at`);
+  - two **TTL policies**: `consentRecords.expireAt` (records deleted 3 years after they were
+    written) and `consentRate.expireAt` (rate windows, 1 day). They are declared in
+    `firebase/firestore.indexes.json` (`fieldOverrides`, `"ttl": true`).
+
+### 1. Check the TTL policies after the deploy ⏳
+1. ⏳ Firebase console → **ayvago-prod** → Firestore → **Time-to-live (TTL)**. Both
+   `consentRecords · expireAt` and `consentRate · expireAt` must be listed and **Serving**.
+   Activation can take a few minutes to hours on a new collection.
+2. ⏳ Only if they are missing (for example, if the deploy's service account lacks the index
+   admin role), create them by hand, with the Google Cloud SDK signed in as a project owner:
+
+   ```bash
+   gcloud firestore fields ttls update expireAt \
+     --collection-group=consentRecords --enable-ttl --project=ayvago-prod
+   gcloud firestore fields ttls update expireAt \
+     --collection-group=consentRate --enable-ttl --project=ayvago-prod
+   ```
+
+   Or in the console: **Time-to-live (TTL) → Create policy**, collection group `consentRecords`,
+   timestamp field `expireAt`, and the same for `consentRate`.
+
+   TTL deletes documents within about a day after `expireAt`, not to the second; that is
+   expected.
+
+### 2. Answering a KVKK or GDPR request about consent records ⏳ (when one arrives)
+The privacy page shows each visitor their **consent id** (Privacy → Ads → "Your consent ID",
+with a Copy button) and asks them to quote it. Records hold no name, email, IP address or
+account, so the id is the only way to find them.
+1. ⏳ Firebase console → Firestore → **Query builder**: collection `consentRecords`, filter
+   `consentId` `==` the quoted id. Every record of that browser is listed, with the choice, the
+   notice version, the language, the source and the time.
+2. ⏳ To show them: send the fields listed. To delete them: delete each listed document; also
+   delete `consentRate/<consentId>` if it exists. Nothing else refers to them.
+3. ⏳ Note the request and the answer date (KVKK m. 13: within 30 days, free of charge).
+
+### 3. Legal review ⏳
+⏳ Together with the review of the privacy and KVKK text (§3.1, step 6), ask the lawyer about:
+- the banner wording (`consent.*` in `apps/web/messages/tr.json` and `en.json`);
+- the legal basis named for keeping consent records (GDPR art. 6(1)(c) with 7(1); KVKK
+  m. 5/2-e);
+- the 3-year retention (owner decision, 9 December 2026);
+- whether a choice should be asked again after a fixed period (for example 12 months).
+
+Send the corrections; Claude updates the text. For a material change Claude also bumps
+`CONSENT_NOTICE_VERSION` and `CONSENT_MIN_NOTICE_VERSION` (`packages/shared/src/consent.ts`),
+so everyone sees the notice again.
+
+Nothing else to set up: no secrets, no environment variables.

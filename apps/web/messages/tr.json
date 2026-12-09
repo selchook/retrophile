@@ -746,6 +746,14 @@
         "blocked": "{count, plural, one {Bir kurulum adımı hâlâ eksik; tamamlanana kadar hiçbir reklam gösterilmez.} other {# kurulum adımı hâlâ eksik; tamamlanana kadar hiçbir reklam gösterilmez.}}",
         "confirm": "Reklamları aç",
         "cancel": "Vazgeç"
+      },
+      "consent": {
+        "title": "Onay kayıtları, son {days} gün",
+        "granted": "kişiselleştirilmiş reklamlara izin verdi",
+        "denied": "kişiselleştirilmiş reklamları reddetti",
+        "cmp": "reklam iznini Google'ın mesajına bıraktı (AEA, Birleşik Krallık, İsviçre)",
+        "note": "Çerez bildiriminde, ayarlarında veya gizlilik sayfasında kaydedilen her tercih için bir kayıt; fikrini değiştiren ziyaretçi yeniden sayılır. Kayıtlarda yalnızca rastgele bir onay kimliği bulunur ve 3 yıl sonra silinir.",
+        "failed": "Onay sayıları yüklenemedi."
       }
     },
     "intro": "İşaretli skorları incele, oyunları ve oyuncuları takip et, App Check'i ve reklamları yönet.",
@@ -1376,15 +1384,8 @@
     "rewardGranted": "Ödül verildi",
     "rewardFailed": "Ödül onaylanamadı",
     "unavailable": "Şu anda gösterilecek reklam yok",
-    "consent": {
-      "title": "Ayvago'da reklamlar",
-      "body": "Reklamlar Ayvago'nun ücretsiz kalmasını sağlar. İzin verirseniz reklam ortağımız Google, ilgi alanlarınıza uygun reklamlar göstermek için çerez kullanabilir. İzin vermezseniz de reklam görürsünüz, ancak bunlar kişiselleştirilmemiş reklamlar olur.",
-      "more": "Gizlilik ve KVKK",
-      "allow": "Kişiselleştirilmiş reklamlara izin ver",
-      "deny": "Yalnızca kişiselleştirilmemiş"
-    },
     "choice": {
-      "title": "Reklam tercihiniz",
+      "title": "Çerez tercihiniz",
       "current": "Şu anki tercih: {choice}",
       "granted": "kişiselleştirilmiş reklamlara izin verildi",
       "denied": "yalnızca kişiselleştirilmemiş reklamlar",
@@ -1392,9 +1393,56 @@
       "allow": "Kişiselleştirilmiş reklamlara izin ver",
       "deny": "Yalnızca kişiselleştirilmemiş",
       "saved": "Tercihiniz kaydedildi.",
-      "note": "Tercih bu tarayıcıda saklanır.",
+      "note": "Tercih bu tarayıcıda saklanır ve aşağıdaki onay kimliğinizle kaydedilir.",
       "google": "Bulunduğunuz bölgede reklam izni Google'ın izin mesajıyla yönetilir. İzninizi orada istediğiniz zaman gözden geçirebilir veya geri alabilirsiniz.",
-      "googleButton": "Gizlilik ve çerez ayarları"
+      "googleButton": "Gizlilik ve çerez ayarları",
+      "settingsButton": "Çerez ayarları",
+      "idLabel": "Onay kimliğiniz",
+      "idNone": "Henüz yok: ilk kez bir tercih kaydettiğinizde oluşturulur.",
+      "idNote": "Onay kayıtlarınızda yalnızca bu rastgele kimlik bulunur. Kayıtlarınızı görmek veya sildirmek için başvurunuzda bu kimliği belirtin.",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı"
+    }
+  },
+  "consent": {
+    "title": "Çerezler ve kişisel verileriniz",
+    "close": "Kapat",
+    "infoTitle": "Aydınlatma (KVKK)",
+    "info": "Veri sorumlusu Ayvago'dur (ayvago.com). Siteyi çalıştırmak için tarayıcınızda yalnızca zorunlu verileri tutarız: diliniz, temanız, oturumunuz, kitaplığınızın bir kopyası ve bu tercih. Bunlar kullandığınız hizmetin sunulması için gereklidir, izin gerektirmez ve hiçbir zaman reklam için kullanılmaz. Analiz çerezi kullanmayız.",
+    "more": "Aydınlatma metninin tamamı",
+    "consentTitle": "Açık rıza: kişiselleştirilmiş reklamlar",
+    "consentBody": "Yalnızca onay verirseniz, reklam ortağımız Google, Ayvago'da reklamlar yayındayken ilgi alanlarınıza göre reklam göstermek için çerez kullanabilir. Onay vermezseniz yalnızca kişiselleştirilmemiş reklamlar görürsünüz ve başka hiçbir şey değişmez. Açık rızanızı her sayfanın altındaki “Çerez tercihleri” bağlantısından istediğiniz zaman geri alabilirsiniz.",
+    "accept": "Tümünü kabul et",
+    "reject": "İsteğe bağlıları reddet",
+    "settings": "Ayarlar",
+    "save": "Seçimlerimi kaydet",
+    "on": "Açık",
+    "off": "Kapalı",
+    "categories": {
+      "necessary": {
+        "title": "Zorunlu",
+        "body": "Dil, tema, oturum, kitaplık kopyası ve bu tercih. Sitenin çalışması için gereklidir.",
+        "state": "Her zaman açık"
+      },
+      "ads": {
+        "title": "Kişiselleştirilmiş reklamlar",
+        "body": "Google'ın ilgi alanlarınıza göre reklam göstermesini sağlayan reklam çerezleri; yalnızca reklamlar yayındayken. Kapalıyken yalnızca kişiselleştirilmemiş reklamlar gösterilir."
+      },
+      "analytics": {
+        "title": "Analiz",
+        "body": "Kullanılmıyor: Ayvago'da analiz veya izleme çerezi yoktur.",
+        "state": "Kullanılmıyor"
+      }
+    },
+    "recordNote": "Tercihinizi IP adresi olmadan, rastgele bir kimlikle kaydederiz; bu kaydı açık rızanın ispatı olarak 3 yıl saklarız.",
+    "cmp": {
+      "body": "Bulunduğunuz bölgede reklam çerezleri Google'ın izin mesajıyla yönetilir. Tercihinizi orada istediğiniz zaman gözden geçirebilir veya değiştirebilirsiniz.",
+      "google": "Google gizlilik ayarları",
+      "ok": "Anladım"
+    },
+    "compact": {
+      "info": "Tarayıcınızda yalnızca zorunlu verileri tutarız (dil, tema, oturum, kitaplık).",
+      "consent": "Kişiselleştirilmiş reklamlar yalnızca açık rızanızla."
     }
   },
   "legal": {
@@ -1422,13 +1470,15 @@
     },
     "storage": {
       "title": "Çerezler ve yerel depolama",
-      "p1": "Zorunlu depolama sitenin çalışmasını sağlar: diliniz (bir çerez), temanız, oturumunuz ve kitaplığınızın tarayıcıdaki bir kopyası. Bunlar için izin gerekmez ve hiçbir zaman reklam amacıyla kullanılmaz.",
-      "p2": "Analiz çerezleri kullanmıyoruz. Reklam çerezleri yalnızca reklamlar açıkken ve yalnızca izninizle kullanılır (aşağıya bakın)."
+      "p1": "Zorunlu depolama sitenin çalışmasını sağlar: diliniz (bir çerez), temanız, oturumunuz, kitaplığınızın bir kopyası ve çerez tercihiniz tarayıcınızda tutulur. Bunlar için izin gerekmez ve hiçbir zaman reklam amacıyla kullanılmaz.",
+      "p2": "Analiz çerezleri kullanmıyoruz. Reklam çerezleri yalnızca reklamlar açıkken ve yalnızca izninizle kullanılır (aşağıya bakın).",
+      "p3": "İlk ziyaretinizde ekranın altında açılan bir bildirim sizi bu depolama hakkında bilgilendirir ve bundan ayrı olarak kişiselleştirilmiş reklamlara açık rıza verip vermediğinizi sorar. \"Tümünü kabul et\" ile \"İsteğe bağlıları reddet\" eşit kolaylıktadır; \"Ayarlar\" her kategoriyi gösterir: zorunlu (her zaman açık) ve kişiselleştirilmiş reklamlar (siz açana kadar kapalı). Analiz kullanmadığımız için analiz kategorisi yoktur. Tercihinizi her sayfanın altındaki \"Çerez tercihleri\" bağlantısından veya aşağıdaki Reklamlar bölümündeki düğmelerle istediğiniz zaman değiştirebilir, açık rızanızı geri alabilirsiniz. Bildirim esaslı olarak değişirse size yeniden sorarız.",
+      "p4": "Her tercih kaydettiğinizde, açık rızanın ispatı için (KVKK m. 5/1) bunun bir kaydını tutarız: tarayıcınızda oluşturulan rastgele bir onay kimliği, her kategori için tercihiniz, gördüğünüz bildirimin sürümü ve dili, tercihi nerede yaptığınız (bildirim, bildirimin ayarları veya bu sayfa), Google'ın izin mesajının sizi kapsayıp kapsamadığı ve zaman. Kayıt IP adresinizi, tarayıcı bilgilerinizi veya hesabınızı içermez ve başka hiçbir veriyle ilişkilendirilmez. Kayıtlar 3 yıl saklanır, ardından otomatik olarak silinir. Onay kimliğiniz aşağıdaki Reklamlar bölümünde gösterilir; kayıtlarınızı görmek veya sildirmek için başvururken bu kimliği belirtin."
     },
     "ads": {
       "title": "Reklamlar",
       "p1": "Reklamlar Ayvago'nun ücretsiz kalmasını sağlar. Reklamları Google AdSense (H5 Games Ads) aracılığıyla Ayvago sayfasının kendisi gösterir; oyunlar kendi başına reklam göstermez. Üç tür reklam vardır: bir oyunda ödül kazanmak için izlemeyi kendiniz seçtiğiniz ödüllü reklamlar, oyunlar arasındaki kısa reklamlar ve büyük ekranlarda yan sütundaki bir banner. Oyun oynarken ya da çevrim içi maçlarda hiçbir zaman reklam gösterilmez.",
-      "p2": "Siz izin verene kadar Google'dan kişiselleştirilmemiş reklamlar isteriz ve reklam çerezlerini reddederiz (Google İzin Modu). Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki ziyaretçiler Google'ın izin mesajını (IAB TCF v2.2), diğer herkes kendi bildirimimizi görür. Çerezlere ve ilgi alanlarınıza dayanan kişiselleştirilmiş reklamlar yalnızca izin verirseniz kullanılır. Google'ın mesajı sizi kapsıyorsa izninizi aşağıdaki \"Gizlilik ve çerez ayarları\" düğmesiyle değiştirebilir veya geri alabilirsiniz.",
+      "p2": "Siz izin verene kadar Google'dan kişiselleştirilmemiş reklamlar isteriz ve reklam çerezlerini reddederiz (Google İzin Modu). Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki ziyaretçiler Google'ın izin mesajını (IAB TCF v2.2) görür ve reklam izni bu mesajla yönetilir; bizim bildirimimiz onlara yalnızca zorunlu depolama hakkında bilgi verir. Diğer herkes tercihini kendi bildirimimizde yapar. Çerezlere ve ilgi alanlarınıza dayanan kişiselleştirilmiş reklamlar yalnızca izin verirseniz kullanılır. Google'ın mesajı sizi kapsıyorsa izninizi aşağıdaki \"Gizlilik ve çerez ayarları\" düğmesiyle değiştirebilir veya geri alabilirsiniz.",
       "p3": "Ödüllü reklamlarda günlük sınırı uygulayabilmek için bir ödülün verildiğini (zamanını ve oyunu) kaydederiz. Hesap verilerinizi Google'a vermeyiz.",
       "p4": "Google'ın reklamlarda verileri nasıl kullandığı policies.google.com/technologies/ads adresinde açıklanır.",
       "p5": "Reklam kaldırma (remove_ads) sunulduğunda oyunlar arasındaki reklamları ve banner'ı kapatır; ödüllü reklamlar isteğe bağlı olarak kalır."
@@ -1437,7 +1487,7 @@
       "title": "KVKK aydınlatma metni",
       "p1": "Veri sorumlusu: Ayvago (ayvago.com). Bu aydınlatma, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun (KVKK) 10. maddesi uyarınca yapılır.",
       "p2": "Kişisel verilerinizi platformu ve hesabınızı işletmek, skor tablolarını adil tutmak, kötüye kullanımı ve hileyi önlemek, hizmetin güvenliğini sağlamak ve reklamlar açıkken reklam göstermek ve reklam sınırlarını uygulamak amacıyla işleriz.",
-      "p3": "Hukuki sebepler: kullandığınız hizmetin ifası (KVKK m. 5/2-c), güvenlik ve adil oyun konusundaki meşru menfaatimiz (m. 5/2-f) ve kişiselleştirilmiş reklamlar ile reklam çerezleri için, bu sayfadan istediğiniz zaman geri alabileceğiniz açık rızanız (m. 5/1).",
+      "p3": "Hukuki sebepler: kullandığınız hizmetin ifası (KVKK m. 5/2-c), güvenlik ve adil oyun konusundaki meşru menfaatimiz (m. 5/2-f), kişiselleştirilmiş reklamlar ile reklam çerezleri için bu sayfadan istediğiniz zaman geri alabileceğiniz açık rızanız (m. 5/1) ve onay kayıtları için açık rızanın ispatı, yani bir hakkın tesisi, kullanılması veya korunması (m. 5/2-e). Onay kayıtları 3 yıl saklanır ve ardından otomatik olarak silinir.",
       "p4": "Hizmet sağlayıcılarımız Google (Firebase, AdSense) ve Vercel verileri Türkiye dışındaki sunucularda işler; yurt dışına aktarım KVKK'nın 9. maddesine uygun olarak yapılır.",
       "p5": "KVKK'nın 11. maddesi uyarınca kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi sonucunda aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.",
       "p6": "Taleplerin çoğunu Profil sayfanızdan yerine getirebilirsiniz (verilerinizi indirme veya silme).",

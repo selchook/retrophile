@@ -8,7 +8,7 @@ import { localizedAlternates } from '@/lib/seo';
 type Props = { params: Promise<{ locale: Locale }> };
 
 /** Bump when the text changes in substance. */
-const UPDATED = new Date('2026-11-20T00:00:00Z');
+const UPDATED = new Date('2026-12-09T00:00:00Z');
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
