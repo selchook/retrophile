@@ -3211,116 +3211,6 @@
         }
       ]
     },
-    "frost-cup": {
-      "about": {
-        "en": "Frost Cup is a 3D winter cup in five events: 500 m speed skating, ski jumping, bobsleigh, giant slalom and curling. Your own Ayvago character takes on three rivals on an ice rink, a K 90 jumping hill, a forest bobsleigh chute and a gated slope, then climbs the snow podium for the medal ceremony.\n\nNo event is won by mashing a button. Skating wants strokes on the beat, the jump a release right at the lip and a telemark landing, the bob a strong push and the glowing line, the slalom clean gates, and curling the right weight and good sweeping. Every mark earns points, plus medal and record bonuses.\n\nPlay solo on Easy or Normal, or race a friend online through the same cup.",
-        "tr": "Ayaz Kupası beş branşlı, üç boyutlu bir kış kupası: 500 m sürat pateni, kayakla atlama, bobsley, büyük slalom ve curling. Kendi Ayvago karakterin buz pistinde, K 90 atlama tepesinde, ormandan geçen bobsley kanalında ve kapılı pistte üç rakiple yarışıyor, sonunda madalya töreni için kardan kürsüye çıkıyor.\n\nHiçbir branş düğmeye art arda basarak kazanılmıyor. Patende ritimle itmek, atlamada tam uçta kalkıp telemarkla inmek, bobsleyde güçlü itip parlak çizgide kalmak, slalomda kapıları temiz geçmek, curlingde ise taşı doğru güçte atıp iyi süpürmek gerekiyor. Her derece sabit bir eğriyle puana dönüşüyor, üstüne madalya ve kupa rekoru bonusları ekleniyor.\n\nKolay ya da Normal zorlukta tek başına oyna veya aynı kupada bir arkadaşınla çevrim içi yarış."
-      },
-      "howToPlay": [
-        {
-          "en": "Press PLAY, pick Easy or Normal, read each event's card for its controls and cup record, then press READY.",
-          "tr": "OYNA'ya bas, Kolay ya da Normal'i seç, her branşın kartında kontrolleri ve kupa rekorunu oku, sonra HAZIR'a bas."
-        },
-        {
-          "en": "Skating: stroke left and right in turn as the closing ring meets its mark; in the bends hold left to lean and push with right. Two false starts disqualify you on Normal.",
-          "tr": "Patende: kapanan halka işaretine değdiğinde sırayla sol ve sağ ile it; virajlarda solu basılı tutup yat ve sağ ile it. Normal'de iki hatalı çıkış diskalifiye ettirir."
-        },
-        {
-          "en": "Ski jump: hold the drop button down the in-run, let go at the lip, keep the balance needle green with left and right, and press drop just before landing for a telemark. Both jumps count.",
-          "tr": "Kayakla atlamada: rampada çömelme düğmesini basılı tut, uçta bırak, denge ibresini sol ve sağ ile yeşilde tut, yere değmeden hemen önce aynı düğmeye yine basıp telemarkla in. İki atlayışın puanı toplanır."
-        },
-        {
-          "en": "Bobsleigh: tap left and right in turn to push, board with the jump button, then steer onto the glowing line and keep off the walls. Slalom: pass all 18 gates and tuck on the straights; a missed gate costs 3 seconds.",
-          "tr": "Bobsleyde: kızağı itmek için sırayla sol ve sağa dokun, atlama düğmesiyle bin, sonra parlak çizgiye dön ve duvarlardan uzak dur. Slalomda: 18 kapının hepsinden dönerek geç, düzlüklerde çömel; kaçırılan her kapı 3 saniye ekler."
-        },
-        {
-          "en": "Curling: aim, stop the weight bar inside the bright band to throw, then tap in rhythm to sweep. Three stones score by how close they stop to the button.",
-          "tr": "Curlingde: nişan al, atmak için güç çubuğunu parlak bandın içinde durdur, sonra taşı ilerletmek için ritimle dokunarak süpür. Üç taş, merkeze ne kadar yakın durduklarına göre puan alır."
-        },
-        {
-          "en": "After five events, the medal table and podium ceremony crown the champion. Your score is your cup total.",
-          "tr": "Beş branşın sonunda madalya tablosu ve kürsü töreni şampiyonu belirler. Skorun, kupadaki toplam puanındır."
-        }
-      ],
-      "controls": {
-        "keyboard": {
-          "en": "A D or the arrows: strokes, balance in the air, bob push and steering, slalom turns, curling aim. Space: start an event, board the bob, throw and sweep. S or down (or Space): crouch, telemark, slalom tuck. Esc or P pauses.",
-          "tr": "A D ya da sol ve sağ ok: paten itişleri, havada denge, bobsley itişi ve direksiyonu, slalom dönüşleri, curling nişanı. Boşluk: branşı başlatma, bobsleye binme, atış ve süpürme. S ya da aşağı ok (veya Boşluk): rampada çömelme, telemark, slalomda çömelme. Esc ya da P oyunu durdurur."
-        },
-        "touch": {
-          "en": "Round buttons in the bottom corners change with each event: left and right, a drop button for the crouch and telemark, a jump button to board the bob and a launch button that throws, then sweeps. In curling you can also drag to aim.",
-          "tr": "Alt köşelerdeki yuvarlak düğmeler branşa göre değişir: sol ve sağ oklar, çömelme ve telemark için çömelme düğmesi, bobsleye binmek için atlama düğmesi ve curling taşını atıp ardından süpüren fırlatma düğmesi. Curlingde nişan için sürükleyebilirsin de."
-        }
-      },
-      "tips": [
-        {
-          "en": "In skating, a steady rhythm beats speed: two strokes with the same leg cause a stumble, and an early stroke wastes speed.",
-          "tr": "Patende hızdan çok düzenli ritim kazandırır: aynı bacakla iki kez itmek tökezletir, erken itiş de hız kaybettirir."
-        },
-        {
-          "en": "On the ski jump, let go a heartbeat before the lip, not after: reaching the lip still crouched is a late take-off.",
-          "tr": "Kayakla atlamada bırakmayı uçtan sonraya değil, bir an öncesine yay: uca çömelmiş hâlde gelmek geç kalkış sayılır."
-        },
-        {
-          "en": "In the bob, the push matters as much as the ride: board before the push zone ends, because boarding late keeps only 92% of your speed.",
-          "tr": "Bobsleyde güçlü itiş, iniş kadar önemlidir: itiş bölgesi bitmeden bin, çünkü geç binince hızının yalnızca %92'si kalır."
-        }
-      ],
-      "features": [
-        {
-          "en": "Five winter events, each with its own trick",
-          "tr": "Her biri ayrı bir kontrol hilesine sahip beş kış branşı"
-        },
-        {
-          "en": "Your own Ayvago character as the athlete",
-          "tr": "Sporcu olarak kendi Ayvago karakterin"
-        },
-        {
-          "en": "Medal table and podium ceremony at the end of the cup",
-          "tr": "Kupanın sonunda madalya tablosu ve kürsü töreni"
-        },
-        {
-          "en": "Online duel through the same cup",
-          "tr": "Aynı kupada çevrim içi düello"
-        },
-        {
-          "en": "Easy and Normal difficulty, landscape and portrait play",
-          "tr": "Kolay ve Normal zorluk, yatay ve dikey ekranda oyun"
-        }
-      ],
-      "faq": [
-        {
-          "q": {
-            "en": "Can I play with a friend?",
-            "tr": "Bir arkadaşımla oynayabilir miyim?"
-          },
-          "a": {
-            "en": "Yes. Create a room on ayvago.com and send the invite: you both run the same cup against the same two computer rivals, see each other's athlete, and the higher cup total wins.",
-            "tr": "Evet. ayvago.com'da bir oda kur ve daveti gönder: ikiniz aynı kupada aynı iki bilgisayar rakibine karşı yarışır, birbirinizin sporcusunu görürsünüz; kupa toplamı yüksek olan kazanır."
-          }
-        },
-        {
-          "q": {
-            "en": "Is there an easy mode?",
-            "tr": "Kolay mod var mı?"
-          },
-          "a": {
-            "en": "Yes. Easy gives wider timing windows, calmer wind, a slower curling bar and slower rivals. Easy cups are practice and stay off the leaderboard.",
-            "tr": "Evet. Kolay modda zamanlama aralıkları daha geniş, rüzgâr daha sakin, curling çubuğu daha yavaş ve rakipler daha yavaştır. Kolay kupalar antrenman sayılır, sıralamaya girmez."
-          }
-        },
-        {
-          "q": {
-            "en": "How are points scored?",
-            "tr": "Puanlar nasıl hesaplanır?"
-          },
-          "a": {
-            "en": "Each mark turns into up to 1,200 points on a fixed curve: faster times, longer jumps and closer stones earn more. Gold adds 200, silver 120, bronze 60, and a cup record 150.",
-            "tr": "Her derece sabit bir eğriyle en fazla 1.200 puana dönüşür: daha hızlı süreler, daha uzun atlayışlar ve merkeze daha yakın taşlar daha çok puan getirir. Altın 200, gümüş 120, bronz 60 puan ekler; kupa rekorunu kırmak 150 puan daha kazandırır."
-          }
-        }
-      ]
-    },
     "fruit-slash": {
       "about": {
         "en": "Fruit Slash is a swipe game on a wooden chopping board. Melons, oranges, apples, lemons, kiwis and plums are tossed up from below, hang for a moment and fall back. Swipe through them with a glowing blade and they split in two with a splash of juice. The blade only cuts while it is moving fast, so slow dragging does nothing.\n\nThe tosses come in waves that grow quicker and fuller. From wave 3 bombs with lit fuses fly up among the fruit, and one touch of the blade on a bomb ends the game on the spot. Some waves arrive as a stream, one fruit after another across the board, and every sixth wave is a FRUIT FRENZY: a big volley of fruit with no bombs at all.\n\nTwo special fruits appear later: a golden star fruit from wave 4, worth five times a normal fruit, and an ice fruit from wave 5 that slows time for a few seconds. Letting three ordinary fruits fall uncut also ends the run; the X marks at the top right count your misses.",
@@ -11863,6 +11753,116 @@
           "a": {
             "en": "No, but round 1 asks for only 10 hits in 30 seconds, with slow animals, at most two holes open at a time and few bombs.",
             "tr": "Hayır, ama 1. tur 30 saniyede yalnızca 10 vuruş ister; hayvanlar yavaştır, aynı anda en fazla iki delik açılır ve bomba azdır."
+          }
+        }
+      ]
+    },
+    "winter-cup": {
+      "about": {
+        "en": "Ayvago Winter Cup is a 3D winter cup in five events: 500 m speed skating, ski jumping, bobsleigh, giant slalom and the snowboard halfpipe. Your own Ayvago character takes on three rivals on an ice rink, a K90 and a K120 hill, two bobsleigh chutes, two slalom courses and a floodlit halfpipe, then climbs the snow podium for the medal ceremony.\n\nNo event is won by mashing a button. Skating wants strokes on the beat, the jump a release at the lip and a telemark, the bob a strong push and the glowing line, the slalom clean gates, and the halfpipe pumping and tricks let go in time to land clean. Every mark turns into points, plus medal and record bonuses.\n\nPlay solo on Easy or Normal, or race a friend online.",
+        "tr": "Ayvago Kış Kupası beş branşlı, üç boyutlu bir kış kupası: 500 m sürat pateni, kayakla atlama, bobsley, büyük slalom ve snowboard U-rampa. Kendi Ayvago karakterin buz pistinde, K90 ve K120 tepelerinde, iki bobsley kanalında, iki slalom pistinde ve projektörlerle aydınlanan U-rampada üç rakiple yarışıyor, sonunda madalya töreni için kardan kürsüye çıkıyor.\n\nHiçbir branş düğmeye art arda basarak kazanılmıyor. Patende ritimle itmek, atlamada tam uçta kalkıp telemarkla inmek, bobsleyde güçlü itip parlak çizgide kalmak, slalomda kapıları temiz geçmek, U-rampada ise pompalayıp figürleri temiz iniş için zamanında bırakmak gerekiyor. Her derece puana dönüşüyor, üstüne madalya ve rekor bonusları ekleniyor.\n\nKolay ya da Normal zorlukta tek başına oyna veya bir arkadaşınla çevrim içi yarış."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY, pick Easy or Normal, read each event's card, then press READY.",
+          "tr": "OYNA'ya bas, Kolay ya da Normal'i seç, her branşın kartını oku, sonra HAZIR'a bas."
+        },
+        {
+          "en": "Skating: stroke left and right in turn as the closing ring meets its mark; in the bends hold left and push with right.",
+          "tr": "Patende: kapanan halka işaretine değdiğinde sırayla sol ve sağ ile it; virajlarda solu basılı tut ve sağ ile it."
+        },
+        {
+          "en": "Ski jump: hold crouch down the in-run, let go at the lip, keep the balance needle green with left and right, and crouch again just before landing for a telemark. Jump 1 is on the K90 hill, jump 2 on the K120.",
+          "tr": "Kayakla atlamada: rampada çömelme düğmesini basılı tut, uçta bırak, denge ibresini sol ve sağ ile yeşilde tut, yere değmeden hemen önce yine çömelip telemarkla in. İlk atlayış K90, ikincisi K120 tepesinde."
+        },
+        {
+          "en": "Bobsleigh: tap left and right in turn to push, jump in, then steer onto the glowing line. Slalom: pass all 21 gates and tuck on the straights; a missed gate costs 3 seconds. Two runs each, times added.",
+          "tr": "Bobsleyde: sırayla sol ve sağa dokunup it, kızağa atla, sonra parlak çizgiye dön. Slalomda: 21 kapının hepsinden geç, düzlüklerde çömel; kaçırılan kapı 3 saniye ekler. İkisinde de iki manşın süreleri toplanır."
+        },
+        {
+          "en": "Halfpipe: hold the side of the wall you ride up and let go on the way down to go higher. In the air the other side spins and the same side grabs; let go before landing. The better of two runs counts.",
+          "tr": "U-rampada: yükselmek için tırmandığın duvarın yanını basılı tut, inerken bırak. Havada öbür yan döndürür, aynı yan tahtayı yakalatır; inmeden bırak. İki manştan iyisi sayılır."
+        },
+        {
+          "en": "After five events the medal table and podium crown the champion. Your score is your cup total.",
+          "tr": "Beş branşın sonunda madalya tablosu ve kürsü şampiyonu belirler. Skorun, kupadaki toplam puanındır."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "A D or the arrows: strokes, balance, bob push and steering, slalom turns, halfpipe pumping and tricks. Space: start an event, board the bob. S or down: crouch, telemark, tuck. Esc or P pauses.",
+          "tr": "A D ya da sol ve sağ ok: paten itişleri, denge, bobsley itişi ve direksiyonu, slalom dönüşleri, U-rampada pompa ve figürler. Boşluk: branşı başlatma, kızağa binme. S ya da aşağı ok: çömelme, telemark. Esc ya da P oyunu durdurur."
+        },
+        "touch": {
+          "en": "Round buttons in the bottom corners change with each event: left and right arrows, a crouch button and a jump button to board the bob.",
+          "tr": "Alt köşelerdeki yuvarlak düğmeler branşa göre değişir: sol ve sağ oklar, çömelme düğmesi ve kızağa binmek için atlama düğmesi."
+        }
+      },
+      "tips": [
+        {
+          "en": "In skating a steady rhythm beats speed: the same leg twice is a stumble, an early stroke wastes speed.",
+          "tr": "Patende hızdan çok düzenli ritim kazandırır: aynı bacakla iki kez itmek tökezletir, erken itiş hız kaybettirir."
+        },
+        {
+          "en": "On the ski jump, watch the windsock and let go a heartbeat before the lip, not after.",
+          "tr": "Kayakla atlamada rüzgâr tulumuna bak ve bırakmayı uçtan sonraya değil, bir an öncesine yay."
+        },
+        {
+          "en": "In the bob, board before the push zone ends: boarding late keeps only 92% of your speed.",
+          "tr": "Bobsleyde itiş bölgesi bitmeden bin: geç binince hızının yalnızca %92'si kalır."
+        },
+        {
+          "en": "In the halfpipe the same trick twice is worth half, and landing still spinning or grabbing is sketchy.",
+          "tr": "U-rampada aynı figür ikinci kez yarı puan getirir; hâlâ dönerken ya da tutarken inmek sendeletir."
+        }
+      ],
+      "features": [
+        {
+          "en": "Five winter events, each with its own trick",
+          "tr": "Her biri kendine özgü hüner isteyen beş kış branşı"
+        },
+        {
+          "en": "Two runs or two hills in four events",
+          "tr": "Dört branşta iki manş ya da iki tepe"
+        },
+        {
+          "en": "Your own Ayvago character, a medal table and a podium ceremony",
+          "tr": "Kendi Ayvago karakterin, madalya tablosu ve kürsü töreni"
+        },
+        {
+          "en": "Online duel, Easy and Normal, landscape and portrait",
+          "tr": "Çevrim içi düello, Kolay ve Normal, yatay ve dikey ekran"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Can I play with a friend?",
+            "tr": "Bir arkadaşımla oynayabilir miyim?"
+          },
+          "a": {
+            "en": "Yes. Create a room on ayvago.com and send the invite: you run the same cup against the same two rivals, and the higher cup total wins.",
+            "tr": "Evet. ayvago.com'da bir oda kur ve daveti gönder: aynı kupada aynı iki rakibe karşı yarışırsınız, kupa toplamı yüksek olan kazanır."
+          }
+        },
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay mod var mı?"
+          },
+          "a": {
+            "en": "Yes. Easy has wider timing windows, calmer wind, a 2 second gate penalty and slower rivals. Easy cups stay off the leaderboard.",
+            "tr": "Evet. Kolay modda zamanlama aralıkları daha geniş, rüzgâr daha sakin, kapı cezası 2 saniye ve rakipler daha yavaş. Kolay kupalar sıralamaya girmez."
+          }
+        },
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puanlar nasıl hesaplanır?"
+          },
+          "a": {
+            "en": "Each mark earns up to 1,200 points. Gold adds 200, silver 120, bronze 60 and a cup record 150, so the best cup is 7,750. In the halfpipe five judges score each run from 0 to 100.",
+            "tr": "Her derece en fazla 1.200 puan getirir. Altın 200, gümüş 120, bronz 60, kupa rekoru 150 puan ekler; en iyi kupa 7.750 puandır. U-rampada beş hakem her manşa 0 ile 100 arası not verir."
           }
         }
       ]
