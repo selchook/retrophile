@@ -111,6 +111,22 @@ export function noticePlacement(pathname: string): 'page' | 'game' | 'defer' {
   return sub ? 'page' : 'game';
 }
 
+/**
+ * Whether the banner shows its compact form: two short lines with the same buttons, the full
+ * information notice and consent text one tap away under "Settings" (a layered notice). Game pages
+ * always get it; phones get it everywhere, because the full text would cover most of a small
+ * screen (owner request). A reopened banner or open settings always show everything.
+ */
+export function noticeCompact(o: {
+  placement: 'page' | 'game' | 'defer';
+  phone: boolean;
+  reopened: boolean;
+  expanded: boolean;
+}): boolean {
+  if (o.reopened || o.expanded) return false;
+  return o.placement === 'game' || o.phone;
+}
+
 /** The state to store after a choice. `cmp` keeps any earlier ad choice as it was. */
 export function nextStoredConsent(
   previous: StoredConsent | null,

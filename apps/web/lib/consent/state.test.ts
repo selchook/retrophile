@@ -18,6 +18,7 @@ import {
   nextStoredConsent,
   noticeMode,
   noticeNeeded,
+  noticeCompact,
   noticePlacement,
   queueRecord,
   randomConsentId,
@@ -141,6 +142,20 @@ describe('where and how the banner shows', () => {
     expect(noticePlacement('/games/snake/lobby')).toBe('page');
     expect(noticePlacement('/games/okey/table/ABCD')).toBe('defer');
     expect(noticePlacement('/games/pong/room/XYZ')).toBe('defer');
+  });
+
+  it('shows the compact form on game pages and on phones, never once opened', () => {
+    const base = { reopened: false, expanded: false };
+    expect(noticeCompact({ ...base, placement: 'page', phone: false })).toBe(false);
+    expect(noticeCompact({ ...base, placement: 'page', phone: true })).toBe(true);
+    expect(noticeCompact({ ...base, placement: 'game', phone: false })).toBe(true);
+    expect(noticeCompact({ ...base, placement: 'game', phone: true })).toBe(true);
+    expect(noticeCompact({ placement: 'page', phone: true, reopened: false, expanded: true })).toBe(
+      false,
+    );
+    expect(noticeCompact({ placement: 'game', phone: true, reopened: true, expanded: false })).toBe(
+      false,
+    );
   });
 });
 

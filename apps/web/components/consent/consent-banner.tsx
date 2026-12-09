@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { MAIN_CONTENT_ID } from '@/components/shell/main-id';
 import { Link, usePathname } from '@/i18n/navigation';
 import { openGooglePrivacyOptions, storedConsent } from '@/lib/ads/consent';
-import { noticeMode, noticeNeeded, noticePlacement } from '@/lib/consent/state';
+import { noticeCompact, noticeMode, noticeNeeded, noticePlacement } from '@/lib/consent/state';
 import {
   detectCmp,
   flushConsentRecords,
@@ -15,6 +15,7 @@ import {
   setConsentBannerVisible,
   useConsentUi,
 } from '@/lib/consent/store';
+import { useIsPhone } from '@/lib/use-is-phone';
 import styles from './consent.module.css';
 
 type Mode = 'closed' | 'full' | 'cmp';
@@ -28,8 +29,9 @@ type Mode = 'closed' | 'full' | 'cmp';
  * - Where Google's TCF message owns ad consent (EEA, UK, Switzerland, only while ads are live) it
  *   shows the information notice alone, after that message was answered, and links to Google's
  *   settings.
- * - Never a full-screen overlay: the page and a game stay usable. Game pages get the compact form
- *   before Play and nothing while a game runs; rooms and tables leave it for the next page.
+ * - Never a full-screen overlay: the page and a game stay usable. Game pages and phones get the
+ *   compact form (game pages only before Play, nothing while a game runs); rooms and tables leave
+ *   it for the next page.
  * - Escape never accepts: it closes the settings, or a banner the visitor reopened.
  * "Cookie preferences" in the footer and the privacy page reopen it with the settings open.
  */
@@ -38,6 +40,7 @@ export function ConsentBanner() {
   const locale = useLocale() as Locale;
   const pathname = usePathname();
   const { openRequest, gameRunning } = useConsentUi();
+  const phone = useIsPhone();
   const titleId = useId();
   const settingsId = useId();
 
@@ -91,7 +94,7 @@ export function ConsentBanner() {
   const visible =
     mode !== 'closed' &&
     (reopened || (placement !== 'defer' && !(placement === 'game' && gameRunning)));
-  const compact = placement === 'game' && !reopened && !expanded;
+  const compact = noticeCompact({ placement, phone, reopened, expanded });
 
   useEffect(() => {
     setConsentBannerVisible(visible);

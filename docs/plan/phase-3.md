@@ -469,6 +469,11 @@ from the bottom of the screen. Decision record:
 - **Game pages.** The compact form shows only while the Play cover is up and hides once a game
   runs (the game player reports it). Rooms and tables leave the banner for the next page. Nothing
   covers a running game's touch controls.
+- **Phones (follow-up, owner request).** Phones (`useIsPhone`) get the compact form on every page,
+  not only on game pages: the full first-visit text covered about two thirds of a 360 px screen.
+  "Settings" still opens the full information notice, the consent text and the categories, and a
+  reopened banner is always full (`noticeCompact` in `apps/web/lib/consent/state.ts`, unit-tested;
+  ADR 0035 amended).
 - **Accessibility.**
   - It is `role="region"` labelled by its heading, placed right after the skip link (early in
     the tab order).

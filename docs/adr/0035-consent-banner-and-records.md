@@ -63,6 +63,12 @@ A banner fixed at the bottom would cover a running game's touch controls, so:
   "running" through `useConsentGameRunning`.
 - **Online rooms and tables (`/games/<slug>/room|table/…`)** defer the banner to the next page,
   because their game starts as soon as the seats are taken.
+- **Phones** (amended 2026-12-09, owner request) get the same compact form on every page: the
+  full first-visit text covered about two thirds of a 360 px screen. This is a layered notice:
+  the two short lines name what is stored and that personalised ads need consent, link the full
+  privacy notice, and keep "Reject optional" and "Accept all" equal; "Settings" opens the full
+  information notice, the consent text and the categories. A phone is `isPhone` (`useIsPhone`),
+  the platform's rule for adaptive games, so tablets and desktops keep the full form.
 - **A visitor who opens Cookie preferences** gets the banner on any page.
 
 Nothing is lost while the banner waits: without a choice, personalised ads stay off (Consent Mode
