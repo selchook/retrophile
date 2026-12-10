@@ -99,6 +99,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.67 | A game's late timeout claim answered by the page: while the turn on the page's referee view is still inside its clock and the grace, the table page answers a `timeout` the game sends as `too-early` itself instead of calling `tableAct` (found in the live re-test of 5.66) | ✅ code · ⏳ merge deploys the web app |
 | 5.68 | Minimal in dark colours is the default theme for new visitors (no saved choice): the server renders `data-theme="minimal" data-mode="dark"`, a saved "system" still follows the OS, every saved choice wins ([ADR 0034](../adr/0034-minimal-dark-default.md); owner request) | ✅ code |
 | 5.69 | Landscape games play full-screen and sideways on phones: the cover's Play (and an online match's game as it opens) enters the browser's fullscreen with the landscape lock, or an in-page full-screen mode where fullscreen is missing or refused (iPhone Safari, in-app browsers); a rotate hint while the phone is upright (solo games paused under it), an exit button top left; the iframe is never remounted (owner request, [ADR 0029 amendment](../adr/0029-adaptive-orientation.md#amendment-landscape-games-fill-a-phone-slice-569)) | ✅ code |
+| 5.70 | The game toolbar keeps to one line at every width: Play adds the sound button, which pushed fullscreen onto a second line (Ayvago Winter Cup, and any game with a long title, a best score or the vote pill on a mid-width screen); the buttons keep their size, the title and the score shorten, and the compact phone form now starts below 540 px (owner request) | ✅ code |
 | 5.71 | The root URL `https://ayvago.com/` in the sitemap, first, and an `x-default` hreflang (the English page, as on the pages themselves) on every sitemap entry; Search Console showed "No referring sitemaps detected" for the root (owner request) | ✅ code · ⏳ resubmit the sitemap |
 
 ## 5.1 Player characters ✅
@@ -4916,6 +4917,34 @@ portrait game (Air Hockey) on a phone stay out of the mode.
 - In the in-page mode the system back gesture still navigates back (there is no fullscreen to
   leave); the X and Esc leave the mode. Catching back would need an extra history entry that the
   App Router's own history handling does not treat as a navigation; left for a follow-up.
+
+## 5.70 The game toolbar keeps to one line at every width ✅ code
+
+The owner reported that on Ayvago Winter Cup, pressing Play on the cover moved the fullscreen button
+to a second line. Play shows the game frame, and the frame adds the sound button to the toolbar;
+the toolbar wrapped (`flex-wrap: wrap`) whenever its title, score text, vote pill and buttons were
+wider than the stage. Only phones under 420 px had a one-line form (slice 5.9), so screens from
+420 px up (large phones, a narrow window, a tablet beside the side column) could wrap, with any
+game whose title or best score was long enough.
+
+**What changed (CSS only, `components/game/game.module.css`):**
+- `.toolbar` never wraps, and its width comes from the stage, not its content
+  (`contain: inline-size`), so a long title never widens the page.
+- The buttons, the vote pill and the divider keep their size (`flex: none`); the title and the
+  score area give way (`min-width: 0`), and the score, the run note and the toast end in an
+  ellipsis instead of breaking the line.
+- The compact form of slice 5.9 (smaller buttons, the score as a number with a trophy, no like
+  percentage, notes floating above the bar) now starts below 540 px instead of 420 px: under that
+  width the full row of buttons and a score does not fit.
+
+**Tests:** Playwright against the dev server, Turkish and English: the toolbar's height, whether
+fullscreen sits on the share button's line and whether anything overflows, before and after Play.
+Before the fix, Winter Cup's toolbar grew from one line to two at 420–500 px. After it, every one
+of the 115 catalog games at 1280, 768, 540 and 390 px stays on one line, with a worst case added
+(a vote pill and a long best-score line injected into the bar); Winter Cup also at 1440, 1024,
+900, 600, 560, 540, 539, 500, 420, 360 and 320 px.
+
+**Open:** nothing.
 
 ## 5.71 The root URL in the sitemap ✅ code
 

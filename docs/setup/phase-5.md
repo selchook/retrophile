@@ -761,6 +761,9 @@ The owner steps for the database, the callable and the studio arrive with slices
    sideways and back, use the X in the top left corner, and start an online Okey table. The
    slice was checked in emulation only.
 
+## 5.70 The game toolbar keeps to one line at every width
+**Nothing to set up.** Merging deploys the web app.
+
 ## 5.71 The root URL in the sitemap
 1. ⏳ **After the deploy:** <https://search.google.com/search-console> → the `ayvago.com` property
    → **Sitemaps** → submit `https://ayvago.com/sitemap.xml` again. Within a few days URL
