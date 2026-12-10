@@ -90,6 +90,27 @@ describe('sitemap', () => {
     ).toBe('2026-10-01');
   });
 
+  it('lists the root URL first and names the English page as x-default everywhere', async () => {
+    const { default: sitemap } = await import('./sitemap');
+    const entries = sitemap();
+    expect(entries[0]?.url).toBe('https://ayvago.com/');
+    expect(entries[0]?.lastModified).toBe(
+      entries.find((e) => e.url === 'https://ayvago.com/en')?.lastModified,
+    );
+    expect(entries.filter((e) => e.url === 'https://ayvago.com/')).toHaveLength(1);
+    expect(entries[0]?.alternates?.languages).toEqual({
+      en: 'https://ayvago.com/en',
+      tr: 'https://ayvago.com/tr',
+      'x-default': 'https://ayvago.com/en',
+    });
+    const game = entries.find((e) => e.url === 'https://ayvago.com/tr/games/block-drop');
+    expect(game?.alternates?.languages).toEqual({
+      en: 'https://ayvago.com/en/games/block-drop',
+      tr: 'https://ayvago.com/tr/games/block-drop',
+      'x-default': 'https://ayvago.com/en/games/block-drop',
+    });
+  });
+
   it('leaves coming-soon games out', async () => {
     await withComingSoon('block-drop');
     const { default: sitemap } = await import('./sitemap');

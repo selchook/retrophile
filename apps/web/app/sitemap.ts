@@ -16,6 +16,8 @@ import { SITE_URL, newestAdded } from '@/lib/seo';
 // `lastModified` (slice 5.36) tells crawlers which pages are new: a game page the day the game
 // joined the catalog, a list page (home, new, most played, multiplayer, a category) the day its
 // newest game joined. The info pages carry none rather than a made-up date.
+// The root URL (slice 5.71) comes first: it sends a visitor to their language's home page, and
+// every entry names the English page as `x-default`, as the pages' own hreflang links do.
 export default function sitemap(): MetadataRoute.Sitemap {
   const live = getLiveGames();
   const latest = newestAdded(live);
@@ -39,13 +41,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
   for (const game of live) pages.push({ path: gamePath(game), lastModified: game.addedAt });
-  return pages.flatMap(({ path, lastModified }) =>
-    routing.locales.map((locale) => ({
-      url: `${SITE_URL}/${locale}${path}`,
-      ...(lastModified ? { lastModified } : {}),
-      alternates: {
-        languages: Object.fromEntries(routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`])),
-      },
-    })),
-  );
+  const alternates = (path: string) => ({
+    languages: {
+      ...Object.fromEntries(routing.locales.map((l) => [l, `${SITE_URL}/${l}${path}`])),
+      'x-default': `${SITE_URL}/${routing.defaultLocale}${path}`,
+    },
+  });
+  const root = {
+    url: `${SITE_URL}/`,
+    ...(latest ? { lastModified: latest } : {}),
+    alternates: alternates(''),
+  };
+  return [
+    root,
+    ...pages.flatMap(({ path, lastModified }) =>
+      routing.locales.map((locale) => ({
+        url: `${SITE_URL}/${locale}${path}`,
+        ...(lastModified ? { lastModified } : {}),
+        alternates: alternates(path),
+      })),
+    ),
+  ];
 }
