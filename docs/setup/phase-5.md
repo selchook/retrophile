@@ -760,3 +760,6 @@ The owner steps for the database, the callable and the studio arrive with slices
    and Okey on an iPhone (Safari) and an Android phone (Chrome), press Play, turn the phone
    sideways and back, use the X in the top left corner, and start an online Okey table. The
    slice was checked in emulation only.
+
+## 5.70 The game toolbar keeps to one line at every width
+**Nothing to set up.** Merging deploys the web app.

@@ -354,8 +354,12 @@
 .toolbar {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  /* One line at every width: the buttons keep their size and the title and score give way
+     (ellipsis). Wrapping moved fullscreen to a second line when Play added the sound button. */
+  flex-wrap: nowrap;
   align-items: center;
+  /* The toolbar takes the stage's width; its text never widens the page. */
+  contain: inline-size;
   gap: 8px;
   padding: 10px 14px;
   border-top: var(--border-width) solid var(--border);
@@ -363,6 +367,7 @@
 }
 
 .toolbarTitle {
+  flex: 0 1 auto;
   min-width: 0;
   max-width: 40%;
   overflow: hidden;
@@ -373,6 +378,7 @@
 }
 
 .toolDivider {
+  flex: none;
   width: 1px;
   height: 28px;
   margin-inline: 4px;
@@ -381,7 +387,9 @@
 
 .scoreArea {
   display: flex;
-  flex-wrap: wrap;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
   align-items: center;
   gap: 10px;
   margin-inline-end: auto;
@@ -393,6 +401,17 @@
 
 .best {
   color: var(--success);
+}
+
+/* The score, the run note and the toast stay on the toolbar's line and shorten with an ellipsis
+   when the buttons need the room. */
+.scoreText,
+.scoreArea > .runNote,
+.scoreArea > .toast {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* The short score (number and trophy) is for phones; see the narrow toolbar below. */
@@ -411,6 +430,7 @@
 }
 
 .toolButton {
+  flex: none;
   display: grid;
   place-items: center;
   width: 44px;
@@ -1138,6 +1158,7 @@ a.tag:focus-visible {
 /* Votes under the game. */
 /* Like, the share of likes, dislike: one pill. */
 .votes {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -1318,10 +1339,11 @@ a.tag:focus-visible {
   border-top-color: var(--accent);
 }
 
-/* Phones: the toolbar keeps to one line. The buttons get a little smaller, the score shows as a
-   number with a trophy, the like percentage is left out, and passing notes (toast, run rank, vote
-   prompt) float above the toolbar instead of taking a line of their own. */
-@media (max-width: 419px) {
+/* Phones (under 540 px, slice 5.70; 420 px before): the full row of buttons and a score no
+   longer fits, so the toolbar takes a compact form. The buttons get a little smaller, the score
+   shows as a number with a trophy, the like percentage is left out, and passing notes (toast, run
+   rank, vote prompt) float above the toolbar instead of taking a line of their own. */
+@media (max-width: 539px) {
   .toolbar {
     flex-wrap: nowrap;
     gap: 0;
