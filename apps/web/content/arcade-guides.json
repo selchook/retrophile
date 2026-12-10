@@ -1719,6 +1719,120 @@
         }
       ]
     },
+    "clover-farm": {
+      "about": {
+        "en": "Clover Farm is a cosy 3D farming arcade played over one seven-day season. You walk your farmer round a small farm, and one context button does the work: plant, water, harvest, fill the troughs, milk, shear and deliver.\n\nThe market stall shows two or three orders at a time, each with its own timer. Fill an order in time and it pays coins; miss it and the market loses a heart of trust. Crops need water and wilt when left dry or unpicked, and the cow, the sheep, the pig and the alpaca only produce well while their feeder and water trough stay full. From day two foxes sneak into the field and from day four deer raid the feeder, so keep your dog close.\n\nAfter each day you spend your coins in the farm shop. Finish the seventh day to end the season and earn up to three stars.",
+        "tr": "Yonca Çiftliği, yedi günlük tek bir sezonda oynanan sıcak bir 3D çiftlik oyunu. Çiftçini küçük bir çiftlikte gezdirirsin; işi tek bir bağlam düğmesi yapar: ekmek, sulamak, hasat etmek, yalakları doldurmak, sağmak, kırkmak ve teslim etmek.\n\nPazar tezgâhında aynı anda iki ya da üç sipariş durur ve her birinin kendi süresi vardır. Siparişi zamanında tamamlarsan altın kazanırsın; kaçırırsan pazarın güveninden bir kalp gider. Ekinler su ister, kuru ya da toplanmadan kalırsa kurur. İnek, koyun, domuz ve alpaka ancak yemlik ve suluk dolu kaldıkça iyi ürün verir. İkinci günden itibaren tilkiler tarlaya, dördüncü günden itibaren geyikler yemliğe dadanır; köpeğini yanında tut.\n\nHer günün sonunda altınlarını çiftlik dükkânında harcarsın. Yedinci günü bitirince sezon kapanır ve üç yıldıza kadar kazanırsın."
+      },
+      "howToPlay": [
+        {
+          "en": "Walk to an empty plot and use it to plant the selected seed, then use it again to water it. Refill the can at the well.",
+          "tr": "Boş bir parsele yürü ve seçili tohumu ekmek için kullan, sonra sulamak için bir kez daha kullan. Kovanı kuyudan doldur."
+        },
+        {
+          "en": "When a crop is ripe, use the plot to pick it. Wheat and carrots grow from day one, corn from day three and pumpkins from day five.",
+          "tr": "Ekin olgunlaşınca parseli kullanarak topla. Buğday ve havuç ilk günden, mısır üçüncü günden, balkabağı beşinci günden itibaren yetişir."
+        },
+        {
+          "en": "Hold the button beside a ready animal (a bubble shows over it) to milk, shear or dig up truffles. Bring hay from the silo to the feeder and water from your can to the trough.",
+          "tr": "Hazır bir hayvanın (üstünde baloncuk görünür) yanında düğmeyi basılı tutarak süt sağ, yün kırk ya da trüf çıkar. Silodan yemliğe saman taşı, kovandaki suyu suluğa dök."
+        },
+        {
+          "en": "Take your basket to the market stall and use it to deliver what the orders ask for. Items no order wants sell for half price.",
+          "tr": "Sepetini pazar tezgâhına götür ve siparişlerin istediklerini teslim etmek için kullan. Hiçbir siparişin istemediği ürünler yarı fiyatına satılır."
+        },
+        {
+          "en": "After each day, buy upgrades in the shop and start the next one. The season ends after day seven.",
+          "tr": "Her günün sonunda dükkândan geliştirme al ve yeni günü başlat. Sezon yedinci günden sonra biter."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "WASD or the arrows walk. Space, E or Enter uses what is in front of you; hold it beside an animal. Q changes the seed, or 1–4 picks one. F sends the dog. In the shop, arrows pick a row and Enter buys. Esc pauses.",
+          "tr": "WASD ya da oklar yürütür. Boşluk, E ya da Enter önündekini kullanır; hayvanın yanında basılı tut. Q tohumu değiştirir, 1–4 doğrudan seçer. F köpeği gönderir. Dükkânda oklar satır seçer, Enter satın alır. Esc duraklatır."
+        },
+        "touch": {
+          "en": "Drag anywhere on the left half to walk. The big hand button uses what is in front of you (hold it beside an animal), the arrows button changes the seed and the two-figure button sends the dog. Tap the seed chip to change seeds too.",
+          "tr": "Yürümek için ekranın sol yarısında sürükle. Büyük el düğmesi önündekini kullanır (hayvanın yanında basılı tut), oklu düğme tohumu değiştirir, iki kişili düğme köpeği gönderir. Tohum göstergesine dokunarak da tohum değiştirebilirsin."
+        }
+      },
+      "tips": [
+        {
+          "en": "An order filled with over half its time left pays 20% more, so plant ahead.",
+          "tr": "Süresinin yarısından fazlası kalmışken tamamlanan sipariş %20 daha fazla öder; o yüzden önceden ek."
+        },
+        {
+          "en": "A day with no missed orders and at least two filled is a perfect day: it pays 40 coins and gives a lost heart back.",
+          "tr": "Hiç sipariş kaçırmadığın ve en az iki sipariş tamamladığın gün kusursuz gündür: 40 altın kazandırır ve kaybettiğin bir kalbi geri verir."
+        },
+        {
+          "en": "Animals with full troughs are happy and sometimes give two products at once.",
+          "tr": "Yemliği ve suluğu dolu hayvanlar mutlu olur ve bazen bir seferde iki ürün verir."
+        },
+        {
+          "en": "The dog chases the nearest fox or deer, then rests for ten seconds. Running at a visitor shoos it too; each one chased off pays 5 coins.",
+          "tr": "Köpek en yakın tilkiyi ya da geyiği kovalar, sonra on saniye dinlenir. Ziyaretçinin üstüne koşarak da onu kovalarsın; kovulan her biri 5 altın kazandırır."
+        },
+        {
+          "en": "A sprinkler waters six plots every ten seconds, freeing you for the animals and the market.",
+          "tr": "Fıskiye her on saniyede altı parseli sular; böylece hayvanlara ve pazara vakit kalır."
+        }
+      ],
+      "features": [
+        {
+          "en": "A seven-day season with a star rating at the end",
+          "tr": "Sonunda yıldızla puanlanan yedi günlük bir sezon"
+        },
+        {
+          "en": "Four crops and four farm animals, each with their own job",
+          "tr": "Her birinin kendi işi olan dört ekin ve dört çiftlik hayvanı"
+        },
+        {
+          "en": "A loyal dog that chases foxes and deer away",
+          "tr": "Tilkileri ve geyikleri kovalayan sadık bir köpek"
+        },
+        {
+          "en": "A farm shop with plots, sprinklers, boots and animals",
+          "tr": "Parsel, fıskiye, çizme ve hayvan satan bir çiftlik dükkânı"
+        },
+        {
+          "en": "Easy and Normal difficulty, playable with touch or keyboard",
+          "tr": "Kolay ve Normal zorluk, dokunmatik ya da klavyeyle oynanır"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "How does a run end?",
+            "tr": "Bir oyun nasıl biter?"
+          },
+          "a": {
+            "en": "It is won after the seventh day, scored by the coins earned over the season. It ends early if the market's hearts run out; every missed order costs one.",
+            "tr": "Yedinci günün sonunda kazanılır; puan, sezon boyunca kazanılan altındır. Pazarın kalpleri biterse erken biter; kaçırılan her sipariş bir kalbe mal olur."
+          }
+        },
+        {
+          "q": {
+            "en": "Do upgrades carry over to the next season?",
+            "tr": "Geliştirmeler bir sonraki sezona geçer mi?"
+          },
+          "a": {
+            "en": "No. Every season starts with six plots, one cow and an empty wallet.",
+            "tr": "Hayır. Her sezon altı parsel, bir inek ve boş bir cüzdanla başlar."
+          }
+        },
+        {
+          "q": {
+            "en": "What changes on Easy?",
+            "tr": "Kolay modda ne değişir?"
+          },
+          "a": {
+            "en": "Longer days, more time for orders, slower drying, fewer visitors and eight hearts instead of five.",
+            "tr": "Günler daha uzun, siparişlerin süresi daha fazla, ekinler daha geç kurur, ziyaretçiler daha seyrek gelir ve pazar beş yerine sekiz kalple başlar."
+          }
+        }
+      ]
+    },
     "coaster-rush": {
       "about": {
         "en": "In Coaster Rush you drive a roller coaster through a village fair of timber houses, windmills and market stalls. You control only how hard it goes: power on the chain lifts and booster strips, brakes before corners and stations, and a choice of track at each junction. Gravity does the rest: drops, loops, airtime humps and rooftops close enough to scrape.\n\nThe score comes from thrills. Speed, airtime, loops and close calls past the houses all earn points, multiplied by the riders on board and by how happy they are. Scare them with a lean that goes too far, harsh braking at speed or a train that rolls back down a hill, and their happiness drops. If it reaches zero they all ask for a refund and the ride ends.\n\nA ride runs through six areas, each with its own track style, from a wooden classic and a wild mouse with hairpin bends to a hanging coaster over the river and a log flume. After Splash Falls the circuit starts again with taller lifts and more elements.",
@@ -11759,8 +11873,8 @@
     },
     "winter-cup": {
       "about": {
-        "en": "Ayvago Winter Cup is a 3D winter cup in five events: 500 m speed skating, ski jumping, bobsleigh, giant slalom and the snowboard halfpipe. Your own Ayvago character takes on three rivals on an ice rink, a K90 and a K120 hill, two bobsleigh chutes, two slalom courses and a floodlit halfpipe, then climbs the snow podium for the medal ceremony.\n\nNo event is won by mashing a button. Skating wants strokes on the beat, the jump a release at the lip and a telemark, the bob a strong push and the glowing line, the slalom clean gates, and the halfpipe pumping and tricks let go in time to land clean. Every mark turns into points, plus medal and record bonuses.\n\nPlay solo on Easy or Normal, or race a friend online.",
-        "tr": "Ayvago Kış Kupası beş branşlı, üç boyutlu bir kış kupası: 500 m sürat pateni, kayakla atlama, bobsley, büyük slalom ve snowboard U-rampa. Kendi Ayvago karakterin buz pistinde, K90 ve K120 tepelerinde, iki bobsley kanalında, iki slalom pistinde ve projektörlerle aydınlanan U-rampada üç rakiple yarışıyor, sonunda madalya töreni için kardan kürsüye çıkıyor.\n\nHiçbir branş düğmeye art arda basarak kazanılmıyor. Patende ritimle itmek, atlamada tam uçta kalkıp telemarkla inmek, bobsleyde güçlü itip parlak çizgide kalmak, slalomda kapıları temiz geçmek, U-rampada ise pompalayıp figürleri temiz iniş için zamanında bırakmak gerekiyor. Her derece puana dönüşüyor, üstüne madalya ve rekor bonusları ekleniyor.\n\nKolay ya da Normal zorlukta tek başına oyna veya bir arkadaşınla çevrim içi yarış."
+        "en": "Ayvago Winter Cup is a 3D winter cup in five events: 500 m speed skating, ski jumping, bobsleigh, giant slalom and laser biathlon. Your own Ayvago character takes on three rivals on an ice rink, a K90 and a K120 hill, two bobsleigh chutes, two slalom courses and a biathlon stadium with its laser range, then climbs the snow podium for the medal ceremony.\n\nNo event is won by mashing a button. Skating wants strokes on the beat, the jump a release at the lip and a telemark, the bob a strong push and the glowing line, the slalom clean gates, and the biathlon a skating rhythm, a calm heart and a steady breath at the range. Every mark turns into points, plus medal and record bonuses.\n\nPlay solo on Easy or Normal, or race a friend online.",
+        "tr": "Ayvago Kış Kupası beş branşlı, üç boyutlu bir kış kupası: 500 m sürat pateni, kayakla atlama, bobsley, büyük slalom ve lazer biatlon. Kendi Ayvago karakterin buz pistinde, K90 ve K120 tepelerinde, iki bobsley kanalında, iki slalom pistinde ve lazer atış alanlı biatlon stadında üç rakiple yarışıyor, sonunda madalya töreni için kardan kürsüye çıkıyor.\n\nHiçbir branş düğmeye art arda basarak kazanılmıyor. Patende ritimle itmek, atlamada tam uçta kalkıp telemarkla inmek, bobsleyde güçlü itip parlak çizgide kalmak, slalomda kapıları temiz geçmek, biatlonda ise ritimli kaymak, nabzı kontrol etmek ve atışta nefesi tutmak gerekiyor. Her derece puana dönüşüyor, üstüne madalya ve rekor bonusları ekleniyor.\n\nKolay ya da Normal zorlukta tek başına oyna veya bir arkadaşınla çevrim içi yarış."
       },
       "howToPlay": [
         {
@@ -11780,8 +11894,8 @@
           "tr": "Bobsleyde: sırayla sol ve sağa dokunup it, kızağa atla, sonra parlak çizgiye dön. Slalomda: 21 kapının hepsinden geç, düzlüklerde çömel; kaçırılan kapı 3 saniye ekler. İkisinde de iki manşın süreleri toplanır."
         },
         {
-          "en": "Halfpipe: hold the side of the wall you ride up and let go on the way down to go higher. In the air the other side spins and the same side grabs; let go before landing. The better of two runs counts.",
-          "tr": "U-rampada: yükselmek için tırmandığın duvarın yanını basılı tut, inerken bırak. Havada öbür yan döndürür, aynı yan tahtayı yakalatır; inmeden bırak. İki manştan iyisi sayılır."
+          "en": "Biathlon: a mass start, a lap, five prone shots, a lap, five standing shots, then the home stretch. Push left and right in turn as each glide ends. At the range put the ring on a black disc, hold your breath and shoot; each miss is a penalty loop.",
+          "tr": "Biatlonda: toplu çıkış, bir tur, yatarak beş atış, bir tur, ayakta beş atış, sonra son düzlük. Her süzülme bitince sırayla sol ve sağa bas. Atış alanında halkayı siyah hedefe getir, nefesini tut ve atış yap; her ıska bir ceza turu."
         },
         {
           "en": "After five events the medal table and podium crown the champion. Your score is your cup total.",
@@ -11790,12 +11904,12 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "A D or the arrows: strokes, balance, bob push and steering, slalom turns, halfpipe pumping and tricks. Space: start an event, board the bob. S or down: crouch, telemark, tuck. Esc or P pauses.",
-          "tr": "A D ya da sol ve sağ ok: paten itişleri, denge, bobsley itişi ve direksiyonu, slalom dönüşleri, U-rampada pompa ve figürler. Boşluk: branşı başlatma, kızağa binme. S ya da aşağı ok: çömelme, telemark. Esc ya da P oyunu durdurur."
+          "en": "A D or the arrows: strokes, balance, bob push and steering, slalom turns, biathlon strides and aim. Space: start, board the bob, shoot. S or down: crouch, telemark, tuck. Shift or X: hold your breath. Esc or P pauses.",
+          "tr": "A D ya da yön tuşları: paten itişleri, denge, bobsley itişi ve direksiyonu, slalom dönüşleri, biatlonda adımlar ve nişan. Boşluk: başlatma, kızağa binme, atış. S ya da aşağı ok: çömelme, telemark. Shift ya da X: nefesini tutma. Esc ya da P oyunu durdurur."
         },
         "touch": {
-          "en": "Round buttons in the bottom corners change with each event: left and right arrows, a crouch button and a jump button to board the bob.",
-          "tr": "Alt köşelerdeki yuvarlak düğmeler branşa göre değişir: sol ve sağ oklar, çömelme düğmesi ve kızağa binmek için atlama düğmesi."
+          "en": "Round buttons in the bottom corners change with each event: arrows, crouch, a jump button for the bob, and breath and shoot buttons at the range. Drag the screen to aim.",
+          "tr": "Alt köşelerdeki yuvarlak düğmeler branşa göre değişir: oklar, çömelme, bobsley için atlama düğmesi, atış alanında nefes ve atış düğmeleri. Nişan için ekranı sürükle."
         }
       },
       "tips": [
@@ -11812,8 +11926,8 @@
           "tr": "Bobsleyde itiş bölgesi bitmeden bin: geç binince hızının yalnızca %92'si kalır."
         },
         {
-          "en": "In the halfpipe the same trick twice is worth half, and landing still spinning or grabbing is sketchy.",
-          "tr": "U-rampada aynı figür ikinci kez yarı puan getirir; hâlâ dönerken ya da tutarken inmek sendeletir."
+          "en": "In the biathlon pushing faster than the glide only races your heart, and a high pulse shakes the sight: ease off before the range.",
+          "tr": "Biatlonda süzülmeden hızlı itmek yalnızca nabzı yükseltir, yüksek nabız da nişanı titretir: atış alanından önce biraz yavaşla."
         }
       ],
       "features": [
@@ -11822,8 +11936,8 @@
           "tr": "Her biri kendine özgü hüner isteyen beş kış branşı"
         },
         {
-          "en": "Two runs or two hills in four events",
-          "tr": "Dört branşta iki manş ya da iki tepe"
+          "en": "Two runs or two hills in three events, two shooting bouts in the biathlon",
+          "tr": "Üç branşta iki manş ya da iki tepe, biatlonda iki atış serisi"
         },
         {
           "en": "Your own Ayvago character, a medal table and a podium ceremony",
@@ -11851,8 +11965,8 @@
             "tr": "Kolay mod var mı?"
           },
           "a": {
-            "en": "Yes. Easy has wider timing windows, calmer wind, a 2 second gate penalty and slower rivals. Easy cups stay off the leaderboard.",
-            "tr": "Evet. Kolay modda zamanlama aralıkları daha geniş, rüzgâr daha sakin, kapı cezası 2 saniye ve rakipler daha yavaş. Kolay kupalar sıralamaya girmez."
+            "en": "Yes. Easy has wider timing windows, calmer wind, a 2 second gate penalty, bigger biathlon discs and slower rivals. Easy cups stay off the leaderboard.",
+            "tr": "Evet. Kolay modda zamanlama aralıkları daha geniş, rüzgâr daha sakin, kapı cezası 2 saniye, biatlon hedefleri daha büyük ve rakipler daha yavaş. Kolay kupalar sıralamaya girmez."
           }
         },
         {
@@ -11861,8 +11975,8 @@
             "tr": "Puanlar nasıl hesaplanır?"
           },
           "a": {
-            "en": "Each mark earns up to 1,200 points. Gold adds 200, silver 120, bronze 60 and a cup record 150, so the best cup is 7,750. In the halfpipe five judges score each run from 0 to 100.",
-            "tr": "Her derece en fazla 1.200 puan getirir. Altın 200, gümüş 120, bronz 60, kupa rekoru 150 puan ekler; en iyi kupa 7.750 puandır. U-rampada beş hakem her manşa 0 ile 100 arası not verir."
+            "en": "Each mark earns up to 1,200 points. Gold adds 200, silver 120, bronze 60 and a cup record 150, so the best cup is 7,750.",
+            "tr": "Her derece en fazla 1.200 puan getirir. Altın 200, gümüş 120, bronz 60, kupa rekoru 150 puan ekler; en iyi kupa 7.750 puandır."
           }
         }
       ]
