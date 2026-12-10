@@ -760,3 +760,11 @@ The owner steps for the database, the callable and the studio arrive with slices
    and Okey on an iPhone (Safari) and an Android phone (Chrome), press Play, turn the phone
    sideways and back, use the X in the top left corner, and start an online Okey table. The
    slice was checked in emulation only.
+
+## 5.71 The root URL in the sitemap
+1. ⏳ **After the deploy:** <https://search.google.com/search-console> → the `ayvago.com` property
+   → **Sitemaps** → submit `https://ayvago.com/sitemap.xml` again. Within a few days URL
+   inspection of a listed page (for example `https://ayvago.com/tr/games/winter-cup`) shows the
+   sitemap under "Referring sitemaps". The root may appear under "Page with redirect" in the Pages
+   report; that is expected.
+

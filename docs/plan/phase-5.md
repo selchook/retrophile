@@ -99,6 +99,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.67 | A game's late timeout claim answered by the page: while the turn on the page's referee view is still inside its clock and the grace, the table page answers a `timeout` the game sends as `too-early` itself instead of calling `tableAct` (found in the live re-test of 5.66) | ✅ code · ⏳ merge deploys the web app |
 | 5.68 | Minimal in dark colours is the default theme for new visitors (no saved choice): the server renders `data-theme="minimal" data-mode="dark"`, a saved "system" still follows the OS, every saved choice wins ([ADR 0034](../adr/0034-minimal-dark-default.md); owner request) | ✅ code |
 | 5.69 | Landscape games play full-screen and sideways on phones: the cover's Play (and an online match's game as it opens) enters the browser's fullscreen with the landscape lock, or an in-page full-screen mode where fullscreen is missing or refused (iPhone Safari, in-app browsers); a rotate hint while the phone is upright (solo games paused under it), an exit button top left; the iframe is never remounted (owner request, [ADR 0029 amendment](../adr/0029-adaptive-orientation.md#amendment-landscape-games-fill-a-phone-slice-569)) | ✅ code |
+| 5.71 | The root URL `https://ayvago.com/` in the sitemap, first, and an `x-default` hreflang (the English page, as on the pages themselves) on every sitemap entry; Search Console showed "No referring sitemaps detected" for the root (owner request) | ✅ code · ⏳ resubmit the sitemap |
 
 ## 5.1 Player characters ✅
 
@@ -4915,3 +4916,26 @@ portrait game (Air Hockey) on a phone stay out of the mode.
 - In the in-page mode the system back gesture still navigates back (there is no fullscreen to
   leave); the X and Esc leave the mode. Catching back would need an extra history entry that the
   App Router's own history handling does not treat as a navigation; left for a follow-up.
+
+## 5.71 The root URL in the sitemap ✅ code
+
+The owner saw "No referring sitemaps detected" in Search Console's URL inspection. The sitemap
+(slices 3.5 and 5.37) listed every indexable page under `/en` and `/tr` only, so the root URL,
+which sends a visitor to their language's home page, was in no sitemap.
+
+**What changed (`apps/web/app/sitemap.ts`):**
+- `https://ayvago.com/` is the sitemap's first entry, dated like the home page (the day the
+  newest game joined), with the home page's `en` and `tr` alternates.
+- Every entry also names an `x-default` alternate, the English page, matching the hreflang links
+  the pages carry in their `<head>` (`localizedAlternates` in `lib/seo.ts`).
+
+The root answers with a redirect to `/en` or `/tr`, so Search Console may list it under "Page with
+redirect" in the Pages report. That is expected: the root is not meant to be indexed itself; the
+entry tells Google the site's front door and points it at the language pages.
+
+**Tests:** `app/seo.test.ts` (+1: the root entry first and only once, dated like the home page,
+its alternates, and `x-default` on a game page). The local dev server renders the root entry and
+265 URLs (264 before).
+
+**Open:** nothing.
+
