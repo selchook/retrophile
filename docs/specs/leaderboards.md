@@ -75,6 +75,25 @@ GHA_END    → finishSession(sessionId, token, score, durationMs, continues)
              └─ passes → transaction: stats, entries (season + all-time), top cache, rank
 ```
 
+### 7.1 Submit modes ([ADR 0036](../adr/0036-progress-scores.md))
+
+`scoring.submit` in the manifest says how a game's score reaches `finishSession`:
+
+| Mode | The run's score | When the run is left without `GHA_END` | Speed check |
+|---|---|---|---|
+| `'end'` (default) | `GHA_END { score }` | `abandonSession`: time only, never a score (ADR 0022) | `score / seconds ≤ maxPerSecond` |
+| `'progress'` | The running total: `GHA_SCORE { score }` whenever it changes; `GHA_END` still ends a run normally | Finished with the last `GHA_SCORE` of the run (`keepalive` on page exit); abandoned when none came | `max(0, score − previous all-time best) / seconds ≤ maxPerSecond`; a first score is judged whole |
+
+- A progress score is an endless game's total that only rises and is kept in the game's own save
+  (Clover Farm's Farm Value). It must rank high to low (`order: 'desc'`) and cannot
+  `accumulate`.
+- Its runs go to the default board and are never practice.
+- `maxScore`, `minDurationMs` (a shorter visit is `too-short`, and the next visit's total carries
+  what it added), the duration and outlier checks and the calibration window apply as for any
+  game.
+- A run is left at a new `GHA_SESSION_START`, Replay, Retry, another page or the tab closing.
+- Only solo runs are scored this way; online matches are never ranked.
+
 - Only improved scores write entries (no write for a worse run) — keeps cost proportional to personal bests.
 - Flagged entries are stored with `flagged: true`, hidden from boards and listed in `/admin` for review (approve / reject / ban).
 - In the first two weeks after a game launches, limits only flag and never reject. That is the
@@ -181,4 +200,17 @@ Shipped in Phase 2 slice 2.1 ([plan](../plan/phase-2.md)):
   - **Sessions and review.** The session and a flagged run's `scoreFlags/` document record the board; approval writes that board, and a board the game no longer lists is rejected (`board-gone`). The outlier check uses the run's own board's #1. The recorded result names the board (`board`).
   - **What counts.** Play stats, play time and per-run XP: every run. Board-based XP bonuses and achievements (personal best, weekly top 10, champion), the toolbar's "Personal best!" and rank: the run's own board (a mode board's rank says its name). The toolbar's best before a run, `GHA_START.best` and the browser's local best: the default board. Practice runs: no board.
   - **UI.** The game page panel and the full leaderboard page show one button per board (localized titles) above the weekly / all-time tabs; last week's list follows the chosen board; `GHA_OPEN_LEADERBOARD` after a mode-board run selects that board.
-
+- **Progress scores (Phase 5 slice 5.72, [ADR 0036](../adr/0036-progress-scores.md), §7.1):**
+  - **Manifest.** `scoring.submit: 'end' | 'progress'`, default `'end'`; a progress score is
+    `order: 'desc'` and never `accumulate`. No protocol change: `GHA_SCORE` is already part of it.
+  - **Game page.** A progress game's solo run keeps its last valid `GHA_SCORE` (finite, not
+    negative). Where a run used to be abandoned (a new `GHA_SESSION_START`, Replay, Retry,
+    `GHA_END` without a score, leaving the page, `pagehide`), `Run.leave` finishes it with that
+    score, or abandons it when none came.
+    - On `pagehide` the finish goes out as a `keepalive` request.
+    - Nothing shows over the game; the toolbar's last score and best follow.
+    - A run is finished or abandoned once.
+  - **Server.** `finishSession` limits the gain over the player's all-time entry on the run's
+    board (`max(0, score − previousBest) / seconds ≤ maxPerSecond`; a first score whole). The
+    other checks are unchanged. The session records `submit: 'progress'` and `previousBest`.
+  - **Tests.** The emulator-only `progressfixture` game (at most 10 points per second).

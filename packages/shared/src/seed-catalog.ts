@@ -355,3 +355,38 @@ export const FIXTURE_GAME: SeedGame = {
     version: '0.1.0',
   },
 };
+
+// The same fixture game as an endless game whose score is a running total (`scoring.submit:
+// 'progress'`, docs/adr/0036-progress-scores.md): "+10" reports the total with GHA_SCORE, and
+// leaving the run (Replay, another page, closing the tab) finishes it with the last total. Only
+// listed when AYVAGO_DEV_GAMES=1, and live in the Functions emulator for the session tests.
+export const PROGRESS_FIXTURE_GAME: SeedGame = {
+  slug: 'progress-fixture',
+  repo: 'selchook/ayvago',
+  status: 'live',
+  addedAt: '2026-10-23',
+  generatedCover: true,
+  manifest: {
+    id: 'progressfixture',
+    title: { en: 'Progress Fixture', tr: 'İlerleme Test Oyunu' },
+    description: {
+      en: 'The bridge test game as an endless game whose score is kept when the player leaves. Development builds only.',
+      tr: 'Skoru oyuncu ayrılınca kaydedilen sonsuz bir oyun olarak köprü test oyunu. Sadece geliştirme ortamında görünür.',
+    },
+    category: 'casual',
+    tags: ['test'],
+    entry: 'http://localhost:4173/?progress',
+    orientation: 'any',
+    input: ['touch', 'mouse', 'keyboard'],
+    players: { min: 1, max: 1 },
+    // A low speed limit, so the tests can tell a run's gain from its running total.
+    scoring: { ...singlePlayerScoring(SCORE, 10), submit: 'progress' },
+    ageRating: '3+',
+    sdkVersion: 2,
+    assets: ASSETS,
+    version: '0.1.0',
+  },
+};
+
+/** The local test games: listed with AYVAGO_DEV_GAMES=1 and live in the Functions emulator. */
+export const FIXTURE_GAMES: SeedGame[] = [FIXTURE_GAME, PROGRESS_FIXTURE_GAME];

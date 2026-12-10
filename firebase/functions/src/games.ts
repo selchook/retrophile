@@ -15,7 +15,11 @@ import {
   type GameManifest,
   type ModeBoard,
 } from '../../../packages/shared/src/manifest';
-import { FIXTURE_GAME, SEED_GAMES, type SeedGame } from '../../../packages/shared/src/seed-catalog';
+import {
+  FIXTURE_GAMES,
+  SEED_GAMES,
+  type SeedGame,
+} from '../../../packages/shared/src/seed-catalog';
 
 // Games that accept score sessions, keyed by manifest id (also the Firestore id under
 // leaderboards/). Read from the seed catalog until the catalog moves to Firestore.
@@ -60,7 +64,7 @@ function all(): Map<string, LeaderboardGame> {
   if (!games) {
     // The local fixture game only exists in the emulator, where the tests and local runs use it.
     const seeds =
-      process.env.FUNCTIONS_EMULATOR === 'true' ? [FIXTURE_GAME, ...SEED_GAMES] : SEED_GAMES;
+      process.env.FUNCTIONS_EMULATOR === 'true' ? [...FIXTURE_GAMES, ...SEED_GAMES] : SEED_GAMES;
     games = new Map(
       seeds
         .filter((seed) => seed.status === 'live')

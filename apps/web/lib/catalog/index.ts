@@ -1,7 +1,7 @@
 import { rankGames } from './rankings';
 import {
   ARCADE_GAMES,
-  FIXTURE_GAME,
+  FIXTURE_GAMES,
   SEED_GAMES,
   categorySlug,
   gameCategories,
@@ -180,7 +180,7 @@ let cache: CatalogGame[] | null = null;
 
 export function getAllGames(): CatalogGame[] {
   if (!cache) {
-    const seeds = includeDevGames() ? [FIXTURE_GAME, ...SEED_GAMES] : SEED_GAMES;
+    const seeds = includeDevGames() ? [...FIXTURE_GAMES, ...SEED_GAMES] : SEED_GAMES;
     const overrides = new Map([
       ...arcadeEntryOverrides(process.env.AYVAGO_DEV_ARCADE_ORIGIN),
       ...parseEntryOverrides(process.env.AYVAGO_DEV_ENTRY_OVERRIDES),

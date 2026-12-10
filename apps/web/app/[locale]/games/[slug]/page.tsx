@@ -141,6 +141,7 @@ export default async function GamePage({ params }: Props) {
             orientation={manifest.orientation}
             scoreOrder={manifest.scoring.order}
             scoreFormat={manifest.scoring.format}
+            scoreSubmit={manifest.scoring.submit}
             boards={boardChoices(manifest.boards, locale)}
             cover={<PlayerCover game={game} title={title} locale={locale} />}
           />

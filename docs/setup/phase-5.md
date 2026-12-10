@@ -771,3 +771,15 @@ The owner steps for the database, the callable and the studio arrive with slices
    sitemap under "Referring sitemaps". The root may appear under "Page with redirect" in the Pages
    report; that is expected.
 
+## 5.72 Scores for endless games, kept when the player leaves
+1. ⏳ **Merge.** GitHub Actions deploys the functions (`finishSession` learns progress games);
+   check that the "Deploy Cloud Functions" run is green. Vercel deploys the web app. No rules,
+   index, secret or variable changes.
+2. ⏳ **The studio** (`selchook/ayvago-games`): Clover Farm reports its Farm Value with
+   `submitScore()` and its catalog entry gets `scoring.submit: 'progress'` (with the new field in
+   the studio's vendored manifest schema). The "Sync arcade catalog" PR brings it here. Until then
+   Clover Farm keeps scoring on "end the day".
+3. ⏳ **After both are live** (optional, recommended): play Clover Farm for a minute, raise the
+   Farm Value, then leave the page; the leaderboard shows the new value. Flagged Clover Farm scores
+   in the admin panel during its calibration window tell whether `maxPerSecond` needs changing.
+

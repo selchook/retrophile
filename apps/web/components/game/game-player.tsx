@@ -1,6 +1,6 @@
 'use client';
 
-import { resolveModeBoard, type Locale, type ModeId } from '@ayvago/shared';
+import { resolveModeBoard, type Locale, type ModeId, type ScoreSubmitMode } from '@ayvago/shared';
 import { gameTokens } from '@ayvago/themes';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -42,7 +42,7 @@ import {
   type ShowBoardDetail,
 } from '@/lib/leaderboard/boards';
 import { startBests, useServerBest } from '@/lib/leaderboard/server-best';
-import { beginRun, type Run, type RunResult } from '@/lib/leaderboard/session';
+import { beginRun, type LeftRun, type Run, type RunResult } from '@/lib/leaderboard/session';
 import { recordBestScore, recordPlay, useBestScore } from '@/lib/library';
 import { useSiteActivity } from '@/lib/presence/use-site-presence';
 import { readThemeState, THEME_CHANGE_EVENT, type ThemeState } from '@/lib/theme-client';
@@ -101,6 +101,11 @@ export type GamePlayerProps = {
   scoreOrder: 'asc' | 'desc';
   scoreFormat: ScoreFormat;
   /**
+   * The manifest's `scoring.submit` (docs/adr/0036-progress-scores.md): 'progress' for an endless
+   * game whose running score (GHA_SCORE) is kept when the player leaves a solo run. Default 'end'.
+   */
+  scoreSubmit?: ScoreSubmitMode;
+  /**
    * The game's mode boards (docs/adr/0032-mode-boards.md), titles in the page locale; empty or
    * absent for a game with one board.
    */
@@ -113,6 +118,7 @@ export type GamePlayerProps = {
 export function GamePlayer(props: GamePlayerProps) {
   const { slug, gameId, title, entry, comingSoon, orientation, scoreOrder, scoreFormat, cover } =
     props;
+  const scoreSubmit = props.scoreSubmit ?? 'end';
   const match = props.match;
   // Read inside the message handler; a ref keeps the handler from re-subscribing.
   const boardsRef = useRef<BoardChoice[]>(props.boards ?? []);
@@ -140,6 +146,9 @@ export function GamePlayer(props: GamePlayerProps) {
   // The run in progress, registered with the server for the leaderboards.
   const runRef = useRef<Run | null>(null);
   const runStartedRef = useRef(0);
+  // Counts the toolbar's last-score updates, so a late answer never replaces a newer score.
+  const resultSeqRef = useRef(0);
+  const mountedRef = useRef(true);
   // Runs that reached GHA_END on this page: leaving after one may show an interstitial (Phase 3).
   const finishedRunsRef = useRef(0);
   // The sound switch as the player last set it, and whether an ad is playing over the page.
@@ -192,6 +201,41 @@ export function GamePlayer(props: GamePlayerProps) {
     },
     [gameOrigin],
   );
+
+  /**
+   * Leaves the open solo run (a new run, a replay or reload, another page, the tab going away).
+   * A progress game's run with a reported score is finished with it (docs/adr/0036-progress-
+   * scores.md); any other run is abandoned (slice 5.22). Nothing shows over the game: only the
+   * toolbar's last score and best and the header's XP follow. `pageExit`: pagehide (keepalive).
+   */
+  const leaveRun = useCallback(
+    (pageExit = false) => {
+      const run = runRef.current;
+      runRef.current = null;
+      const left: LeftRun | null = run?.leave({ pageExit }) ?? null;
+      if (!left || pageExit) return;
+      const { score } = left;
+      // A progress run goes to the default board: the browser's own best follows, as on GHA_END.
+      const localImproved = recordBestScore(slug, score, scoreOrder);
+      const seq = ++resultSeqRef.current;
+      void left.result.then((finished) => {
+        const earned = runProgress(finished);
+        if (earned) applyProgress(earned);
+        if (!mountedRef.current || resultSeqRef.current !== seq) return;
+        const improved =
+          finished === null
+            ? localImproved
+            : finished.status === 'recorded' && isPersonalBest(finished.boards.all);
+        setResult({ score, improved, practice: false });
+      });
+    },
+    [slug, scoreOrder],
+  );
+  // The pagehide and unmount handlers are set up once; they call the latest leaveRun.
+  const leaveRunRef = useRef(leaveRun);
+  useEffect(() => {
+    leaveRunRef.current = leaveRun;
+  }, [leaveRun]);
 
   const sendStart = useCallback((): Promise<boolean> => {
     if (startRef.current) return startRef.current;
@@ -273,53 +317,62 @@ export function GamePlayer(props: GamePlayerProps) {
         case 'sessionStart':
           // Online rounds are not ranked: the leaderboards are for solo runs.
           if (match) break;
-          // A run still open never reached GHA_END: its time counts, not a play (slice 5.22).
-          runRef.current?.abandon();
-          runRef.current = beginRun(gameId, identityRef.current);
+          // A run still open never reached GHA_END: its time counts, not a play (slice 5.22); a
+          // progress game's run is finished with its last score (docs/adr/0036).
+          leaveRun();
+          runRef.current = beginRun(gameId, identityRef.current, { submit: scoreSubmit });
           runStartedRef.current = Date.now();
           setRunResult(null);
           break;
+        case 'score':
+          // A progress game's running score (docs/adr/0036): the run keeps the last one, to be
+          // finished with when the player leaves. Other games' mid-run scores are not used.
+          if (match) break;
+          runRef.current?.report(message.score);
+          break;
         case 'end': {
           if (match) break;
+          if (message.score === null) {
+            // An end without a score: the run's time still counts (a progress run is finished
+            // with its last reported score).
+            finishedRunsRef.current += 1;
+            leaveRun();
+            if (shouldPromptVote(slug, Date.now() - runStartedRef.current)) setVotePrompt(true);
+            break;
+          }
           const run = runRef.current;
           runRef.current = null;
           finishedRunsRef.current += 1;
-          if (message.score !== null) {
-            const score = message.score;
-            // A run played on Easy is practice (docs/adr/0018-difficulty-easy-is-practice.md):
-            // it earns reduced XP, but is never ranked and is never a personal best.
-            const practice = message.difficulty === 'easy';
-            // The run's board (protocol 2.9): a mode board the game lists, else its default.
-            const board = resolveModeBoard(boardsRef.current, message.board);
-            lastBoardRef.current = board;
-            // The browser's own best stays up to date as the fallback for unrecorded runs;
-            // it is the default board's, so practice runs and mode boards never touch it.
-            const localImproved =
-              practice || board !== null ? false : recordBestScore(slug, score, scoreOrder);
-            // A registered run waits for the server's verdict before it is called a personal
-            // best; without one (Firebase off, not registered) the browser's answer stands.
-            const shown = { score, improved: run ? false : localImproved, practice };
-            setResult(shown);
-            run
-              ?.finish(score, { practice, continues: message.continues, board })
-              .then((finished) => {
-                setRunResult(finished);
-                const improved =
-                  finished === null
-                    ? localImproved
-                    : !practice &&
-                      finished.status === 'recorded' &&
-                      isPersonalBest(finished.boards.all);
-                // Only this run's result changes; a newer run or a replay keeps its own.
-                setResult((current) => (current === shown ? { ...shown, improved } : current));
-                // XP, level and achievements: the header chip and the stage notes follow.
-                const earned = runProgress(finished);
-                if (earned) applyProgress(earned);
-              });
-          } else {
-            // An end without a score: the run's time still counts.
-            run?.abandon();
-          }
+          resultSeqRef.current += 1;
+          const score = message.score;
+          // A run played on Easy is practice (docs/adr/0018-difficulty-easy-is-practice.md):
+          // it earns reduced XP, but is never ranked and is never a personal best.
+          const practice = message.difficulty === 'easy';
+          // The run's board (protocol 2.9): a mode board the game lists, else its default.
+          const board = resolveModeBoard(boardsRef.current, message.board);
+          lastBoardRef.current = board;
+          // The browser's own best stays up to date as the fallback for unrecorded runs;
+          // it is the default board's, so practice runs and mode boards never touch it.
+          const localImproved =
+            practice || board !== null ? false : recordBestScore(slug, score, scoreOrder);
+          // A registered run waits for the server's verdict before it is called a personal
+          // best; without one (Firebase off, not registered) the browser's answer stands.
+          const shown = { score, improved: run ? false : localImproved, practice };
+          setResult(shown);
+          run?.finish(score, { practice, continues: message.continues, board }).then((finished) => {
+            setRunResult(finished);
+            const improved =
+              finished === null
+                ? localImproved
+                : !practice &&
+                  finished.status === 'recorded' &&
+                  isPersonalBest(finished.boards.all);
+            // Only this run's result changes; a newer run or a replay keeps its own.
+            setResult((current) => (current === shown ? { ...shown, improved } : current));
+            // XP, level and achievements: the header chip and the stage notes follow.
+            const earned = runProgress(finished);
+            if (earned) applyProgress(earned);
+          });
           if (shouldPromptVote(slug, Date.now() - runStartedRef.current)) setVotePrompt(true);
           break;
         }
@@ -359,13 +412,24 @@ export function GamePlayer(props: GamePlayerProps) {
           break;
         }
         default:
-          // Mid-run scores are not used by the platform yet.
           break;
       }
     }
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [phase, gameOrigin, post, sendStart, slug, gameId, scoreOrder, match, t]);
+  }, [
+    phase,
+    gameOrigin,
+    post,
+    sendStart,
+    slug,
+    gameId,
+    scoreOrder,
+    scoreSubmit,
+    leaveRun,
+    match,
+    t,
+  ]);
 
   useEffect(() => {
     mutedRef.current = muted;
@@ -382,17 +446,17 @@ export function GamePlayer(props: GamePlayerProps) {
   }, [match]);
 
   // Leaving the game page (another route, the component goes away) leaves the open run; closing
-  // or reloading the tab does too, through a keepalive request (slice 5.22).
+  // or reloading the tab does too, through a keepalive request (slice 5.22, docs/adr/0036).
   useEffect(() => {
+    mountedRef.current = true;
     function onPageHide() {
-      runRef.current?.abandon({ pageExit: true });
-      runRef.current = null;
+      leaveRunRef.current(true);
     }
     window.addEventListener('pagehide', onPageHide);
     return () => {
       window.removeEventListener('pagehide', onPageHide);
-      runRef.current?.abandon();
-      runRef.current = null;
+      mountedRef.current = false;
+      leaveRunRef.current();
     };
   }, []);
 
@@ -548,8 +612,7 @@ export function GamePlayer(props: GamePlayerProps) {
     setConnected(false);
     setResult(null);
     setRunResult(null);
-    runRef.current?.abandon();
-    runRef.current = null;
+    leaveRun();
     setProgress(null);
     setPhase('loading');
     recordPlay(slug);
@@ -560,8 +623,7 @@ export function GamePlayer(props: GamePlayerProps) {
 
   function reload() {
     // A new game window: the run in the old one is left.
-    runRef.current?.abandon();
-    runRef.current = null;
+    leaveRun();
     startRef.current = null;
     setConnected(false);
     setProgress(null);

@@ -11,6 +11,7 @@ import {
   outcome,
   play,
   read,
+  type Player,
   registered,
   start,
   useEmulators,
@@ -657,6 +658,89 @@ describe('mode boards (slice 5.62)', () => {
   });
 });
 
+describe('progress scores (docs/adr/0036-progress-scores.md)', () => {
+  // The progress fixture: an endless game (scoring.submit 'progress', min 5 s, at most 10 points
+  // per second) whose score is a running total kept across visits.
+  const PROGRESS = 'progressfixture';
+  const visit = async (player: Player, score: number, seconds = 60) => {
+    const session = await start(player, PROGRESS);
+    await age(session, seconds * 1000);
+    const result = await player.call<Record<string, unknown>>('finishSession', {
+      ...session,
+      score,
+      durationMs: seconds * 1000,
+      continues: 0,
+    });
+    return { session, result };
+  };
+  const allTime = (result: Record<string, unknown>) =>
+    (result.boards as Record<string, Record<string, unknown>> | undefined)?.all;
+
+  it("judges the gain over the player's best, so a running total can keep growing", async () => {
+    const player = await guest();
+    // First visit: the whole score is judged (500 in 60 s, under 600).
+    const first = await visit(player, 500);
+    expect(first.result.status).toBe('recorded');
+    expect(allTime(first.result)).toMatchObject({ improved: true, best: 500, previous: null });
+    expect(await read(`sessions/${first.session.sessionId}`)).toMatchObject({
+      status: 'finished',
+      submit: 'progress',
+      previousBest: null,
+    });
+    // Second visit: 1000 in 60 s would be too fast for an 'end' game; the gain is 500.
+    const second = await visit(player, 1000);
+    expect(allTime(second.result)).toMatchObject({ improved: true, best: 1000, previous: 500 });
+    expect(await read(`sessions/${second.session.sessionId}`)).toMatchObject({
+      previousBest: 500,
+    });
+    // A visit that reports less (another device's save) is recorded and changes nothing.
+    const lower = await visit(player, 300);
+    expect(allTime(lower.result)).toMatchObject({ improved: false, best: 1000 });
+    // A gain of 601 in 60 s is too fast (the fixture's calibration window is over).
+    const fast = await visit(player, 1601);
+    expect(fast.result).toEqual({ status: 'rejected', reason: 'too-fast' });
+    expect((await top(`leaderboards/${PROGRESS}/boards/all`))[0]?.score).toBe(1000);
+  });
+
+  it('keeps the minimum run length: a short visit is rejected, the total carries on', async () => {
+    const player = await guest();
+    expect((await visit(player, 20, 3)).result).toEqual({
+      status: 'rejected',
+      reason: 'too-short',
+    });
+    // The next visit's running total includes what the short one added.
+    expect(allTime((await visit(player, 40)).result)).toMatchObject({ best: 40, previous: null });
+  });
+
+  it('finishes a run once: a second finish or an abandon after it is refused', async () => {
+    const player = await guest();
+    const { session } = await visit(player, 100);
+    const again = { ...session, score: 200, durationMs: 60_000, continues: 0 };
+    expect(await outcome(player.call('finishSession', again))).toBe('closed');
+    expect(await outcome(player.call('abandonSession', { ...session, durationMs: 60_000 }))).toBe(
+      'closed',
+    );
+  });
+
+  it('accepts the keepalive finish a closing page sends (the callable protocol over fetch)', async () => {
+    const player = await guest();
+    const session = await start(player, PROGRESS);
+    await age(session, 45_000);
+    const token = await player.user.getIdToken();
+    const response = await fetch('http://127.0.0.1:5001/demo-ayvago/europe-west1/finishSession', {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ data: { ...session, score: 400, durationMs: 45_000, continues: 0 } }),
+    });
+    expect(response.status).toBe(200);
+    const { result } = (await response.json()) as { result: Record<string, unknown> };
+    expect(result.status).toBe('recorded');
+    expect(allTime(result)).toMatchObject({ improved: true, best: 400 });
+    expect(await read(`sessions/${session.sessionId}`)).toMatchObject({ status: 'finished' });
+  });
+});
+
 describe('judgeRun', () => {
   const game: LeaderboardGame = {
     gameId: 'g',
@@ -674,6 +758,7 @@ describe('judgeRun', () => {
       minDurationMs: 5000,
       maxPerSecond: 100,
       maxScore: 100_000,
+      submit: 'end',
     },
   };
   const judge = (overrides: Partial<Parameters<typeof judgeRun>[0]>) =>
@@ -712,5 +797,57 @@ describe('judgeRun', () => {
     });
     expect(judge({ allTimeBest: 300, allTimePlayers: 9 }).flags).toEqual([]);
     expect(judge({ clientMs: 120_000 }).flags).toEqual(['duration-mismatch']);
+  });
+
+  describe('progress games (docs/adr/0036-progress-scores.md)', () => {
+    const progress: LeaderboardGame = { ...game, scoring: { ...game.scoring, submit: 'progress' } };
+
+    it("limits the speed of the gain over the player's best, not of the running total", () => {
+      // 60 s at 100 points per second: a gain of 6000 is the most a run may add.
+      expect(judge({ game: progress, score: 50_000, previousBest: 44_000 }).reject).toBeNull();
+      expect(judge({ game: progress, score: 50_000, previousBest: 43_999 }).reject).toBe(
+        'too-fast',
+      );
+      // A visit that adds nothing, or reports less than the best (another device's save), passes.
+      expect(judge({ game: progress, score: 50_000, previousBest: 50_000 }).reject).toBeNull();
+      expect(judge({ game: progress, score: 1000, previousBest: 50_000 }).reject).toBeNull();
+      // The same total from an 'end' game is far too fast.
+      expect(judge({ score: 50_000, previousBest: 44_000 }).reject).toBe('too-fast');
+    });
+
+    it('judges a first score whole', () => {
+      expect(judge({ game: progress, score: 6000, previousBest: null }).reject).toBeNull();
+      expect(judge({ game: progress, score: 6001, previousBest: null }).reject).toBe('too-fast');
+      expect(judge({ game: progress, score: 6001 }).reject).toBe('too-fast');
+    });
+
+    it('keeps the score limit, the minimum length and the other checks', () => {
+      expect(judge({ game: progress, score: 100_001, previousBest: 100_000 }).reject).toBe(
+        'max-score',
+      );
+      expect(
+        judge({ game: progress, score: 1000, previousBest: 900, serverMs: 4000, clientMs: 4000 })
+          .reject,
+      ).toBe('too-short');
+      expect(judge({ game: progress, score: 1000, previousBest: 900, clientMs: 120_000 })).toEqual({
+        reject: null,
+        flags: ['duration-mismatch'],
+      });
+      expect(
+        judge({
+          game: progress,
+          score: 1000,
+          previousBest: 900,
+          allTimeBest: 300,
+          allTimePlayers: 10,
+        }).flags,
+      ).toEqual(['outlier']);
+      // While the game calibrates, a fast gain is only flagged.
+      const calibrating = { ...progress, calibrationEndsAt: 10 };
+      expect(judge({ game: calibrating, score: 7000, previousBest: null })).toEqual({
+        reject: null,
+        flags: ['too-fast'],
+      });
+    });
   });
 });

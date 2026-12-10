@@ -1,3 +1,4 @@
+import type { ScoreSubmitMode } from '@ayvago/shared';
 import {
   callableHeaders,
   callableUrl,
@@ -10,7 +11,9 @@ import { callableBody, runClock } from './run-clock';
 // Score sessions (docs/specs/leaderboards.md §7): a run is registered with startSession when the
 // game reports that gameplay started, and its score is submitted with finishSession when the
 // game ends. Only the server decides what reaches a leaderboard. A run left without an end is
-// reported with abandonSession (slice 5.22), so its play time still counts.
+// reported with abandonSession (slice 5.22), so its play time still counts. A progress game's run
+// (`scoring.submit: 'progress'`, docs/adr/0036-progress-scores.md) left without an end is finished
+// with the last running score the game reported instead, when it reported one.
 
 type Session = { sessionId: string; token: string };
 
@@ -78,11 +81,27 @@ export type Run = {
   /** Submits the final score; null when the run was not registered or the call failed. */
   finish(score: number, options?: FinishOptions): Promise<RunResult | null>;
   /**
-   * The player left the run without GHA_END (a new run, another page, a reload). Its on-screen
-   * time goes to abandonSession, never a score. `pageExit`: the page is going away (pagehide),
-   * so the request is sent with `keepalive` and the headers read ahead of time. Never throws.
+   * The game's running score (GHA_SCORE). Kept only by a progress game's run, as the score to
+   * finish it with when the player leaves; a negative score or a closed run is ignored.
    */
-  abandon(options?: { pageExit?: boolean }): void;
+  report(score: number): void;
+  /**
+   * The player left the run without GHA_END (a new run, another page, a reload). A progress run
+   * with a reported score is finished with the last one: the answer is `{ score, result }`, and
+   * `result` resolves to null on a page exit (nobody is left to read it). Any other run's
+   * on-screen time goes to abandonSession, never a score, and the answer is null. `pageExit`:
+   * the page is going away (pagehide), so the request is sent with `keepalive` and the headers
+   * read ahead of time. Never throws; a run is finished or abandoned once.
+   */
+  leave(options?: { pageExit?: boolean }): LeftRun | null;
+};
+
+/** A progress run finished on leaving: the score it was finished with and the server's answer. */
+export type LeftRun = { score: number; result: Promise<RunResult | null> };
+
+export type RunOptions = {
+  /** The game's `scoring.submit` (docs/adr/0036-progress-scores.md); 'end' when absent. */
+  submit?: ScoreSubmitMode;
 };
 
 /** Credentials for a keepalive request are read again this often while a run is open. */
@@ -92,7 +111,11 @@ const HEADERS_REFRESH_MS = 15 * 60 * 1000;
  * Registers a run of `gameId`. `identity` resolves once the player is signed in (a guest at
  * least); the run is registered after that. Never throws: leaderboards are optional to play.
  */
-export function beginRun(gameId: string, identity: Promise<unknown>): Run {
+export function beginRun(
+  gameId: string,
+  identity: Promise<unknown>,
+  { submit = 'end' }: RunOptions = {},
+): Run {
   const startedAt = Date.now();
   const clock = runClock(startedAt, document.hidden);
   const onVisibility = () => clock.setHidden(document.hidden, Date.now());
@@ -134,7 +157,29 @@ export function beginRun(gameId: string, identity: Promise<unknown>): Run {
     window.clearInterval(refresh);
   };
 
-  return {
+  // A progress run's last reported score (null: none yet).
+  let lastScore: number | null = null;
+
+  /**
+   * Sends a callable with `keepalive` while the page goes away. A run whose session is not
+   * registered yet (or without credentials) is left to the server's cleanup.
+   */
+  const sendOnExit = (name: string, data: Record<string, unknown>) => {
+    const url = callableUrl(name);
+    if (!registered || !headers || !url) return;
+    try {
+      void fetch(url, {
+        method: 'POST',
+        keepalive: true,
+        headers,
+        body: callableBody({ ...registered, ...data }),
+      }).catch(() => undefined);
+    } catch {
+      // keepalive refused (a very old browser): the server's cleanup closes the session.
+    }
+  };
+
+  const run: Run = {
     async finish(score, { continues = 0, practice = false, board = null } = {}) {
       if (closed) return null;
       close();
@@ -166,32 +211,37 @@ export function beginRun(gameId: string, identity: Promise<unknown>): Run {
       }
     },
 
-    abandon({ pageExit = false } = {}) {
-      if (closed) return;
+    report(score) {
+      if (submit !== 'progress' || closed) return;
+      if (!Number.isFinite(score) || score < 0) return;
+      lastScore = score;
+    },
+
+    leave({ pageExit = false } = {}) {
+      if (closed) return null;
+      if (lastScore !== null) {
+        // A progress run: the last running score is the run's score (finishSession judges it).
+        const score = lastScore;
+        if (!pageExit) return { score, result: run.finish(score) };
+        close();
+        // The page is going away: only a keepalive request can still reach the server. The
+        // server's clock decides the run's length; the client's is checked against it.
+        sendOnExit('finishSession', { score, durationMs: Date.now() - startedAt, continues: 0 });
+        return { score, result: Promise.resolve(null) };
+      }
       close();
       const durationMs = Math.round(clock.visibleMs(Date.now()));
       if (pageExit) {
-        // The page is going away: only a keepalive request can still reach the server. A run
-        // whose session is not registered yet is left to the server's cleanup.
-        const url = callableUrl('abandonSession');
-        if (!registered || !headers || !url) return;
-        try {
-          void fetch(url, {
-            method: 'POST',
-            keepalive: true,
-            headers,
-            body: callableBody({ ...registered, durationMs }),
-          }).catch(() => undefined);
-        } catch {
-          // keepalive refused (a very old browser): the server's cleanup closes the session.
-        }
-        return;
+        sendOnExit('abandonSession', { durationMs });
+        return null;
       }
       void session
         .then((current) =>
           current ? call('abandonSession', { ...current, durationMs }) : undefined,
         )
         .catch((error) => console.warn('[leaderboard] leaving the run not recorded', error));
+      return null;
     },
   };
+  return run;
 }

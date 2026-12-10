@@ -6,7 +6,7 @@ import {
   type CatalogRankings,
   type EngagementInput,
 } from '../../../packages/shared/src/ranking';
-import { FIXTURE_GAME, SEED_GAMES } from '../../../packages/shared/src/seed-catalog';
+import { FIXTURE_GAMES, SEED_GAMES } from '../../../packages/shared/src/seed-catalog';
 import { db } from './admin';
 import { leaderboardGames } from './games';
 import { dayKey } from './stats';
@@ -58,7 +58,7 @@ async function updateArchive(
 }
 
 function addedAt(gameId: string): number {
-  const seed = [FIXTURE_GAME, ...SEED_GAMES].find((game) => game.manifest.id === gameId);
+  const seed = [...FIXTURE_GAMES, ...SEED_GAMES].find((game) => game.manifest.id === gameId);
   return seed ? Date.parse(seed.addedAt) : 0;
 }
 

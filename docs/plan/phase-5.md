@@ -16,7 +16,8 @@
   [ADR 0028](../adr/0028-social-sign-in-providers.md),
   [ADR 0029](../adr/0029-adaptive-orientation.md) (amended in 5.35 and 5.69),
   [ADR 0030](../adr/0030-badge-rarity-and-backfill.md),
-  [ADR 0033](../adr/0033-server-dealt-okey.md)
+  [ADR 0033](../adr/0033-server-dealt-okey.md),
+  [ADR 0036](../adr/0036-progress-scores.md)
 
 **Done when:** a returning player finds their progress, rewards and choices (character, cosmetics)
 on every device and in every game that supports them.
@@ -101,6 +102,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.69 | Landscape games play full-screen and sideways on phones: the cover's Play (and an online match's game as it opens) enters the browser's fullscreen with the landscape lock, or an in-page full-screen mode where fullscreen is missing or refused (iPhone Safari, in-app browsers); a rotate hint while the phone is upright (solo games paused under it), an exit button top left; the iframe is never remounted (owner request, [ADR 0029 amendment](../adr/0029-adaptive-orientation.md#amendment-landscape-games-fill-a-phone-slice-569)) | ✅ code |
 | 5.70 | The game toolbar keeps to one line at every width: Play adds the sound button, which pushed fullscreen onto a second line (Ayvago Winter Cup, and any game with a long title, a best score or the vote pill on a mid-width screen); the buttons keep their size, the title and the score shorten, and the compact phone form now starts below 540 px (owner request) | ✅ code |
 | 5.71 | The root URL `https://ayvago.com/` in the sitemap, first, and an `x-default` hreflang (the English page, as on the pages themselves) on every sitemap entry; Search Console showed "No referring sitemaps detected" for the root (owner request) | ✅ code · ⏳ resubmit the sitemap |
+| 5.72 | Scores for endless games, kept when the player leaves: an optional `scoring.submit: 'progress'` in the manifest; the game reports its running score with `GHA_SCORE`, and a solo run left without `GHA_END` (a new run, Replay, another page, the tab closing with `keepalive`) is finished with the last one; `finishSession` limits the gain over the player's best instead of the running total (owner request for Clover Farm, [ADR 0036](../adr/0036-progress-scores.md)) | ✅ code · ⏳ functions deploy on merge |
 
 ## 5.1 Player characters ✅
 
@@ -4967,4 +4969,84 @@ its alternates, and `x-default` on a game page). The local dev server renders th
 265 URLs (264 before).
 
 **Open:** nothing.
+
+## 5.72 Scores for endless games, kept when the player leaves ✅ code
+
+Some studio games never end. The first is Clover Farm, an endless farm tycoon whose Farm Value
+only ever rises and is kept across visits in the game's own save. The platform recorded a score
+only on `GHA_END`, so the game made the player press "end the day"; a run left without `GHA_END`
+went to `abandonSession` (time only). The owner wants that button gone. Decision:
+[ADR 0036](../adr/0036-progress-scores.md).
+
+**What shipped:**
+- **Manifest** (`packages/shared/src/manifest.ts`): `scoring.submit: 'end' | 'progress'`,
+  optional, default `'end'`; a progress score must be `order: 'desc'` and cannot `accumulate`.
+  `scoreSubmitMode()` reads it. The catalog sync accepts the field as soon as the studio emits it.
+- **Score runs** (`apps/web/lib/leaderboard/session.ts`): `beginRun(gameId, identity, { submit })`;
+  `Run.report(score)` keeps a progress run's last running score (finite, not negative, while the
+  run is open). `Run.leave({ pageExit })` replaces `abandon()`:
+  - a progress run with a reported score is finished through `finishSession` with it (on page
+    exit as a `keepalive` fetch with the headers read ahead of time);
+  - any other run is abandoned as before.
+  `finish` and `leave` share one `closed` flag, so a run is finished or abandoned once.
+- **Game page** (`components/game/game-player.tsx`, `app/[locale]/games/[slug]/page.tsx`): the
+  page passes `scoreSubmit` from the manifest. `GHA_SCORE` goes to the open solo run (never online
+  matches). Every place that abandoned a run now leaves it: a new `GHA_SESSION_START`, Replay,
+  Retry, `GHA_END` without a score, unmount and `pagehide`. A run finished on leaving shows
+  nothing over the game; the toolbar's last score and personal best and the header's XP follow.
+  A late answer never replaces a newer score.
+- **Server** (`firebase/functions/src/sessions.ts`): for a progress game `finishSession` reads
+  the player's all-time entry on the run's board, and `judgeRun` limits the gain
+  (`max(0, score − previousBest) / seconds ≤ maxPerSecond`, the whole score for a first score).
+  `maxScore`, `minDurationMs` (a visit shorter than it is `too-short`; the next visit's total
+  carries its gain), the duration and outlier checks and calibration are unchanged. The session
+  keeps `submit: 'progress'` and `previousBest`.
+- **Progress fixture** (`packages/shared/src/seed-catalog.ts` `PROGRESS_FIXTURE_GAME`,
+  `FIXTURE_GAMES`): the bridge fixture as a progress game (`progress-fixture`, at most 10 points
+  per second), listed with `AYVAGO_DEV_GAMES=1` and live in the Functions emulator. Its "+10"
+  button already sends `GHA_SCORE`.
+
+**What the studio emits** for a progress game: its full `scoring` block with `submit:
+'progress'` (ADR 0036, "What the studio emits"). The studio's vendored copy of the manifest schema
+(`scripts/vendor/manifest.ts`) needs the new field before its validation accepts it. The game
+calls `submitScore(total)` when play starts and on every change, and no longer needs `endGame()`
+to save its score.
+
+**Deviations:** none from the request. The adapter and the protocol are unchanged (`GHA_SCORE`
+is already part of the protocol), so the studio's adapter copy stays as it is.
+
+**Tests:**
+- `packages/shared/src/manifest.test.ts` (+3): the default, a progress manifest and the refused
+  combinations.
+- `apps/web/lib/leaderboard/session.test.ts` (new, 9):
+  - an end game is abandoned whatever it reported;
+  - a progress run is finished with its last score, or abandoned without one;
+  - invalid and late scores are ignored;
+  - a run closes once (leave after leave, finish after leave, leave after `GHA_END`);
+  - page exit sends a `keepalive` `finishSession` with the headers read ahead of time, or a
+    keepalive abandon without a score, or nothing before registration.
+- `apps/web/lib/catalog/catalog.test.ts` (+1): the progress fixture is listed in dev with
+  `submit: 'progress'`.
+- `firebase/tests/leaderboards.test.ts`, `judgeRun` (+3): the gain limit, a first score judged
+  whole, and the score limit, minimum length, duration, outlier and calibration checks for
+  progress games.
+- `firebase/tests/leaderboards.test.ts`, emulator (+4): a running total grows over visits (a
+  second visit passes that an end game would fail), a lower score changes nothing, a fast gain is
+  rejected, a short visit is `too-short`, a run is finished once, and the keepalive `fetch`
+  finish is accepted.
+- In the browser (Playwright, `next dev` on the emulators with `AYVAGO_DEV_GAMES=1` and the
+  fixture game, Progress Fixture):
+  - +10 three times, then leaving the page: the `pagehide` keepalive finished the session with
+    30.
+  - +70, then a new `GHA_SESSION_START`: finished with 70 (`previousBest` 30). The toolbar showed
+    "Score: 70 · Personal best!" and nothing appeared over the game.
+  - Leaving by client navigation with no score reported: abandoned.
+  - Screenshots in Minimal dark, Cartoon and Arcade on a desktop, and Minimal light and Arcade on
+    a phone, all looked right.
+
+**Open:**
+- The studio: Clover Farm reports its Farm Value with `submitScore`, drops "end the day" and
+  emits `submit: 'progress'`.
+- `maxPerSecond` for Clover Farm is calibrated on real play: its calibration window, from
+  2026-12-10, flags instead of rejecting.
 
