@@ -1726,8 +1726,8 @@
       },
       "howToPlay": [
         {
-          "en": "Walk to an open plot and press use to plant the selected seed. Wheat seed is free; the others cost a few coins and unlock as you level up.",
-          "tr": "Açık bir parsele yürü ve seçili tohumu ekmek için kullan düğmesine bas. Buğday tohumu bedavadır; diğerleri birkaç altına mal olur ve seviye atladıkça açılır."
+          "en": "Walk to an open plot and press use to plant the seed you chose. The seed window (Q or the arrows button) shows each crop's growing time, harvest and price; wheat seed is free, the others cost a few coins and unlock as you level up.",
+          "tr": "Açık bir parsele yürü ve seçtiğin tohumu ekmek için kullan düğmesine bas. Tohum penceresi (Q ya da oklu düğme) her ekinin büyüme süresini, ürününü ve fiyatını gösterir; buğday tohumu bedavadır, diğerleri birkaç altına mal olur ve seviye atladıkça açılır."
         },
         {
           "en": "Harvest ripe crops into the barn. Hold use beside an animal to collect from it, pick up the eggs at the hen house and keep the feeders filled with feed or wheat.",
@@ -1738,12 +1738,16 @@
           "tr": "Pazar tezgâhına yürü ve kullan düğmesine bas: siparişleri teslim et ya da fazlalıkları yarı fiyatına sat. Süresi biten sipariş cezasız olarak yenisiyle değişir."
         },
         {
+          "en": "Open the task board (T or the clipboard button) for three goals at a time and your orders. Claim a finished goal for coins and XP and a new one takes its place.",
+          "tr": "Görev panosunu (T ya da pano düğmesi) aç: aynı anda üç hedef ve siparişlerin orada. Biten hedefin ödülünü (altın ve XP) al, yerine yenisi gelir."
+        },
+        {
           "en": "Open the shop to buy animals, buildings, decor, land and farm upgrades. Build on an empty lot, then use the building to queue its recipes and collect the goods.",
           "tr": "Hayvan, bina, süs, arazi ve çiftlik geliştirmeleri almak için dükkânı aç. Boş bir arsaya bina kur, sonra binayı kullanarak tariflerini sıraya koy ve ürünleri topla."
         },
         {
-          "en": "Lay your own paths, or dig up the old ones, for free: open Paths in the shop's Farm tab (or press P), then hold use and walk. Paths go anywhere on your land except fields, pens, lots, decor spots, water and buildings.",
-          "tr": "Kendi patikalarını döşe ya da eskilerini sök, hem de ücretsiz: dükkânın Çiftlik sekmesinde Patikalar'ı aç (ya da P'ye bas), sonra kullan düğmesini basılı tutup yürü. Patika arazinde tarla, ağıl, arsa, süs yeri, su ve bina dışında her yere döşenir."
+          "en": "Lay your own paths, or dig up the old ones: open Paths in the shop's Farm tab (or press P), then hold use and walk. Each new tile costs one coin and digging up is free. Paths go anywhere on your land except fields, pens, lots, decor spots, water and buildings.",
+          "tr": "Kendi patikalarını döşe ya da eskilerini sök: dükkânın Çiftlik sekmesinde Patikalar'ı aç (ya da P'ye bas), sonra kullan düğmesini basılı tutup yürü. Her yeni kare bir altın, sökmek bedava. Patika arazinde tarla, ağıl, arsa, süs yeri, su ve bina dışında her yere döşenir."
         },
         {
           "en": "Press the house button when you want to stop. The farm is saved, its Farm Value is your score, and next time you carry on where you left off.",
@@ -1752,16 +1756,16 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "WASD or the arrows walk; Space or E uses (hold it beside an animal). Q or 1–7 change the seed, F sends the dog, B opens the shop, M the map, P the paths and H ends the day. C and V turn the camera, a drag with the middle mouse button turns it freely and the mouse wheel zooms. In a panel the arrows move, Enter presses and Esc closes.",
-          "tr": "WASD ya da oklar yürütür; Boşluk ya da E kullanır (hayvanın yanında basılı tut). Q ya da 1–7 tohumu değiştirir, F köpeği gönderir, B dükkânı, M haritayı, P patikaları açar, H günü bitirir. C ve V kamerayı döndürür, farenin orta tuşuyla sürükleyerek serbestçe çevirir, tekerlekle yakınlaşıp uzaklaşırsın. Pencerelerde oklar gezer, Enter basar, Esc kapatır."
+          "en": "WASD or the arrows walk; Space or E uses (hold it beside an animal). Q opens the seed window and 1–7 pick a seed, F sends the dog, B opens the shop, T the tasks, M the map, P the paths and H ends the day. C and V turn the camera, a drag with the middle mouse button turns it freely and the mouse wheel zooms. In a panel the arrows move, Enter presses and Esc closes.",
+          "tr": "WASD ya da oklar yürütür; Boşluk ya da E kullanır (hayvanın yanında basılı tut). Q tohum penceresini açar, 1–7 tohum seçer, F köpeği gönderir, B dükkânı, T görevleri, M haritayı, P patikaları açar, H günü bitirir. C ve V kamerayı döndürür, farenin orta tuşuyla sürükleyerek serbestçe çevirir, tekerlekle yakınlaşıp uzaklaşırsın. Pencerelerde oklar gezer, Enter basar, Esc kapatır."
         },
         "touch": {
-          "en": "Drag on the left half to walk. The hand button uses, the arrows button changes the seed and the dog button sends the dog. The round buttons top right open the shop and the map, end the day and turn the camera; pinch with two fingers to zoom; on the map, tap land to buy it. In the paths' editor, hold the hand button and walk to lay or dig up a path.",
-          "tr": "Yürümek için sol yarıda sürükle. El düğmesi kullanır, oklu düğme tohumu değiştirir, köpek düğmesi köpeği gönderir. Sağ üstteki yuvarlak düğmeler dükkânı ve haritayı açar, günü bitirir ve kamerayı döndürür; iki parmakla yakınlaşıp uzaklaşırsın; haritada satın almak için araziye dokun. Patika düzenlerken el düğmesini basılı tutup yürüyerek patika döşer ya da sökersin."
+          "en": "Drag on the left half to walk. The hand button uses, the arrows button opens the seed window and the dog button sends the dog. The round buttons top right open the shop, the tasks and the map, end the day and turn the camera; pinch with two fingers to zoom; on the map, tap land to buy it. In the paths' editor, hold the hand button and walk to lay or dig up a path.",
+          "tr": "Yürümek için sol yarıda sürükle. El düğmesi kullanır, oklu düğme tohum penceresini açar, köpek düğmesi köpeği gönderir. Sağ üstteki yuvarlak düğmeler dükkânı, görevleri ve haritayı açar, günü bitirir ve kamerayı döndürür; iki parmakla yakınlaşıp uzaklaşırsın; haritada satın almak için araziye dokun. Patika düzenlerken el düğmesini basılı tutup yürüyerek patika döşer ya da sökersin."
         },
         "gamepad": {
-          "en": "The left stick walks, A uses, B or LB changes the seed, X sends the dog, Y opens the shop, Back the map and LT ends the day. In a panel A presses, B closes and LB / RB change the tab.",
-          "tr": "Sol çubuk yürütür, A kullanır, B ya da LB tohumu değiştirir, X köpeği gönderir, Y dükkânı, Back haritayı açar, LT günü bitirir. Pencerelerde A basar, B kapatır, LB / RB sekmeyi değiştirir."
+          "en": "The left stick walks, A uses, B or LB opens the seed window, X sends the dog, Y opens the shop, RT the tasks, Back the map and LT ends the day. In a panel A presses, B closes and LB / RB change the tab.",
+          "tr": "Sol çubuk yürütür, A kullanır, B ya da LB tohum penceresini açar, X köpeği gönderir, Y dükkânı, RT görevleri, Back haritayı açar, LT günü bitirir. Pencerelerde A basar, B kapatır, LB / RB sekmeyi değiştirir."
         }
       },
       "tips": [
