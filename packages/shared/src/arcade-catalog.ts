@@ -133,6 +133,22 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'apex-cup',
+    title: { en: 'Apex Cup', tr: 'Viraj Kupası' },
+    description: {
+      en: 'A fast top-down racing championship! Three cups, twelve twisty circuits: fly off ramps, race over and under bridges and fight your rivals through the crossings of figure-eight tracks. Fire your nitro, spring over rivers, finish in the top three and spend your prize money in the garage on engine, tyres, turbo and body. You can race a friend online too.',
+      tr: 'Yukarıdan bakışlı, hızlı bir yarış şampiyonası! Üç kupa, on iki kıvrımlı pist: rampalardan uç, köprülerin üstünden ve altından geç, sekiz pistlerin kavşağında rakiplerinle burun buruna gel. Nitroyu ateşle, yayla nehirleri aş, ilk üçe gir; kazandığın parayla garajda motoru, lastikleri, turboyu ve gövdeyi geliştir. Arkadaşınla çevrimiçi de yarışabilirsin.',
+    },
+    category: 'sports',
+    categories: ['sports', 'arcade', 'action'],
+    tags: ['multiplayer', 'apex', 'cup', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'gamepad', 'mouse'],
+    addedAt: '2026-12-11',
+    portraitCards: true,
+    multiplayer: true,
+  }),
+  arcadeGame({
     slug: 'archery',
     title: { en: 'Archery', tr: 'Okçuluk' },
     description: {
