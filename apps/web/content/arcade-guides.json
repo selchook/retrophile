@@ -1721,114 +1721,122 @@
     },
     "clover-farm": {
       "about": {
-        "en": "Clover Farm is a cosy 3D farming arcade played over one seven-day season. You walk your farmer round a small farm, and one context button does the work: plant, water, harvest, fill the troughs, milk, shear and deliver.\n\nThe market stall shows two or three orders at a time, each with its own timer. Fill an order in time and it pays coins; miss it and the market loses a heart of trust. Crops need water and wilt when left dry or unpicked, and the cow, the sheep, the pig and the alpaca only produce well while their feeder and water trough stay full. From day two foxes sneak into the field and from day four deer raid the feeder, so keep your dog close.\n\nAfter each day you spend your coins in the farm shop. Finish the seventh day to end the season and earn up to three stars.",
-        "tr": "Yonca Çiftliği, yedi günlük tek bir sezonda oynanan sıcak bir 3D çiftlik oyunu. Çiftçini küçük bir çiftlikte gezdirirsin; işi tek bir bağlam düğmesi yapar: ekmek, sulamak, hasat etmek, yalakları doldurmak, sağmak, kırkmak ve teslim etmek.\n\nPazar tezgâhında aynı anda iki ya da üç sipariş durur ve her birinin kendi süresi vardır. Siparişi zamanında tamamlarsan altın kazanırsın; kaçırırsan pazarın güveninden bir kalp gider. Ekinler su ister, kuru ya da toplanmadan kalırsa kurur. İnek, koyun, domuz ve alpaka ancak yemlik ve suluk dolu kaldıkça iyi ürün verir. İkinci günden itibaren tilkiler tarlaya, dördüncü günden itibaren geyikler yemliğe dadanır; köpeğini yanında tut.\n\nHer günün sonunda altınlarını çiftlik dükkânında harcarsın. Yedinci günü bitirince sezon kapanır ve üç yıldıza kadar kazanırsın."
+        "en": "Clover Farm is a cosy 3D farm tycoon with no end. You start with a red barn, a few plots of soil, two hens, a cow and fifty coins, and you walk your farmer round it yourself: one button plants, harvests, milks, shears, fills the feeders and opens the buildings.\n\nThe market stall always has orders waiting, and from level 6 a delivery truck brings bigger special ones. Their coins buy animals, six production buildings that turn crops and milk into bread, cheese, sweaters and jam, decorations that make orders pay more, and the twelve parcels around the farm. Each parcel waits under drifting clouds, then reveals its own scenery: a stream, a lake, an orchard, pines and more.\n\nThe farm is saved as you play. When you end the day, its Farm Value becomes your score: every coin the farm has earned plus what you have put into land, animals, buildings and decor. It never goes down, so every day adds to the last.",
+        "tr": "Yonca Çiftliği, sonu olmayan sıcak bir 3D çiftlik işletme oyunu. Kırmızı bir ambar, birkaç tarla parseli, iki tavuk, bir inek ve elli altınla başlarsın; çiftçini çiftlikte kendin gezdirirsin. Tek bir düğme ekim yapar, hasat eder, süt sağar, yün kırkar, yemlikleri doldurur ve binaları açar.\n\nPazar tezgâhında her zaman bekleyen siparişler olur; 6. seviyeden sonra bir kamyon daha büyük özel siparişler getirir. Kazandığın altınlarla hayvan, ekini ve sütü ekmeğe, peynire, kazağa ve reçele çeviren altı üretim binası, siparişleri daha kazançlı yapan süsler ve çiftliğin çevresindeki on iki parsel alırsın. Her parsel bulutların altında bekler, sonra kendi manzarasını gösterir: dere, göl, meyve bahçesi, çamlar ve dahası.\n\nÇiftlik sen oynarken kaydedilir. Günü bitirdiğinde Çiftlik Değeri puanın olur: çiftliğin kazandığı tüm altınlar ile araziye, hayvanlara, binalara ve süslere yatırdıkların. Bu değer hiç düşmez; her gün bir öncekinin üstüne ekler."
       },
       "howToPlay": [
         {
-          "en": "Walk to an empty plot and use it to plant the selected seed, then use it again to water it. Refill the can at the well.",
-          "tr": "Boş bir parsele yürü ve seçili tohumu ekmek için kullan, sonra sulamak için bir kez daha kullan. Kovanı kuyudan doldur."
+          "en": "Walk to an open plot and press use to plant the selected seed. Wheat seed is free; the others cost a few coins and unlock as you level up.",
+          "tr": "Açık bir parsele yürü ve seçili tohumu ekmek için kullan düğmesine bas. Buğday tohumu bedavadır; diğerleri birkaç altına mal olur ve seviye atladıkça açılır."
         },
         {
-          "en": "When a crop is ripe, use the plot to pick it. Wheat and carrots grow from day one, corn from day three and pumpkins from day five.",
-          "tr": "Ekin olgunlaşınca parseli kullanarak topla. Buğday ve havuç ilk günden, mısır üçüncü günden, balkabağı beşinci günden itibaren yetişir."
+          "en": "Harvest ripe crops into the barn. Hold use beside an animal to collect from it, pick up the eggs at the hen house and keep the feeders filled with feed or wheat.",
+          "tr": "Olgun ekinleri ambara hasat et. Hayvanın yanında kullan düğmesini basılı tutarak ürününü topla, kümesten yumurtaları al, yemlikleri yemle ya da buğdayla dolu tut."
         },
         {
-          "en": "Hold the button beside a ready animal (a bubble shows over it) to milk, shear or dig up truffles. Bring hay from the silo to the feeder and water from your can to the trough.",
-          "tr": "Hazır bir hayvanın (üstünde baloncuk görünür) yanında düğmeyi basılı tutarak süt sağ, yün kırk ya da trüf çıkar. Silodan yemliğe saman taşı, kovandaki suyu suluğa dök."
+          "en": "Walk to the market stall and press use to deliver orders or sell extras for half their worth. Orders that run out of time are simply replaced, with no penalty.",
+          "tr": "Pazar tezgâhına yürü ve kullan düğmesine bas: siparişleri teslim et ya da fazlalıkları yarı fiyatına sat. Süresi biten sipariş cezasız olarak yenisiyle değişir."
         },
         {
-          "en": "Take your basket to the market stall and use it to deliver what the orders ask for. Items no order wants sell for half price.",
-          "tr": "Sepetini pazar tezgâhına götür ve siparişlerin istediklerini teslim etmek için kullan. Hiçbir siparişin istemediği ürünler yarı fiyatına satılır."
+          "en": "Open the shop to buy animals, buildings, decor, land and farm upgrades. Build on an empty lot, then use the building to queue its recipes and collect the goods.",
+          "tr": "Hayvan, bina, süs, arazi ve çiftlik geliştirmeleri almak için dükkânı aç. Boş bir arsaya bina kur, sonra binayı kullanarak tariflerini sıraya koy ve ürünleri topla."
         },
         {
-          "en": "After each day, buy upgrades in the shop and start the next one. The season ends after day seven.",
-          "tr": "Her günün sonunda dükkândan geliştirme al ve yeni günü başlat. Sezon yedinci günden sonra biter."
+          "en": "Lay your own paths, or dig up the old ones, for free: open Paths in the shop's Farm tab (or press P), then hold use and walk. Paths go anywhere on your land except fields, pens, lots, decor spots, water and buildings.",
+          "tr": "Kendi patikalarını döşe ya da eskilerini sök, hem de ücretsiz: dükkânın Çiftlik sekmesinde Patikalar'ı aç (ya da P'ye bas), sonra kullan düğmesini basılı tutup yürü. Patika arazinde tarla, ağıl, arsa, süs yeri, su ve bina dışında her yere döşenir."
+        },
+        {
+          "en": "Press the house button when you want to stop. The farm is saved, its Farm Value is your score, and next time you carry on where you left off.",
+          "tr": "Bırakmak istediğinde ev düğmesine bas. Çiftlik kaydedilir, Çiftlik Değeri puanın olur ve bir dahaki sefere kaldığın yerden devam edersin."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "WASD or the arrows walk. Space, E or Enter uses what is in front of you; hold it beside an animal. Q changes the seed, or 1–4 picks one. F sends the dog. In the shop, arrows pick a row and Enter buys. Esc pauses.",
-          "tr": "WASD ya da oklar yürütür. Boşluk, E ya da Enter önündekini kullanır; hayvanın yanında basılı tut. Q tohumu değiştirir, 1–4 doğrudan seçer. F köpeği gönderir. Dükkânda oklar satır seçer, Enter satın alır. Esc duraklatır."
+          "en": "WASD or the arrows walk; Space or E uses (hold it beside an animal). Q or 1–7 change the seed, F sends the dog, B opens the shop, M the map, P the paths and H ends the day. C and V turn the camera, a drag with the middle mouse button turns it freely and the mouse wheel zooms. In a panel the arrows move, Enter presses and Esc closes.",
+          "tr": "WASD ya da oklar yürütür; Boşluk ya da E kullanır (hayvanın yanında basılı tut). Q ya da 1–7 tohumu değiştirir, F köpeği gönderir, B dükkânı, M haritayı, P patikaları açar, H günü bitirir. C ve V kamerayı döndürür, farenin orta tuşuyla sürükleyerek serbestçe çevirir, tekerlekle yakınlaşıp uzaklaşırsın. Pencerelerde oklar gezer, Enter basar, Esc kapatır."
         },
         "touch": {
-          "en": "Drag anywhere on the left half to walk. The big hand button uses what is in front of you (hold it beside an animal), the arrows button changes the seed and the two-figure button sends the dog. Tap the seed chip to change seeds too.",
-          "tr": "Yürümek için ekranın sol yarısında sürükle. Büyük el düğmesi önündekini kullanır (hayvanın yanında basılı tut), oklu düğme tohumu değiştirir, iki kişili düğme köpeği gönderir. Tohum göstergesine dokunarak da tohum değiştirebilirsin."
+          "en": "Drag on the left half to walk. The hand button uses, the arrows button changes the seed and the dog button sends the dog. The round buttons top right open the shop and the map, end the day and turn the camera; pinch with two fingers to zoom; on the map, tap land to buy it. In the paths' editor, hold the hand button and walk to lay or dig up a path.",
+          "tr": "Yürümek için sol yarıda sürükle. El düğmesi kullanır, oklu düğme tohumu değiştirir, köpek düğmesi köpeği gönderir. Sağ üstteki yuvarlak düğmeler dükkânı ve haritayı açar, günü bitirir ve kamerayı döndürür; iki parmakla yakınlaşıp uzaklaşırsın; haritada satın almak için araziye dokun. Patika düzenlerken el düğmesini basılı tutup yürüyerek patika döşer ya da sökersin."
+        },
+        "gamepad": {
+          "en": "The left stick walks, A uses, B or LB changes the seed, X sends the dog, Y opens the shop, Back the map and LT ends the day. In a panel A presses, B closes and LB / RB change the tab.",
+          "tr": "Sol çubuk yürütür, A kullanır, B ya da LB tohumu değiştirir, X köpeği gönderir, Y dükkânı, Back haritayı açar, LT günü bitirir. Pencerelerde A basar, B kapatır, LB / RB sekmeyi değiştirir."
         }
       },
       "tips": [
         {
-          "en": "An order filled with over half its time left pays 20% more, so plant ahead.",
-          "tr": "Süresinin yarısından fazlası kalmışken tamamlanan sipariş %20 daha fazla öder; o yüzden önceden ek."
+          "en": "Build the feed mill early: one corn makes two feed, and each feed fills three times as much of a feeder as wheat.",
+          "tr": "Yem değirmenini erken kur: bir mısır iki yem eder ve her yem, yemliği buğdaydan üç kat fazla doldurur."
         },
         {
-          "en": "A day with no missed orders and at least two filled is a perfect day: it pays 40 coins and gives a lost heart back.",
-          "tr": "Hiç sipariş kaçırmadığın ve en az iki sipariş tamamladığın gün kusursuz gündür: 40 altın kazandırır ve kaybettiğin bir kalbi geri verir."
+          "en": "Keep some fertiliser in the barn. Every plot planted with it grows twice as fast and gives twice the harvest.",
+          "tr": "Ambarda biraz gübre bulundur. Gübreyle ekilen her parsel iki kat hızlı büyür ve iki kat ürün verir."
         },
         {
-          "en": "Animals with full troughs are happy and sometimes give two products at once.",
-          "tr": "Yemliği ve suluğu dolu hayvanlar mutlu olur ve bazen bir seferde iki ürün verir."
+          "en": "Decor pays for itself: each charm point adds one per cent to every order's coins, up to fifty per cent. Ducks for the home pond count too.",
+          "tr": "Süsler kendini öder: her çekicilik puanı her siparişin altınına yüzde bir ekler, en çok yüzde elliye kadar. Göletteki ördekler de sayılır."
         },
         {
-          "en": "The dog chases the nearest fox or deer, then rests for ten seconds. Running at a visitor shoos it too; each one chased off pays 5 coins.",
-          "tr": "Köpek en yakın tilkiyi ya da geyiği kovalar, sonra on saniye dinlenir. Ziyaretçinin üstüne koşarak da onu kovalarsın; kovulan her biri 5 altın kazandırır."
-        },
-        {
-          "en": "A sprinkler waters six plots every ten seconds, freeing you for the animals and the market.",
-          "tr": "Fıskiye her on saniyede altı parseli sular; böylece hayvanlara ve pazara vakit kalır."
+          "en": "Upgrade the barn before it fills: a full barn stops harvests and collections until you sell or deliver.",
+          "tr": "Ambar dolmadan geliştir: dolu ambar, satana ya da teslim edene kadar hasadı ve toplamayı durdurur."
         }
       ],
       "features": [
         {
-          "en": "A seven-day season with a star rating at the end",
-          "tr": "Sonunda yıldızla puanlanan yedi günlük bir sezon"
+          "en": "An endless farm that is saved and continues the next time you play.",
+          "tr": "Kaydedilen ve bir dahaki oyunda devam eden, sonu olmayan bir çiftlik."
         },
         {
-          "en": "Four crops and four farm animals, each with their own job",
-          "tr": "Her birinin kendi işi olan dört ekin ve dört çiftlik hayvanı"
+          "en": "Seven crops, apple and orange trees, hens and seven kinds of farm animals.",
+          "tr": "Yedi ekin, elma ve portakal ağaçları, tavuklar ve yedi çeşit çiftlik hayvanı."
         },
         {
-          "en": "A loyal dog that chases foxes and deer away",
-          "tr": "Tilkileri ve geyikleri kovalayan sadık bir köpek"
+          "en": "Six production buildings with upgrades, queues and chains such as wool to yarn to sweaters.",
+          "tr": "Geliştirmeli, sıralı ve yünden ipliğe, iplikten kazağa gibi zincirleri olan altı üretim binası."
         },
         {
-          "en": "A farm shop with plots, sprinklers, boots and animals",
-          "tr": "Parsel, fıskiye, çizme ve hayvan satan bir çiftlik dükkânı"
+          "en": "Twelve parcels of land under the clouds, each with its own scenery, and a map view of the whole farm.",
+          "tr": "Bulutların altında, her biri kendi manzarasıyla on iki parsel ve tüm çiftliği gösteren bir harita."
         },
         {
-          "en": "Easy and Normal difficulty, playable with touch or keyboard",
-          "tr": "Kolay ve Normal zorluk, dokunmatik ya da klavyeyle oynanır"
+          "en": "Paths you lay and dig up yourself, round and narrow, joining smoothly where they meet.",
+          "tr": "Kendin döşeyip söktüğün, dar ve yuvarlak, kesiştikleri yerde düzgünce birleşen patikalar."
+        },
+        {
+          "en": "A camera you turn all the way round and zoom, with the farmer's silhouette showing through buildings and trees.",
+          "tr": "Tamamen döndürüp yakınlaştırabildiğin bir kamera; binaların ve ağaçların arkasında çiftçinin silueti görünür."
         }
       ],
       "faq": [
         {
           "q": {
-            "en": "How does a run end?",
-            "tr": "Bir oyun nasıl biter?"
+            "en": "Does the game end?",
+            "tr": "Oyun bitiyor mu?"
           },
           "a": {
-            "en": "It is won after the seventh day, scored by the coins earned over the season. It ends early if the market's hearts run out; every missed order costs one.",
-            "tr": "Yedinci günün sonunda kazanılır; puan, sezon boyunca kazanılan altındır. Pazarın kalpleri biterse erken biter; kaçırılan her sipariş bir kalbe mal olur."
+            "en": "No. You decide when to end the day. The farm is saved, its Farm Value is posted as your score, and the next game continues the same farm.",
+            "tr": "Hayır. Günü ne zaman bitireceğine sen karar verirsin. Çiftlik kaydedilir, Çiftlik Değeri puan olarak gönderilir ve sonraki oyun aynı çiftlikten devam eder."
           }
         },
         {
           "q": {
-            "en": "Do upgrades carry over to the next season?",
-            "tr": "Geliştirmeler bir sonraki sezona geçer mi?"
+            "en": "Does the farm keep working while I am away?",
+            "tr": "Ben yokken çiftlik çalışmaya devam ediyor mu?"
           },
           "a": {
-            "en": "No. Every season starts with six plots, one cow and an empty wallet.",
-            "tr": "Hayır. Her sezon altı parsel, bir inek ve boş bir cüzdanla başlar."
+            "en": "Yes, for up to two hours: crops grow, hens lay and the buildings finish their queues. A card tells you what happened when you come back.",
+            "tr": "Evet, en çok iki saat boyunca: ekinler büyür, tavuklar yumurtlar ve binalar sıralarını bitirir. Döndüğünde bir kart neler olduğunu anlatır."
           }
         },
         {
           "q": {
-            "en": "What changes on Easy?",
-            "tr": "Kolay modda ne değişir?"
+            "en": "Can I start over?",
+            "tr": "Baştan başlayabilir miyim?"
           },
           "a": {
-            "en": "Longer days, more time for orders, slower drying, fewer visitors and eight hearts instead of five.",
-            "tr": "Günler daha uzun, siparişlerin süresi daha fazla, ekinler daha geç kurur, ziyaretçiler daha seyrek gelir ve pazar beş yerine sekiz kalple başlar."
+            "en": "Yes. Once a farm is saved, the menu shows a New farm button; it asks first, because the old farm is lost.",
+            "tr": "Evet. Bir çiftlik kaydedildikten sonra menüde Yeni çiftlik düğmesi çıkar; eski çiftlik silineceği için önce sorar."
           }
         }
       ]
