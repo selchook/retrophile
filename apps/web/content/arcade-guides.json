@@ -205,6 +205,126 @@
         }
       ]
     },
+    "apex-cup": {
+      "about": {
+        "en": "Apex Cup is a top-down racing championship. You drive the red car against three rivals: Kaan leans on people, Mila loves her nitro and the bold route, Viktor drives a clean line. Every race is three laps of a compact circuit with ramps, bridges over the road below, figure-eight crossings, split routes, sand traps and river jumps.\n\nThree cups, Bronze, Silver and Gold, hold four circuits each. Finish in the top three to go on: places pay prize money and cup points, and coins on the racing line add cash. Fourth costs one of your three entries and you race that circuit again; with no entries left the championship is over.\n\nBetween races, spend your cash in the garage: the rivals get faster every race.",
+        "tr": "Viraj Kupası, klasik yukarıdan bakışlı yarış oyunlarının ruhunu taşıyan bir şampiyona. Kırmızı arabayla üç rakibe karşı yarışırsın: Kaan iteklemeyi sever, Mila nitroya ve cesur rotaya bayılır, Viktor tertemiz çizgide gider. Her yarış kısa bir pistte üç turdur: rampalar, alttaki yolun üstünden geçen köprüler, sekiz pist kavşakları, ikiye ayrılan rotalar, kum tuzakları ve nehir atlayışları.\n\nBronz, Gümüş ve Altın olmak üzere üç kupanın her birinde dört pist var. Devam etmek için ilk üçe gir: dereceler ödül parası ve kupa puanı getirir, yarış çizgisindeki altın paralar da kasana eklenir. Dördüncü olursan üç giriş hakkından biri gider ve o pisti yeniden koşarsın; hakların biterse şampiyona sona erer.\n\nYarış aralarında paranı garajda harca: rakipler her yarışta hızlanır."
+      },
+      "howToPlay": [
+        {
+          "en": "On a touch screen, choose ARROWS, WHEEL or TILT steering on the menu, then press PLAY.",
+          "tr": "Dokunmatik ekranda menüden OKLAR, DİREKSİYON ya da EĞİM kontrolünü seç ve OYNA'ya bas."
+        },
+        {
+          "en": "When the start lights turn green, accelerate and steer. Brake before tight bends; hold the brake at a standstill to reverse.",
+          "tr": "Başlangıç ışıkları yeşile dönünce gaza bas ve yönlendir. Keskin virajlardan önce fren yap; dururken frene basılı tutarsan geri gidersin."
+        },
+        {
+          "en": "Fire nitro for a burst of speed and use the spring to hop over a rival, sand or a river gap. Coins give cash; red cans and green springs refill your stock.",
+          "tr": "Hızlanmak için nitroyu ateşle, bir rakibin, kumun ya da nehrin üstünden yayla atla. Altın paralar para verir; kırmızı kutular ve yeşil yaylar stoğunu doldurur."
+        },
+        {
+          "en": "The top three win prize money and cup points; fourth costs an entry and a rerun. Spend your cash in the garage, then press GO RACE.",
+          "tr": "İlk üç ödül parası ve kupa puanı alır; dördüncü bir giriş hakkı kaybeder ve pisti yeniden koşar. Paranı garajda harca, sonra YARIŞA ÇIK'a bas."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "← → or A / D steer, ↑ or W accelerates, ↓ or S brakes and reverses, Space or Z fires nitro, X or Shift hops and R puts you back on the track.",
+          "tr": "← → ya da A / D yönlendirir, ↑ ya da W gaz, ↓ ya da S fren ve geri vites; Boşluk ya da Z nitro, X ya da Shift zıplatır, R seni piste geri koyar."
+        },
+        "touch": {
+          "en": "The left thumb steers with arrows, an on-screen wheel or by tilting. On the right: the green gas pedal, the red brake pedal, the orange nitro and the blue spring button, each showing its stock.",
+          "tr": "Sol başparmak oklarla, ekrandaki direksiyonla ya da cihazı eğerek yönlendirir. Sağda yeşil gaz pedalı, kırmızı fren pedalı, turuncu nitro ve mavi yay düğmesi var; her birinde stoğun yazar."
+        },
+        "gamepad": {
+          "en": "The left stick or D-pad steers, RT is gas and LT brakes. A fires nitro, B hops, Y puts you back on the track and Start pauses.",
+          "tr": "Sol çubuk ya da yön tuşları yönlendirir, RT gaz, LT frendir. A nitroyu ateşler, B zıplatır, Y seni piste geri koyar, Start duraklatır."
+        }
+      },
+      "tips": [
+        {
+          "en": "Fire nitro on a straight or out of a bend; lit mid-corner, it carries you into the barrier.",
+          "tr": "Nitroyu düzlükte ya da viraj çıkışında ateşle; viraj ortasında yakarsan seni bariyere taşır."
+        },
+        {
+          "en": "Hit a river jump fast and straight. Come up short and you splash; land crooked and the car wobbles.",
+          "tr": "Nehir atlayışına hızlı ve düz gir. Kısa kalırsan suya düşersin, yamuk inersen araba yalpalar."
+        },
+        {
+          "en": "Sliding wears your tyres and worn tyres slide more. Fit fresh ones in the garage.",
+          "tr": "Kaymak lastikleri aşındırır, aşınan lastik daha çok kayar. Garajda yeni lastik tak."
+        },
+        {
+          "en": "Kaan bumps rather than goes round you. A heavier body pushes back, and a spring hop clears a car that blocks the way.",
+          "tr": "Kaan etrafından dolaşmak yerine çarpar. Ağır gövde onu geri iter; yolu tıkayan arabanın üstünden yayla atlayabilirsin."
+        }
+      ],
+      "features": [
+        {
+          "en": "Three cups and twelve hand-built circuits with ramps, bridges, crossings and split routes",
+          "tr": "Rampalar, köprüler, kavşaklar ve ayrılan rotalarla üç kupa ve on iki el yapımı pist"
+        },
+        {
+          "en": "Three rivals with their own driving styles who get faster every race",
+          "tr": "Her yarışta hızlanan, kendi sürüş tarzları olan üç rakip"
+        },
+        {
+          "en": "A garage with engine, tyre, turbo and body upgrades",
+          "tr": "Motor, lastik, turbo ve gövde geliştirmeleri sunan bir garaj"
+        },
+        {
+          "en": "Online races against a friend and two computer drivers",
+          "tr": "Bir arkadaşına ve iki bilgisayar sürücüsüne karşı çevrimiçi yarışlar"
+        },
+        {
+          "en": "Arrow, wheel or tilt steering on touch screens",
+          "tr": "Dokunmatik ekranda ok, direksiyon ya da eğimle sürüş"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay modu var mı?"
+          },
+          "a": {
+            "en": "Yes. Easy gives five entries instead of three, slower rivals, a cheaper garage and a quicker return after a splash. Easy runs are practice and stay off the leaderboard.",
+            "tr": "Evet. Kolay'da üç yerine beş giriş hakkın olur; rakipler daha yavaştır, garaj daha ucuzdur, suya düşünce piste daha çabuk dönersin. Kolay oyunlar antrenman sayılır, sıralamaya girmez."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I play with a friend?",
+            "tr": "Bir arkadaşımla oynayabilir miyim?"
+          },
+          "a": {
+            "en": "Yes. Create a room on ayvago.com and send your friend the invite link. You race one circuit in equal cars, with the same nitro and springs, against two computer drivers; whoever of you finishes ahead wins. Quick chat sends a short phrase during the race.",
+            "tr": "Evet. ayvago.com'da bir oda kur ve davet bağlantısını arkadaşına gönder. Eşit arabalarla, aynı nitro ve yay stoğuyla, iki bilgisayar sürücüsüne karşı tek pistte yarışırsınız; ikinizden önde bitiren kazanır. Yarışta hızlı sohbetle kısa bir mesaj gönderebilirsin."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I play it on a phone?",
+            "tr": "Telefonda oynanır mı?"
+          },
+          "a": {
+            "en": "Yes, held upright: the race fills the tall screen with the pedals under your right thumb. Tablets and computers show it in landscape. Tilt steering uses the motion sensor.",
+            "tr": "Evet, telefonu dik tutarak: yarış uzun ekranı doldurur, pedallar sağ başparmağının altındadır. Tablet ve bilgisayarda yatay açılır. Eğimle sürüş hareket sensörünü kullanır."
+          }
+        },
+        {
+          "q": {
+            "en": "Does the championship ever end in a win?",
+            "tr": "Şampiyona kazanılarak biter mi?"
+          },
+          "a": {
+            "en": "Yes. Finish all twelve races and the run ends as a win; top the Gold Cup standings to be champion.",
+            "tr": "Evet. On iki yarışı bitirince oyun galibiyetle biter; Altın Kupa'da birinci olursan şampiyon olursun."
+          }
+        }
+      ]
+    },
     "archery": {
       "about": {
         "en": "Archery puts your Ayvago character on a grassy range with a bow, five arrows and a ten-ring target. Each ring is worth its number, from 1 on the outer edge to 10 in the gold, and an arrow in the very centre of the 10 is an X that adds 5 bonus points. Arrows fly in a real arc, so farther targets need a higher aim.\n\nA run is a series of rounds. Round 1 is calm, with the target 28 m away and 23 points needed from your five arrows. From round 2 a wind blows, shown in m/s on the chip and by the flag beneath it, and it pushes every arrow sideways along its flight. Each round the target moves back and shrinks, the score to beat rises to a cap of 38, and from round 4 the target slides up and down a rail. From round 12 the rounds stop getting harder.\n\nThere are no lives: fall short of a round's target and the run is over.",
