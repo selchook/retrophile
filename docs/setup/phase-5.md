@@ -783,3 +783,19 @@ The owner steps for the database, the callable and the studio arrive with slices
    Farm Value, then leave the page; the leaderboard shows the new value. Flagged Clover Farm scores
    in the admin panel during its calibration window tell whether `maxPerSecond` needs changing.
 
+## 5.73 Lighter, clearer pages for crawlers
+**Nothing to set up for the code:** merging deploys the web app. Then, in Google Search Console
+(<https://search.google.com/search-console>, the `ayvago.com` property):
+1. ⏳ **Settings → Crawl stats:** check that Googlebot visits and what it gets back. Many 403, 429
+   or 5xx answers mean something blocks it (step 2); almost no requests mean Google has not
+   decided to crawl the site yet (step 4).
+2. ⏳ **Vercel → the project → Firewall:** no Attack Challenge Mode and no rule that challenges or
+   blocks bots; verified search engine bots must pass.
+3. ⏳ **URL Inspection → `https://ayvago.com/en` → Test live URL:** "URL is available to Google"
+   and a screenshot of the home page. Then **Request indexing** for `/en`, `/tr` and a few popular
+   game pages (about ten requests a day).
+4. ⏳ **Links from other sites:** a new domain is crawled sooner when other sites link to it (the
+   studio's social profiles, game directories, a launch post).
+5. ⏳ Check the property type: a Domain property for `ayvago.com` (or the URL prefix
+   `https://ayvago.com/`, without `www`), and in Vercel `ayvago.com` itself as the primary domain.
+

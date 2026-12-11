@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // own, and leaderboards and coming-soon game pages say noindex.
 
 vi.mock('next-intl/server', () => ({
-  getTranslations: async () => (key: string) => key,
+  getTranslations: async () => Object.assign((key: string) => key, { raw: (key: string) => key }),
   setRequestLocale: () => {},
 }));
 // The pages' components link through next-intl's navigation, which Node cannot load here.
@@ -141,5 +141,49 @@ describe('robots metadata', () => {
       index: false,
       follow: true,
     });
+  });
+});
+
+// Lighter, clearer pages for crawlers (slice 5.73).
+describe('crawl weight', () => {
+  it('gives the home page a descriptive title of its own', async () => {
+    const { generateMetadata } = await import('./[locale]/page');
+    const meta = await generateMetadata({ params: Promise.resolve({ locale: 'en' as const }) });
+    expect(meta.title).toEqual({ absolute: 'homeTitle' });
+  });
+
+  it('sends no hreflang Link header from the middleware', async () => {
+    const { routing } = await import('@/i18n/routing');
+    expect(routing.alternateLinks).toBe(false);
+  });
+
+  it('caps a shelf at SHELF_LIMIT tiles', async () => {
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    const { Shelf, SHELF_LIMIT } = await import('@/components/catalog/shelf');
+    const { getNewestGames } = await import('@/lib/catalog');
+    const games = getNewestGames();
+    expect(games.length).toBeGreaterThan(SHELF_LIMIT);
+    const node = await Shelf({ id: 'new', title: 'New', icon: null, games, locale: 'en' });
+    const { NextIntlClientProvider } = await import('next-intl');
+    const { default: en } = await import('../messages/en.json');
+    const { createElement } = await import('react');
+    const html = renderToStaticMarkup(
+      createElement(NextIntlClientProvider, {
+        locale: 'en',
+        messages: en,
+        timeZone: 'UTC',
+        children: node,
+      }),
+    );
+    expect(html.match(/<li[ >]/g)?.length).toBe(SHELF_LIMIT);
+  });
+
+  it('drops the search text from tiles that are only drawn', async () => {
+    const { toTiles, withoutSearch } = await import('@/lib/catalog/tiles');
+    const { getNewestGames } = await import('@/lib/catalog');
+    const [tile] = await toTiles(getNewestGames().slice(0, 1), 'en');
+    if (!tile) throw new Error('no tile');
+    expect(tile.search).not.toBe('');
+    expect(withoutSearch(tile)).toEqual({ ...tile, search: '' });
   });
 });

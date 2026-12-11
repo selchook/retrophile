@@ -91,7 +91,9 @@ scrolls sideways, its edges faded by CSS), then Continue playing, the Spotlight,
 three), New on Ayvago, one shelf per category and Multiplayer. Top rated is not built. Every
 section has the same header: an icon tile, the title and a "See all" pill. Rows fade at the side
 where more tiles follow and have framed arrow buttons on desktop. Continue playing and Popular this
-week are left out when empty.
+week are left out when empty. Since slice 5.73 a shelf shows at most 16 tiles (`SHELF_LIMIT`);
+its "See all" page has the rest, and the home pages carry their own title ("Ayvago – Free Online
+Games in Your Browser").
 
 *Implementation status (slice 5.53, [plan](../plan/phase-5.md#553-mouse-drag-on-the-horizontal-rows--code)):* a mouse can grab the shelves, the spotlight (one slide per drag) and the category chip rows and drag them sideways; they glide on to a snap point after release, and a drag never opens the tile it ends on. Touch and trackpads keep their native scrolling.
 

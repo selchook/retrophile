@@ -25,6 +25,14 @@ export function gameSearchText(game: CatalogGame, categoryLabels: string[]): str
   return normalizeSearch([...titles, game.slug, ...categoryLabels].join(' '));
 }
 
+/**
+ * A tile without its search text, for client components that only draw tiles (the home page's
+ * "Continue playing", which gets every game because it picks the recent ones in the browser).
+ */
+export function withoutSearch(tile: TileData): TileData {
+  return { ...tile, search: '' };
+}
+
 export async function toTiles(games: CatalogGame[], locale: Locale): Promise<TileData[]> {
   const [tc, rankings] = await Promise.all([getTranslations('categories'), getRankings()]);
   const now = Date.now();
