@@ -5,6 +5,8 @@ import {
   parseGameManifest,
   pickLocalized,
   resolveAssetUrl,
+  scoreSubmitMode,
+  scoringSchema,
   type GameManifestInput,
 } from './manifest';
 
@@ -71,6 +73,38 @@ describe('parseGameManifest', () => {
   it('rejects accumulating time scores', () => {
     const scoring = { ...orbSurge.scoring, format: 'time', accumulate: true };
     expect(issuePaths({ ...orbSurge, scoring })).toContain('scoring.accumulate');
+  });
+
+  it('defaults the score submit mode to end', () => {
+    const result = parseGameManifest(orbSurge);
+    expect(result.ok && result.manifest.scoring.submit).toBe('end');
+    expect(scoreSubmitMode(orbSurge.scoring)).toBe('end');
+  });
+
+  it('accepts progress scores for endless games (docs/adr/0036-progress-scores.md)', () => {
+    const scoring = { ...orbSurge.scoring, submit: 'progress' as const };
+    const result = parseGameManifest({ ...orbSurge, scoring });
+    expect(result.ok && result.manifest.scoring.submit).toBe('progress');
+    expect(scoreSubmitMode(scoring)).toBe('progress');
+    // The scoring object the studio emits for such a game parses on its own too.
+    expect(scoringSchema.parse(scoring).submit).toBe('progress');
+  });
+
+  it('rejects unknown submit modes and progress scores that accumulate or rank low to high', () => {
+    expect(issuePaths({ ...orbSurge, scoring: { ...orbSurge.scoring, submit: 'live' } })).toContain(
+      'scoring.submit',
+    );
+    const progress = { ...orbSurge.scoring, submit: 'progress' };
+    expect(issuePaths({ ...orbSurge, scoring: { ...progress, accumulate: true } })).toContain(
+      'scoring.submit',
+    );
+    expect(issuePaths({ ...orbSurge, scoring: { ...progress, order: 'asc' } })).toContain(
+      'scoring.submit',
+    );
+    // An end game may still rank low to high (a fastest time).
+    expect(
+      parseGameManifest({ ...orbSurge, scoring: { ...orbSurge.scoring, order: 'asc' } }).ok,
+    ).toBe(true);
   });
 
   it('rejects unknown keys so typos are caught', () => {

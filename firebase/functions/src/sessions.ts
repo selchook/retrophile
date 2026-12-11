@@ -7,12 +7,19 @@ import {
   resolveModeBoard,
   type ModeId,
 } from '../../../packages/shared/src/leaderboard';
-import { MODE_BOARD_ID } from '../../../packages/shared/src/manifest';
+import { MODE_BOARD_ID, scoreSubmitMode } from '../../../packages/shared/src/manifest';
 import { db } from './admin';
 import { requirePlayer } from './appcheck';
 import { fail } from './errors';
 import { leaderboardGame, type LeaderboardGame } from './games';
-import { applyScore, boardRef, playerCard, rankOf, refreshPlayerRows } from './leaderboards';
+import {
+  applyScore,
+  boardRef,
+  entryRef,
+  playerCard,
+  rankOf,
+  refreshPlayerRows,
+} from './leaderboards';
 import { awardPracticeProgress, awardProgress, type ProgressResult } from './progress';
 import { countAbandon, countedSeconds, countFinish, countStart, MAX_COUNTED_RUN_MS } from './stats';
 
@@ -192,6 +199,12 @@ type Verdict = { reject: string | null; flags: string[] };
  * Checks a finished run against the game's limits. Impossible results are rejected; suspicious
  * ones are flagged for review. During a game's calibration window the speed and maximum limits
  * flag instead of reject, so the limits can be tuned on real play.
+ *
+ * A progress game (`scoring.submit: 'progress'`, docs/adr/0036-progress-scores.md) reports a
+ * running total kept across visits, so the speed limit applies to what this run added: the gain
+ * over `previousBest`, the player's all-time best on the run's board before it (the whole score
+ * for a first score). `maxScore`, `minDurationMs` and the other checks read the score as for any
+ * game.
  */
 export function judgeRun(options: {
   game: LeaderboardGame;
@@ -200,10 +213,16 @@ export function judgeRun(options: {
   serverMs: number;
   allTimeBest: number | null;
   allTimePlayers: number;
+  /** Progress games only: the player's all-time best on the run's board (null: none yet). */
+  previousBest?: number | null;
   now: number;
 }): Verdict {
   const { game, score, clientMs, serverMs, allTimeBest, allTimePlayers, now } = options;
   const { scoring } = game;
+  const gained =
+    scoreSubmitMode(scoring) === 'progress'
+      ? Math.max(0, score - (options.previousBest ?? 0))
+      : score;
   const calibrating = now < game.calibrationEndsAt;
   const flags: string[] = [];
   const limit = (reason: string): Verdict | null => {
@@ -219,7 +238,7 @@ export function judgeRun(options: {
     const verdict = limit('max-score');
     if (verdict) return verdict;
   }
-  if (score / Math.max(serverMs / 1000, 1) > scoring.maxPerSecond) {
+  if (gained / Math.max(serverMs / 1000, 1) > scoring.maxPerSecond) {
     const verdict = limit('too-fast');
     if (verdict) return verdict;
   }
@@ -287,6 +306,10 @@ export async function finishSession(request: CallableRequest<unknown>): Promise<
   if (game && board !== null && mode === null && board !== game.boards[0]?.id) {
     logger.info('Unknown board, default board used', { sessionId, gameId: game.gameId, board });
   }
+  // A progress game's run (docs/adr/0036-progress-scores.md): its score is a running total, and
+  // the session keeps the best it was judged against for audits.
+  const progressRun = game ? scoreSubmitMode(game.scoring) === 'progress' : false;
+  let previousBest: number | null = null;
   const close = (fields: Record<string, unknown>) =>
     sessionRef.update({
       score,
@@ -295,6 +318,7 @@ export async function finishSession(request: CallableRequest<unknown>): Promise<
       continues,
       ...(practice ? { practice: true } : {}),
       ...(mode ? { board: mode } : {}),
+      ...(progressRun ? { submit: 'progress', previousBest } : {}),
       ...fields,
     });
 
@@ -309,9 +333,15 @@ export async function finishSession(request: CallableRequest<unknown>): Promise<
   // Every finished run counts as play time, whatever happens to its score.
   await countFinish(caller.uid, game.gameId, serverMs, now);
 
-  // The outlier check compares with the #1 of the run's own all-time board.
-  const allTime = await boardRef(game.gameId, 'all', mode).get();
+  // The outlier check compares with the #1 of the run's own all-time board. A progress game's
+  // speed limit reads the player's own best there.
+  const [allTime, ownEntry] = await Promise.all([
+    boardRef(game.gameId, 'all', mode).get(),
+    progressRun ? entryRef(game.gameId, 'all', caller.uid, mode).get() : null,
+  ]);
   const top = (allTime.get('top') as { score: number }[] | undefined) ?? [];
+  const ownBest = ownEntry?.get('score') as unknown;
+  if (typeof ownBest === 'number' && Number.isFinite(ownBest)) previousBest = ownBest;
   const verdict = judgeRun({
     game,
     score,
@@ -319,6 +349,7 @@ export async function finishSession(request: CallableRequest<unknown>): Promise<
     serverMs,
     allTimeBest: top[0]?.score ?? null,
     allTimePlayers: top.length,
+    previousBest,
     now,
   });
 

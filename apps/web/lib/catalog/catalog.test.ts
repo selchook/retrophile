@@ -48,6 +48,17 @@ describe('seed catalog', () => {
     expect(catalog.getGameBySlug('bridge-fixture')?.status).toBe('live');
   });
 
+  it('lists the progress fixture, an endless game scored on leaving (slice 5.72)', async () => {
+    let catalog = await loadCatalog();
+    expect(catalog.getGameBySlug('progress-fixture')).toBeUndefined();
+    vi.stubEnv('AYVAGO_DEV_GAMES', '1');
+    catalog = await loadCatalog();
+    const game = catalog.getGameBySlug('progress-fixture');
+    expect(game?.manifest.scoring.submit).toBe('progress');
+    // Every other game keeps the default: its score is the one in GHA_END.
+    expect(catalog.getGameBySlug('bridge-fixture')?.manifest.scoring.submit).toBe('end');
+  });
+
   it('gives the fixture game two mode boards (slice 5.62)', async () => {
     vi.stubEnv('AYVAGO_DEV_GAMES', '1');
     const catalog = await loadCatalog();
@@ -156,7 +167,7 @@ describe('seed catalog', () => {
     vi.stubEnv('AYVAGO_DEV_GAMES', '1');
     const { getAllGames } = await loadCatalog();
     for (const game of getAllGames()) {
-      if (game.slug === 'bridge-fixture' || game.status === 'coming_soon') {
+      if (game.slug.endsWith('-fixture') || game.status === 'coming_soon') {
         expect(game.coverUrl, game.slug).toBeNull();
       } else {
         expect(game.coverUrl, game.slug).toBe(

@@ -48,6 +48,8 @@ function isAllowedUrl(value: string): boolean {
   return url.protocol === 'http:' && (url.hostname === 'localhost' || url.hostname === '127.0.0.1');
 }
 
+export const SCORE_SUBMIT_MODES = ['end', 'progress'] as const;
+
 export const scoringSchema = z
   .strictObject({
     metric: z.string().regex(/^[a-z][a-z0-9_]{1,31}$/),
@@ -60,11 +62,35 @@ export const scoringSchema = z
     minDurationMs: z.number().int().nonnegative(),
     maxPerSecond: z.number().positive(),
     maxScore: z.number().positive(),
+    // How the game reports its score (docs/adr/0036-progress-scores.md). 'end': the score of a run
+    // is the one in GHA_END. 'progress': an endless game whose score is a running total that only
+    // rises (kept across visits in the game's own save); it reports the total with GHA_SCORE
+    // whenever it changes, and a run the player leaves without GHA_END is finished with the last
+    // score it reported. finishSession then judges the gain over the player's best.
+    submit: z.enum(SCORE_SUBMIT_MODES).default('end'),
   })
   .refine((s) => !(s.accumulate && s.format === 'time'), {
     message: 'time-based scores cannot accumulate',
     path: ['accumulate'],
+  })
+  // A running total is already the player's sum, and it only rises: summing or ranking it low
+  // to high would be meaningless.
+  .refine((s) => !(s.submit === 'progress' && s.accumulate), {
+    message: 'progress scores cannot accumulate',
+    path: ['submit'],
+  })
+  .refine((s) => !(s.submit === 'progress' && s.order !== 'desc'), {
+    message: 'progress scores must rank high to low (order desc)',
+    path: ['submit'],
   });
+
+/** How a game reports its score: on GHA_END only, or as a running total (GHA_SCORE). */
+export type ScoreSubmitMode = (typeof SCORE_SUBMIT_MODES)[number];
+
+/** The submit mode of a game's scoring, 'end' when the manifest leaves it out. */
+export function scoreSubmitMode(scoring: { submit?: ScoreSubmitMode }): ScoreSubmitMode {
+  return scoring.submit ?? 'end';
+}
 
 // A mode board's id (docs/adr/0032-mode-boards.md): sent by the game in GHA_END `board`
 // (protocol 2.9) and part of the board's Firestore key, so it stays short and plain.
