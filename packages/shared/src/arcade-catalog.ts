@@ -365,14 +365,15 @@ export const ARCADE_GAMES: SeedGame[] = [
     slug: 'clover-farm',
     title: { en: 'Clover Farm', tr: 'Yonca Çiftliği' },
     description: {
-      en: "Run your own little farm! Plant wheat, carrots, corn and pumpkins, water them with your can and harvest them when they ripen. Milk the cows, shear the sheep and the alpaca, let the pigs dig up truffles, and keep the feeder and the water trough full so the animals stay happy. Fill the market stall's orders before their time runs out, chase off the foxes that sneak into the field and the deer at the feeder, or send your loyal dog. After every day, spend your coins on more plots, a sprinkler, a bigger basket and new animals. Finish the seven-day season and collect the stars; miss too many orders and the market loses trust.",
-      tr: 'Kendi küçük çiftliğini işlet! Tarlaya buğday, havuç, mısır ve balkabağı ek, kovanla sula ve olgunlaşınca hasat et. İnekleri sağ, koyunları ve alpakayı kırk, domuzlara trüf kazdır; yemliği samanla, suluğu suyla dolu tut ki hayvanlar mutlu olsun. Pazar tezgâhına gelen siparişleri süreleri bitmeden hazırla, tarlaya dadanan tilkileri ve yemliğe gelen geyikleri kovala ya da sadık köpeğini gönder. Her günün sonunda kazandığın altınlarla yeni parseller, fıskiye, büyük sepet ve yeni hayvanlar al. Yedi günlük sezonu bitir ve yıldızları topla; çok fazla sipariş kaçırırsan pazarın güveni biter.',
+      en: "Grow a small field into a big farm! Plant wheat, carrots, corn, pumpkins, tomatoes, cabbages and melons, and grow apple and orange trees. Collect the hens' eggs, milk the cows, shear the sheep, alpacas and llamas, and let the donkey, the horse and the bull give fertiliser for the fields. Build a feed mill, a flour mill, a bakery, a dairy, a weaving shed and a fruit press, and turn your harvest into bread, cakes, cheese, sweaters and jam. Fill the market stall's orders and the special orders of the delivery truck, then buy the twelve parcels around your farm one by one, each with its own scenery. Decorate the farm to make it charming, and orders pay more. Chase off foxes and deer with your dog. The farm never ends: end the day to save it and post its Farm Value as your score, then carry on tomorrow where you left off.",
+      tr: 'Küçük bir tarladan koca bir çiftliğe! Buğday, havuç, mısır, balkabağı, domates, lahana ve kavun ek; elma ve portakal ağaçları dik. Tavukların yumurtasını topla, inekleri sağ, koyunları, alpakaları ve lamaları kırk; eşek, at ve boğa tarlaya gübre versin. Yem değirmeni, un değirmeni, fırın, mandıra, dokuma atölyesi ve meyve sıkma evi kur; ekmek, pasta, peynir, kazak ve reçel üret. Pazar tezgâhındaki siparişleri ve ara sıra gelen kamyonun özel siparişlerini doldur, kazandığınla çevredeki on iki parseli birer birer satın al; her birinin kendi manzarası var. Çiftliği süslerle güzelleştir: siparişler daha çok kazandırır. Tilkileri ve geyikleri köpeğinle kovala. Oyun bitmez: günü bitirdiğinde çiftliğin kaydedilir ve Çiftlik Değeri puanın olur, ertesi gün kaldığın yerden devam edersin.',
     },
     category: 'casual',
     categories: ['casual', 'arcade'],
     tags: ['clover', 'farm', 'retro'],
     orientation: 'landscape',
-    input: ['touch', 'keyboard', 'mouse'],
+    input: ['touch', 'keyboard', 'gamepad', 'mouse'],
+    version: '2.0.0',
     addedAt: '2026-12-10',
   }),
   arcadeGame({
