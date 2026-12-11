@@ -9,6 +9,13 @@ import { ShelfHeader } from './shelf-header';
 import { ShelfScroller } from './shelf-scroller';
 import styles from './catalog.module.css';
 
+/**
+ * Tiles a shelf shows at most (slice 5.73). Its "See all" page lists the rest. Uncapped, the home
+ * page put every game on the New shelf and every game again on each of its category shelves:
+ * about 400 tiles and 2 MB of HTML, which Google crawls slowly on a new site.
+ */
+export const SHELF_LIMIT = 16;
+
 export async function Shelf({
   id,
   title,
@@ -17,6 +24,7 @@ export async function Shelf({
   locale,
   seeAllHref,
   ranked = false,
+  limit = SHELF_LIMIT,
 }: {
   id: string;
   title: string;
@@ -27,8 +35,11 @@ export async function Shelf({
   seeAllHref?: string;
   /** Numbers the tiles 1, 2, 3 … like the Most played page ("Popular this week"). */
   ranked?: boolean;
+  /** The most tiles shown (default SHELF_LIMIT); the "See all" page has every game. */
+  limit?: number;
 }) {
   if (games.length === 0) return null;
+  games = games.slice(0, limit);
   const [t, tMostPlayed, tiles, labels] = await Promise.all([
     getTranslations('home'),
     getTranslations('mostPlayed'),

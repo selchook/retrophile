@@ -103,6 +103,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.70 | The game toolbar keeps to one line at every width: Play adds the sound button, which pushed fullscreen onto a second line (Ayvago Winter Cup, and any game with a long title, a best score or the vote pill on a mid-width screen); the buttons keep their size, the title and the score shorten, and the compact phone form now starts below 540 px (owner request) | ✅ code |
 | 5.71 | The root URL `https://ayvago.com/` in the sitemap, first, and an `x-default` hreflang (the English page, as on the pages themselves) on every sitemap entry; Search Console showed "No referring sitemaps detected" for the root (owner request) | ✅ code · ⏳ resubmit the sitemap |
 | 5.72 | Scores for endless games, kept when the player leaves: an optional `scoring.submit: 'progress'` in the manifest; the game reports its running score with `GHA_SCORE`, and a solo run left without `GHA_END` (a new run, Replay, another page, the tab closing with `keepalive`) is finished with the last one; `finishSession` limits the gain over the player's best instead of the running total (owner request for Clover Farm, [ADR 0036](../adr/0036-progress-scores.md)) | ✅ code · ⏳ functions deploy on merge |
+| 5.73 | Lighter, clearer pages for crawlers: a shelf shows at most 16 tiles (the home page put every game on New and again on each category shelf, about 400 tiles and 2 MB of HTML), Continue playing gets its tiles without the search text, the middleware sends no hreflang `Link` header (its `x-default` named the redirecting locale-less URL), and the home pages get a descriptive title; Search Console listed every page as "Discovered – currently not indexed" for a month (owner request) | ✅ code · ⏳ request indexing |
 
 ## 5.1 Player characters ✅
 
@@ -5049,4 +5050,42 @@ is already part of the protocol), so the studio's adapter copy stays as it is.
   emits `submit: 'progress'`.
 - `maxPerSecond` for Clover Farm is calibrated on real play: its calibration window, from
   2026-12-10, flags instead of rejecting.
+
+## 5.73 Lighter, clearer pages for crawlers ✅ code
+
+Search Console listed every page of ayvago.com as "Discovered – currently not indexed" a month
+after the sitemap was submitted: Google knew the URLs but had not crawled them. A local production
+build fetched with Googlebot's user agent found nothing that blocks indexing (robots.txt allows
+all, no `noindex` on indexable pages, a canonical and hreflang links on every page, the guide's
+text server-rendered), but three weak points. A crawler's first look at a new site is cheap only
+if its pages are; these make them lighter and their signals agree.
+
+**What changed:**
+- **Shelves capped** (`components/catalog/shelf.tsx`): a shelf shows at most `SHELF_LIMIT` (16)
+  tiles; its "See all" page lists the rest. The home page put every game on New on Ayvago and every
+  game again on each of its category shelves: about 400 tiles, `/en` 2.07 MB of HTML with 1.23 MB
+  of inline RSC payload. Now `/en` is 0.95 MB (0.61 MB payload), `/tr` 0.97 MB (was 2.09 MB). The
+  search and favourites pages pass shorter lists already; the about page's shelf is short.
+- **Continue playing** (`app/[locale]/page.tsx`, `lib/catalog/tiles.ts` `withoutSearch`): it still
+  gets every game, since it picks the recent ones in the browser, but without each tile's search
+  text, which only the list pages use.
+- **No middleware hreflang header** (`i18n/routing.ts`, `alternateLinks: false`): next-intl's
+  middleware added a `Link` header whose `x-default` named the locale-less URL (`/games/<slug>`),
+  which only redirects, while the `<head>` and the sitemap name the English page. The HTML and the
+  sitemap keep one consistent set.
+- **Home title** (`app/[locale]/page.tsx` `generateMetadata`, `metadata.homeTitle`): "Ayvago – Free
+  Online Games in Your Browser" / "Ayvago – Tarayıcıda Ücretsiz Online Oyunlar" instead of the bare
+  "Ayvago".
+
+**Deviations:** none from the spec; the home page's shelves were never meant to hold the whole
+catalog (each has a "See all" page).
+
+**Tests:** `app/seo.test.ts` (+4: the home page's absolute title, no middleware `Link` header, a
+shelf capped at `SHELF_LIMIT` rendered with the messages, `withoutSearch`). A local production build
+checked with Googlebot's user agent: `/` 307 to `/en`, `/en` and `/tr` 200 with the new titles and
+no `Link` header, game and category pages unchanged; Playwright on desktop and an iPhone 13
+profile: every home shelf shows at most 16 tiles with "See all", no page errors.
+
+**Open:** what keeps Google from crawling is not visible in the code (crawl stats, the firewall,
+links from other sites); the setup steps list what the owner checks.
 

@@ -1,4 +1,5 @@
 import { GAME_CATEGORIES, type Locale } from '@ayvago/shared';
+import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CategoryChips } from '@/components/catalog/category-chips';
 import { ContinueShelf } from '@/components/catalog/continue-shelf';
@@ -26,7 +27,19 @@ import {
 import { popularThisWeek } from '@/lib/catalog/most-played';
 import { getRankings, rankGames } from '@/lib/catalog/rankings';
 import { pickSpotlight } from '@/lib/catalog/spotlight';
-import { getTileLabels, toTiles } from '@/lib/catalog/tiles';
+import { getTileLabels, toTiles, withoutSearch } from '@/lib/catalog/tiles';
+
+// The home page's own title (slice 5.73): the layout's default was the bare brand name, which says
+// nothing about the site in search results.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'metadata' });
+  return { title: { absolute: t('homeTitle') } };
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -96,7 +109,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         title={continueTitle}
         seeAllLabel={t('home.seeAll')}
         seeAllName={t('home.seeAllNamed', { title: continueTitle })}
-        tiles={allTiles}
+        tiles={allTiles.map(withoutSearch)}
         labels={labels}
       />
       {slides.length > 0 ? (
