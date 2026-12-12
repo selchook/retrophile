@@ -313,8 +313,8 @@
             "tr": "Telefonda oynanır mı?"
           },
           "a": {
-            "en": "Yes, held upright: the race fills the tall screen with the pedals under your right thumb. Tablets and computers show it in landscape. Tilt steering uses the motion sensor.",
-            "tr": "Evet, telefonu dik tutarak: yarış uzun ekranı doldurur, pedallar sağ başparmağının altındadır. Tablet ve bilgisayarda yatay açılır. Eğimle sürüş hareket sensörünü kullanır."
+            "en": "Yes, held sideways: it plays in landscape everywhere, steering under your left thumb, pedals under your right. Tilt steering uses the motion sensor.",
+            "tr": "Evet, telefonu yan tutarak: oyun her cihazda yatay açılır, böylece telefonda da önündeki pist geniş görünür; direksiyon sol, pedallar sağ başparmağının altındadır. Eğimle sürüş hareket sensörünü kullanır."
           }
         },
         {
@@ -1845,8 +1845,8 @@
     },
     "clover-farm": {
       "about": {
-        "en": "Clover Farm is a cosy 3D farm tycoon with no end. You start with a red barn, a few plots of soil, two hens, a cow and fifty coins, and you walk your farmer round it yourself: one button plants, harvests, milks, shears, fills the feeders and opens the buildings.\n\nThe market stall always has orders waiting, and from level 6 a delivery truck brings bigger special ones. Their coins buy animals, six production buildings that turn crops and milk into bread, cheese, sweaters and jam, decorations that make orders pay more, and the twelve parcels around the farm. Each parcel waits under drifting clouds, then reveals its own scenery: a stream, a lake, an orchard, pines and more.\n\nThe farm is saved as you play. When you end the day, its Farm Value becomes your score: every coin the farm has earned plus what you have put into land, animals, buildings and decor. It never goes down, so every day adds to the last.",
-        "tr": "Yonca Çiftliği, sonu olmayan sıcak bir 3D çiftlik işletme oyunu. Kırmızı bir ambar, birkaç tarla parseli, iki tavuk, bir inek ve elli altınla başlarsın; çiftçini çiftlikte kendin gezdirirsin. Tek bir düğme ekim yapar, hasat eder, süt sağar, yün kırkar, yemlikleri doldurur ve binaları açar.\n\nPazar tezgâhında her zaman bekleyen siparişler olur; 6. seviyeden sonra bir kamyon daha büyük özel siparişler getirir. Kazandığın altınlarla hayvan, ekini ve sütü ekmeğe, peynire, kazağa ve reçele çeviren altı üretim binası, siparişleri daha kazançlı yapan süsler ve çiftliğin çevresindeki on iki parsel alırsın. Her parsel bulutların altında bekler, sonra kendi manzarasını gösterir: dere, göl, meyve bahçesi, çamlar ve dahası.\n\nÇiftlik sen oynarken kaydedilir. Günü bitirdiğinde Çiftlik Değeri puanın olur: çiftliğin kazandığı tüm altınlar ile araziye, hayvanlara, binalara ve süslere yatırdıkların. Bu değer hiç düşmez; her gün bir öncekinin üstüne ekler."
+        "en": "Clover Farm is a cosy 3D farm tycoon with no end. You start with a red barn, a few plots of soil, two hens, a cow and fifty coins, and you walk your farmer round it yourself: one button plants, harvests, milks, shears, fills the feeders and opens the buildings.\n\nThe market stall always has orders waiting, and from level 6 a delivery truck brings bigger special ones. Their coins buy animals, six production buildings that turn crops and milk into bread, cheese, sweaters and jam, decorations that make orders pay more, and the twelve parcels around the farm. Each parcel waits under drifting clouds, then reveals its own scenery: a stream, a lake, an orchard, pines and more.\n\nThe farm is saved as you play, and its Farm Value is your score: every coin the farm has earned plus what you have put into land, animals, buildings and decor. It goes to the leaderboard when you leave and never goes down, so every visit adds to the last.",
+        "tr": "Yonca Çiftliği, sonu olmayan sıcak bir 3D çiftlik işletme oyunu. Kırmızı bir ambar, birkaç tarla parseli, iki tavuk, bir inek ve elli altınla başlarsın; çiftçini çiftlikte kendin gezdirirsin. Tek bir düğme ekim yapar, hasat eder, süt sağar, yün kırkar, yemlikleri doldurur ve binaları açar.\n\nPazar tezgâhında her zaman bekleyen siparişler olur; 6. seviyeden sonra bir kamyon daha büyük özel siparişler getirir. Kazandığın altınlarla hayvan, ekini ve sütü ekmeğe, peynire, kazağa ve reçele çeviren altı üretim binası, siparişleri daha kazançlı yapan süsler ve çiftliğin çevresindeki on iki parsel alırsın. Her parsel bulutların altında bekler, sonra kendi manzarasını gösterir: dere, göl, meyve bahçesi, çamlar ve dahası.\n\nÇiftlik sen oynarken kaydedilir ve Çiftlik Değeri puanındır: çiftliğin kazandığı tüm altınlar ile araziye, hayvanlara, binalara ve süslere yatırdıkların. Ayrıldığında skor tablosuna yazılır ve hiç düşmez; her ziyaret bir öncekinin üstüne ekler."
       },
       "howToPlay": [
         {
@@ -1874,22 +1874,22 @@
           "tr": "Kendi patikalarını döşe ya da eskilerini sök: dükkânın Çiftlik sekmesinde Patikalar'ı aç (ya da P'ye bas), sonra kullan düğmesini basılı tutup yürü. Her yeni kare bir altın, sökmek bedava. Patika arazinde tarla, ağıl, arsa, süs yeri, su ve bina dışında her yere döşenir."
         },
         {
-          "en": "Press the house button when you want to stop. The farm is saved, its Farm Value is your score, and next time you carry on where you left off.",
-          "tr": "Bırakmak istediğinde ev düğmesine bas. Çiftlik kaydedilir, Çiftlik Değeri puanın olur ve bir dahaki sefere kaldığın yerden devam edersin."
+          "en": "Stop whenever you like: there is no end of the day to press. The farm is saved all the time, your latest Farm Value goes to the leaderboard when you leave, and next time you carry on where you left off.",
+          "tr": "İstediğin an bırak: basman gereken bir gün sonu yok. Çiftlik sürekli kaydedilir, ayrıldığında son Çiftlik Değerin skor tablosuna yazılır ve bir dahaki sefere kaldığın yerden devam edersin."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "WASD or the arrows walk; Space or E uses (hold it beside an animal). Q opens the seed window and 1–7 pick a seed, F sends the dog, B opens the shop, T the tasks, M the map, P the paths and H ends the day. C and V turn the camera, a drag with the middle mouse button turns it freely and the mouse wheel zooms. In a panel the arrows move, Enter presses and Esc closes.",
-          "tr": "WASD ya da oklar yürütür; Boşluk ya da E kullanır (hayvanın yanında basılı tut). Q tohum penceresini açar, 1–7 tohum seçer, F köpeği gönderir, B dükkânı, T görevleri, M haritayı, P patikaları açar, H günü bitirir. C ve V kamerayı döndürür, farenin orta tuşuyla sürükleyerek serbestçe çevirir, tekerlekle yakınlaşıp uzaklaşırsın. Pencerelerde oklar gezer, Enter basar, Esc kapatır."
+          "en": "WASD or the arrows walk; Space or E uses (hold it beside an animal). Q opens the seed window and 1–7 pick a seed, F sends the dog, B opens the shop, T the tasks, M the map and P the paths. C and V turn the camera, a drag with the middle mouse button turns it freely and the mouse wheel zooms. In a panel the arrows move, Enter presses and Esc closes.",
+          "tr": "WASD ya da oklar yürütür; Boşluk ya da E kullanır (hayvanın yanında basılı tut). Q tohum penceresini açar, 1–7 tohum seçer, F köpeği gönderir, B dükkânı, T görevleri, M haritayı, P patikaları açar. C ve V kamerayı döndürür, farenin orta tuşuyla sürükleyerek serbestçe çevirir, tekerlekle yakınlaşıp uzaklaşırsın. Pencerelerde oklar gezer, Enter basar, Esc kapatır."
         },
         "touch": {
-          "en": "Drag on the left half to walk. The hand button uses, the arrows button opens the seed window and the dog button sends the dog. The round buttons top right open the shop, the tasks and the map, end the day and turn the camera; pinch with two fingers to zoom; on the map, tap land to buy it. In the paths' editor, hold the hand button and walk to lay or dig up a path.",
-          "tr": "Yürümek için sol yarıda sürükle. El düğmesi kullanır, oklu düğme tohum penceresini açar, köpek düğmesi köpeği gönderir. Sağ üstteki yuvarlak düğmeler dükkânı, görevleri ve haritayı açar, günü bitirir ve kamerayı döndürür; iki parmakla yakınlaşıp uzaklaşırsın; haritada satın almak için araziye dokun. Patika düzenlerken el düğmesini basılı tutup yürüyerek patika döşer ya da sökersin."
+          "en": "Drag on the left half to walk. The hand button uses (a tap on the tag over what you face does the same), a tap on the seed chip or the arrows button opens the seed window and the dog button sends the dog. The round buttons top right open the shop, the tasks and the map and turn the camera; pinch with two fingers to zoom; on the map, tap land to buy it. In the paths' editor, hold the hand button and walk to lay or dig up a path.",
+          "tr": "Yürümek için sol yarıda sürükle. El düğmesi kullanır (baktığın şeyin üstündeki etikete dokunmak da aynısını yapar), tohum çipine ya da oklu düğmeye dokunmak tohum penceresini açar, köpek düğmesi köpeği gönderir. Sağ üstteki yuvarlak düğmeler dükkânı, görevleri ve haritayı açar ve kamerayı döndürür; iki parmakla yakınlaşıp uzaklaşırsın; haritada satın almak için araziye dokun. Patika düzenlerken el düğmesini basılı tutup yürüyerek patika döşer ya da sökersin."
         },
         "gamepad": {
-          "en": "The left stick walks, A uses, B or LB opens the seed window, X sends the dog, Y opens the shop, RT the tasks, Back the map and LT ends the day. In a panel A presses, B closes and LB / RB change the tab.",
-          "tr": "Sol çubuk yürütür, A kullanır, B ya da LB tohum penceresini açar, X köpeği gönderir, Y dükkânı, RT görevleri, Back haritayı açar, LT günü bitirir. Pencerelerde A basar, B kapatır, LB / RB sekmeyi değiştirir."
+          "en": "The left stick walks, A uses, B or LB opens the seed window, X sends the dog, Y opens the shop, RT the tasks and Back the map. In a panel A presses, B closes and LB / RB change the tab.",
+          "tr": "Sol çubuk yürütür, A kullanır, B ya da LB tohum penceresini açar, X köpeği gönderir, Y dükkânı, RT görevleri, Back haritayı açar. Pencerelerde A basar, B kapatır, LB / RB sekmeyi değiştirir."
         }
       },
       "tips": [
@@ -1943,8 +1943,8 @@
             "tr": "Oyun bitiyor mu?"
           },
           "a": {
-            "en": "No. You decide when to end the day. The farm is saved, its Farm Value is posted as your score, and the next game continues the same farm.",
-            "tr": "Hayır. Günü ne zaman bitireceğine sen karar verirsin. Çiftlik kaydedilir, Çiftlik Değeri puan olarak gönderilir ve sonraki oyun aynı çiftlikten devam eder."
+            "en": "No. Play as long as you like and leave whenever you want. The farm is saved, your latest Farm Value is posted as your score when you leave, and the next game continues the same farm.",
+            "tr": "Hayır. İstediğin kadar oyna, istediğin an ayrıl. Çiftlik kaydedilir, ayrıldığında son Çiftlik Değerin puan olarak gönderilir ve sonraki oyun aynı çiftlikten devam eder."
           }
         },
         {
