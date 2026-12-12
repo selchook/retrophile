@@ -220,8 +220,8 @@
           "tr": "Başlangıç ışıkları yeşile dönünce gaza bas ve yönlendir. Keskin virajlardan önce fren yap; dururken frene basılı tutarsan geri gidersin."
         },
         {
-          "en": "Fire nitro for a burst of speed and use the spring to hop over a rival, sand or a river gap. Coins give cash; red cans and green springs refill your stock.",
-          "tr": "Hızlanmak için nitroyu ateşle, bir rakibin, kumun ya da nehrin üstünden yayla atla. Altın paralar para verir; kırmızı kutular ve yeşil yaylar stoğunu doldurur."
+          "en": "Fire nitro for a burst of speed. Hold DRIFT through a tight bend: sparks charge blue, then orange, and letting go fires a boost. Coins give cash; red cans refill nitro.",
+          "tr": "Hızlanmak için nitroyu ateşle. Keskin bir virajda direksiyonu çevirirken DRİFT'i basılı tut: kıvılcımlar önce maviye, sonra turuncuya döner; bırakınca hız patlaması gelir. Altın paralar para verir, kırmızı kutular nitronu doldurur."
         },
         {
           "en": "The top three win prize money and cup points; fourth costs an entry and a rerun. Spend your cash in the garage, then press GO RACE.",
@@ -230,16 +230,16 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "← → or A / D steer, ↑ or W accelerates, ↓ or S brakes and reverses, Space or Z fires nitro, X or Shift hops and R puts you back on the track.",
-          "tr": "← → ya da A / D yönlendirir, ↑ ya da W gaz, ↓ ya da S fren ve geri vites; Boşluk ya da Z nitro, X ya da Shift zıplatır, R seni piste geri koyar."
+          "en": "← → or A / D steer, ↑ or W accelerates, ↓ or S brakes and reverses, Space or Z fires nitro, holding Shift drifts and R puts you back on the track.",
+          "tr": "← → ya da A / D yönlendirir, ↑ ya da W gaz, ↓ ya da S fren ve geri vites; Boşluk ya da Z nitroyu ateşler, Shift'i basılı tutarsan drift atarsın, R seni piste geri koyar."
         },
         "touch": {
-          "en": "The left thumb steers with arrows, an on-screen wheel or by tilting. On the right: the green gas pedal, the red brake pedal, the orange nitro and the blue spring button, each showing its stock.",
-          "tr": "Sol başparmak oklarla, ekrandaki direksiyonla ya da cihazı eğerek yönlendirir. Sağda yeşil gaz pedalı, kırmızı fren pedalı, turuncu nitro ve mavi yay düğmesi var; her birinde stoğun yazar."
+          "en": "The left thumb steers with arrows, an on-screen wheel or by tilting. On the right: the green gas pedal, the red brake pedal, the orange nitro showing your cans and the blue drift button.",
+          "tr": "Sol başparmak oklarla, ekrandaki direksiyonla ya da cihazı eğerek yönlendirir. Sağda yeşil gaz pedalı, kırmızı fren pedalı, kalan kutularını gösteren turuncu nitro ve mavi drift düğmesi var."
         },
         "gamepad": {
-          "en": "The left stick or D-pad steers, RT is gas and LT brakes. A fires nitro, B hops, Y puts you back on the track and Start pauses.",
-          "tr": "Sol çubuk ya da yön tuşları yönlendirir, RT gaz, LT frendir. A nitroyu ateşler, B zıplatır, Y seni piste geri koyar, Start duraklatır."
+          "en": "The left stick or D-pad steers, RT is gas and LT brakes. A fires nitro, hold B or RB to drift, Y puts you back on the track and Start pauses.",
+          "tr": "Sol çubuk ya da yön tuşları yönlendirir, RT gaz, LT frendir. A nitroyu ateşler, B ya da RB'yi basılı tutarsan drift atarsın, Y seni piste geri koyar, Start duraklatır."
         }
       },
       "tips": [
@@ -252,12 +252,12 @@
           "tr": "Nehir atlayışına hızlı ve düz gir. Kısa kalırsan suya düşersin, yamuk inersen araba yalpalar."
         },
         {
-          "en": "Sliding wears your tyres and worn tyres slide more. Fit fresh ones in the garage.",
-          "tr": "Kaymak lastikleri aşındırır, aşınan lastik daha çok kayar. Garajda yeni lastik tak."
+          "en": "Sliding and drifting wear your tyres, and worn tyres slide more. Fit fresh ones in the garage.",
+          "tr": "Kaymak da drift de lastikleri aşındırır, aşınan lastik daha çok kayar. Garajda yeni lastik tak."
         },
         {
-          "en": "Kaan bumps rather than goes round you. A heavier body pushes back, and a spring hop clears a car that blocks the way.",
-          "tr": "Kaan etrafından dolaşmak yerine çarpar. Ağır gövde onu geri iter; yolu tıkayan arabanın üstünden yayla atlayabilirsin."
+          "en": "Kaan bumps rather than goes round you; a heavier body pushes back. Let go of a drift as the road straightens: a wall or an overlong slide wastes the charge.",
+          "tr": "Kaan etrafından dolaşmak yerine çarpar; ağır gövde onu geri iter. Drifti yol düzelirken bırak: duvara sürtünür ya da kaymayı fazla uzatırsan biriktirdiğin güç boşa gider."
         }
       ],
       "features": [
@@ -268,6 +268,10 @@
         {
           "en": "Three rivals with their own driving styles who get faster every race",
           "tr": "Her yarışta hızlanan, kendi sürüş tarzları olan üç rakip"
+        },
+        {
+          "en": "Drifts that charge a two-step boost",
+          "tr": "İki kademede hız biriktiren driftler"
         },
         {
           "en": "A garage with engine, tyre, turbo and body upgrades",
@@ -299,8 +303,8 @@
             "tr": "Bir arkadaşımla oynayabilir miyim?"
           },
           "a": {
-            "en": "Yes. Create a room on ayvago.com and send your friend the invite link. You race one circuit in equal cars, with the same nitro and springs, against two computer drivers; whoever of you finishes ahead wins. Quick chat sends a short phrase during the race.",
-            "tr": "Evet. ayvago.com'da bir oda kur ve davet bağlantısını arkadaşına gönder. Eşit arabalarla, aynı nitro ve yay stoğuyla, iki bilgisayar sürücüsüne karşı tek pistte yarışırsınız; ikinizden önde bitiren kazanır. Yarışta hızlı sohbetle kısa bir mesaj gönderebilirsin."
+            "en": "Yes. Create a room on ayvago.com and send your friend the invite link. You race one circuit in equal cars, with the same nitro, against two computer drivers; whoever of you finishes ahead wins. Quick chat sends a short phrase during the race.",
+            "tr": "Evet. ayvago.com'da bir oda kur ve davet bağlantısını arkadaşına gönder. Eşit arabalarla, aynı nitro stoğuyla, iki bilgisayar sürücüsüne karşı tek pistte yarışırsınız; ikinizden önde bitiren kazanır. Yarışta hızlı sohbetle kısa bir mesaj gönderebilirsin."
           }
         },
         {
