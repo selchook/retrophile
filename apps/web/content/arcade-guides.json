@@ -6985,6 +6985,120 @@
         }
       ]
     },
+    "paradox-isles": {
+      "about": {
+        "en": "Paradox Isles is a calm puzzle game about paths that should not exist. Fifteen small islands float in a soft sky, built from blocks seen at an angle, and the rule is simple: where two walkways line up on your screen, they are joined. A ledge far behind a tower can meet one right in front of it, and your hero simply strolls across.\n\nEvery island hides a way to the glowing pad. Turn cranks to swing bridges or tip a tower over, slide pillars, step on plates that raise hidden stairs, carry keys to frozen locks and, in the frost, turn a whole island to see it from a new side.\n\nEach of the three chapters, Meadow, Dunes and Frost, adds a new trick. There is no timer and no way to fail.",
+        "tr": "Paradoks Adaları, var olmaması gereken yollar üzerine sakin bir bulmaca oyunudur. Yumuşak bir gökyüzünde, yandan görülen bloklarla kurulmuş on beş küçük ada süzülür. Kural basit: ekranında hizalanan iki yol birbirine bağlıdır. Bir kulenin çok gerisindeki çıkıntı tam önündeki çıkıntıyla buluşabilir ve kahramanın hiçbir tuhaflık yokmuş gibi karşıya yürür.\n\nHer ada, parlayan hedef taşına giden bir yol saklar. Köprüleri döndürmek ya da koca bir kuleyi yan yatırmak için kolları çevir, taş sütunları aşağı yukarı kaydır, gizli merdivenleri kaldıran basınç taşlarına bas, anahtarları donmuş kilitlere taşı. Ayaz bölümünde ise bütün adayı çevirip ona yeni bir yönden bak.\n\nAdalar üç bölüme ayrılır: Çayır, Kumullar ve Ayaz. Her bölüm yeni bir numara getirir. Süre yok, kaybetmek yok: acele etme, istediğin hamleyi geri al, takılınca ipucu iste."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY and choose an island on the chapter map. Clearing an island opens the next one.",
+          "tr": "OYNA'ya bas ve bölüm haritasından bir ada seç. Bir adayı geçince sıradaki açılır."
+        },
+        {
+          "en": "Walk your hero to the glowing pad. Tiles whose edges meet on screen are joined, even when one lies far behind the other; a sparkle marks such a seam.",
+          "tr": "Kahramanını parlayan hedef taşına yürüt. Kenarları ekranda buluşan taşlar, biri diğerinin çok gerisinde olsa bile birbirine bağlıdır; böyle bir eklemi bir pırıltı gösterir."
+        },
+        {
+          "en": "Change the island to open new paths: turn cranks, slide pillars by their knobs, step on pressure plates and carry keys to their locks.",
+          "tr": "Yeni yollar açmak için adayı değiştir: kolları çevir, sütunları düğmelerinden kaydır, basınç taşlarına bas, anahtarları kilitlerine götür."
+        },
+        {
+          "en": "Each island has two gems. A clear scores the island, 150 per gem and up to 400 for reaching par; a hint halves that bonus.",
+          "tr": "Her adada iki mücevher var. Bir ada geçilince ada puanı, mücevher başına 150 puan ve hedefe pardaki kadar az hamleyle varırsan 400'e kadar hamle puanı kazanırsın. İpucu almak hamle puanını yarıya indirir."
+        },
+        {
+          "en": "Clear the fifteenth island to finish the run, or press END RUN on the map to bank your score at any time.",
+          "tr": "Turu bitirmek için on beşinci adayı geç ya da puanını kaydetmek için istediğin an haritada TURU BİTİR'e bas."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Arrows or WASD step along the diagonals (Up = up-right, Right = down-right). Space or Enter turns the selected crank or grabs a pillar (arrows slide it, X lets go); Q and E pick a handle, Z undoes, R restarts, H hints, M opens the map.",
+          "tr": "Oklar ya da WASD köşegenlerde adım attırır (Yukarı sağ yukarıya, Sağ sağ aşağıya). Boşluk ya da Enter seçili kolu çevirir ya da sütunu tutar (oklar onu kaydırır, X bırakır); Q ve E kol seçer, Z geri alır, R yeniden başlatır, H ipucu verir, M haritayı açar."
+        },
+        "touch": {
+          "en": "Tap a tile to walk there, tap a crank to turn it and drag a pillar's knob to slide it. The four round buttons open the map, restart, hint and undo.",
+          "tr": "Yürümek için bir taşa, çevirmek için bir kola dokun; sütunu kaydırmak için düğmesini sürükle. Dört yuvarlak düğme haritayı açar, yeniden başlatır, ipucu verir ve geri alır."
+        },
+        "mouse": {
+          "en": "Click tiles and cranks; drag pillar knobs.",
+          "tr": "Taşlara ve kollara tıkla, sütun düğmelerini sürükle."
+        },
+        "gamepad": {
+          "en": "The D-pad or stick steps like the arrows. A turns a crank or grabs a pillar (B lets go), LB and RB pick a handle, X undoes, Y hints, LT restarts, Back opens the map and Start pauses. On the map, A plays and RB twice ends the run.",
+          "tr": "Yön tuşları ya da çubuk oklar gibi adım attırır. A kolu çevirir ya da sütunu tutar (B bırakır), LB ve RB kol seçer, X geri alır, Y ipucu verir, LT yeniden başlatır, Back haritayı açar, Start duraklatır. Haritada A adayı açar, RB'ye iki kez basmak turu bitirir."
+        }
+      },
+      "tips": [
+        {
+          "en": "When stuck, stop seeing the island as a 3D shape and look at the flat picture: any two edges that touch on screen are a road.",
+          "tr": "Takıldığında adaya üç boyutlu bir şekil gibi bakmayı bırak, düz resme bak: ekranda değen her iki kenar bir yoldur."
+        },
+        {
+          "en": "A crank tips a tower only while your hero stands elsewhere, but a flat turning bridge carries the hero along.",
+          "tr": "Bir kol, kahramanın başka bir yerde durduğu sürece kuleyi yan yatırabilir; düz dönen bir köprü ise kahramanı da üstünde taşır."
+        },
+        {
+          "en": "Undo is free and the hint shows the next move from where you stand, so experiment freely.",
+          "tr": "Geri almak bedava ve ipucu, bulunduğun yerden bir sonraki hamleyi gösterir; gönül rahatlığıyla dene."
+        },
+        {
+          "en": "Three stars need both gems, par and no hint. A replay in the same run adds only what beats your earlier result.",
+          "tr": "Üç yıldız için iki mücevher, par ve ipucusuz bir oyun gerekir. Aynı turda bir tekrar, yalnızca önceki sonucunu geçen kısmı ekler."
+        }
+      ],
+      "features": [
+        {
+          "en": "Fifteen hand-built islands in three chapters, each solved and checked",
+          "tr": "Üç bölümde on beş elle kurulmuş ada, her birinin denetlenmiş en kısa çözümüyle"
+        },
+        {
+          "en": "Visual joins, turning bridges, toppling towers, sliding pillars, plates, keys and island turns",
+          "tr": "İmkânsız geometri yolları, dönen köprüler, devrilen kuleler, kayan sütunlar, basınç taşları, anahtarlar ve bütün adayı çevirmek"
+        },
+        {
+          "en": "No timer and no fail state, with unlimited undo and hints",
+          "tr": "Süre ve kaybetmek yok; sınırsız geri alma ve ipucu var"
+        },
+        {
+          "en": "Your own Ayvago character walks, rides and cheers across the islands",
+          "tr": "Kendi Ayvago karakterin adalarda yürür, döner ve sevinir"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Can I lose?",
+            "tr": "Kaybedebilir miyim?"
+          },
+          "a": {
+            "en": "No. Islands have no timer and no traps. The only question is how few moves you need, which sets the move bonus and the third star.",
+            "tr": "Hayır. Adalarda süre de tuzak da yok. Tek soru kaç hamlede bitireceğin; hamle puanını ve üçüncü yıldızı bu belirler."
+          }
+        },
+        {
+          "q": {
+            "en": "Is my progress saved?",
+            "tr": "İlerlemem kaydediliyor mu?"
+          },
+          "a": {
+            "en": "Yes. Stars stay in your browser, so opened islands stay open. The score belongs to one run and starts at zero on every PLAY.",
+            "tr": "Evet. Her adanın yıldızları tarayıcında kalır, açtığın adalar açık kalır. Puan ise tek bir tura aittir: OYNA'ya her bastığında sıfırdan başlar."
+          }
+        },
+        {
+          "q": {
+            "en": "Why did the crank refuse to turn?",
+            "tr": "Kol neden dönmedi?"
+          },
+          "a": {
+            "en": "A block would hit another, or your hero stands on a piece that would tip over: step off or move the other piece first.",
+            "tr": "Ya bir blok başka birine çarpacak ya da kahramanın devrilecek bir parçanın üstünde duruyor. Önce oradan in ya da diğer parçayı oynat."
+          }
+        }
+      ]
+    },
     "penalty-kick": {
       "about": {
         "en": "Penalty Kick is a shoot-out cup played from behind the penalty spot. Your Ayvago character takes your kicks, and when it is the rival's turn you are the one in goal. Each match is five kicks a side, taken in turn, and it stops as soon as one side can no longer be caught. Level after five each, it goes to sudden death: one kick each until one scores and the other does not.\n\nThe cup has three knockout rounds, a quarter-final, a semi-final and a final, each against a different rival character. Every round the rival's keeper reacts sooner, guesses better and covers the goal faster, while their kickers aim for the corners more often, miss less and bend the ball more. Lose a match and you are knocked out; win all three and you are the champion.\n\nThe game can also be played online against a friend: a single shoot-out where both of you choose at the same time, the shooter the spot and the keeper the dive.",
