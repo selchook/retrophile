@@ -32,7 +32,7 @@ export const PHONE_MAX_SHORT_SIDE = 600;
 export type DeviceTraits = { mobile: boolean; screenWidth: number; screenHeight: number };
 
 /**
- * The phone rule of the adaptive-game contract shared with the studio (selchook/ayvago-games,
+ * The phone rule of the adaptive-game contract shared with the studio (selchook/retrophile-games,
  * the game asks the identical question at boot): `MOBILE_QUERY` matches and the screen's short
  * side is under 600 px. Tablets (short side 600 px and more) and desktops, touch screens with a
  * mouse or trackpad included, are not phones. Never change it without the studio.

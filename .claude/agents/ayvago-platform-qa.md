@@ -1,6 +1,6 @@
 ---
 name: ayvago-platform-qa
-description: Reviews and tests an Ayvago platform slice or PR (selchook/ayvago): runs the checks, reads the diff for security and i18n problems, screenshots the UI in every theme on phone and desktop, verifies the phase docs, and fixes defects inside the files it is assigned.
+description: Reviews and tests an Ayvago platform slice or PR (selchook/retrophile): runs the checks, reads the diff for security and i18n problems, screenshots the UI in every theme on phone and desktop, verifies the phase docs, and fixes defects inside the files it is assigned.
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 

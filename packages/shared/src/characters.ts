@@ -1,5 +1,5 @@
 // Player characters (docs/adr/0013-player-characters.md): the platform's list of playable
-// characters. The ids are a contract with the games (selchook/ayvago-games): the platform sends
+// characters. The ids are a contract with the games (selchook/retrophile-games): the platform sends
 // the player's choice as GHA_START `character` (and the opponent's as `peerCharacter`), and games
 // whose art matches draw it. firebase/firestore.rules and firebase/database.rules.json repeat the
 // list; keep the three in sync.

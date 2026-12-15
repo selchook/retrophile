@@ -113,7 +113,7 @@ The `gamehub-arena` platform code is on the owner's local machine and not on Git
         Paddle / Lemon Squeezy / RevenueCat
 ```
 
-### 2.1 Monorepo layout (`selchook/ayvago`)
+### 2.1 Monorepo layout (`selchook/retrophile`)
 
 ```
 ayvago/
@@ -447,7 +447,7 @@ Player A (platform)                     Firebase                           Playe
 Cloudflare Realtime (SFU + TURN combined): **first 1,000 GB per month free**, then **$0.05/GB** egress. Turn-based move data is measured in kilobytes, so usage should stay within the free tier; most connections also never need TURN.
 
 ### 10.5 Existing multiplayer games
-backgammon, battleships, guess-number and tito-multiplayer (all Ably) move to this layer → the Ably dependency and client-side Ably keys disappear. Their migration will be planned in the studio (`selchook/ayvago-games`) when importing outside games starts.
+backgammon, battleships, guess-number and tito-multiplayer (all Ably) move to this layer → the Ably dependency and client-side Ably keys disappear. Their migration will be planned in the studio (`selchook/retrophile-games`) when importing outside games starts.
 
 ---
 
@@ -503,7 +503,7 @@ title as text. Decisions: [ADR 0024](../adr/0024-game-card-art.md).
 - [ ] Email: SPF/DKIM/DMARC for `ayvago.com` (Firebase Auth email links and the support address)
 - [x] `ads.txt` on `ayvago.com` for AdSense verification (before Phase 3): `pub-1982569451422503`
 - [x] List the games' production Vercel URLs
-- [x] `selchook/ayvago` monorepo scaffold, CI, ADRs 0001–0005, Firebase deny-all rules, i18n foundation (en/tr) — details: [phase 0 checklist](../setup/phase-0.md)
+- [x] `selchook/retrophile` monorepo scaffold, CI, ADRs 0001–0005, Firebase deny-all rules, i18n foundation (en/tr) — details: [phase 0 checklist](../setup/phase-0.md)
 - [ ] Firebase projects `ayvago-dev` / `ayvago-prod` — `ayvago-prod` set up on the Blaze plan (Firestore + RTDB in `europe-west1`, Auth, web config in Vercel, rules and functions deployed from GitHub Actions); `ayvago-dev` web config and budget alerts still open
 - [ ] Cloudflare account, Realtime TURN key
 - [ ] **AdSense + H5 Games Ads application**, Paddle/Lemon Squeezy seller application
@@ -532,7 +532,7 @@ Slice plan and status: [Phase 2 plan](phase-2.md) · owner steps: [Phase 2 setup
 - [x] Voting + Wilson/engagement ranking, negative-feedback reasons, favorites, Continue Playing shelf — `castVote`, hourly `recomputeRankings`, Popular and Continue Playing shelves; day-1 return and burst detection deferred (see the plan)
 - [x] **Import wave 2** (space-defender, gyroball-infinite) — integrated, deployed and live in the catalog; Space Defender touch controls live (selchook/space-defender#2)
 - [x] Admin panel v1 (custom claims): game management, flagged scores — `/admin` with flag review (approve / reject / ban), players, feedback and a games overview; editing games waits for the Firestore catalog
-- [x] **Ayvago Arcade** (26 in-house games from `selchook/ayvago-games`, [ADR 0007](../adr/0007-ayvago-arcade.md)) — SDK v2 integration, generated catalog entries with covers and icons, deployed and live in the catalog
+- [x] **Ayvago Arcade** (26 in-house games from `selchook/retrophile-games`, [ADR 0007](../adr/0007-ayvago-arcade.md)) — SDK v2 integration, generated catalog entries with covers and icons, deployed and live in the catalog
 - [x] Imported games parked until they meet the platform standards ([ADR 0008](../adr/0008-park-imported-games.md)); the multiplayer ones return with import wave 3
 - [x] Ayvago Arcade look: categories follow the arcade genres ([ADR 0009](../adr/0009-categories-follow-arcade-genres.md)), Ayvago Arcade theme, Ayvago Games logo
 - [x] Game search (`/search`, top-bar suggestions, phone bottom-bar tab), top-bar slogans, pixel logo and portal cards in the pixel themes — slice 2.10

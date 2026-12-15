@@ -66,7 +66,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.33 | Facebook sign-in next to Google: one provider flow (guest upgrade by linking, switch and merge), the same-email case (continue with Google, then Facebook is connected), connected sign-in methods on the profile, deletion re-confirmed with the player's own provider, a feature switch, a prepared auth-domain proxy and the privacy page's data-deletion section (owner request, [ADR 0028](../adr/0028-social-sign-in-providers.md)) | ✅ code · ⏳ Meta app, Firebase provider, switch |
 | 5.34 | Adaptive games: a game whose manifest says `orientation: 'any'` gets a portrait stage on phones and the 16:9 stage on desktops and tablets, by the phone rule shared with the studio; its landscape card and screenshot are treated as landscape art (owner request, [ADR 0029](../adr/0029-adaptive-orientation.md)) | ✅ code |
 | 5.35 | Portrait cover art for adaptive games: optional `assets.cardPortrait` (360×640) / `cardPortrait2x` (720×1280) WebP in `ayvago.json`; on a phone the player cover of an `orientation: 'any'` game (Relic Ruins) shows that portrait card, in the player's language, filling the portrait stage; desktops and tablets keep the 16:9 card (owner request, [ADR 0029](../adr/0029-adaptive-orientation.md#amendment-portrait-card-art-slice-535)) | ✅ code · ⏳ studio art and catalog sync |
-| 5.36 | Catalog sync from a private studio: the "Sync arcade catalog" workflow reads `selchook/ayvago-games` with the `STUDIO_READ_TOKEN` secret, falling back to the workflow's own token while the studio is public | ✅ code · ⏳ secret only while the studio is private |
+| 5.36 | Catalog sync from a private studio: the "Sync arcade catalog" workflow reads `selchook/retrophile-games` with the `STUDIO_READ_TOKEN` secret, falling back to the workflow's own token while the studio is public | ✅ code · ⏳ secret only while the studio is private |
 | 5.37 | Sitemap dates: every game page carries `lastmod` (the day the game joined the catalog), every list page (home, new, most played, multiplayer, a category) the day its newest live game joined; the info pages carry none (owner request after Search Console showed most pages "Discovered – currently not indexed") | ✅ code |
 | 5.38 | Desktop menu as an icon rail: the side menu rests as a 76 px column of icons and opens over the page on hover or keyboard focus; the toggle pins it open; the page and a game's stage get the width, and the player is never wider than a 16:9 stage of the screen's height (owner request, [ADR 0025, amendment](../adr/0025-phone-menu-drawer.md#amendment-desktop-icon-rail-slice-538)) | ✅ code |
 | 5.39 | The menu's look on tablets and phones: the tablet rail opens over the page (no longer pushing it) and closes on a tap outside, a chosen page or Esc; the tablet rail, the desktop rail and the phone drawer share one look (76 px rail, 44 px items, the accent bar at the current page) (owner request, [ADR 0025, amendment](../adr/0025-phone-menu-drawer.md#amendment-one-menu-look-slice-539)) | ✅ code |
@@ -195,7 +195,7 @@ Tests:
 
 Still open:
 - The games: the studio adds character support game by game, starting with Jetpack Rush
-  (`selchook/ayvago-games`). Until a game supports it, the choice changes nothing there.
+  (`selchook/retrophile-games`). Until a game supports it, the choice changes nothing there.
 - A guest who signs in to an existing Google account keeps that account's character. The guest's
   choice is not merged, like the avatar.
 - `web lint`: the repository has no lint script; `pnpm format:check` and `pnpm typecheck` cover the
@@ -205,7 +205,7 @@ Still open:
 
 The owner decided to remove the five alien characters. The games now show each character's own
 Kenney poses (kick, hang, cheer, ...) instead of drawing extra limbs on top, and only the human
-figures of Kenney Platformer Characters 1 have those poses. The studio (`selchook/ayvago-games`)
+figures of Kenney Platformer Characters 1 have those poses. The studio (`selchook/retrophile-games`)
 has already dropped the aliens; a game that receives an unknown id falls back to `adventurer`.
 Decision: [ADR 0013 amendment](../adr/0013-player-characters.md#amendment-2026-11-04-five-characters-slice-51b).
 
@@ -418,7 +418,7 @@ Still open: nothing.
 Press Start 2P draws every accented capital squashed to five pixel rows so the accent fits inside
 the cap height. Its İ (U+0130) ends up the same shape as a lowercase i, so Turkish headings in the
 retro and arcade themes read "AYVAGO'DA YENi". The studio built a one-glyph replacement,
-"Ayvago Pixel TR" (`selchook/ayvago-games` `tools/build-tr-font.py`): a full-height I with its dot
+"Ayvago Pixel TR" (`selchook/retrophile-games` `tools/build-tr-font.py`): a full-height I with its dot
 above. It is a SIL OFL 1.1 Modified Version with its own family name, because "Press Start 2P" is
 a Reserved Font Name.
 
@@ -532,7 +532,7 @@ What shipped (`components/game/game.module.css`):
 - On larger screens and in fullscreen nothing changes.
 
 The studio moved Tito's Tank's FIRE button in from the corner and its hint to the top. It also
-enlarged the tank's HUD text for small frames (selchook/ayvago-games, Tito's Tank 1.0.1).
+enlarged the tank's HUD text for small frames (selchook/retrophile-games, Tito's Tank 1.0.1).
 
 Deviations: none.
 
@@ -773,7 +773,7 @@ What shipped (protocol 2.5, adapter 2.5.0):
   it does nothing.
 - **Bridge and player:** `GHA_MUTE_STATE` is parsed (booleans only) and sets the toolbar's sound
   button without sending anything back, so the two sides cannot loop.
-- **Studio games** (selchook/ayvago-games): one switch. The toolbar's `GHA_MUTE` now sets the
+- **Studio games** (selchook/retrophile-games): one switch. The toolbar's `GHA_MUTE` now sets the
   game's own switch (and its menu icon updates), and the game reports its switch after the
   handshake and on every change.
 
@@ -1718,7 +1718,7 @@ In the Minimal and Cartoon themes the tiles did not make the games stand out. Th
 game's 1920×1080 store cover, a branded banner with the title, a paragraph of text and two small
 phone mock-ups. At tile size the text was unreadable and the game tiny, and each cover is about
 200 KB. The owner chose a dedicated card image per game: in-game frames, no text block, a small
-game logo in a corner. The studio (`selchook/ayvago-games`) generates the images in a parallel
+game logo in a corner. The studio (`selchook/retrophile-games`) generates the images in a parallel
 change. Contract and reasons: [ADR 0024](../adr/0024-game-card-art.md).
 
 What shipped:
@@ -2374,7 +2374,7 @@ What shipped:
   the invite centre, recent players, host hand-over and "Leave table" all handled `size: 2`
   already. Room links (`/room/{code}`) stay generated for Tavla, so links shared before the change
   keep working.
-- **Studio** (`selchook/ayvago-games`, branch `backgammon-lobby`): `games/backgammon/game.json`
+- **Studio** (`selchook/retrophile-games`, branch `backgammon-lobby`): `games/backgammon/game.json`
   `"multiplayer": 2` (v1.4.0); `gen-platform.mjs` writes the seat count and `arcadeGame()` adds
   `tables: true`; Backgammon's `onSeatLeave` ends the round as a win for the player who stayed and
   reads the opponent from the seats; `mp-harness.mjs --table` checks the two-seat flow.
@@ -2451,7 +2451,7 @@ Still open:
 The owner reported that the old logos were still on the player overlay ("overlayContent'teki eski
 logolar duruyor, onları da güncelle"). Before Play and while a game loads, a portrait game's
 overlay art (slice 5.24) wrote the game's title as text in Fredoka or the pixel font. The studio
-(`selchook/ayvago-games`) now draws a designed logo for every game, so the text looked like the
+(`selchook/retrophile-games`) now draws a designed logo for every game, so the text looked like the
 old logo. Contract: [ADR 0024, amendment](../adr/0024-game-card-art.md#amendment-game-logo-slice-530).
 
 What shipped:
@@ -2541,7 +2541,7 @@ rows so their dots fit inside the cap height, which makes them the same shape as
 Arcade theme's headings read "GöKTAŞI" or "SöNDüR", the problem slice 5.7 fixed for İ.
 
 What shipped:
-- **The face**, copied verbatim from the studio (`selchook/ayvago-games` `tools/build-tr-font.py`,
+- **The face**, copied verbatim from the studio (`selchook/retrophile-games` `tools/build-tr-font.py`,
   its PR "Ayvago Pixel TR: full-height Ö and Ü next to the İ"): `apps/web/fonts/ayvago-pixel-tr/`
   `ayvago-pixel-tr.woff` (1.1 KB) now also holds full-height Ö (U+00D6) and Ü (U+00DC), copies of
   Press Start 2P's own O and U with the dots one row above the cap height, where the İ's dot
@@ -2563,7 +2563,7 @@ Still open: nothing.
 The owner reported that the logos on the game cards stay English when the language changes ("oyun
 kartlarındaki logoları da Türkçe uyumlu yap"). The card art (`assets.card` 640×360 and
 `assets.card2x` 1280×720 WebP, slice 5.24) is an in-game frame with the game's logo baked in, and
-the manifest had one card per game. The studio (`selchook/ayvago-games`) now renders a Turkish
+the manifest had one card per game. The studio (`selchook/retrophile-games`) now renders a Turkish
 card next to the English one. Contract:
 [ADR 0024, amendment](../adr/0024-game-card-art.md#amendment-card-art-per-language-slice-532).
 
@@ -2753,7 +2753,7 @@ Still open:
 ## 5.34 Adaptive games: portrait on phones, landscape elsewhere ✅ code
 
 The owner wants games to open in landscape on desktops and tablets and in portrait on phones. The
-studio (`selchook/ayvago-games`) is adding adaptive games: one build that picks its shape at boot,
+studio (`selchook/retrophile-games`) is adding adaptive games: one build that picks its shape at boot,
 with `orientation: 'any'` in its manifest. The player treated `any` like `landscape` (a 16:9 stage
 on every device). Contract and reasons: [ADR 0029](../adr/0029-adaptive-orientation.md).
 
@@ -2811,7 +2811,7 @@ Owner steps: none ([setup](../setup/phase-5.md#534-adaptive-games)). The studio'
 reach the catalog through the usual "Sync arcade catalog" PR.
 
 Still open: nothing on the platform. The studio's adaptive games use the same rule
-(selchook/ayvago-games).
+(selchook/retrophile-games).
 
 ## 5.35 Portrait cover art for adaptive games ✅ code
 
@@ -2894,16 +2894,16 @@ they arrive with the usual "Sync arcade catalog" PR, in any order with this one 
 5.34 cover until then).
 
 Still open:
-- Studio (`selchook/ayvago-games`): copy the new `manifest.ts` fields into
+- Studio (`selchook/retrophile-games`): copy the new `manifest.ts` fields into
   `scripts/vendor/manifest.ts`, render `card-portrait-360x640.webp` / `card-portrait-720x1280.webp`
   (and the `-tr-` versions) for adaptive games, and emit `cardPortrait` / `cardPortrait2x` for them
   in the generated `arcade-catalog.ts`.
 
 ## 5.36 Catalog sync from a private studio ✅ code
 The studio repository became private, so the "Sync arcade catalog" workflow's own token got a 404
-for `repos/selchook/ayvago-games/commits/main` and the sync stopped. The workflow now reads the
+for `repos/selchook/retrophile-games/commits/main` and the sync stopped. The workflow now reads the
 studio with `STUDIO_READ_TOKEN`, a repository secret holding a fine-grained, read-only token for
-`selchook/ayvago-games`, and falls back to `github.token` when the secret is not set (enough
+`selchook/retrophile-games`, and falls back to `github.token` when the secret is not set (enough
 while the studio is public). A failed read without the secret names the missing secret and the
 setup step.
 
@@ -4803,7 +4803,7 @@ turn had just begun, so they were checked against that turn's clock.
 The other console errors of the live test were refusals as designed (`not-your-turn` for a move
 out of turn) or came from the test's own driver (`wrong-phase`: a second draw sent before the
 first one's state arrived); the studio's Okey now waits for that state before it sends another
-move (selchook/ayvago-games, Okey 1.5.3).
+move (selchook/retrophile-games, Okey 1.5.3).
 
 Tests: `firebase/tests/table-referee.test.ts` (+1: a second claim for a played turn is ok and
 leaves `rev` alone; malformed `at` refused), `apps/web/lib/netcode/referee-data.test.ts` (+2:
@@ -4828,7 +4828,7 @@ the game's backup claim reached the page a moment later. By then the page's view
   referee part (view and revision) in a ref for that. Its own claims are unchanged.
 - The game is not changed by this slice: it still sends `GHA_REFEREE_ACT { act: 'timeout' }`.
   The same re-test found a quick second draw while the rack trailed the view (`wrong-phase`).
-  The studio's Okey now waits until its screen shows an accepted move (selchook/ayvago-games,
+  The studio's Okey now waits until its screen shows an accepted move (selchook/retrophile-games,
   Okey 1.5.4).
 
 Tests: `apps/web/lib/netcode/referee-data.test.ts` (+2: `too-early` inside the clock and the

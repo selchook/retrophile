@@ -1,6 +1,6 @@
 ---
 name: ayvago-platform-dev
-description: Builds one Ayvago platform slice (ayvago.com, selchook/ayvago) end to end: Next.js pages, components, next-intl messages, Firebase rules with emulator tests, Cloud Functions and the phase docs. Give it the slice goal, the phase number and the files or areas it owns.
+description: Builds one Ayvago platform slice (ayvago.com, selchook/retrophile) end to end: Next.js pages, components, next-intl messages, Firebase rules with emulator tests, Cloud Functions and the phase docs. Give it the slice goal, the phase number and the files or areas it owns.
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 

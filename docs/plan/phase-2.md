@@ -239,7 +239,7 @@ Status:
 
 ## 2.6 Ayvago Arcade catalog
 
-The 26 games are built in `selchook/ayvago-games`:
+The 26 games are built in `selchook/retrophile-games`:
 - **Retro action:** Alien Invaders, Asteroid Storm, Brick Breaker, City Defender, Hoop Shot,
   Lunar Lander, Neon Pong, Penalty Kick, Retro Snake, Sky Jumper, Space Blaster, Tank Arena,
   Tappy Plane, Tower Defense, Zombie Survivor.
@@ -266,7 +266,7 @@ What shipped:
   redeploy because `packages/shared` changed).
 - **Local testing:** `AYVAGO_DEV_ARCADE_ORIGIN=http://localhost:4173` points every arcade game at
   a local build, like `AYVAGO_DEV_ENTRY_OVERRIDES` (listed in `turbo.json`).
-- **Game side (in `selchook/ayvago-games`):**
+- **Game side (in `selchook/retrophile-games`):**
   - The adapter 2.0.0 is vendored unchanged into the shared runtime:
     - `GHA_READY` is sent before the intro, so the intro shows inside the player.
     - It reports `GHA_LOADING`, `GHA_SESSION_START` on every run and `GHA_END { score, won }`.
@@ -279,7 +279,7 @@ What shipped:
   - Catalog tests check every arcade entry (id, entry path, cover path) and the local origin
     switch. The existing cover test now resolves `assets.cover` instead of assuming
     `/ayvago/cover-1920x1080.jpg`.
-  - In `selchook/ayvago-games`, all 26 games pass:
+  - In `selchook/retrophile-games`, all 26 games pass:
     - a Playwright smoke test: intro → menu → random play → game over → retry, with no console
       errors;
     - a GHA protocol test: embedded cross-origin from `http://localhost:3000` with this
@@ -294,7 +294,7 @@ Deviations:
   to every arcade game until calibration. Games can override them in their `game.json`.
 
 Status:
-- ✅ `selchook/ayvago-games` deployed on Vercel (`https://ayvago-games.vercel.app`); the owner
+- ✅ `selchook/retrophile-games` deployed on Vercel (`https://ayvago-games.vercel.app`); the owner
   checked that the games open with the Ayvago intro and menu.
 - ✅ `ARCADE_STATUS` switched to `live`.
 
@@ -315,7 +315,7 @@ What shipped:
   and voting no longer list them. No Firestore data is deleted.
 - **Navigation:** the Multiplayer link and its sitemap entry are hidden while no multiplayer game
   is in the catalog.
-- **Arcade adjustments** (made in `selchook/ayvago-games` and regenerated into
+- **Arcade adjustments** (made in `selchook/retrophile-games` and regenerated into
   `arcade-catalog.ts`):
   - Brick Breaker, Gem Match and Space Blaster are featured, so the home spotlight has a lead game
     and two side tiles.
@@ -340,7 +340,7 @@ The owner asked for three changes, so that the platform matches the Ayvago Arcad
 What shipped:
 - **Categories = arcade genres** ([ADR 0009](../adr/0009-categories-follow-arcade-genres.md)):
   - `GAME_CATEGORIES` is now `arcade, action, casual, puzzle, retro, sports, strategy, card, word`,
-    the same list and order as `game.json` genres in `selchook/ayvago-games`.
+    the same list and order as `game.json` genres in `selchook/retrophile-games`.
   - Manifests gain an optional `categories` list next to the primary `category`, and
     `gameCategories()` resolves it. A game is listed under every category it has.
   - Arcade games take their categories straight from their genres.
@@ -390,7 +390,7 @@ What shipped:
     primary one, like the genre tags on the Ayvago Arcade games portal.
   - `TileData.categoryLabels` replaces `categoryLabel`.
 - **Arcade cards:** in the Arcade theme, tiles are the games portal's cards
-  (`selchook/ayvago-games` `portal/style.css`).
+  (`selchook/retrophile-games` `portal/style.css`).
   - **Image:** the game's own in-game screenshot at 9:12, or 16:12 for landscape games.
   - **Style:**
     - 3 px black outline with a hard drop shadow;
@@ -517,7 +517,7 @@ What shipped:
 ## 2.12 Ayvago Arcade wave 2 ✅
 
 What shipped:
-- **28 more games** from `selchook/ayvago-games`, bringing the catalog to 54. They are the rest of
+- **28 more games** from `selchook/retrophile-games`, bringing the catalog to 54. They are the rest of
   the launch concept list:
   - **Shooters and one-button:** ufo-abduction, bug-blaster, shooting-gallery, axe-throw,
     cave-copter.
@@ -535,7 +535,7 @@ What shipped:
   no longer empty, so it appears in the navigation, the sitemap and the home shelves (ADR 0009
   hides only empty categories).
 - **Tests:**
-  - In `selchook/ayvago-games`, all 54 games pass the smoke test, the platform protocol check and
+  - In `selchook/retrophile-games`, all 54 games pass the smoke test, the platform protocol check and
     manifest validation.
   - Here, the catalog test now expects at least 54 arcade games and a non-empty Word category.
 
@@ -624,17 +624,17 @@ page.
 
 ## 2.17 Studio and platform ✅
 
-The owner asked whether ayvago-games or ayvago should lead. Decision: ayvago-games is the studio,
+The owner asked whether ayvago-games (now retrophile-games) or ayvago (now retrophile) should lead. Decision: ayvago-games is the studio,
 ayvago is the platform ([ADR 0011](../adr/0011-studio-and-platform.md)). The friction seen while
 shipping online play is removed:
 - **Catalog sync** (`.github/workflows/sync-arcade-catalog.yml`):
   - Runs hourly and from the Actions tab.
-  - Copies `platform/arcade-catalog.ts` from ayvago-games `main` into
+  - Copies `platform/arcade-catalog.ts` from ayvago-games (now retrophile-games) `main` into
     `packages/shared/src/arcade-catalog.ts` and opens or updates one PR (`arcade-catalog-sync`).
   - Then starts CI on it, because PRs opened by `GITHUB_TOKEN` do not trigger `pull_request` runs.
     CI accepts `workflow_dispatch` for that.
   - Merging deploys the web app and, through `packages/shared`, the Cloud Functions.
-- **Studio CI** (selchook/ayvago-games): fails when its catalog or manifests are stale, or when its
+- **Studio CI** (selchook/retrophile-games): fails when its catalog or manifests are stale, or when its
   vendored adapter differs from `packages/platform-adapter` here.
 - **Games portal:**
   - `ayvago-games.vercel.app/` now redirects to ayvago.com.

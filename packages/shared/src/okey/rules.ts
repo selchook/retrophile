@@ -1,5 +1,5 @@
 // Turkish Okey rules, pure and deterministic. The platform's Okey referee (referee.ts) runs them
-// on the server for online tables; the studio's Okey game (selchook/ayvago-games,
+// on the server for online tables; the studio's Okey game (selchook/retrophile-games,
 // games/okey/logic.ts) plays solo with the same rules. This file is the original (ADR 0033).
 //
 // 106 tiles: four colours × 1–13 × two copies, plus two false jokers. A face-up indicator

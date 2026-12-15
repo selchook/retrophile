@@ -56,7 +56,7 @@ Do **not** press "Enforce" in the Firebase console:
      --role=roles/firebaseauth.admin --condition=None --quiet > /dev/null
    ```
 2. ⏳ Sign in to ayvago.com with Google once (the account must exist).
-3. ⏳ GitHub → `selchook/ayvago` → **Actions → Grant admin role → Run workflow**: your Google
+3. ⏳ GitHub → `selchook/retrophile` → **Actions → Grant admin role → Run workflow**: your Google
    email, action `grant`. The email is only typed into that form; it is not stored in the
    repository.
 4. ⏳ Open `https://ayvago.com/en/admin` and press **Refresh access** (or sign out and in). The
@@ -72,11 +72,11 @@ Do **not** press "Enforce" in the Firebase console:
 - ⏳ Review and merge selchook/chromashift#3 (ChromaShift fits phone screens; Vercel preview built).
 
 ## 7. Ayvago Arcade (slice 2.6)
-The 26 in-house games live in `selchook/ayvago-games`, built with Claude. They are in the catalog
+The 26 in-house games live in `selchook/retrophile-games`, built with Claude. They are in the catalog
 as "coming soon" until their origin is deployed.
 
-1. ✅ GitHub: the repository `selchook/ayvago-games` is created and the games project is pushed.
-2. ✅ Vercel → **Add New → Project** → import `selchook/ayvago-games`. Framework preset
+1. ✅ GitHub: the repository `selchook/retrophile-games` is created and the games project is pushed.
+2. ✅ Vercel → **Add New → Project** → import `selchook/retrophile-games`. Framework preset
    **Other**. Build settings come from `vercel.json` (`npm run build`, output `dist`). Project
    name `ayvago-games`, so the URL is `https://ayvago-games.vercel.app`. If you choose another
    domain, tell Claude: the catalog entries are regenerated with that origin.
@@ -87,7 +87,7 @@ as "coming soon" until their origin is deployed.
 5. ⏳ Check on ayvago.com: open an arcade game, play a run of at least 5 seconds; the score
    reaches the leaderboard panel.
 
-To play them locally before the deploy: in `ayvago-games`, run
+To play them locally before the deploy: in `retrophile-games`, run
 `npm run build && npx vite preview --port 4173`. In this repository, run
 `AYVAGO_DEV_ARCADE_ORIGIN=http://localhost:4173 pnpm dev`.
 
@@ -141,13 +141,13 @@ To play them locally before the deploy: in `ayvago-games`, run
   colors were still being reset, reinstall it once more.
 
 ## 18. Automatic arcade catalog (slice 2.17)
-1. ⏳ GitHub → `selchook/ayvago` → **Settings → Actions → General** → *Workflow permissions*: tick
+1. ⏳ GitHub → `selchook/retrophile` → **Settings → Actions → General** → *Workflow permissions*: tick
    **Allow GitHub Actions to create and approve pull requests** → Save. Without it the "Sync arcade
    catalog" workflow fails at "Open or update the PR".
 2. ⏳ After merging, run **Actions → Sync arcade catalog → Run workflow** once. With both repos in
-   step it ends with "The catalog matches selchook/ayvago-games@…" and opens no PR.
-3. From then on, merging new games in ayvago-games is enough: within an hour a PR "Sync the arcade
-   catalog from ayvago-games" appears here. Merge it when its checks are green.
+   step it ends with "The catalog matches selchook/retrophile-games@…" and opens no PR.
+3. From then on, merging new games in retrophile-games is enough: within an hour a PR "Sync the arcade
+   catalog from retrophile-games" appears here. Merge it when its checks are green.
 - 🤖 `ayvago-games.vercel.app` now redirects to ayvago.com; the developer portal is at
   `ayvago-games.vercel.app/portal/`.
 

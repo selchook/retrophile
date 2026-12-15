@@ -1,5 +1,5 @@
 // The Ayvago Games lockup: the closing frame of the boot intro that every Ayvago Arcade game
-// plays (selchook/ayvago-games src/core/intro.ts). Same geometry, in the intro's 1920×1080
+// plays (selchook/retrophile-games src/core/intro.ts). Same geometry, in the intro's 1920×1080
 // reference units: "AYVAG" with the mark in the O slot, then the red rule and GAMES below.
 // Letters, ring and GAMES take the theme's text color (currentColor); the seeds and the rule
 // keep the brand red. GAMES and the rule are drawn larger than in the intro so they stay

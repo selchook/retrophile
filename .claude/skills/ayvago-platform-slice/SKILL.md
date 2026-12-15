@@ -1,6 +1,6 @@
 ---
 name: ayvago-platform-slice
-description: Build and ship one slice of the Ayvago platform (ayvago.com, selchook/ayvago) end to end. Covers Next.js pages and components, next-intl messages in en and tr, Firebase rules with emulator tests, Cloud Functions, theme tokens, and the phase docs, ADRs and checks that every slice carries. Use for any platform feature or fix; games themselves are made in selchook/ayvago-games.
+description: Build and ship one slice of the Ayvago platform (ayvago.com, selchook/retrophile) end to end. Covers Next.js pages and components, next-intl messages in en and tr, Firebase rules with emulator tests, Cloud Functions, theme tokens, and the phase docs, ADRs and checks that every slice carries. Use for any platform feature or fix; games themselves are made in selchook/retrophile-games.
 ---
 
 # Ayvago: build a platform slice
@@ -49,7 +49,7 @@ pnpm --filter @ayvago/web build
   `env -u HTTP_PROXY -u HTTPS_PROXY -u http_proxy -u https_proxy pnpm --filter @ayvago/firebase test`.
 - For UI, run `next start` (or `next dev` with `NEXT_PUBLIC_FIREBASE_EMULATORS=1`) and look at
   Playwright screenshots on desktop and a phone profile. To play local game builds, set
-  `AYVAGO_DEV_ARCADE_ORIGIN=http://localhost:<port>` (a `vite preview` of ayvago-games).
+  `AYVAGO_DEV_ARCADE_ORIGIN=http://localhost:<port>` (a `vite preview` of retrophile-games).
   The platform must run on `http://localhost:3000`, the only local origin the games trust.
 
 ## 4. Document (same change, owner request)
@@ -61,5 +61,5 @@ pnpm --filter @ayvago/web build
 ## 5. Ship
 - Branch from `main`, commit in English, push, open a PR whose body lists what changed, tests,
   and owner steps. Watch CI until it is green.
-- If the slice needs a new game build, it goes to selchook/ayvago-games first; its catalog
+- If the slice needs a new game build, it goes to selchook/retrophile-games first; its catalog
   reaches this repo through the "Sync arcade catalog" PR.

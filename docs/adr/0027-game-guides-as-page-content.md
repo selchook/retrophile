@@ -16,7 +16,7 @@ the site was thin. Each live game also had an indexed leaderboard page whose tab
 browser, so crawlers saw it nearly empty.
 
 Games need real written text: what the game is, how to play it, its controls, tips, features and
-the questions players ask. The studio (`selchook/ayvago-games`) knows its games and writes that
+the questions players ask. The studio (`selchook/retrophile-games`) knows its games and writes that
 text, in English and Turkish, as it writes the games.
 
 ## Decision

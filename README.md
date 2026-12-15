@@ -25,7 +25,7 @@ an admin-panel switch that stays off until the owner turns it on (slice 3.1).
 | 6 | Developer program | Not started | |
 | 7 | App stores | Not started | |
 
-Live games: the 54 in-house Ayvago Arcade games, made in the studio repo `selchook/ayvago-games`
+Live games: the 54 in-house Ayvago Arcade games, made in the studio repo `selchook/retrophile-games`
 ([ADR 0011](docs/adr/0011-studio-and-platform.md); slices 2.6 and 2.12). Their catalog reaches this
 repo through the automatic "Sync arcade catalog" PR. The ten
 imported games are parked until they meet the platform standards (slice 2.7,
@@ -84,10 +84,10 @@ npm run build && npx vite preview --port 4202
 AYVAGO_DEV_GAMES=1 AYVAGO_DEV_ENTRY_OVERRIDES="orb-surge=http://localhost:4202/" pnpm dev
 ```
 
-The Ayvago Arcade games all come from one build of `selchook/ayvago-games`:
+The Ayvago Arcade games all come from one build of `selchook/retrophile-games`:
 
 ```bash
-# in ayvago-games
+# in retrophile-games
 npm run build && npx vite preview --port 4173
 # in this repository
 AYVAGO_DEV_ARCADE_ORIGIN=http://localhost:4173 pnpm dev

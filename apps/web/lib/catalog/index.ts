@@ -158,7 +158,7 @@ export function parseEntryOverrides(raw: string | undefined): Map<string, string
 
 /**
  * Local testing only: AYVAGO_DEV_ARCADE_ORIGIN="http://localhost:4173" points every Ayvago Arcade
- * game at a local build of selchook/ayvago-games (`npm run build && npx vite preview`), the same
+ * game at a local build of selchook/retrophile-games (`npm run build && npx vite preview`), the same
  * way AYVAGO_DEV_ENTRY_OVERRIDES does for single games. Ignored in production builds.
  */
 export function arcadeEntryOverrides(origin: string | undefined): Map<string, string> {

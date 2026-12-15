@@ -15,7 +15,7 @@ not make the games stand out. Each cover is about 200 KB, so a home page with ab
 pulled about 8 MB of images.
 
 The owner chose a dedicated card image per game, made from in-game frames with no text block and
-a small game logo in a corner. The studio (`selchook/ayvago-games`) generates the images. The
+a small game logo in a corner. The studio (`selchook/retrophile-games`) generates the images. The
 Arcade theme already shows the in-game `screenshot` in the games portal's card style and stays as
 it is.
 

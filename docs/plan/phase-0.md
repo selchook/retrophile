@@ -33,7 +33,7 @@ Legend: ✅ done · ⏳ owner action · ⬜ not started
 - The [roadmap](roadmap.md) with the target architecture, the data model and the phases.
 
 ### 0.2 Monorepo and CI
-- `selchook/ayvago` (private): pnpm workspaces, Turborepo, Next.js app in `apps/web`, `packages/shared`.
+- `selchook/retrophile` (private): pnpm workspaces, Turborepo, Next.js app in `apps/web`, `packages/shared`.
 - `packages/shared` holds the zod schema of `ayvago.json` with tests.
 - GitHub Actions CI runs format, typecheck, tests and the build.
 

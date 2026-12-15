@@ -3,7 +3,7 @@
 - Status: Accepted (2026-10-16)
 
 ## Decision
-- One repository: `selchook/ayvago`. pnpm workspaces + Turborepo.
+- One repository: `selchook/retrophile`. pnpm workspaces + Turborepo.
 - Platform app: Next.js 16 (App Router) + TypeScript on Vercel (Root Directory = `apps/web`).
 - Shared code lives under `packages/*` and is consumed as TypeScript source (`transpilePackages`).
 - CI (GitHub Actions): format check, typecheck, tests, build.

@@ -110,7 +110,7 @@ variables.
    the top.
 
 ### 2. The studio's guides 🤖
-- 🤖 The studio (`selchook/ayvago-games`) writes a guide per game and publishes
+- 🤖 The studio (`selchook/retrophile-games`) writes a guide per game and publishes
   `platform/arcade-guides.json` on its `main`. The hourly **Sync arcade catalog** run copies it
   into the same PR as the catalog; merging that PR puts the guides on the game pages. Nothing to
   configure: until the studio publishes the file, the run keeps the platform's (empty) copy.

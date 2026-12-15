@@ -325,7 +325,7 @@ export const PARKED_GAMES: SeedGame[] = [
 // used to exercise the iframe bridge end to end. Only listed when AYVAGO_DEV_GAMES=1.
 export const FIXTURE_GAME: SeedGame = {
   slug: 'bridge-fixture',
-  repo: 'selchook/ayvago',
+  repo: 'selchook/retrophile',
   status: 'live',
   addedAt: '2026-10-23',
   generatedCover: true,
@@ -362,7 +362,7 @@ export const FIXTURE_GAME: SeedGame = {
 // listed when AYVAGO_DEV_GAMES=1, and live in the Functions emulator for the session tests.
 export const PROGRESS_FIXTURE_GAME: SeedGame = {
   slug: 'progress-fixture',
-  repo: 'selchook/ayvago',
+  repo: 'selchook/retrophile',
   status: 'live',
   addedAt: '2026-10-23',
   generatedCover: true,

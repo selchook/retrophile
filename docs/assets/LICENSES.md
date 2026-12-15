@@ -3,7 +3,7 @@
 Every font, image and sound the web app ships, with its source and license. Add a row in the
 same change that brings in a new asset. Only licenses that allow bundling without per-page
 attribution are used (SIL OFL 1.1, CC0). Game art belongs to the games and is registered in the
-studio (`selchook/ayvago-games` `docs/assets/LICENSES.md`).
+studio (`selchook/retrophile-games` `docs/assets/LICENSES.md`).
 
 ## Fonts
 
@@ -14,7 +14,7 @@ All fonts are self-hosted from the app bundle (no runtime requests to font CDNs)
 |---|---|---|---|---|
 | Inter (variable) | minimal theme | `@fontsource-variable/inter` | The Inter Project Authors | SIL OFL 1.1 (package `LICENSE`) |
 | Press Start 2P | retro and arcade headings, arcade mono | `@fontsource/press-start-2p` | The Press Start 2P Project Authors | SIL OFL 1.1 (package `LICENSE`); "Press Start 2P" is a Reserved Font Name |
-| **Ayvago Pixel TR** (`apps/web/fonts/ayvago-pixel-tr/ayvago-pixel-tr.woff`): three glyphs, the Turkish capitals İ, Ö and Ü (U+0130, U+00D6, U+00DC) | first in every Press Start 2P stack; its `@font-face` is limited to U+0130 | Modified Version of Press Start 2P, built by the studio (`selchook/ayvago-games` `tools/build-tr-font.py`) and copied verbatim | The Press Start 2P Project Authors; modified for Ayvago (2026) | SIL OFL 1.1 (`apps/web/fonts/ayvago-pixel-tr/OFL.txt`); renamed because "Press Start 2P" is a Reserved Font Name |
+| **Ayvago Pixel TR** (`apps/web/fonts/ayvago-pixel-tr/ayvago-pixel-tr.woff`): three glyphs, the Turkish capitals İ, Ö and Ü (U+0130, U+00D6, U+00DC) | first in every Press Start 2P stack; its `@font-face` is limited to U+0130 | Modified Version of Press Start 2P, built by the studio (`selchook/retrophile-games` `tools/build-tr-font.py`) and copied verbatim | The Press Start 2P Project Authors; modified for Ayvago (2026) | SIL OFL 1.1 (`apps/web/fonts/ayvago-pixel-tr/OFL.txt`); renamed because "Press Start 2P" is a Reserved Font Name |
 | VT323 | retro body text | `@fontsource/vt323` | The VT323 Project Authors | SIL OFL 1.1 (package `LICENSE`) |
 | Pixelify Sans (400, 700) | arcade body text | `@fontsource/pixelify-sans` | The Pixelify Sans Project Authors | SIL OFL 1.1 (package `LICENSE`) |
 | Fredoka (variable) | cartoon headings | `@fontsource-variable/fredoka` | The Fredoka Project Authors | SIL OFL 1.1 (package `LICENSE`) |
