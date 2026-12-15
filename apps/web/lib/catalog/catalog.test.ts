@@ -9,11 +9,7 @@ import {
 } from '@ayvago/shared';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-// The studio repository was renamed from selchook/ayvago-games to selchook/retrophile-games.
-// The synced catalog keeps the old name until the next "Sync arcade catalog" PR brings the new
-// one; drop the old name here once that has merged.
-const STUDIO_REPOS = ['selchook/retrophile-games', 'selchook/ayvago-games'];
-const fromStudio = (game: { repo: string }) => STUDIO_REPOS.includes(game.repo);
+const fromStudio = (game: { repo: string }) => game.repo === 'selchook/retrophile-games';
 
 async function loadCatalog() {
   vi.resetModules();

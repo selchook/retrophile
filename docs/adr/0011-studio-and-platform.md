@@ -55,6 +55,5 @@ The owner renamed both repositories on GitHub: the platform `selchook/ayvago` is
 `selchook/retrophile` and the studio `selchook/ayvago-games` is now `selchook/retrophile-games`.
 Only the repository names changed; the product, the domain (ayvago.com), the brand and the roles
 above stay as they are. Code, workflows and docs name the new repositories. GitHub redirects the
-old names, so links in older PRs and commits still work. The synced catalog's `repo` field keeps
-the old studio name until the next catalog sync; `apps/web/lib/catalog/catalog.test.ts` accepts
-both names until then.
+old names, so links in older PRs and commits still work. The synced catalog names the new studio
+repository since catalog sync #223.
