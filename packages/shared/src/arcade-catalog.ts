@@ -1194,6 +1194,21 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'paradox-isles',
+    title: { en: 'Paradox Isles', tr: 'Paradoks Adaları' },
+    description: {
+      en: 'Impossible-geometry puzzles on floating sky islands: paths that line up on screen are joined, so turn cranks, slide pillars and walk to the glowing pad.',
+      tr: 'Yüzen adalarda imkânsız geometri bulmacaları: ekranda hizalanan yollar birbirine bağlanır, çarkları çevir, sütunları kaydır, hedefe ulaş.',
+    },
+    category: 'puzzle',
+    categories: ['puzzle', 'casual'],
+    tags: ['paradox', 'isles', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'gamepad', 'mouse'],
+    addedAt: '2026-12-15',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'penalty-kick',
     title: { en: 'Penalty Kick', tr: 'Penaltı Atışı' },
     description: {
