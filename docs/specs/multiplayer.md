@@ -108,7 +108,7 @@ Rules (`firebase/database.rules.json`, emulator tests in `firebase/tests/databas
 - Real-time games (Neon Pong, Air Hockey): the host simulates; the guest sends its input and
   draws the host's state.
 - Turn-based games: both sides apply each move; the seat decides whose turn it is.
-- `npm run test:mp` in `ayvago-games` runs every online game twice side by side and plays the
+- `npm run test:mp` in `retrophile-games` runs every online game twice side by side and plays the
   platform's part.
 
 ## 7a. Tables for up to four (protocol 2.3)

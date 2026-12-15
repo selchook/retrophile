@@ -13,7 +13,7 @@
 The owner asked for ten characters that players pick in their profile settings. Games that have a
 hero, such as Jetpack Rush, should then play with the chosen character instead of their own. Games
 run in sandboxed iframes on another origin and never read the profile, so the choice has to reach
-them through the GHA protocol. The games are made in the studio (`selchook/ayvago-games`), which
+them through the GHA protocol. The games are made in the studio (`selchook/retrophile-games`), which
 builds the game side against the same contract.
 
 ## Decision

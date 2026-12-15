@@ -9,6 +9,12 @@ import {
 } from '@ayvago/shared';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+// The studio repository was renamed from selchook/ayvago-games to selchook/retrophile-games.
+// The synced catalog keeps the old name until the next "Sync arcade catalog" PR brings the new
+// one; drop the old name here once that has merged.
+const STUDIO_REPOS = ['selchook/retrophile-games', 'selchook/ayvago-games'];
+const fromStudio = (game: { repo: string }) => STUDIO_REPOS.includes(game.repo);
+
 async function loadCatalog() {
   vi.resetModules();
   return import('./index');
@@ -104,7 +110,7 @@ describe('seed catalog', () => {
     for (const parked of PARKED_GAMES) {
       expect(getGameBySlug(parked.slug), parked.slug).toBeUndefined();
     }
-    expect(getAllGames().every((game) => game.repo === 'selchook/ayvago-games')).toBe(true);
+    expect(getAllGames().every(fromStudio)).toBe(true);
     // Online two-player games come from the studio, so the list grows with every catalog sync:
     // check that the slice 4.1 games still in the studio are there (Bowling Strike and Mini Golf
     // were retired in sync #93) and that no parked Ably game is among them.
@@ -133,7 +139,7 @@ describe('seed catalog', () => {
 
   it('lists every Ayvago Arcade game with its own entry and art', async () => {
     const { getAllGames } = await loadCatalog();
-    const arcade = getAllGames().filter((game) => game.repo === 'selchook/ayvago-games');
+    const arcade = getAllGames().filter(fromStudio);
     expect(arcade).toHaveLength(ARCADE_GAMES.length);
     expect(arcade.length).toBeGreaterThanOrEqual(54);
     for (const game of arcade) {

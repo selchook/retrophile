@@ -5,7 +5,7 @@
 
 ## Context
 The launch catalog needs many more games than the ten imported titles. Ayvago now builds its own
-retro arcade, action, casual and puzzle games in `selchook/ayvago-games`: Phaser 3 + TypeScript
+retro arcade, action, casual and puzzle games in `selchook/retrophile-games`: Phaser 3 + TypeScript
 games on one shared runtime. The runtime provides the Ayvago boot intro, menus, TR/EN text, touch
 and keyboard controls, and the platform adapter. Giving each of dozens of small games its own
 repository and Vercel project would multiply setup and deploy work without isolating anything

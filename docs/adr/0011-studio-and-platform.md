@@ -6,10 +6,10 @@
 
 ## Context
 Two repositories grew side by side:
-- `selchook/ayvago-games` has the game runtime, 54 games, the skills and agents that make games, a
+- `selchook/retrophile-games` has the game runtime, 54 games, the skills and agents that make games, a
   smoke test, a two-player bench and a small portal page. Its scaffolding is easy to follow, but
   it has no accounts, leaderboards, themes, admin panel or categories.
-- `selchook/ayvago` (this repo) is ayvago.com: accounts, score sessions, leaderboards, voting,
+- `selchook/retrophile` (this repo) is ayvago.com: accounts, score sessions, leaderboards, voting,
   themes, the admin panel, PWA and online rooms, on Firebase.
 
 The owner asked which one should lead. Shipping online play showed the costs of the current
@@ -49,3 +49,12 @@ setup: two PRs per cross-cutting change, a hand-copied catalog file and a merge 
 - Bringing in games from outside (including the parked imported titles) is planned in the studio
   when it starts. The platform's game import plan was removed on 2026-10-29; its leaderboard rules
   moved into the leaderboards spec.
+
+## Amendment (2026-12-15): repository names
+The owner renamed both repositories on GitHub: the platform `selchook/ayvago` is now
+`selchook/retrophile` and the studio `selchook/ayvago-games` is now `selchook/retrophile-games`.
+Only the repository names changed; the product, the domain (ayvago.com), the brand and the roles
+above stay as they are. Code, workflows and docs name the new repositories. GitHub redirects the
+old names, so links in older PRs and commits still work. The synced catalog's `repo` field keeps
+the old studio name until the next catalog sync; `apps/web/lib/catalog/catalog.test.ts` accepts
+both names until then.

@@ -68,7 +68,7 @@ What shipped:
   - Realtime Database rules for `rooms`, `signals` and `relay`, with an index on `createdAt`.
   - `cleanupRooms` (hourly) deletes rooms older than two hours with their signals and relay.
   - The rules workflow now also deploys `database.rules.json`.
-- **Games** (`selchook/ayvago-games`):
+- **Games** (`selchook/retrophile-games`):
   - shared online runtime: `net` messaging, online menu, host-started rounds with a shared seed,
     rematch, leave and rejoin notices;
   - online modes for the eight games;
@@ -86,7 +86,7 @@ Tests:
   `cleanupRooms`.
 - End to end against the emulators: two browser contexts, host creates a room, guest opens the
   link, both play Connect Four to the end, guest reload and rejoin (see "Verification" below).
-- `npm run test:mp` in `ayvago-games` for the eight games.
+- `npm run test:mp` in `retrophile-games` for the eight games.
 
 ### Verification
 End to end on `next dev` with the Firebase emulators and the games' production build, two
@@ -124,7 +124,7 @@ of the eight games: 8/8.
 
 The owner set a rule for every online game: the player who created the room takes the first turn;
 after that the winner of the previous round starts.
-- **Runtime** (selchook/ayvago-games `src/core/net.ts`):
+- **Runtime** (selchook/retrophile-games `src/core/net.ts`):
   - The host computes the starter: seat 0 for the first round, then the previous round's winner.
     After a draw it is the player who did not start the last round.
   - The starter travels with `__start { seed, starter }`.
@@ -143,7 +143,7 @@ after that the winner of the previous round starts.
     pixel themes), replacing the badge on the cover.
   - Their catalog tags gain `multiplayer`, so search finds them by it.
 - **Tests:** the two-player bench (`npm run test:mp`) and the solo smoke tests of the eight games
-  in ayvago-games, plus web unit tests and screenshots of the cards here.
+  in retrophile-games, plus web unit tests and screenshots of the cards here.
 
 ## 4.5 Every match goes through TURN ✅
 

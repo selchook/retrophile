@@ -1,4 +1,4 @@
-// Catalog categories: the same genres as the Ayvago Arcade games (selchook/ayvago-games
+// Catalog categories: the same genres as the Ayvago Arcade games (selchook/retrophile-games
 // game.json "genres"), in the same order. A game is listed under every category it has
 // (manifest "categories"); its primary "category" picks the icon and the breadcrumb.
 // Display labels live in the web app's message files under "categories.<key>".

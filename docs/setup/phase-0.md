@@ -9,7 +9,7 @@ Legend: ✅ done · ⏳ owner action · 🤖 Claude
 - ✅ CI: format, typecheck, test, build (`.github/workflows/ci.yml`)
 - ✅ Firebase config and **deny-all** baseline rules (`firebase/`)
 - ✅ ADRs 0001–0005
-- ✅ GitHub repository `selchook/ayvago` (private) and initial push
+- ✅ GitHub repository `selchook/retrophile` (private) and initial push
 
 ## 2. Urgent security (do not wait)
 - ✅ **Anthropic API key revoked** (console.anthropic.com) — the value has been cleared from `.env` in `game-factory` and `game-factory-new`, but the old key remains in git history; in `game-factory` the `VITE_` prefix also bundled it into browser code
@@ -32,7 +32,7 @@ Legend: ✅ done · ⏳ owner action · 🤖 Claude
 - ✅ One-time setup for the automatic deploy (done; first automatic deploy succeeded as `github-rules-deployer`):
   1. Google Cloud Console, project `ayvago-prod` → **IAM & Admin → Service Accounts → Create service account**, name `github-rules-deployer`. Roles: **Firebase Rules Admin**, **Cloud Datastore Index Admin** (the CLI reads the database metadata before deploying; no data access) and **Service Usage Consumer**. Roles can be added later under **IAM & Admin → IAM** (pencil icon next to the account).
   2. Open the account → **Keys → Add key → Create new key → JSON** (downloads a file).
-  3. GitHub `selchook/ayvago` → **Settings → Secrets and variables → Actions → New repository secret**: name `FIREBASE_SERVICE_ACCOUNT_AYVAGO_PROD`, value: the whole JSON file. Then delete the downloaded file. Never paste the key into chat or commit it.
+  3. GitHub `selchook/retrophile` → **Settings → Secrets and variables → Actions → New repository secret**: name `FIREBASE_SERVICE_ACCOUNT_AYVAGO_PROD`, value: the whole JSON file. Then delete the downloaded file. Never paste the key into chat or commit it.
 - ✅ First functions deploy succeeded (`reserveUsername`, `mergeGuestAccount`, `cleanupGuests`).
 - 🤖 Cloud Functions deploy automatically: `.github/workflows/deploy-functions.yml` runs the rules and functions emulator tests and deploys `firebase/functions` to `ayvago-prod` when the functions or `packages/shared/src` change on `main` (or manually).
 - ✅ Roles for the deploy account and the build account, granted from Cloud Shell (idempotent; the last command lists the deploy account's roles). Note: an account that can deploy functions can effectively reach all project data through the code it deploys, so treat this key like an owner credential and rotate it if it might have leaked:
@@ -61,7 +61,7 @@ Legend: ✅ done · ⏳ owner action · 🤖 Claude
 - 🤖 Rules and emulator tests (`pnpm --filter @ayvago/firebase test`), client auth
 
 ## 4. Vercel and domain
-- ✅ Vercel project `ayvago-web` from `selchook/ayvago`, **Root Directory = `apps/web`** (previews: `ayvago-web-*.vercel.app`; add a preview domain to Firebase Authorized domains to test sign-in there)
+- ✅ Vercel project `ayvago-web` from `selchook/retrophile`, **Root Directory = `apps/web`** (previews: `ayvago-web-*.vercel.app`; add a preview domain to Firebase Authorized domains to test sign-in there)
 - ⏳ Point `ayvago.com` DNS to Vercel (apex + `www` → apex redirect)
 - ⏳ Email DNS records: SPF, DKIM, DMARC (Firebase Auth emails and the support address)
 - ✅ List the games' production URLs (for the import plan)

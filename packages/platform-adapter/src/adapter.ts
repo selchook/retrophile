@@ -17,7 +17,7 @@
  * origin that answers the handshake) or standalone (its own URL), and exposes the same API in
  * both cases so a game ships one build.
  *
- * Source of truth: selchook/ayvago, packages/platform-adapter/src/adapter.ts.
+ * Source of truth: selchook/retrophile, packages/platform-adapter/src/adapter.ts.
  * Update vendored copies by copying this file; do not edit them in place.
  */
 

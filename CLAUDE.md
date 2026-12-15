@@ -16,7 +16,7 @@ rewarded ads with a `remove_ads` purchase, multiplayer, and later a third-party 
 
 ## Conventions
 - Plans: `docs/plan/roadmap.md`. Decisions are ADRs in `docs/adr/`. Bringing in games from outside
-  is planned in the studio (`selchook/ayvago-games`) when it starts.
+  is planned in the studio (`selchook/retrophile-games`) when it starts.
 - **Phase documentation is part of every slice** (owner request). In the same change that ships a slice:
   - Update `docs/plan/phase-N.md`. It holds the slice table, what shipped, deviations from the spec,
     tests and what is still open.
@@ -38,7 +38,7 @@ rewarded ads with a `remove_ads` purchase, multiplayer, and later a third-party 
 - Firestore/RTDB/Storage rules start from deny-all; every rule change ships with emulator tests.
 
 ## Studio and platform (ADR 0011)
-- Games are made in `selchook/ayvago-games` (the studio: runtime, games, game skills and agents).
+- Games are made in `selchook/retrophile-games` (the studio: runtime, games, game skills and agents).
   This repo is the platform players see. Never edit `packages/shared/src/arcade-catalog.ts` by
   hand: the "Sync arcade catalog" workflow pulls it from the studio's `main` and opens a PR.
 - `packages/platform-adapter` is the protocol's original; the studio's CI fails until its copy

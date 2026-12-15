@@ -1,6 +1,6 @@
 /* Turkish capitals İ, Ö and Ü for the pixel display font. Press Start 2P draws them squashed, the
    same shape as a lowercase i, ö and ü ("OYUN BiTTi", "GöKTAŞI"). This three-glyph face from the
-   studio (selchook/ayvago-games tools/build-tr-font.py) has full-height I, O and U with their marks
+   studio (selchook/retrophile-games tools/build-tr-font.py) has full-height I, O and U with their marks
    above. It is a SIL OFL 1.1 Modified Version (OFL.txt) with its own family name, because
    "Press Start 2P" is a Reserved Font Name. The unicode-range keeps it to those three letters; the
    theme font stacks list it before Press Start 2P (packages/themes PIXEL_FONT). */

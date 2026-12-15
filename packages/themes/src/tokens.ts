@@ -223,7 +223,7 @@ export const THEMES: Record<ThemeId, ThemeDefinition> = {
     },
   },
 
-  // The Ayvago Arcade look (selchook/ayvago-games portal and games): brand ink, red and paper
+  // The Ayvago Arcade look (selchook/retrophile-games portal and games): brand ink, red and paper
   // from the boot intro, yellow display headings, chunky black outlines with hard drop shadows,
   // Press Start 2P headings and Pixelify Sans body text (both cover Turkish; the capital İ comes
   // from Ayvago Pixel TR, see PIXEL_FONT).

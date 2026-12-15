@@ -11,7 +11,7 @@
 The manifest's `orientation` has three values: `portrait`, `landscape` and `any`. Until now the
 player treated `any` like `landscape` (a 16:9 stage), and no catalog game used it. The owner wants
 games that open in landscape on desktops and tablets and in portrait on phones. The studio
-(`selchook/ayvago-games`) is adding such "adaptive" games: one build that picks its shape when it
+(`selchook/retrophile-games`) is adding such "adaptive" games: one build that picks its shape when it
 boots inside the iframe. The page around it must give the game a stage of the same shape, so both
 sides need the same rule.
 

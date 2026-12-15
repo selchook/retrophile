@@ -109,7 +109,7 @@ env vars, Firebase services, rules or indexes.
     --role=roles/datastore.user --condition=None --quiet > /dev/null
   ```
 - ⏳ **2. Merge this PR** (slice 5.13).
-- ⏳ **3. Merge the studio PR that adopts protocol 2.4** in `selchook/ayvago-games` (the games use
+- ⏳ **3. Merge the studio PR that adopts protocol 2.4** in `selchook/retrophile-games` (the games use
   `config.best` instead of their own `localStorage` best), and wait for its Vercel deploy.
 - ⏳ **4. Review pending score flags** in `/admin` → **Flagged scores** and decide them. Flags
   are not reset; approving one after the reset would put a pre-reset score on the new boards.
@@ -146,7 +146,7 @@ The studio now deploys from a new Vercel project under the ayvagogames account
 **Nothing to set up** beyond merging this PR: merging deploys the web app and the Cloud
 Functions (`finishSession` accepts `practice`) through GitHub Actions as usual. No rules,
 indexes or secrets change.
-- ⏳ Then merge the studio PR in `selchook/ayvago-games` that adopts adapter 2.6.0 and adds the
+- ⏳ Then merge the studio PR in `selchook/retrophile-games` that adopts adapter 2.6.0 and adds the
   Easy / Normal choice to the games' menus. Until it is merged, every run is Normal and ranked,
   as before.
 
@@ -232,7 +232,7 @@ Nothing to set up on the platform. Merging deploys the web app, and the usual wo
 
 No new function, secret, env var or index is needed. (The one-time IAM step of 5.18 must be done
 for `syncLobbyTable` to run.)
-- ⏳ Then merge the studio PR in `selchook/ayvago-games` that copies adapter 2.7.0. The studio's
+- ⏳ Then merge the studio PR in `selchook/retrophile-games` that copies adapter 2.7.0. The studio's
   adapter check fails until its copy matches. The same PR (or a later one) makes Okey use the
   settings, take over the bots after `GHA_HOST_CHANGE` and play a leaver's seat as a bot. Until
   then Okey keeps its own 5 hands and no turn timer, and a hand-over during a game leaves the bots
@@ -401,7 +401,7 @@ Merging deploys the web app. The order matters only for what players see:
 
 1. ⏳ Merge the platform pull request (branch `tavla-lobby`) first. On its own it changes nothing
    visible: Tavla gets the lobby only with the studio's flag.
-2. ⏳ Merge the studio pull request (`selchook/ayvago-games`, branch `backgammon-lobby`). Vercel
+2. ⏳ Merge the studio pull request (`selchook/retrophile-games`, branch `backgammon-lobby`). Vercel
    deploys Backgammon v1.4.0.
 3. ⏳ Merge the "Sync arcade catalog" pull request that follows (or run **Sync arcade catalog**
    from the Actions tab to open it at once). It brings `multiplayer: 2` and `tables: true` for
@@ -574,14 +574,14 @@ today's cover.
   with the game's logo at the bottom (Turkish on `/tr`); on a computer or a tablet the 16:9 card.
 
 ## 5.36 Catalog sync from a private studio
-The studio repository (`selchook/ayvago-games`) is private, so the "Sync arcade catalog" workflow
+The studio repository (`selchook/retrophile-games`) is private, so the "Sync arcade catalog" workflow
 can no longer read it with its own token. It reads the studio with a repository secret instead.
 
 1. ⏳ GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** →
    Generate new token. Resource owner `selchook`, **Only select repositories**:
-   `selchook/ayvago-games`. Permissions → Repository → **Contents: Read-only** (Metadata read-only
+   `selchook/retrophile-games`. Permissions → Repository → **Contents: Read-only** (Metadata read-only
    is added by itself). Pick an expiry and note it, since the sync stops when the token expires.
-2. ⏳ `selchook/ayvago` → Settings → Secrets and variables → Actions → **New repository secret**:
+2. ⏳ `selchook/retrophile` → Settings → Secrets and variables → Actions → **New repository secret**:
    name `STUDIO_READ_TOKEN`, value the token. Never paste it into chat or a file.
 3. ⏳ Actions → **Sync arcade catalog** → Run workflow. It should open or update the
    "Sync arcade catalog" PR.
@@ -703,7 +703,7 @@ without a filter, which needs no index.
    profile sync learn mode boards) on merge, as for every rules and functions change; Vercel
    deploys the web app. No index, secret or variable changes. Check that the "Deploy Firestore and
    Realtime Database rules" and "Deploy Cloud Functions" runs are green.
-2. ⏳ **Studio, after the merge** (`selchook/ayvago-games`): copy the 2.9 adapter
+2. ⏳ **Studio, after the merge** (`selchook/retrophile-games`): copy the 2.9 adapter
    (`packages/platform-adapter/src/adapter.ts`) over `src/core/ayvago/adapter.ts` verbatim (the
    studio's CI fails until it matches), list the boards in the games that need them (Last Convoy:
    Campaign / Last Stand; Putt Park: 9 holes / All 18 holes, the default board first) so
@@ -734,7 +734,7 @@ The owner steps for the database, the callable and the studio arrive with slices
    Cloud Functions" run is green.
 2. **Leave `NEXT_PUBLIC_OKEY_REFEREE` unset for now.** The switch is off by default, and off
    nothing changes: Okey tables keep playing as today.
-3. ⏳ **Studio, after the merge** (`selchook/ayvago-games`, slice D): copy the 2.10 adapter
+3. ⏳ **Studio, after the merge** (`selchook/retrophile-games`, slice D): copy the 2.10 adapter
    (`packages/platform-adapter/src/adapter.ts`) over `src/core/ayvago/adapter.ts` verbatim (the
    studio's CI fails until it matches); Okey then becomes a thin client for refereed tables.
 4. ⏳ **Only once the studio's Okey speaks 2.10 and is deployed:** Vercel → the project → Settings →
@@ -775,7 +775,7 @@ The owner steps for the database, the callable and the studio arrive with slices
 1. ⏳ **Merge.** GitHub Actions deploys the functions (`finishSession` learns progress games);
    check that the "Deploy Cloud Functions" run is green. Vercel deploys the web app. No rules,
    index, secret or variable changes.
-2. ⏳ **The studio** (`selchook/ayvago-games`): Clover Farm reports its Farm Value with
+2. ⏳ **The studio** (`selchook/retrophile-games`): Clover Farm reports its Farm Value with
    `submitScore()` and its catalog entry gets `scoring.submit: 'progress'` (with the new field in
    the studio's vendored manifest schema). The "Sync arcade catalog" PR brings it here. Until then
    Clover Farm keeps scoring on "end the day".
