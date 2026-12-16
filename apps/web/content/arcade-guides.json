@@ -6987,46 +6987,46 @@
     },
     "paradox-isles": {
       "about": {
-        "en": "Paradox Isles is a calm puzzle game about paths that should not exist. Twenty-five small islands of blocks float in a soft sky, and the rule is simple: where two walkways line up on your screen, they are joined, and your hero simply strolls across.\n\nEvery island hides a way to the glowing pad. Turn cranks, slide pillars, step on pressure plates, carry keys to their locks and turn a whole island to see it from a new side. In the Lagoon, a ladder hanging over the void lands on whatever path its foot lines up with; in the Ember isles a stone totem copies your every step.\n\nMeadow, Dunes, Frost, Lagoon and Ember each add a new trick. No timer, no way to fail.",
-        "tr": "Paradoks Adaları, var olmaması gereken yollar üzerine sakin bir bulmaca oyunudur. Yumuşak bir gökyüzünde bloklardan kurulmuş yirmi beş küçük ada süzülür. Kural basit: ekranında hizalanan iki yol birbirine bağlıdır ve kahramanın karşıya öylece yürür.\n\nHer ada, parlayan hedef taşına giden bir yol saklar. Kolları çevir, sütunları kaydır, basınç taşlarına bas, anahtarları kilitlerine taşı ve bütün adayı çevirip ona yeni bir yönden bak. Lagün'de boşlukta asılı bir merdiven, ayağının ekranda denk geldiği yola iner; Kor adalarında taş bir totem attığın her adımı taklit eder.\n\nÇayır, Kumullar, Ayaz, Lagün ve Kor: beş bölümün her biri yeni bir numara getirir. Süre yok, kaybetmek yok."
+        "en": "Paradox Isles is a calm puzzle game about paths that should not exist. Forty small islands of blocks float in a soft sky, and the rule is simple: where two walkways line up on your screen, they are joined, and your hero simply strolls across. Every island hides a way to the glowing pad, and two gems for careful eyes.\n\nTurn cranks, slide pillars, press plates, carry keys and turn whole islands. Climb ladders that land on whatever path they line up with, lead a stone totem that copies your steps, sail rafts on rails, swap sun and moon stones and step through moon gates.\n\nEight chapters, each with a new trick and its own look. No timer, no way to fail.",
+        "tr": "Paradoks Adaları, var olmaması gereken yollar üzerine sakin bir bulmaca oyunudur. Yumuşak bir gökyüzünde bloklardan kurulmuş kırk küçük ada süzülür. Kural basit: ekranında hizalanan iki yol birbirine bağlıdır ve kahramanın karşıya öylece yürür. Her ada parlayan hedef taşına giden bir yol ve dikkatli gözler için iki mücevher saklar.\n\nKolları çevir, sütunları kaydır, basınç taşlarına bas, anahtarları taşı ve bütün adaları döndür. Ayağının denk geldiği yola inen merdivenlere tırman, adımlarını taklit eden taş totemi yönlendir, raylı sallara bin, güneş ve ay taşlarını değiştir, ay kapılarından geç.\n\nSekiz bölümün her biri yeni bir numara ve kendine özgü bir görünüm getirir. Süre yok, kaybetmek yok."
       },
       "howToPlay": [
         {
-          "en": "Press PLAY and choose an island on the chapter map. Clearing an island opens the next one.",
-          "tr": "OYNA'ya bas ve bölüm haritasından bir ada seç. Bir adayı geçince sıradaki açılır."
+          "en": "Press PLAY and choose an island on the map; swipe or tap the arrows for more chapters. Clearing an island opens the next.",
+          "tr": "OYNA'ya bas ve haritadan bir ada seç; diğer bölümler için kaydır ya da oklara dokun. Bir adayı geçince sıradaki açılır."
         },
         {
           "en": "Walk your hero to the glowing pad. Tiles whose edges meet on screen are joined, even when one lies far behind the other; a sparkle marks the seam.",
           "tr": "Kahramanını parlayan hedef taşına yürüt. Kenarları ekranda buluşan taşlar, biri çok geride olsa bile birbirine bağlıdır; eklemi bir pırıltı gösterir."
         },
         {
-          "en": "Change the island to open new paths: turn cranks, slide pillars by their knobs, step on plates, carry keys, climb ladders on the sides facing you and lead the totem, which copies your steps on its floor.",
-          "tr": "Yeni yollar açmak için adayı değiştir: kolları çevir, sütunları düğmelerinden kaydır, basınç taşlarına bas, anahtarları taşı, sana bakan yüzlerdeki merdivenlere tırman ve kendi zemininde adımlarını taklit eden totemi yönlendir."
+          "en": "Change the island to open new paths: turn cranks, wheels and dials, slide pillars, step on plates, carry keys, climb ladders facing you, lead the totem and ride rafts.",
+          "tr": "Yeni yollar açmak için adayı değiştir: kolları, çarkları ve kadranları çevir, sütunları kaydır, basınç taşlarına bas, anahtarları taşı, sana bakan merdivenlere tırman, totemi yönlendir ve sallara bin."
         },
         {
           "en": "Each island has two gems. A clear scores the island, 150 per gem and up to 400 for reaching par (halved after a hint). Your score is the saved campaign total: every island at your best.",
           "tr": "Her adada iki mücevher var. Bir ada geçilince ada puanı, mücevher başına 150 ve pardaki hamleyle 400'e kadar puan kazanırsın (ipucu bu bonusu yarıya indirir). Puanın kayıtlı kampanya toplamıdır: her ada en iyi sonucunla sayılır."
         },
         {
-          "en": "A chapter's last island shows your total on the result screen; the twenty-fifth restores every isle.",
-          "tr": "Bir bölümün son adası toplam puanını sonuç ekranında gösterir; yirmi beşinci ada bütün adaları kurtarır."
+          "en": "A chapter's last island shows its stars: REPLAY it or CONTINUE. The fortieth restores every isle.",
+          "tr": "Bir bölümün son adası yıldızlarını gösterir: bölümü TEKRAR oyna ya da sıradakine DEVAM et. Kırkıncı ada bütün adaları kurtarır."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Arrows or WASD step along the diagonals (Up = up-right, Right = down-right) and climb ladders. Space or Enter turns the selected crank or grabs a pillar (arrows slide it, X lets go); Q and E pick a handle, Z undoes, R restarts, H hints, M opens the map, where Q and E jump a chapter.",
-          "tr": "Oklar ya da WASD köşegenlerde adım attırır (Yukarı sağ yukarıya, Sağ sağ aşağıya) ve merdivene tırmandırır. Boşluk ya da Enter seçili kolu çevirir ya da sütunu tutar (oklar kaydırır, X bırakır); Q ve E kol seçer, Z geri alır, R yeniden başlatır, H ipucu verir, M haritayı açar; haritada Q ve E bölüm atlar."
+          "en": "Arrows or WASD step along the diagonals (Up = up-right, Right = down-right), climb ladders and enter gates. Space or Enter turns the selected handle or grabs a pillar (arrows slide it, X lets go); Q and E pick a handle, Z undoes, R restarts, H hints, M opens the map (Q and E jump a chapter there).",
+          "tr": "Oklar ya da WASD köşegenlerde adım attırır (Yukarı sağ yukarıya, Sağ sağ aşağıya), merdivene tırmandırır ve kapıya sokar. Boşluk ya da Enter seçili kolu çevirir ya da sütunu tutar (oklar kaydırır, X bırakır); Q ve E kol seçer, Z geri alır, R yeniden başlatır, H ipucu verir, M haritayı açar (orada Q ve E bölüm atlar)."
         },
         "touch": {
-          "en": "Tap a tile to walk there, tap a crank to turn it and drag a pillar's knob to slide it. The four round buttons open the map, restart, hint and undo.",
-          "tr": "Yürümek için bir taşa, çevirmek için bir kola dokun; sütunu kaydırmak için düğmesini sürükle. Dört yuvarlak düğme haritayı açar, yeniden başlatır, ipucu verir ve geri alır."
+          "en": "Tap a tile to walk there, tap a crank, wheel or dial to turn it and drag a pillar's knob to slide it. The round buttons open the map, restart, hint and undo.",
+          "tr": "Yürümek için bir taşa, çevirmek için bir kola, çarka ya da kadrana dokun; sütunu kaydırmak için düğmesini sürükle. Yuvarlak düğmeler haritayı açar, yeniden başlatır, ipucu verir ve geri alır."
         },
         "mouse": {
-          "en": "Click tiles and cranks; drag pillar knobs.",
+          "en": "Click tiles and handles, drag pillar knobs.",
           "tr": "Taşlara ve kollara tıkla, sütun düğmelerini sürükle."
         },
         "gamepad": {
-          "en": "The D-pad or stick steps like the arrows. A turns a crank or grabs a pillar (B lets go), LB and RB pick a handle (on the map they jump a chapter), X undoes, Y hints, LT restarts, Back opens the map, Start pauses.",
+          "en": "The D-pad or stick steps like the arrows. A turns a handle or grabs a pillar (B lets go), LB and RB pick a handle (on the map they jump a chapter), X undoes, Y hints, LT restarts, Back opens the map, Start pauses.",
           "tr": "Yön tuşları ya da çubuk oklar gibi adım attırır. A kolu çevirir ya da sütunu tutar (B bırakır), LB ve RB kol seçer (haritada bölüm atlar), X geri alır, Y ipucu verir, LT yeniden başlatır, Back haritayı açar, Start duraklatır."
         }
       },
@@ -7036,8 +7036,8 @@
           "tr": "Takıldığında üç boyutlu bir şekil görmeyi bırak, düz resme bak: ekranda değen her iki kenar bir yoldur."
         },
         {
-          "en": "The totem stays put when its next floor stone is missing: use the edges to change where it stands beside you.",
-          "tr": "Totemin önündeki zemin taşı yoksa yerinde kalır: yanındaki yerini değiştirmek için kenarları kullan."
+          "en": "Stones drawn as faint glass belong to the other half of the day: look at them before you turn the dial.",
+          "tr": "Soluk cam gibi çizilen taşlar günün öbür yarısına aittir: kadranı çevirmeden önce onlara bak."
         },
         {
           "en": "Undo is free and the hint shows the next move from where you stand.",
@@ -7050,12 +7050,12 @@
       ],
       "features": [
         {
-          "en": "Twenty-five hand-built islands in five chapters, each solved and checked",
-          "tr": "Beş bölümde yirmi beş elle kurulmuş ada, her birinin denetlenmiş en kısa çözümüyle"
+          "en": "Forty hand-built islands in eight chapters, each solved and checked",
+          "tr": "Sekiz bölümde kırk elle kurulmuş ada, her birinin denetlenmiş en kısa çözümüyle"
         },
         {
-          "en": "Visual joins, turning bridges, sliding pillars, plates, keys, island turns, impossible ladders and a step-copying totem",
-          "tr": "İmkânsız geometri yolları, dönen köprüler, kayan sütunlar, basınç taşları, anahtarlar, dönen adalar, imkânsız merdivenler ve adımlarını taklit eden bir totem"
+          "en": "Visual joins, cranks, pillars, plates, keys, island turns, ladders, a totem, rafts, sun and moon stones and moon gates",
+          "tr": "Görsel bağlantılar, kollar, sütunlar, basınç taşları, anahtarlar, dönen adalar, merdivenler, totem, sallar, güneş ve ay taşları ve ay kapıları"
         },
         {
           "en": "No timer and no fail state, with unlimited undo and hints",
@@ -7069,8 +7069,8 @@
             "tr": "Kaybedebilir miyim?"
           },
           "a": {
-            "en": "No. There are no timers or traps; only your move count matters, for the move bonus and the third star.",
-            "tr": "Hayır. Süre de tuzak da yok; yalnızca hamle sayın önemli, hamle puanını ve üçüncü yıldızı o belirler."
+            "en": "No. There are no timers or traps; your move count only sets the move bonus and the third star.",
+            "tr": "Hayır. Süre de tuzak da yok; hamle sayın yalnızca hamle puanını ve üçüncü yıldızı belirler."
           }
         },
         {
@@ -7085,12 +7085,12 @@
         },
         {
           "q": {
-            "en": "Why can't my hero climb that ladder?",
-            "tr": "Kahramanım o merdivene neden tırmanamıyor?"
+            "en": "Why does my hero not go through the moon gate?",
+            "tr": "Kahramanım ay kapısından neden geçmiyor?"
           },
           "a": {
-            "en": "Only a ladder on a side facing you can be climbed, and its foot must land on a path you can see. Turn the tower or the island, or move its pillar.",
-            "tr": "Yalnızca sana bakan yüzdeki merdivene tırmanılır ve ayağı görünen bir yola inmelidir. Kuleyi ya da adayı çevir veya sütununu oynat."
+            "en": "A gate works only while both of its arches show on screen. A dark gate is shut: change the view or the stones until both glow.",
+            "tr": "Bir kapı yalnızca iki kemeri de ekranda görünürken çalışır. Karanlık bir kapı kapalıdır: ikisi de parlayana kadar görünümü ya da taşları değiştir."
           }
         }
       ]
