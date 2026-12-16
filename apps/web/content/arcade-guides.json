@@ -105,8 +105,8 @@
     },
     "alien-invaders": {
       "about": {
-        "en": "Alien Invaders is a take on the classic fixed-shooter: forty aliens in five rows of eight march side to side above you, drop one row each time they reach a wall, and rain bombs on your ship. Four green bunkers stand between you and them. Every hit, theirs or yours, chips pieces off, and aliens that march low enough chew through them.\n\nThe fleet speeds up as it thins out, so the last few aliens rush across the screen. Every 15 to 25 seconds a pink mystery UFO crosses the top for a bonus. Clear the whole fleet and a new one appears with fresh bunkers, starting a little lower and dropping bombs faster, and from the fourth level on every alien is worth double.\n\nYou lose a life to each bomb that hits you. The run ends when your lives are gone, or at once if any alien reaches your ship's line.",
-        "tr": "Uzaylı İstilası, klasik sabit ekran nişancı oyununun bir yorumu: sekizerli beş sıra hâlinde kırk uzaylı tepende sağa sola yürür, duvara her değişinde bir sıra aşağı iner ve gemine bomba yağdırır. Seninle onların arasında dört yeşil sığınak var. Senin de onların da her atışı sığınaklardan parça koparır; yeterince alçalan uzaylılar sığınakları kemirerek geçer.\n\nFilo azaldıkça hızlanır, son kalan birkaç uzaylı ekranı koşarak geçer. 15 ila 25 saniyede bir, pembe gizemli bir UFO tepeden geçer ve vurana bonus verir. Filonun tamamını temizlediğinde yeni sığınaklarla yeni bir filo gelir; her seferinde biraz daha aşağıdan başlar, daha sık bomba atar ve 4. seviyeden itibaren her uzaylı iki kat puan getirir.\n\nSana isabet eden her bomba bir can götürür. Canların bittiğinde ya da herhangi bir uzaylı geminin hizasına indiğinde oyun hemen biter."
+        "en": "Alien Invaders is a fixed shooter: forty aliens in five rows of eight march side to side above you, drop one row each time they reach a wall, and rain bombs on your ship. Four hexagonal energy shields stand between you and them. Every hit, theirs or yours, knocks cells out of them, and aliens that march low enough chew straight through.\n\nThe fleet speeds up as it thins out, so the last few aliens rush across the screen. Every 15 to 25 seconds a pink bounty ship crosses the top: hit it as it enters for 300 points, or later for less. Clear the whole fleet and a new one appears with fresh shields, starting a little lower and dropping bombs faster, and from the fourth level on every alien is worth double.\n\nYou lose a life to each bomb that hits you. The run ends when your lives are gone, or at once if any alien reaches your ship's line.",
+        "tr": "Uzaylı İstilası sabit ekranlı bir nişancı oyunu: sekizerli beş sıra hâlinde kırk uzaylı tepende sağa sola yürür, duvara her değişinde bir sıra aşağı iner ve gemine bomba yağdırır. Seninle onların arasında altıgen dört enerji kalkanı var. Senin de onların da her atışı kalkanlardan parça koparır; yeterince alçalan uzaylılar kalkanları delip geçer.\n\nFilo azaldıkça hızlanır, son kalan birkaç uzaylı ekranı koşarak geçer. 15 ila 25 saniyede bir, pembe bir ödül gemisi tepeden geçer: ekrana girer girmez vurursan 300 puan, geç kalırsan daha az alırsın. Filonun tamamını temizlediğinde yeni kalkanlarla yeni bir filo gelir; her seferinde biraz daha aşağıdan başlar, daha sık bomba atar ve 4. seviyeden itibaren her uzaylı iki kat puan getirir.\n\nSana isabet eden her bomba bir can götürür. Canların bittiğinde ya da herhangi bir uzaylı geminin hizasına indiğinde oyun hemen biter."
       },
       "howToPlay": [
         {
@@ -114,12 +114,12 @@
           "tr": "Gemini aşağıda sağa sola kaydır ve ateş et. Ekranda aynı anda yalnızca bir lazerin olabilir; her ıska sana zaman kaybettirir."
         },
         {
-          "en": "Shoot the aliens before the fleet marches down to you. Hide under a bunker when bombs fall, but remember your own shots wear it down too.",
-          "tr": "Filo sana inmeden uzaylıları vur. Bomba yağarken sığınağın altına saklan, ama kendi atışlarının da sığınağı aşındırdığını unutma."
+          "en": "Shoot the aliens before the fleet marches down to you. Hide under a shield when bombs fall, but remember your own shots wear it down too.",
+          "tr": "Filo sana inmeden uzaylıları vur. Bomba yağarken bir kalkanın altına saklan, ama kendi atışlarının da kalkanı aşındırdığını unutma."
         },
         {
-          "en": "Shoot the mystery UFO when it crosses the top of the screen for 50 to 300 bonus points.",
-          "tr": "Gizemli UFO ekranın tepesinden geçerken onu vur, 50 ile 300 arası bonus puan kazan."
+          "en": "Shoot the bounty ship when it crosses the top of the screen. It is worth 300 as it comes in and loses 50 at every quarter of the way across, down to 100.",
+          "tr": "Ödül gemisi ekranın tepesinden geçerken onu vur. Girerken 300 puan eder, yolun her çeyreğinde 50 puan kaybeder ve 100'e kadar düşer."
         },
         {
           "en": "Clear the fleet to reach the next level. After a hit you respawn in the centre, blinking and safe for a moment.",
@@ -146,8 +146,8 @@
           "tr": "Bombaları vurup her birinden 5 puan alabilirsin. Biri tam üstüne geliyorsa ve atışın hazırsa, kaçmak yerine ona ateş etmek çoğu zaman daha güvenlidir."
         },
         {
-          "en": "The UFO only shows up while six or more aliens are alive. Leave a few standing late in a level if you want another chance at it, but not so low that they invade.",
-          "tr": "UFO yalnızca en az altı uzaylı hayattayken gelir. Bir şans daha istiyorsan seviyenin sonunda birkaç uzaylıyı bırak, ama istila edecek kadar alçalmalarına izin verme."
+          "en": "The bounty ship only shows up while six or more aliens are alive, and it is worth most the moment it appears. Keep your shot ready near the side it comes from.",
+          "tr": "Ödül gemisi yalnızca en az altı uzaylı hayattayken gelir ve belirdiği an en değerlidir. Geldiği kenara yakın dur ve atışını hazır tut."
         },
         {
           "en": "On later levels the aliens aim more of their bombs at the column above you, so keep moving between shots instead of parking under the fleet.",
@@ -160,12 +160,12 @@
           "tr": "Azaldıkça hızlanan kırk uzaylılık filo"
         },
         {
-          "en": "Four bunkers that crumble cell by cell",
-          "tr": "Parça parça dağılan dört sığınak"
+          "en": "Four hexagonal energy shields that crumble cell by cell",
+          "tr": "Parça parça dağılan dört altıgen enerji kalkanı"
         },
         {
-          "en": "A mystery UFO with a random bonus",
-          "tr": "Rastgele bonuslu gizemli UFO"
+          "en": "A bounty ship that pays most when you hit it early",
+          "tr": "Erken vurulduğunda en çok puan veren ödül gemisi"
         },
         {
           "en": "Easy mode with five lives and a slower fleet",
@@ -179,8 +179,8 @@
             "tr": "Puan nasıl hesaplanıyor?"
           },
           "a": {
-            "en": "Aliens in the top row are worth 30, the two middle rows 20 and the two bottom rows 10. That doubles from level 4 and triples from level 7. Clearing a level adds 250 × the level, a downed bomb 5 and the UFO 50, 100, 150 or 300.",
-            "tr": "En üst sıradaki uzaylılar 30, ortadaki iki sıra 20, alttaki iki sıra 10 puan değerindedir. Bu değer 4. seviyeden itibaren iki, 7. seviyeden itibaren üç katına çıkar. Seviyeyi bitirmek 250 × seviye, vurulan bomba 5, UFO ise 50, 100, 150 ya da 300 puan getirir."
+            "en": "Aliens in the top row are worth 50, the two middle rows 25 and the two bottom rows 15. That doubles from level 4 and triples from level 7. Clearing a level adds 250 × the level, a downed bomb 5 and the bounty ship 100 to 300 (more the earlier you hit it).",
+            "tr": "En üst sıradaki uzaylılar 50, ortadaki iki sıra 25, alttaki iki sıra 15 puan değerindedir. Bu değer 4. seviyeden itibaren iki, 7. seviyeden itibaren üç katına çıkar. Seviyeyi bitirmek 250 × seviye, vurulan bomba 5, ödül gemisi ise 100 ile 300 arası puan getirir (ne kadar erken vurursan o kadar çok)."
           }
         },
         {
@@ -207,8 +207,8 @@
     },
     "apex-cup": {
       "about": {
-        "en": "Apex Cup is a top-down racing championship. You drive the red car against three rivals: Kaan leans on people, Mila loves her nitro and the bold route, Viktor drives a clean line. Every race is three laps of a compact circuit with ramps, bridges over the road below, figure-eight crossings, split routes, sand traps and river jumps.\n\nThree cups, Bronze, Silver and Gold, hold four circuits each. Finish in the top three to go on: places pay prize money and cup points, and coins on the racing line add cash. Fourth costs one of your three entries and you race that circuit again; with no entries left the championship is over.\n\nBetween races, spend your cash in the garage: the rivals get faster every race.",
-        "tr": "Viraj Kupası, klasik yukarıdan bakışlı yarış oyunlarının ruhunu taşıyan bir şampiyona. Kırmızı arabayla üç rakibe karşı yarışırsın: Kaan iteklemeyi sever, Mila nitroya ve cesur rotaya bayılır, Viktor tertemiz çizgide gider. Her yarış kısa bir pistte üç turdur: rampalar, alttaki yolun üstünden geçen köprüler, sekiz pist kavşakları, ikiye ayrılan rotalar, kum tuzakları ve nehir atlayışları.\n\nBronz, Gümüş ve Altın olmak üzere üç kupanın her birinde dört pist var. Devam etmek için ilk üçe gir: dereceler ödül parası ve kupa puanı getirir, yarış çizgisindeki altın paralar da kasana eklenir. Dördüncü olursan üç giriş hakkından biri gider ve o pisti yeniden koşarsın; hakların biterse şampiyona sona erer.\n\nYarış aralarında paranı garajda harca: rakipler her yarışta hızlanır."
+        "en": "Apex Cup is a top-down racing championship. Pick one of five vehicles, from an open-wheel race car to a fire truck, and race three rivals. Every race is three laps of a compact circuit with ramps, bridges over the road below, figure-eight crossings, split routes, sand traps and river jumps.\n\nThree cups, Bronze, Silver and Gold, hold four circuits each. Finish in the top three to go on: places pay prize money and cup points, and coins on the racing line add cash. Fourth costs one of your three entries and you race that circuit again; with no entries left the championship is over.\n\nBetween races, spend your cash in the garage: the rivals get faster every race. Its VEHICLE button swaps your ride; all drive alike.",
+        "tr": "Viraj Kupası, klasik yukarıdan bakışlı yarış oyunlarının ruhunu taşıyan bir şampiyona. Yarış arabasından itfaiye aracına beş araçtan birini seç, kendi tarzı olan üç rakiple yarış: Kaan iteklemeyi sever, Mila nitroya ve cesur rotaya bayılır, Viktor tertemiz çizgide gider. Her yarış kısa bir pistte üç turdur: rampalar, alttaki yolun üstünden geçen köprüler, sekiz pist kavşakları, ikiye ayrılan rotalar, kum tuzakları ve nehir atlayışları.\n\nBronz, Gümüş ve Altın olmak üzere üç kupanın her birinde dört pist var. Devam etmek için ilk üçe gir: dereceler ödül parası ve kupa puanı getirir, yarış çizgisindeki altın paralar da kasana eklenir. Dördüncü olursan üç giriş hakkından biri gider ve o pisti yeniden koşarsın; hakların biterse şampiyona sona erer.\n\nYarış aralarında paranı garajda harca: rakipler her yarışta hızlanır. Garajdaki ARAÇ düğmesi aracını değiştirir; bu yalnızca görünüştür, her araç aynı sürer."
       },
       "howToPlay": [
         {
@@ -274,8 +274,8 @@
           "tr": "İki kademede hız biriktiren driftler"
         },
         {
-          "en": "A garage with engine, tyre, turbo and body upgrades",
-          "tr": "Motor, lastik, turbo ve gövde geliştirmeleri sunan bir garaj"
+          "en": "Engine, tyre, turbo and body upgrades, and five vehicles to pick",
+          "tr": "Motor, lastik, turbo ve gövde geliştirmeleri ve beş araç seçeneği sunan bir garaj"
         },
         {
           "en": "Online races against a friend and two computer drivers",
@@ -979,21 +979,21 @@
     },
     "block-drop": {
       "about": {
-        "en": "Block Drop is a falling-block puzzle in a classic well ten columns wide and twenty rows deep. Seven kinds of pieces come down one at a time; you slide and rotate each one into place, and every row filled from wall to wall disappears. The game ends when the stack leaves no room for the next piece.\n\nIt plays by the modern rules that reward planning. Pieces come from a shuffled bag of all seven, so the one you need is never far away. A ghost outline shows where the piece will land, the NEXT panel shows three pieces ahead, and HOLD keeps one aside for later. Pieces kick off the walls when rotated, and a piece resting on the stack still gives you half a second to slide it.\n\nEvery 10 lines the level rises and the well changes colour. At level 1 a piece falls one row per second; by level 11 it crosses the whole well in under a second, and past level 12 it keeps getting a little faster while the time a resting piece waits before locking shrinks toward a third of a second.",
-        "tr": "Blok Düşür, on sütun genişliğinde ve yirmi satır derinliğinde klasik bir kuyuda oynanan düşen blok bulmacası. Yedi çeşit parça tek tek iner; her birini kaydırıp döndürerek yerine oturtursun, duvardan duvara dolan her satır silinir. Yığın sıradaki parçaya yer bırakmadığında oyun biter.\n\nOyun, plan yapanı ödüllendiren modern kurallarla oynanır. Parçalar yedisini de içeren karışık bir torbadan gelir, aradığın parça hiçbir zaman uzakta kalmaz. Silik bir gölge parçanın ineceği yeri, SIRADAKİ paneli sonraki üç parçayı gösterir; SAKLA ile bir parçayı sonraya ayırırsın. Parçalar duvara dayalıyken de itilerek döner ve yığına değen parçayı kilitlenmeden önce yarım saniye daha kaydırabilirsin.\n\nHer 10 satırda seviye atlarsın, kuyunun rengi değişir. 1. seviyede parça saniyede bir satır iner; 11. seviyede kuyuyu baştan sona bir saniyeden kısa sürede geçer. 12. seviyeden sonra da biraz daha hızlanmaya devam eder, yığına değen parçanın kilitlenmeden önce beklediği süre de saniyenin üçte birine doğru kısalır."
+        "en": "Block Drop is a falling-block puzzle in a glass case eleven columns wide and twenty-one rows deep. Seven kinds of pieces, made of glowing candy gems, come down one at a time; you slide and rotate each one into place, and every row filled from wall to wall pops. The game ends when the stack leaves no room for the next piece.\n\nIt rewards planning. Pieces come from a shuffled bag of all seven, so the one you need is never far away. Sparkles show where the falling piece will land, the NEXT panel shows three pieces ahead, and STASH keeps one aside for later. Pieces kick off the walls when rotated, and a piece resting on the stack still gives you half a second to slide it. Each piece wears its own motif, a ring, a dot, a diamond, a star, a plus, twin dots or a cross, so you can tell them apart in any colour.\n\nEvery 10 lines the level rises and the whole well, stack included, changes into a new candy palette. At level 1 a piece falls one row per second; by level 11 it crosses the whole well in under a second, and past level 12 it keeps getting a little faster while the time a resting piece waits before locking shrinks toward a third of a second.",
+        "tr": "Blok Düşür, on bir sütun genişliğinde ve yirmi bir satır derinliğinde bir cam kasada oynanan düşen blok bulmacası. Parlayan şeker taşlarından yapılmış yedi çeşit parça tek tek iner; her birini kaydırıp döndürerek yerine oturtursun, duvardan duvara dolan her satır patlar. Yığın sıradaki parçaya yer bırakmadığında oyun biter.\n\nOyun plan yapanı ödüllendirir. Parçalar yedisini de içeren karışık bir torbadan gelir, aradığın parça hiçbir zaman uzakta kalmaz. Işıltılar düşen parçanın ineceği yeri, SIRADAKİ paneli sonraki üç parçayı gösterir; SAKLA ile bir parçayı sonraya ayırırsın. Parçalar duvara dayalıyken de itilerek döner ve yığına değen parçayı kilitlenmeden önce yarım saniye daha kaydırabilirsin. Her parçanın kendi deseni var: halka, nokta, elmas, yıldız, artı, ikiz nokta ya da çarpı; böylece hangi renkte olursa olsun parçaları ayırt edersin.\n\nHer 10 satırda seviye atlarsın ve yığın dahil bütün kuyu yeni bir şeker paletine bürünür. 1. seviyede parça saniyede bir satır iner; 11. seviyede kuyuyu baştan sona bir saniyeden kısa sürede geçer. 12. seviyeden sonra da biraz daha hızlanmaya devam eder, yığına değen parçanın kilitlenmeden önce beklediği süre de saniyenin üçte birine doğru kısalır."
       },
       "howToPlay": [
         {
-          "en": "Move and rotate the falling piece until its ghost sits where you want it, then let it fall, soft-drop it or hard-drop it to land at once.",
-          "tr": "Düşen parçayı gölgesi istediğin yere oturana kadar kaydır ve döndür; sonra kendi düşmesini bekle, yavaşça indir ya da tek hamlede bırak."
+          "en": "Move and rotate the falling piece until its landing sparkles sit where you want it, then let it fall, soft-drop it or hard-drop it to land at once.",
+          "tr": "Düşen parçayı iniş ışıltıları istediğin yere gelene kadar kaydır ve döndür; sonra kendi düşmesini bekle, yavaşça indir ya da tek hamlede bırak."
         },
         {
-          "en": "Fill a row to clear it. One piece clearing one to four rows makes a SINGLE, DOUBLE, TRIPLE or QUAD.",
-          "tr": "Dolan satır silinir. Tek parçayla bir ile dört satır silmenin adı TEK, ÇİFT, ÜÇLÜ ya da DÖRTLÜ."
+          "en": "Fill a row to pop it. One piece clearing one to four rows makes a LINE, DOUBLE, TRIPLE or QUAD.",
+          "tr": "Dolan satır patlar. Tek parçayla bir ile dört satır silmenin adı SATIR, ÇİFT, ÜÇLÜ ya da DÖRTLÜ."
         },
         {
-          "en": "Use HOLD to swap the falling piece with the one you stored, once per piece.",
-          "tr": "SAKLA ile düşen parçayı sakladığın parçayla değiştir; her parçada bir kez."
+          "en": "Use STASH to swap the falling piece with the one you put aside, once per piece.",
+          "tr": "SAKLA ile düşen parçayı kenara ayırdığın parçayla değiştir; her parçada bir kez."
         },
         {
           "en": "Every 10 lines speed things up. The game is over when the stack reaches the top.",
@@ -1002,34 +1002,34 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "← → or A / D move, ↓ or S soft-drops, ↑, W or X rotate clockwise, Z or Q the other way, Space hard-drops, C or Shift holds. Esc or P pauses.",
+          "en": "← → or A / D move, ↓ or S soft-drops, ↑, W or X rotate clockwise, Z or Q the other way, Space hard-drops, C or Shift stashes. Esc or P pauses.",
           "tr": "← → ya da A / D kaydırır, ↓ ya da S yavaşça indirir, ↑, W ya da X saat yönünde, Z ya da Q ters yönde döndürür, Boşluk bırakır, C ya da Shift saklar. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Six buttons under the well (on a tablet held sideways, three on each side of it), or gestures on the board: drag sideways to move, drag down to soft-drop, tap to rotate, flick down to hard-drop, flick up to hold.",
+          "en": "Six buttons under the well (on a tablet held sideways, three on each side of it), or gestures on the board: drag sideways to move, drag down to soft-drop, tap to rotate, flick down to hard-drop, flick up to stash.",
           "tr": "Kuyunun altındaki altı düğmeyi (yan tutulan tablette kuyunun iki yanında üçer düğme) ya da tahtadaki hareketleri kullan: yana sürükle kaydır, aşağı sürükle indir, dokun döndür, aşağı hızlıca kaydır bırak, yukarı kaydır sakla."
         },
         "mouse": {
-          "en": "Drag on the board as with a finger: sideways moves, down soft-drops, a click rotates, a flick down hard-drops, a flick up holds. Clicking the HOLD box also holds.",
+          "en": "Drag on the board as with a finger: sideways moves, down soft-drops, a click rotates, a flick down hard-drops, a flick up stashes. Clicking the STASH box also stashes.",
           "tr": "Tahtada parmakla oynar gibi sürükle: yana sürükle kaydır, aşağı sürükle indir, tıkla döndür, aşağı hızlıca çek bırak, yukarı çek sakla. SAKLA kutusuna tıklamak da saklar."
         },
         "gamepad": {
-          "en": "D-pad or left stick moves (↑ rotates, ↓ soft-drops). A hard-drops, B rotates clockwise, LB or RT the other way, clicking the left stick holds, Start pauses.",
+          "en": "D-pad or left stick moves (↑ rotates, ↓ soft-drops). A hard-drops, B rotates clockwise, LB or RT the other way, clicking the left stick stashes, Start pauses.",
           "tr": "Yön tuşları ya da sol çubuk kaydırır (↑ döndürür, ↓ indirir). A bırakır, B saat yönünde, LB ya da RT ters yönde döndürür; sol çubuğa basmak saklar, Start duraklatır."
         }
       },
       "tips": [
         {
-          "en": "Keep the stack flat with one column open against a wall, then drop an I piece in for a QUAD: 800 points at level 1, against 100 for a single row.",
-          "tr": "Yığını düz tut, duvar dibinde tek sütunu boş bırak ve oraya bir I parçası indirip DÖRTLÜ yap: 1. seviyede tek satırın 100 puanına karşı 800 puan."
+          "en": "Keep the stack flat with one column open against a wall, then drop an I piece (the one with rings) in for a QUAD: 900 points at level 1, against 100 for a single row.",
+          "tr": "Yığını düz tut, duvar dibinde tek sütunu boş bırak ve oraya bir I parçası (halkalı olan) indirip DÖRTLÜ yap: 1. seviyede tek satırın 100 puanına karşı 900 puan."
         },
         {
-          "en": "Two QUADs in a row are BACK TO BACK and the second one scores half as much again.",
-          "tr": "Arka arkaya iki DÖRTLÜ, ART ARDA sayılır ve ikincisi yarısı kadar fazla puan getirir."
+          "en": "Two QUADs in a row make a STREAK and the second one scores half as much again.",
+          "tr": "Arka arkaya iki DÖRTLÜ bir SERİ yapar ve ikincisi yarısı kadar fazla puan getirir."
         },
         {
-          "en": "Clearing lines with piece after piece builds a COMBO worth 50 × combo × level extra points.",
-          "tr": "Parça parça üst üste satır silmek, 50 × kombo × seviye ek puan değerinde KOMBO kurar."
+          "en": "Clearing lines with piece after piece builds a COMBO worth 40 × combo × level extra points.",
+          "tr": "Parça parça üst üste satır silmek, 40 × kombo × seviye ek puan değerinde KOMBO kurar."
         },
         {
           "en": "When an alarm sounds and the top of the well glows red, stop building and clear rows until the glow fades.",
@@ -1038,16 +1038,16 @@
       ],
       "features": [
         {
-          "en": "Seven-piece bag, ghost piece, three-piece preview and HOLD",
-          "tr": "Yedili torba, gölge parça, üç parçalık önizleme ve SAKLA"
+          "en": "Candy-gem pieces with their own motifs, a seven-piece bag, landing sparkles, a three-piece preview and STASH",
+          "tr": "Kendi desenleri olan şeker taşı parçalar, yedili torba, iniş ışıltıları, üç parçalık önizleme ve SAKLA"
         },
         {
           "en": "Wall kicks and a short lock delay for last-moment slides",
           "tr": "Duvardan itilerek dönme ve son anda kaydırmaya izin veren kısa kilit süresi"
         },
         {
-          "en": "A faster level and a new well colour every 10 lines",
-          "tr": "Her 10 satırda daha hızlı bir seviye ve yeni bir kuyu rengi"
+          "en": "A faster level and a new candy palette for the whole well every 10 lines",
+          "tr": "Her 10 satırda daha hızlı bir seviye ve bütün kuyu için yeni bir şeker paleti"
         },
         {
           "en": "Big on-screen buttons and swipe gestures for phones",
@@ -1061,8 +1061,8 @@
             "tr": "Puan nasıl hesaplanıyor?"
           },
           "a": {
-            "en": "One to four rows score 100, 300, 500 or 800 points times the level. BACK TO BACK adds 50%, combos add 50 × combo × level, and every row a piece falls by soft or hard drop adds 1 or 2 points.",
-            "tr": "Bir ile dört satır, seviyeyle çarpılarak 100, 300, 500 ya da 800 puan getirir. ART ARDA %50 ekler, kombo 50 × kombo × seviye ekler; yavaş indirmede parçanın geçtiği her satır 1, bırakmada 2 puandır."
+            "en": "One to four rows score 100, 280, 520 or 900 points times the level. A STREAK adds 50%, combos add 40 × combo × level, and every row a piece falls by soft or hard drop adds 1 or 2 points.",
+            "tr": "Bir ile dört satır, seviyeyle çarpılarak 100, 280, 520 ya da 900 puan getirir. SERİ %50 ekler, kombo 40 × kombo × seviye ekler; yavaş indirmede parçanın geçtiği her satır 1, bırakmada 2 puandır."
           }
         },
         {
@@ -2587,7 +2587,7 @@
     },
     "connect-four": {
       "about": {
-        "en": "Connect Four is played on an upright board seven columns wide and six rows high. You drop red chips, the opponent drops yellow ones, and each chip falls to the lowest free hole of its column. Four of your colour in a line, across, up or on a diagonal, wins the round. A full board with no line is a draw.\n\nSolo, the game is a run against a computer that keeps learning. You have 3 lives. Every round you win moves the rival up one step, from Rookie through Easy, Medium, Tough, Hard and Expert to Legend, which searches up to nine moves ahead, as deep as your device can go in a moment. Every round you lose costs a life, and the run ends when the last one is gone. You open the odd-numbered rounds and the computer opens the even ones.\n\nOnline, two people on ayvago.com play a single game: the host plays red, turns alternate, and the first line of four decides it.",
+        "en": "Four in a Row is played on an upright board seven columns wide and six rows high. You drop red chips, the opponent drops yellow ones, and each chip falls to the lowest free hole of its column. Four of your colour in a line, across, up or on a diagonal, wins the round. A full board with no line is a draw.\n\nSolo, the game is a run against a computer that keeps learning. You have 3 lives. Every round you win moves the rival up one step, from Rookie through Easy, Medium, Tough, Hard and Expert to Legend, which searches up to nine moves ahead, as deep as your device can go in a moment. Every round you lose costs a life, and the run ends when the last one is gone. You open the odd-numbered rounds and the computer opens the even ones.\n\nOnline, two people on ayvago.com play a single game: the host plays red, turns alternate, and the first line of four decides it.",
         "tr": "Dört Bağla, yedi sütun genişliğinde ve altı sıra yüksekliğinde dik bir tahtada oynanır. Sen kırmızı pul, rakibin sarı pul bırakır; her pul sütunundaki en alttaki boş deliğe düşer. Kendi renginden dört pulu yatay, dikey ya da çapraz bir çizgiye dizen eli kazanır. Tahta dolar da kimse dört dizemezse el berabere biter.\n\nTek başına oynarken karşında giderek akıllanan bir bilgisayar var. 3 canın olur. Kazandığın her el rakibi bir basamak yükseltir: Acemi, Kolay, Orta, Zorlu, Zor, Uzman ve cihazın kısa bir anda yetiştirebildiği kadar, dokuz hamleye kadar ileriyi hesaplayan Efsane. Kaybettiğin her el bir cana mal olur, son can gidince oyun biter. Tek sayılı elleri sen, çift sayılı elleri bilgisayar açar.\n\nÇevrimiçi modda ayvago.com'da iki kişi tek bir oyun oynar: oda sahibi kırmızıyla oynar, sıra karşılıklı ilerler ve ilk dörtlüyü kuran kazanır."
       },
       "howToPlay": [
@@ -4859,8 +4859,8 @@
     },
     "light-cycles": {
       "about": {
-        "en": "Light Cycles is a duel on a neon grid 34 cells wide and 50 cells tall. Your blue cycle and your rival's never stop, and each leaves a solid wall of light behind it. Hit the outer wall, an obstacle or any trail, your own included, and you lose the round. The rider who stays alive longer takes the point; if both crash on the same tick, nobody scores.\n\nThe first to win three rounds takes the match. In the solo game you face five rivals in a row: Rookie, Drifter, Hunter, Cutter and Ghost. Each rides faster and thinks further ahead than the last: the Rookie now and then turns the wrong way, while the Ghost fights for territory and, once you are walled apart, fills its own space without wasting a cell. From the second rival on, pink blocks appear on the grid from round two. Beat all five and you are CHAMPION; lose a single match and the run is over.\n\nYou can also ride against a friend in an online match.",
-        "tr": "Işık Motorları, 34 hücre genişliğinde ve 50 hücre yüksekliğinde neon bir ızgarada geçen bir düello. Senin mavi motorun da rakibininki de hiç durmaz ve ikisi de arkasında katı bir ışık duvarı bırakır. Dış duvara, bir engele ya da kendi izin dahil herhangi bir ize çarparsan turu kaybedersin. Daha uzun ayakta kalan sayıyı alır; ikiniz aynı anda çarparsanız kimse sayı alamaz.\n\nÜç turu ilk kazanan maçı alır. Tek kişilik oyunda sırayla beş rakiple karşılaşırsın: Çaylak, Gezgin, Avcı, Kesici ve Hayalet. Her biri bir öncekinden daha hızlı sürer ve daha ileriyi düşünür. Çaylak arada bir yanlış yöne döner; Hayalet ise alan kapmak için savaşır ve aranız duvarla ayrıldığında kendi bölgesini tek hücre boşa harcamadan doldurur. İkinci rakipten başlayarak her maçın ikinci turundan itibaren ızgarada pembe bloklar belirir. Beşini de yenersen ŞAMPİYON olursun; tek bir maç kaybetmek oyunu bitirir.\n\nÇevrimiçi maçta bir arkadaşınla da yarışabilirsin."
+        "en": "Light Trails is a duel on a neon grid 34 cells wide and 50 cells tall. Your blue bike and your rival's never stop, and each leaves a solid wall of light behind it. Hit the outer wall, an obstacle or any trail, your own included, and you lose the round. The rider who stays alive longer takes the point; if both crash on the same tick, nobody scores.\n\nThe first to win three rounds takes the match. In the solo game you face five rivals in a row: Rookie, Drifter, Hunter, Cutter and Ghost. Each rides faster and thinks further ahead than the last: the Rookie now and then turns the wrong way, while the Ghost fights for territory and, once you are walled apart, fills its own space without wasting a cell. From the second rival on, pink blocks appear on the grid from round two. Beat all five and you are CHAMPION; lose a single match and the run is over.\n\nYou can also ride against a friend in an online match.",
+        "tr": "Işık İzleri, 34 hücre genişliğinde ve 50 hücre yüksekliğinde neon bir ızgarada geçen bir düello. Senin mavi motorun da rakibininki de hiç durmaz ve ikisi de arkasında katı bir ışık duvarı bırakır. Dış duvara, bir engele ya da kendi izin dahil herhangi bir ize çarparsan turu kaybedersin. Daha uzun ayakta kalan sayıyı alır; ikiniz aynı anda çarparsanız kimse sayı alamaz.\n\nÜç turu ilk kazanan maçı alır. Tek kişilik oyunda sırayla beş rakiple karşılaşırsın: Çaylak, Gezgin, Avcı, Kesici ve Hayalet. Her biri bir öncekinden daha hızlı sürer ve daha ileriyi düşünür. Çaylak arada bir yanlış yöne döner; Hayalet ise alan kapmak için savaşır ve aranız duvarla ayrıldığında kendi bölgesini tek hücre boşa harcamadan doldurur. İkinci rakipten başlayarak her maçın ikinci turundan itibaren ızgarada pembe bloklar belirir. Beşini de yenersen ŞAMPİYON olursun; tek bir maç kaybetmek oyunu bitirir.\n\nÇevrimiçi maçta bir arkadaşınla da yarışabilirsin."
       },
       "howToPlay": [
         {
@@ -4882,7 +4882,7 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "Arrow keys or WASD point the cycle up, down, left or right on the screen; Z or Q turns left and X or E turns right from the rider's point of view, which is easier when heading down the screen. Esc or P pauses a solo game.",
+          "en": "Arrow keys or WASD point the bike up, down, left or right on the screen; Z or Q turns left and X or E turns right from the rider's point of view, which is easier when heading down the screen. Esc or P pauses a solo game.",
           "tr": "Ok tuşları ya da WASD motoru ekranda yukarı, aşağı, sola ya da sağa çevirir; Z ya da Q sürücünün gözünden sola, X ya da E sağa döndürür, bu da ekranda aşağı giderken işini kolaylaştırır. Esc ya da P tek kişilik oyunu duraklatır."
         },
         "touch": {
@@ -4900,7 +4900,7 @@
           "tr": "Aranız tamamen kapandığında kovalamayı bırak. Kendi alanını duvar boyunca sık, gidip gelen çizgilerle doldur; ortadan geçen uzun bir düz çizgi sonra lazım olacak hücreleri harcar."
         },
         {
-          "en": "Never ride head-on into the rival's next cell. If you both enter the same cell, both cycles crash and the round gives no point to anyone.",
+          "en": "Never ride head-on into the rival's next cell. If you both enter the same cell, both bikes crash and the round gives no point to anyone.",
           "tr": "Rakibin gideceği hücreye kafa kafaya dalma. İkiniz aynı hücreye girerseniz iki motor da çarpar ve o tur kimseye sayı vermez."
         }
       ],
@@ -4949,7 +4949,7 @@
             "tr": "Kolay modu var mı?"
           },
           "a": {
-            "en": "Yes. On Easy the cycles ride 8 to 12 cells a second instead of 9 to almost 17, the rivals think like simpler riders (the Ghost plays like the Normal Hunter) and sometimes react late. Easy runs are practice and stay off the leaderboard.",
+            "en": "Yes. On Easy the bikes ride 8 to 12 cells a second instead of 9 to almost 17, the rivals think like simpler riders (the Ghost plays like the Normal Hunter) and sometimes react late. Easy runs are practice and stay off the leaderboard.",
             "tr": "Evet. Kolay'da motorlar saniyede 9 ila 17'ye yakın yerine 8 ila 12 hücre gider, rakipler daha basit sürücüler gibi düşünür (Hayalet, Normal'deki Avcı gibi oynar) ve bazen geç tepki verir. Kolay oyunlar antrenman sayılır, sıralamaya girmez."
           }
         }
@@ -5187,7 +5187,7 @@
     },
     "lunar-lander": {
       "about": {
-        "en": "Lunar Lander puts you at the controls of a small module dropping toward a jagged moon surface. Gravity pulls all the time and the engine pushes the way the module points, so every landing is a balance of rotating, burning fuel and waiting.\n\nEach level draws new terrain with green pads marked x2, x3 and x5 (x2, x4 and x6 from level 3): the narrower the pad, the bigger the multiplier. A landing counts only with both feet on a pad, the module within 12 degrees of upright and moving slowly. The H-SPEED and V-SPEED readouts at the top turn green when your speed is safe, and the module glows red while it is too fast or tilted to land. Touch down anywhere else, too fast or tilted, and you crash.\n\nEvery level is a little harder: gravity grows, the ground gets rougher and the pads shrink. From level 3 a wind pushes you sideways, and from level 6 the x6 pad is gone. You have three lives and one tank of 1000 fuel units that carries over from landing to landing.",
+        "en": "Moon Landing puts you at the controls of a small module dropping toward a jagged moon surface. Gravity pulls all the time and the engine pushes the way the module points, so every landing is a balance of rotating, burning fuel and waiting.\n\nEach level draws new terrain with green pads marked x2, x3 and x5 (x2, x4 and x6 from level 3): the narrower the pad, the bigger the multiplier. A landing counts only with both feet on a pad, the module within 12 degrees of upright and moving slowly. The H-SPEED and V-SPEED readouts at the top turn green when your speed is safe, and the module glows red while it is too fast or tilted to land. Touch down anywhere else, too fast or tilted, and you crash.\n\nEvery level is a little harder: gravity grows, the ground gets rougher and the pads shrink. From level 3 a wind pushes you sideways, and from level 6 the x6 pad is gone. You have three lives and one tank of 1000 fuel units that carries over from landing to landing.",
         "tr": "Ay İnişi'nde, sivri kayalıklı bir Ay yüzeyine doğru alçalan küçük bir modülün başındasın. Yerçekimi seni sürekli aşağı çeker, motor ise modül nereye bakıyorsa oraya iter; her iniş, dönmek, yakıt yakmak ve beklemek arasında bir dengedir.\n\nHer seviyede yeni bir arazi çizilir; üzerinde x2, x3 ve x5 yazan yeşil pistler vardır (3. seviyeden itibaren x2, x4 ve x6). Pist ne kadar darsa çarpan o kadar büyüktür. İnişin sayılması için iki ayağın da pistte olmalı, modül dikeyden en fazla 12 derece eğik ve yavaş olmalı. Üstteki YATAY ve DİKEY göstergeleri hızın güvenliyse yeşile döner; modül de inemeyecek kadar hızlı ya da eğikken kırmızı parlar. Başka bir yere, çok hızlı ya da eğik inersen KAZA!\n\nHer seviye biraz daha zordur: yerçekimi artar, arazi sertleşir, pistler daralır. 3. seviyeden itibaren rüzgâr seni yana iter, 6. seviyeden sonra x6 pisti kalkar. Üç canın ve inişten inişe aktarılan 1000 birimlik tek bir yakıt deposu var."
       },
       "howToPlay": [
@@ -6243,8 +6243,8 @@
     },
     "neon-pong": {
       "about": {
-        "en": "Neon Pong is the classic Pong stood on its end. Your blue paddle guards the bottom of a tall neon table, the opponent's pink paddle the top, and the ball bounces off the glowing side walls between you. Let it past your paddle and the other side scores; the first to 7 wins the match.\n\nThe solo game is a ladder of five rounds, each a full match against a CPU that sharpens every time: it moves faster, aims closer, reacts sooner and starts tracking the ball from further down the table. Win all five and you are CHAMPION; lose a match and the run ends. The ball gains a little speed with every return, and the top speed rises with the round.\n\nTwo things turn rallies into more than a reflex test. Where the ball meets your paddle sets its angle, up to 52 degrees off straight at the edges. And a paddle that is moving at the moment of the hit puts spin on the ball, which curves through the air behind a pink trail. Online, you can play a first-to-7 match against a friend.",
-        "tr": "Neon Pong, klasik Pong'u dikine çeviriyor. Mavi raketin uzun neon masanın altını, rakibin pembe raketi üstünü korur; top aradaki parlak yan duvarlardan seker. Top raketini geçerse karşı taraf sayı alır; 7 sayıya ilk ulaşan maçı kazanır.\n\nTek kişilik oyun beş turluk bir merdiven: her tur, her seferinde biraz daha keskinleşen bilgisayara karşı tam bir maç. Rakip daha hızlı hareket eder, daha isabetli nişan alır, daha çabuk tepki verir ve topu masanın daha aşağısından izlemeye başlar. Beşini de kazanırsan ŞAMPİYON olursun; bir maç kaybetmek oyunu bitirir. Top her vuruşta biraz hızlanır, ulaşabileceği en yüksek hız da tur ilerledikçe artar.\n\nİki şey ralliyi refleks yarışından fazlası yapar. Topun rakete değdiği yer açısını belirler; kenarlarda düz çizgiden 52 dereceye kadar sapar. Vuruş anında hareket eden raket de topa falso verir; top pembe bir iz bırakarak havada kavis çizer. Çevrimiçi maçta bir arkadaşına karşı 7 sayılık maç da oynayabilirsin."
+        "en": "Neon Paddle is a two-paddle ball duel stood on its end. Your blue paddle guards the bottom of a tall neon table, the opponent's pink paddle the top, and the ball bounces off the glowing side walls between you. Let it past your paddle and the other side scores; the first to 7 wins the match.\n\nThe solo game is a ladder of five rounds, each a full match against a CPU that sharpens every time: it moves faster, aims closer, reacts sooner and starts tracking the ball from further down the table. Win all five and you are CHAMPION; lose a match and the run ends. The ball gains a little speed with every return, and the top speed rises with the round.\n\nTwo things turn rallies into more than a reflex test. Where the ball meets your paddle sets its angle, up to 52 degrees off straight at the edges. And a paddle that is moving at the moment of the hit puts spin on the ball, which curves through the air behind a pink trail. Online, you can play a first-to-7 match against a friend.",
+        "tr": "Neon Raket, iki raketli top düellosunu dikine çeviriyor. Mavi raketin uzun neon masanın altını, rakibin pembe raketi üstünü korur; top aradaki parlak yan duvarlardan seker. Top raketini geçerse karşı taraf sayı alır; 7 sayıya ilk ulaşan maçı kazanır.\n\nTek kişilik oyun beş turluk bir merdiven: her tur, her seferinde biraz daha keskinleşen bilgisayara karşı tam bir maç. Rakip daha hızlı hareket eder, daha isabetli nişan alır, daha çabuk tepki verir ve topu masanın daha aşağısından izlemeye başlar. Beşini de kazanırsan ŞAMPİYON olursun; bir maç kaybetmek oyunu bitirir. Top her vuruşta biraz hızlanır, ulaşabileceği en yüksek hız da tur ilerledikçe artar.\n\nİki şey ralliyi refleks yarışından fazlası yapar. Topun rakete değdiği yer açısını belirler; kenarlarda düz çizgiden 52 dereceye kadar sapar. Vuruş anında hareket eden raket de topa falso verir; top pembe bir iz bırakarak havada kavis çizer. Çevrimiçi maçta bir arkadaşına karşı 7 sayılık maç da oynayabilirsin."
       },
       "howToPlay": [
         {
@@ -7717,8 +7717,8 @@
     },
     "plinko-drop": {
       "about": {
-        "en": "Plinko Drop is a peg-board game where you choose only one thing: where each ball starts. You slide the dropper along the top, let go, and the ball rattles down through pegs into one of nine pockets at the bottom, worth 5 to 100 points. Each board gives you ten balls and a goal; reach it before your last ball lands and a new board appears.\n\nThe boards rotate through seven layouts: Classic, Diamonds, Bumpers, Sliders, Spinners, Waves and Funnels, then come round again with extra hazards and higher goals. From board 2 a pink multiplier gate glides from pocket to pocket, doubling (later tripling) whatever lands inside it. From board 3, zero pockets appear, the first ones right beside the 100.\n\nSpecial balls join the queue one by one: the GOLDEN BALL doubles its pocket, the GHOST BALL passes through the top rows, the SPLIT BALL breaks into three on its first hit and the HEAVY BALL smashes through its first three pegs. Gold pegs, bumpers and spinners add points along the way.",
-        "tr": "Plinko'da tek bir şeye karar verirsin: her topun nereden düşeceğine. Bırakıcıyı üstte sağa sola kaydırıp bırakırsın; top çivilere çarpa çarpa aşağı iner ve alttaki dokuz cepten birine düşer, cepler 5 ile 100 puan arasındadır. Her tahtada on topun ve bir hedefin var; son topun düşmeden hedefe ulaşırsan yeni tahta gelir.\n\nTahtalar yedi düzen arasında döner: KLASİK, ELMASLAR, TAMPONLAR, KAYAN ÇUBUKLAR, PERVANELER, DALGALAR ve HUNİLER; sonra yeni engeller ve daha yüksek hedeflerle yeniden başlar. 2. tahtadan itibaren pembe bir çarpan kapısı cepten cebe kayar ve içine düşen puanı ikiye, ileride üçe katlar. 3. tahtadan sonra sıfır cepler çıkar; ilkleri hep 100'lük cebin hemen yanındadır.\n\nÖzel toplar sıraya birer birer katılır: ALTIN TOP düştüğü cebin puanını ikiye katlar, HAYALET TOP üst sıraların içinden geçer, BÖLÜNEN TOP ilk çarpışmada üçe ayrılır, AĞIR TOP ilk üç çiviyi kırıp geçer. Yol boyunca altın çiviler, tamponlar ve pervaneler de puan getirir."
+        "en": "Peg Drop is a peg-board game where you choose only one thing: where each ball starts. You slide the dropper along the top, let go, and the ball rattles down through pegs into one of nine pockets at the bottom, worth 5 to 100 points. Each board gives you ten balls and a goal; reach it before your last ball lands and a new board appears.\n\nThe boards rotate through seven layouts: Classic, Diamonds, Bumpers, Sliders, Spinners, Waves and Funnels, then come round again with extra hazards and higher goals. From board 2 a pink multiplier gate glides from pocket to pocket, doubling (later tripling) whatever lands inside it. From board 3, zero pockets appear, the first ones right beside the 100.\n\nSpecial balls join the queue one by one: the GOLDEN BALL doubles its pocket, the GHOST BALL passes through the top rows, the SPLIT BALL breaks into three on its first hit and the HEAVY BALL smashes through its first three pegs. Gold pegs, bumpers and spinners add points along the way.",
+        "tr": "Top Düşür'de tek bir şeye karar verirsin: her topun nereden düşeceğine. Bırakıcıyı üstte sağa sola kaydırıp bırakırsın; top çivilere çarpa çarpa aşağı iner ve alttaki dokuz cepten birine düşer, cepler 5 ile 100 puan arasındadır. Her tahtada on topun ve bir hedefin var; son topun düşmeden hedefe ulaşırsan yeni tahta gelir.\n\nTahtalar yedi düzen arasında döner: KLASİK, ELMASLAR, TAMPONLAR, KAYAN ÇUBUKLAR, PERVANELER, DALGALAR ve HUNİLER; sonra yeni engeller ve daha yüksek hedeflerle yeniden başlar. 2. tahtadan itibaren pembe bir çarpan kapısı cepten cebe kayar ve içine düşen puanı ikiye, ileride üçe katlar. 3. tahtadan sonra sıfır cepler çıkar; ilkleri hep 100'lük cebin hemen yanındadır.\n\nÖzel toplar sıraya birer birer katılır: ALTIN TOP düştüğü cebin puanını ikiye katlar, HAYALET TOP üst sıraların içinden geçer, BÖLÜNEN TOP ilk çarpışmada üçe ayrılır, AĞIR TOP ilk üç çiviyi kırıp geçer. Yol boyunca altın çiviler, tamponlar ve pervaneler de puan getirir."
       },
       "howToPlay": [
         {
@@ -11135,8 +11135,8 @@
     },
     "traffic-racer": {
       "about": {
-        "en": "Traffic Racer puts you on a four-lane highway in heavy traffic, going the same way as everyone else but a lot faster. Cars and motorbikes keep appearing ahead, and you weave between them for as long as your car, and your fuel, hold out.\n\nTwo things end a run. Hitting another vehicle costs one of your three lives (four on Easy) and knocks your speed down. And the tank is always draining: drive over red fuel cans for +45 fuel before the gauge runs dry, or it's OUT OF FUEL! The BOOST pedal makes you about a third faster and doubles every point you earn, but burns fuel 1.7 times as fast. BRAKE drops you to around half speed when a gap closes up.\n\nEvery 900 metres a new level begins and your cruising speed rises. Traffic gets denser; from level 2 some cars flash their indicators and change lanes, from level 3 cones and barrels block the road, and from level 4 oil slicks send you skidding. Passing a car closely is a NEAR MISS, and near misses in a row build a COMBO.",
-        "tr": "Trafik Yarışçısı seni dört şeritli, trafiği yoğun bir otoyola çıkarır; herkesle aynı yöne gidiyorsun ama çok daha hızlı. Önünde durmadan arabalar ve motosikletler belirir, araban ve benzinin dayandığı sürece aralarından sıyrılırsın.\n\nOyunu iki şey bitirir. Başka bir araca çarpmak üç canından birini (Kolay'da dört) götürür ve hızını düşürür. Depo da sürekli boşalır: gösterge sıfıra inmeden kırmızı benzin bidonlarının üstünden geçip +45 benzin al, yoksa BENZİN BİTTİ! TURBO pedalı seni üçte bir kadar hızlandırır ve kazandığın her puanı ikiye katlar, ama benzini 1,7 kat hızlı yakar. Önün kapandığında FREN hızını yaklaşık yarıya düşürür.\n\nHer 900 metrede yeni bir seviye başlar ve seyir hızın artar. Trafik sıklaşır; 2. seviyeden itibaren bazı arabalar sinyal verip şerit değiştirir, 3. seviyede yola dubalar ve variller çıkar, 4. seviyede yağ birikintileri arabayı kaydırır. Bir arabanın yanından sıyırarak geçmek KIL PAYI sayılır; art arda kıl payı geçişler KOMBO yapar."
+        "en": "Lane Weaver puts you on a four-lane highway in heavy traffic, going the same way as everyone else but a lot faster. Cars and motorbikes keep appearing ahead, and you weave between them for as long as your car, and your fuel, hold out.\n\nTwo things end a run. Hitting another vehicle costs one of your three lives (four on Easy) and knocks your speed down. And the tank is always draining: drive over red fuel cans for +45 fuel before the gauge runs dry, or it's OUT OF FUEL! The BOOST pedal makes you about a third faster and doubles every point you earn, but burns fuel 1.7 times as fast. BRAKE drops you to around half speed when a gap closes up.\n\nEvery 900 metres a new level begins and your cruising speed rises. Traffic gets denser; from level 2 some cars flash their indicators and change lanes, from level 3 cones and barrels block the road, and from level 4 oil slicks send you skidding. Passing a car closely is a NEAR MISS, and near misses in a row build a COMBO.",
+        "tr": "Şerit Avcısı seni dört şeritli, trafiği yoğun bir otoyola çıkarır; herkesle aynı yöne gidiyorsun ama çok daha hızlı. Önünde durmadan arabalar ve motosikletler belirir, araban ve benzinin dayandığı sürece aralarından sıyrılırsın.\n\nOyunu iki şey bitirir. Başka bir araca çarpmak üç canından birini (Kolay'da dört) götürür ve hızını düşürür. Depo da sürekli boşalır: gösterge sıfıra inmeden kırmızı benzin bidonlarının üstünden geçip +45 benzin al, yoksa BENZİN BİTTİ! TURBO pedalı seni üçte bir kadar hızlandırır ve kazandığın her puanı ikiye katlar, ama benzini 1,7 kat hızlı yakar. Önün kapandığında FREN hızını yaklaşık yarıya düşürür.\n\nHer 900 metrede yeni bir seviye başlar ve seyir hızın artar. Trafik sıklaşır; 2. seviyeden itibaren bazı arabalar sinyal verip şerit değiştirir, 3. seviyede yola dubalar ve variller çıkar, 4. seviyede yağ birikintileri arabayı kaydırır. Bir arabanın yanından sıyırarak geçmek KIL PAYI sayılır; art arda kıl payı geçişler KOMBO yapar."
       },
       "howToPlay": [
         {
