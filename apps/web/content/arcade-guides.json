@@ -207,13 +207,13 @@
     },
     "apex-cup": {
       "about": {
-        "en": "Apex Cup is a top-down racing championship. Pick one of five vehicles, from an open-wheel race car to a fire truck, and race three rivals. Every race is three laps of a compact circuit with ramps, bridges over the road below, figure-eight crossings, split routes, sand traps and river jumps.\n\nThree cups, Bronze, Silver and Gold, hold four circuits each. Finish in the top three to go on: places pay prize money and cup points, and coins on the racing line add cash. Fourth costs one of your three entries and you race that circuit again; with no entries left the championship is over.\n\nBetween races, spend your cash in the garage: the rivals get faster every race. Its VEHICLE button swaps your ride; all drive alike.",
-        "tr": "Viraj Kupası, klasik yukarıdan bakışlı yarış oyunlarının ruhunu taşıyan bir şampiyona. Yarış arabasından itfaiye aracına beş araçtan birini seç, kendi tarzı olan üç rakiple yarış: Kaan iteklemeyi sever, Mila nitroya ve cesur rotaya bayılır, Viktor tertemiz çizgide gider. Her yarış kısa bir pistte üç turdur: rampalar, alttaki yolun üstünden geçen köprüler, sekiz pist kavşakları, ikiye ayrılan rotalar, kum tuzakları ve nehir atlayışları.\n\nBronz, Gümüş ve Altın olmak üzere üç kupanın her birinde dört pist var. Devam etmek için ilk üçe gir: dereceler ödül parası ve kupa puanı getirir, yarış çizgisindeki altın paralar da kasana eklenir. Dördüncü olursan üç giriş hakkından biri gider ve o pisti yeniden koşarsın; hakların biterse şampiyona sona erer.\n\nYarış aralarında paranı garajda harca: rakipler her yarışta hızlanır. Garajdaki ARAÇ düğmesi aracını değiştirir; bu yalnızca görünüştür, her araç aynı sürer."
+        "en": "Apex Cup is a top-down racing championship. You start in an open-wheel race car and race three rivals with their own styles. Every race is three laps of a compact circuit with ramps, bridges over the road below, figure-eight crossings, split routes, sand traps and river jumps.\n\nThree cups, Bronze, Silver and Gold, hold four circuits each. Finish in the top three to go on: places pay prize money and cup points, and coins on the racing line add cash. Fourth costs one of your three entries and you race that circuit again; with no entries left the championship is over. Finish all twelve races and the run is a win; top the Gold standings to be champion.\n\nYour cash and everything you buy are kept between championships. The GARAGE, on the menu and between races, sells six levels each of engine, tyres, turbo and body, and four more vehicles: a red racer, a futuristic racer, a tractor and a fire truck. They are a look only; your upgrades make the difference.",
+        "tr": "Viraj Kupası, klasik yukarıdan bakışlı yarış oyunlarının ruhunu taşıyan bir şampiyona. Bir yarış arabasıyla başlarsın ve kendi tarzı olan üç rakiple yarışırsın: Kaan iteklemeyi sever, Mila nitroya ve cesur rotaya bayılır, Viktor tertemiz çizgide gider. Her yarış kısa bir pistte üç turdur: rampalar, alttaki yolun üstünden geçen köprüler, sekiz pist kavşakları, ikiye ayrılan rotalar, kum tuzakları ve nehir atlayışları.\n\nBronz, Gümüş ve Altın olmak üzere üç kupanın her birinde dört pist var. Devam etmek için ilk üçe gir: dereceler ödül parası ve kupa puanı getirir, yarış çizgisindeki altın paralar da kasana eklenir. Dördüncü olursan üç giriş hakkından biri gider ve o pisti yeniden koşarsın; hakların biterse şampiyona sona erer. On iki yarışı bitirirsen oyun galibiyetle biter, Altın Kupa'da birinci olan şampiyon olur.\n\nParan ve aldığın her şey şampiyonadan şampiyonaya saklanır. Menüde ve yarış aralarında açılan GARAJ, motor, lastik, turbo ve gövde için altışar seviye ve dört araç daha satar: kırmızı yarışçı, gelecek, traktör ve itfaiye. Araçlar yalnızca görünüştür; farkı geliştirmeler yaratır."
       },
       "howToPlay": [
         {
-          "en": "On a touch screen, choose ARROWS, WHEEL or TILT steering on the menu, then press PLAY.",
-          "tr": "Dokunmatik ekranda menüden OKLAR, DİREKSİYON ya da EĞİM kontrolünü seç ve OYNA'ya bas."
+          "en": "On the menu, GARAGE (or G) buys upgrades and vehicles with your saved cash. On a touch screen, also pick ARROWS, WHEEL or TILT steering, then press PLAY.",
+          "tr": "Menüdeki GARAJ (ya da G tuşu) biriktirdiğin parayla geliştirme ve araç satın alır. Dokunmatik ekranda OKLAR, DİREKSİYON ya da EĞİM kontrolünü de seç, sonra OYNA'ya bas."
         },
         {
           "en": "When the start lights turn green, accelerate and steer. Brake before tight bends; hold the brake at a standstill to reverse.",
@@ -224,8 +224,8 @@
           "tr": "Hızlanmak için nitroyu ateşle. Keskin bir virajda direksiyonu çevirirken DRİFT'i basılı tut: kıvılcımlar önce maviye, sonra turuncuya döner; bırakınca hız patlaması gelir. Altın paralar para verir, kırmızı kutular nitronu doldurur."
         },
         {
-          "en": "The top three win prize money and cup points; fourth costs an entry and a rerun. Spend your cash in the garage, then press GO RACE.",
-          "tr": "İlk üç ödül parası ve kupa puanı alır; dördüncü bir giriş hakkı kaybeder ve pisti yeniden koşar. Paranı garajda harca, sonra YARIŞA ÇIK'a bas."
+          "en": "The top three win prize money and cup points; fourth costs an entry and a rerun. Between races the garage also sells new tyres and nitro cans for this run; then press GO RACE.",
+          "tr": "İlk üç ödül parası ve kupa puanı alır; dördüncü bir giriş hakkı kaybeder ve pisti yeniden koşar. Yarış aralarında garaj bu şampiyona için yeni lastik ve nitro kutusu da satar; sonra YARIŞA ÇIK'a bas."
         }
       ],
       "controls": {
@@ -258,6 +258,10 @@
         {
           "en": "Kaan bumps rather than goes round you; a heavier body pushes back. Let go of a drift as the road straightens: a wall or an overlong slide wastes the charge.",
           "tr": "Kaan etrafından dolaşmak yerine çarpar; ağır gövde onu geri iter. Drifti yol düzelirken bırak: duvara sürtünür ya da kaymayı fazla uzatırsan biriktirdiğin güç boşa gider."
+        },
+        {
+          "en": "Early on, the cheap first levels go furthest: a level of tyres and body each costs less than one prize. Save for the dearer engine levels once the Silver Cup gets hard.",
+          "tr": "Başta ucuz ilk seviyeler en çok işe yarar: birer seviye lastik ve gövde bir ödülden azına gelir. Gümüş Kupa zorlaşınca pahalı motor seviyeleri için para biriktir."
         }
       ],
       "features": [
@@ -274,8 +278,8 @@
           "tr": "İki kademede hız biriktiren driftler"
         },
         {
-          "en": "Engine, tyre, turbo and body upgrades, and five vehicles to pick",
-          "tr": "Motor, lastik, turbo ve gövde geliştirmeleri ve beş araç seçeneği sunan bir garaj"
+          "en": "A garage whose upgrades and vehicles are kept: six levels of engine, tyres, turbo and body, and five vehicles",
+          "tr": "Aldıklarının saklandığı bir garaj: motor, lastik, turbo ve gövdede altışar seviye, beş araç"
         },
         {
           "en": "Online races against a friend and two computer drivers",
@@ -293,8 +297,8 @@
             "tr": "Kolay modu var mı?"
           },
           "a": {
-            "en": "Yes. Easy gives five entries instead of three, slower rivals, a cheaper garage and a quicker return after a splash. Easy runs are practice and stay off the leaderboard.",
-            "tr": "Evet. Kolay'da üç yerine beş giriş hakkın olur; rakipler daha yavaştır, garaj daha ucuzdur, suya düşünce piste daha çabuk dönersin. Kolay oyunlar antrenman sayılır, sıralamaya girmez."
+            "en": "Yes. Easy gives five entries instead of three, slower rivals, cheaper tyres and nitro and a quicker return after a splash, but its races pay 60% of the money. Easy runs are practice and stay off the leaderboard.",
+            "tr": "Evet. Kolay'da üç yerine beş giriş hakkın olur; rakipler daha yavaştır, lastik ve nitro daha ucuzdur, suya düşünce piste daha çabuk dönersin, ama yarışlar paranın %60'ını öder. Kolay oyunlar antrenman sayılır, sıralamaya girmez."
           }
         },
         {
@@ -319,12 +323,12 @@
         },
         {
           "q": {
-            "en": "Does the championship ever end in a win?",
-            "tr": "Şampiyona kazanılarak biter mi?"
+            "en": "Do I keep my upgrades for the next championship?",
+            "tr": "Geliştirmelerim sonraki şampiyonaya kalır mı?"
           },
           "a": {
-            "en": "Yes. Finish all twelve races and the run ends as a win; top the Gold Cup standings to be champion.",
-            "tr": "Evet. On iki yarışı bitirince oyun galibiyetle biter; Altın Kupa'da birinci olursan şampiyon olursun."
+            "en": "Yes. Your cash, the upgrade levels and the vehicles you bought are saved in the browser, so a new run starts with them. Maxing all four upgrades takes about five good championships. Online races use equal stock cars and pay nothing.",
+            "tr": "Evet. Paran, geliştirme seviyelerin ve aldığın araçlar tarayıcıda saklanır, yeni şampiyona onlarla başlar. Dört geliştirmeyi de sonuna kadar çıkarmak yaklaşık beş iyi şampiyona sürer. Çevrimiçi yarışlarda herkes eşit arabayla yarışır ve para kazanılmaz."
           }
         }
       ]
