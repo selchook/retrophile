@@ -1850,7 +1850,7 @@ export const ARCADE_GAMES: SeedGame[] = [
     tags: ['traffic', 'racer', 'retro'],
     orientation: 'any',
     input: ['touch', 'keyboard', 'mouse'],
-    version: '1.3.1',
+    version: '1.3.2',
     addedAt: '2026-10-28',
     portraitCards: true,
   }),
