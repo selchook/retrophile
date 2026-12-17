@@ -3266,8 +3266,8 @@
           "tr": "Her bölümün üç yıldızı var: herkesi kurtarmak, hiç görülmemek ve hedef süreyi geçmemek. Paralar, yıldızlar ve gizli altın sandık sığınakta işe yarar."
         },
         {
-          "en": "Normal gives three hearts a level, Easy five. The run ends when the hearts run out, when you press END RUN on the map or when you clear level 20. Only a run that clears all 20 levels counts as a victory; level 20 alone keeps its score.",
-          "tr": "Normal'de her bölümde üç, Kolay'da beş canın olur. Canların bittiğinde, haritada BİTİR'e bastığında ya da 20. bölümü geçtiğinde koşu sona erer. Yalnızca 20 bölümün hepsini aynı koşuda geçmek zafer sayılır; tek başına 20. bölüm puanını korur."
+          "en": "Normal gives three hearts a level, Easy five. The run ends when the hearts run out or when you clear level 20. Only a run that clears all 20 levels counts as a victory; level 20 alone keeps its score.",
+          "tr": "Normal'de her bölümde üç, Kolay'da beş canın olur. Koşu, canların bittiğinde ya da 20. bölümü geçtiğinde sona erer. Yalnızca 20 bölümün hepsini aynı koşuda geçmek zafer sayılır; tek başına 20. bölüm puanını korur."
         }
       ],
       "controls": {
@@ -9466,8 +9466,8 @@
           "tr": "Karoları satır satır 1, 2, 3 … diye sırala. Yerine oturmuş karolar daha parlak görünür."
         },
         {
-          "en": "When the order is complete, the last number drops into the corner and SOLVED! shows your moves and time. The next, bigger size follows until 5×5 is done. To stop early and keep your points, press END RUN twice.",
-          "tr": "Sıra tamamlanınca son sayı köşeye düşer ve ÇÖZÜLDÜ! hamleni ve süreni gösterir. Ardından bir büyük boyut gelir, 5×5 bitene kadar. Erken bırakıp puanlarını korumak için OYUNU BİTİR düğmesine iki kez bas."
+          "en": "When the order is complete, the last number drops into the corner and SOLVED! shows your moves and time. The next, bigger size follows until 5×5 is done; solving it ends the run and posts your score.",
+          "tr": "Sıra tamamlanınca son sayı köşeye düşer ve ÇÖZÜLDÜ! hamleni ve süreni gösterir. Ardından bir büyük boyut gelir, 5×5 bitene kadar; onu çözünce oyun biter ve puanın kaydedilir."
         }
       ],
       "controls": {
@@ -9784,18 +9784,18 @@
           "tr": "HAMLE ve İDEAL göstergesini takip et; İDEAL'i geçince sayı turuncuya döner."
         },
         {
-          "en": "When the last crate is in place you get one to three stars and the next level starts. Clear all 20 to win. Once you have cleared a level, END RUN (pressed twice) ends the game and keeps your points.",
-          "tr": "Son sandık yerine oturunca bir ile üç arası yıldız alırsın ve sıradaki bölüm başlar. 20 bölümü de bitirirsen kazanırsın. Bir bölümü bitirdikten sonra OYUNU BİTİR düğmesine iki kez basarsan oyun biter ve puanların korunur."
+          "en": "When the last crate is in place you get one to three stars and the next level starts. Clear all 20 to win; your points are posted when the last level is done.",
+          "tr": "Son sandık yerine oturunca bir ile üç arası yıldız alırsın ve sıradaki bölüm başlar. 20 bölümü de bitirirsen kazanırsın; puanın son bölüm bitince kaydedilir."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Arrow keys or WASD walk and push. Z, U or Backspace undoes a step, R restarts the level. E, Enter or Space pressed twice ends the run and keeps the points. Esc or P pauses.",
-          "tr": "Ok tuşları ya da WASD ile yürü ve it. Z, U ya da Backspace bir adımı geri alır, R bölümü baştan başlatır. E, Enter ya da Boşluk'a iki kez basmak oyunu bitirir ve puanları korur. Esc ya da P duraklatır."
+          "en": "Arrow keys or WASD walk and push. Z, U or Backspace undoes a step, R restarts the level. Esc or P pauses.",
+          "tr": "Ok tuşları ya da WASD ile yürü ve it. Z, U ya da Backspace bir adımı geri alır, R bölümü baştan başlatır. Esc ya da P duraklatır."
         },
         "touch": {
-          "en": "Touch anywhere and drag to bring up a stick: a push takes one step, and holding it keeps you walking. The two round buttons are undo (a curved arrow) and restart (an arrow going round); END RUN ends the game and keeps your points.",
-          "tr": "Ekranda herhangi bir yere bas ve sürükle, bir kumanda kolu çıkar: itince bir adım atarsın, basılı tutarsan yürümeye devam edersin. İki yuvarlak düğme geri alma (kıvrık ok) ve yeniden başlatmadır (dönen ok); OYUNU BİTİR oyunu bitirir ve puanlarını korur."
+          "en": "Touch anywhere and drag to bring up a stick: a push takes one step, and holding it keeps you walking. The two round buttons are undo (a curved arrow) and restart (an arrow going round).",
+          "tr": "Ekranda herhangi bir yere bas ve sürükle, bir kumanda kolu çıkar: itince bir adım atarsın, basılı tutarsan yürümeye devam edersin. İki yuvarlak düğme geri alma (kıvrık ok) ve yeniden başlatmadır (dönen ok)."
         }
       },
       "tips": [
@@ -9861,8 +9861,8 @@
             "tr": "Bölüm seçebilir miyim?"
           },
           "a": {
-            "en": "No. Every game starts at level 1 and plays the 20 levels in order. If you need to stop, END RUN keeps the points of the levels you cleared.",
-            "tr": "Hayır. Her oyun 1. bölümden başlar ve 20 bölümü sırayla oynatır. Bırakman gerekirse OYUNU BİTİR, bitirdiğin bölümlerin puanlarını korur."
+            "en": "No. A run plays the 20 levels in order from level 1, and the score is posted when you clear level 20. The run is saved after every level: the next time you press PLAY you can continue from the level you reached with its points, or start a new run.",
+            "tr": "Hayır. Bir sefer 20 bölümü 1. bölümden başlayarak sırayla oynatır ve puanın 20. bölümü bitirince kaydedilir. Sefer her bölümden sonra saklanır: bir dahaki OYNA'da ulaştığın bölümden puanınla devam edebilir ya da yeni bir sefere başlayabilirsin."
           }
         }
       ]
@@ -11386,8 +11386,8 @@
           "tr": "Geçilen bölüm yıldızlar, hız ve hiç hasar almamak için bonus verir, ardından dükkân açılır."
         },
         {
-          "en": "Your score grows over the whole run. End it on the map with END RUN, or clear the last stage of the Storm Keep.",
-          "tr": "Puanın tur boyunca büyür. Turu haritada TURU BİTİR ile ya da Fırtına Burcu'nun son bölümünü geçerek bitirirsin."
+          "en": "Your score grows over the whole run, which ends when you clear the last stage of the Storm Keep or run out of hearts.",
+          "tr": "Puanın tur boyunca büyür. Tur, Fırtına Burcu'nun son bölümünü geçtiğinde ya da kalplerin tükendiğinde biter."
         }
       ],
       "controls": {
@@ -11620,8 +11620,8 @@
           "tr": "İki kardeşi de parlayan iki çıkış karesine getir. Oda puanlanır, kardeşler kemerin altından geçer ve sıradaki oda başlar."
         },
         {
-          "en": "Solve room 22 to finish the corridor. Playing alone, END RUN (pressed twice) ends the run early with your points.",
-          "tr": "Koridoru bitirmek için 22. odayı çöz. Tek başına oynarken BİTİR düğmesine iki kez basarak yolculuğu o ana kadarki puanınla erken bitirebilirsin."
+          "en": "Solve room 22 to finish the corridor and post your score. Playing alone, your run is saved at every room, so you can stop and carry on later.",
+          "tr": "Koridoru bitirip puanını kaydetmek için 22. odayı çöz. Tek başına oynarken yolculuğun her odada kaydedilir; ara verip sonra kaldığın yerden devam edebilirsin."
         }
       ],
       "controls": {
