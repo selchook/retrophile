@@ -6684,12 +6684,12 @@
           "tr": "Sıra sana gelince çekmek için ortadaki desteye ya da solundaki taşa dokun veya taşı doğrudan ıstakana sürükle."
         },
         {
-          "en": "Arrange runs and sets by dragging tiles, or use Sort runs and Sort pairs. Then pick a tile and press THROW.",
-          "tr": "Taşları sürükleyerek seri ve perlere diz ya da Seri diz ve Çift diz'i kullan. Sonra bir taş seçip AT'a bas."
+          "en": "Arrange runs and sets by dragging tiles, or use the sort buttons: three rising tiles sort into runs, two alike tiles into pairs. Then pick a tile and press the throw button, a tile flying off.",
+          "tr": "Taşları sürükleyerek seri ve perlere diz ya da dizme düğmelerini kullan: yükselen üç taş seri, yan yana iki eş taş çift dizer. Sonra bir taş seçip uçan taş simgeli atma düğmesine bas."
         },
         {
-          "en": "When the 14 tiles you keep are complete, press FINISH. If the middle pile runs out first, the hand has no winner.",
-          "tr": "Elinde kalacak 14 taş hazırsa BİTİR'e bas. Ortada taş biterse el kazanansız kapanır."
+          "en": "When the 14 tiles you keep are complete, press the gold crown button to finish. If the middle pile runs out first, the hand has no winner.",
+          "tr": "Elinde kalacak 14 taş hazırsa altın taçlı düğmeye basıp bitir. Ortada taş biterse el kazanansız kapanır."
         }
       ],
       "controls": {
@@ -6698,8 +6698,8 @@
           "tr": "← → taş seçer, Shift + ← → seçili taşı kaydırır. 1 ya da Q ortadan çeker, 2 ya da W soldaki taşı alır, Boşluk ya da Enter önce çeker sonra atar, F bitirir, S ve D dizer, Tab ya da I oyuncu kartını açar."
         },
         "touch": {
-          "en": "Tap to draw and to select, then THROW. Drag tiles to rearrange the rack, onto your corner to throw, or into the middle of the table to finish.",
-          "tr": "Çekmek ve seçmek için dokun, sonra AT'a bas. Taşları sürükleyerek ıstakanı düzenle, köşene bırakıp at ya da masanın ortasına bırakıp bitir."
+          "en": "Tap to draw and to select, then press the throw button. Drag tiles to rearrange the rack, onto your corner to throw, or into the middle of the table to finish.",
+          "tr": "Çekmek ve seçmek için dokun, sonra atma düğmesine bas. Taşları sürükleyerek ıstakanı düzenle, köşene bırakıp at ya da masanın ortasına bırakıp bitir."
         },
         "mouse": {
           "en": "Click and drag exactly as you would with a finger.",
@@ -6712,8 +6712,8 @@
           "tr": "Okeyi elinde tut. Boşta kalan okeyi atarak bitirmek eli ikiye katlar; elin okey artacak şekilde tamamlandığında bitiriş atışı her zaman okeyle yapılır."
         },
         {
-          "en": "Press Sort pairs now and then. With four or five pairs already in hand, seven pairs is often the quicker finish, and it scores 4 instead of 2.",
-          "tr": "Arada bir Çift diz'e bas. Elinde dört beş çift varsa çifte gitmek çoğu zaman daha hızlı bitirir ve 2 yerine 4 puan getirir."
+          "en": "Sort into pairs now and then (D, or the two-tile button). With four or five pairs already in hand, seven pairs is often the quicker finish, and it scores 4 instead of 2.",
+          "tr": "Arada bir taşlarını çift diz (D tuşu ya da iki taşlı düğme). Elinde dört beş çift varsa çifte gitmek çoğu zaman daha hızlı bitirir ve 2 yerine 4 puan getirir."
         },
         {
           "en": "Take the left tile only when it completes a group. Everyone sees what you pick up there; a draw from the middle gives nothing away.",
