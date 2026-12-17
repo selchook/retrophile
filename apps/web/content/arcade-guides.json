@@ -2695,6 +2695,130 @@
         }
       ]
     },
+    "crater-colony": {
+      "about": {
+        "en": "Crater Colony is a calm 3D building puzzle on the Moon. Each sector is a small crater floor, 7 by 7 to 9 by 9 cells, with a command base in the middle and a short supply deck of module cards. You hold three cards and build one per turn, always touching the base, until the colony's rating reaches the sector's target.\n\nEvery module scores by its neighbours. Habitats love greenhouses and hate noisy drills, drills want crystal, greenhouses grow best on ice, labs pair with habitats and comm dishes, and a dish counts every kind of module around it. Landing pads bring a supply rocket with two extra cards, monorail stations let the next module jump up to four cells, and the rover clears boulders. Eight hand-drawn sectors each add a module or a problem, such as meteor showers that turn marked cells into craters.",
+        "tr": "Krater Kolonisi, Ay'da geçen sakin bir 3D kurma bulmacası. Her sektör 7'ye 7'den 9'a 9'a kadar karelik küçük bir krater tabanı: ortasında komuta üssü, elinde kısa bir ikmal destesi var. Üç kart tutar, her hamlede birini üsse bitişik kurarsın; koloni puanı sektörün hedefine ulaşınca sektör kurulur.\n\nHer modül komşularına göre puan getirir. Yaşam kubbeleri seraları sever, gürültülü sondajları sevmez; sondaj kristal ister, sera buzda en iyi büyür; laboratuvar yaşam kubbeleri ve anten çanaklarıyla çalışır, çanak ise çevresindeki her modül türünü sayar. İniş pisti iki ek kartlı bir ikmal roketi indirir, monoray istasyonu sıradaki modülü dört kare uzağa taşır, gezgin de kayaları temizler. Elle çizilmiş sekiz sektörün her biri yeni bir modül ya da dert getirir; meteor yağmurları işaretli kareleri kratere çevirir."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY, choose Easy or Normal, pick an unlocked sector on the sector map and press BUILD.",
+          "tr": "OYNA'ya bas, Kolay ya da Normal'i seç, sektör haritasında açık bir sektör seçip KUR'a bas."
+        },
+        {
+          "en": "Pick a card. Glowing cells show where it fits; over a cell you see the module's ghost, its points and a plus or minus on each neighbour it changes.",
+          "tr": "Bir kart seç. Parlayan kareler kurabileceğin yerleri gösterir; bir karenin üstünde modülün hayaleti, puanı ve etkilediği her komşunun üstünde artı ya da eksi görünür."
+        },
+        {
+          "en": "Build it: a new card is drawn and the rating bar fills. If your hand empties, or nothing can be built anywhere, the run ends.",
+          "tr": "Kur: yeni bir kart çekilir, puan çubuğu dolar. Elin boşalırsa ya da hiçbir yere kurulamazsa sefer biter."
+        },
+        {
+          "en": "Reach the target to secure the sector, then CONTINUE to the next one or REPLAY it for more stars. Secure all eight in one run to win.",
+          "tr": "Hedefe ulaşınca sektör kurulur; DEVAM ile sıradakine geç ya da daha çok yıldız için TEKRAR oyna. Kazanmak için sekiz sektörü tek seferde kur."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "1, 2, 3 pick a card (Tab cycles), arrows or W A S D move the cursor, Space or Enter builds, Q and E turn the view, C opens the module guide, Esc pauses.",
+          "tr": "1, 2, 3 kart seçer (Tab dolaşır), oklar ya da W A S D imleci taşır, Boşluk ya da Enter kurar, Q ve E görüşü döndürür, C modül rehberini açar, Esc duraklatır."
+        },
+        "touch": {
+          "en": "Tap a card, tap a glowing cell for the preview, tap it again to build. The round arrows turn the view; the clipboard opens the guide.",
+          "tr": "Karta dokun, önizleme için parlayan bir kareye dokun, kurmak için yeniden dokun. Yuvarlak oklar görüşü döndürür, pano rehberi açar."
+        },
+        "mouse": {
+          "en": "Click a card, hover over the crater for the preview and click a glowing cell to build.",
+          "tr": "Bir karta tıkla, önizleme için kraterin üstünde gezin ve kurmak için parlayan bir kareye tıkla."
+        },
+        "gamepad": {
+          "en": "D-pad or stick moves the cursor, A builds, X cycles the cards, LB and RB turn the view, Y opens the guide, Start pauses.",
+          "tr": "Yön tuşları ya da çubuk imleci taşır, A kurar, X kartlar arasında dolaşır, LB ve RB görüşü döndürür, Y rehberi açar, Start duraklatır."
+        }
+      },
+      "tips": [
+        {
+          "en": "A habitat between two greenhouses is worth far more than either alone, and both greenhouses gain from it too.",
+          "tr": "İki seranın arasındaki bir yaşam kubbesi tek başına olduğundan çok daha değerlidir, iki sera da ondan kazanır."
+        },
+        {
+          "en": "Keep drills away from habitats: put them on crystal at the edge of the base, with a landing pad beside them.",
+          "tr": "Sondajları yaşam kubbelerinden uzak tut: onları üssün kenarındaki kristale kur, yanlarına bir iniş pisti koy."
+        },
+        {
+          "en": "Do not fill every free cell beside the base early; a crowded base can leave no room for the cards still to come.",
+          "tr": "Üssün yanındaki boş kareleri erkenden doldurma; kalabalık bir üs, gelecek kartlara yer bırakmayabilir."
+        },
+        {
+          "en": "Cells marked by a meteor shower cannot be built on. Build elsewhere until they strike.",
+          "tr": "Meteor yağmurunun işaretlediği karelere kurulamaz. Meteorlar düşene kadar başka yere kur."
+        }
+      ],
+      "features": [
+        {
+          "en": "Eight hand-drawn crater sectors in three regions.",
+          "tr": "Üç bölgede elle çizilmiş sekiz krater sektörü."
+        },
+        {
+          "en": "Eight modules and the rover, each with its own neighbour rule.",
+          "tr": "Sekiz modül ve gezgin; her birinin kendi komşuluk kuralı var."
+        },
+        {
+          "en": "A live preview of every build before you place it.",
+          "tr": "Her yerleşimin, kurmadan önce canlı önizlemesi."
+        },
+        {
+          "en": "A living base: walking crew, supply rockets, monorail trains and turning dishes.",
+          "tr": "Yaşayan bir üs: yürüyen ekip, ikmal roketleri, monoray trenleri ve dönen çanaklar."
+        },
+        {
+          "en": "Easy and Normal, a module guide and three stars per sector.",
+          "tr": "Kolay ve Normal, modül rehberi ve sektör başına üç yıldız."
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay bir mod var mı?"
+          },
+          "a": {
+            "en": "Yes. Easy lowers every target by 15 percent, adds two cards to each deck and gives meteor showers fewer cells and an extra turn.",
+            "tr": "Evet. Kolay modda her hedef yüzde 15 düşer, her desteye iki kart eklenir, meteor yağmurları daha az kare işaretler ve bir hamle geç düşer."
+          }
+        },
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puan nasıl hesaplanır?"
+          },
+          "a": {
+            "en": "A secured sector scores its rating times 10, plus 25 per unused card and 50 per star. Each sector counts once per run, at its best.",
+            "tr": "Kurulan sektör, puanının 10 katı artı kullanılmayan her kart için 25 ve her yıldız için 50 skor getirir. Her sektör bir seferde bir kez, en iyi sonucuyla sayılır."
+          }
+        },
+        {
+          "q": {
+            "en": "What if I run out of cards?",
+            "tr": "Kartlarım biterse ne olur?"
+          },
+          "a": {
+            "en": "The run ends with the score banked so far, as it does when no card can be built anywhere.",
+            "tr": "Sefer o ana kadar toplanan skorla biter; hiçbir kart bir yere kurulamadığında da öyle."
+          }
+        },
+        {
+          "q": {
+            "en": "Does it work on phones?",
+            "tr": "Telefonda çalışır mı?"
+          },
+          "a": {
+            "en": "Yes. Phones play it upright with the cards along the bottom; computers and tablets play it sideways.",
+            "tr": "Evet. Telefonda dik oynanır, kartlar altta durur; bilgisayar ve tablette yatay oynanır."
+          }
+        }
+      ]
+    },
     "crypt-crawler": {
       "about": {
         "en": "Crypt Crawler is a 3D action dungeon crawler that takes you one floor deeper into a cursed crypt at a time. Each floor is a new layout of connected rooms, five at first and up to nine further down. Step into a fighting room and the doors slam shut until every enemy is dead: slimes and skeletons first, then spearmen, ghosts, zombies, orcs and vampires.\n\nEvery floor has a rune stone offering three of ten powers, such as Keen Blade, Orbiting Blade, Vampire Blade or Iron Guard, each with several levels. From floor 2 there is a trap room of spikes and saws, and often a vault behind a golden door whose key waits in a chest on the same floor. Every third floor ends with a guardian: the Bone King, the Orc Warlord, the Vampire Lord, then stronger versions again.\n\nYou start with five hearts and every hit costs one. Your score is 200 per floor cleared plus the gold you collect, and the gold also goes to the bank for lasting camp upgrades.",

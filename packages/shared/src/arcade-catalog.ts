@@ -515,6 +515,21 @@ export const ARCADE_GAMES: SeedGame[] = [
     multiplayer: true,
   }),
   arcadeGame({
+    slug: 'crater-colony',
+    title: { en: 'Crater Colony', tr: 'Krater Kolonisi' },
+    description: {
+      en: 'Build a colony on the Moon! Raise a 3D base module by module: habitat domes, greenhouses, generators, crystal drills, labs, comm dishes, landing pads where supply rockets touch down, and a monorail that reaches over craters. Pick one of your three cards and build it on a cell beside the base; every module scores by its neighbours. Reach the colony rating target before the limited supply deck runs out. Eight sectors across three crater regions bring ice and crystal deposits, boulders for the rover to clear and meteor showers. Easy or Normal.',
+      tr: "Ay'da bir koloni kur! Modül modül büyüyen 3B bir üs inşa et: yaşam kubbeleri, seralar, jeneratörler, kristal sondajları, laboratuvarlar, anten çanakları, roket inen iniş pistleri ve kraterlerin üstünden geçen monoray. Elindeki üç karttan birini seç, üssün yanındaki bir kareye kur; her modül komşularına göre puan getirir. Sınırlı ikmal destesi bitmeden koloni puanını hedefe ulaştır. Üç krater bölgesinde sekiz sektör, buz ve kristal yatakları, gezginle temizlenen kayalar ve meteor yağmurları seni bekliyor. Kolay ya da Normal.",
+    },
+    category: 'puzzle',
+    categories: ['puzzle', 'strategy', 'casual'],
+    tags: ['crater', 'colony', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'mouse', 'gamepad'],
+    addedAt: '2026-12-16',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'crypt-crawler',
     title: { en: 'Crypt Crawler', tr: 'Mahzen Avcısı' },
     description: {
