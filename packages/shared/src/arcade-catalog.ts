@@ -515,6 +515,21 @@ export const ARCADE_GAMES: SeedGame[] = [
     multiplayer: true,
   }),
   arcadeGame({
+    slug: 'couch-hop',
+    title: { en: 'Couch Hop', tr: 'Koltuktan Koltuğa' },
+    description: {
+      en: "The floor is hot, don't touch it! A cheerful 3D platformer: hop from bed to sofa to bookcase through twelve rooms in three homes without touching the floor, and reach your family waiting at the door. Beds bounce you high like trampolines, sofas give a soft bounce, rugs and pillows are safe islands; cardboard boxes give way after you land, and ottomans, rolling desk chairs and laundry baskets slide across the room. Find the three teddy bears and the cookies in every room and beat the par time. Step on the glowing floor and it's hot feet: a heart is gone and you hop back to your last safe perch. Easy or Normal.",
+      tr: 'Yer sıcak, sakın basma! Neşeli bir 3B platform oyunu: yataktan kanepeye, kanepeden kitaplığa zıplayarak üç evin on iki odasını yere değmeden geç ve kapıda seni bekleyen ailene ulaş. Yataklar trambolin gibi uçurur, kanepeler hafifçe sektirir, halılar ve yastıklar güvenli adalardır; karton kutular konunca çöker, puflar, tekerlekli sandalyeler ve çamaşır sepetleri odada kayar. Her odada üç oyuncak ayıyı ve kurabiyeleri topla, hedef süreyi geç. Parlayan zemine basarsan sıcak sıcak: bir can gider ve son güvenli noktana geri zıplarsın. Kolay ya da Normal.',
+    },
+    category: 'action',
+    categories: ['action', 'casual'],
+    tags: ['couch', 'hop', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'gamepad', 'mouse'],
+    addedAt: '2026-12-17',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'crater-colony',
     title: { en: 'Crater Colony', tr: 'Krater Kolonisi' },
     description: {
