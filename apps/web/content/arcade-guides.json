@@ -2695,6 +2695,130 @@
         }
       ]
     },
+    "couch-hop": {
+      "about": {
+        "en": "Couch Hop is a cheerful 3D platformer about the oldest living-room game there is: the floor is hot, so don't touch it. Hop from the bed to the sofa, over the coffee table and along the bookcases to the door, where your family waits and cheers.\n\nTwelve hand-built rooms lead through three homes: a small flat, a family house and a villa. Beds bounce you high like trampolines, sofas give a soft bounce, rugs and floor pillows are safe islands, cardboard boxes give way soon after you land, and ottomans, rolling desk chairs and laundry baskets slide back and forth.\n\nNothing hurts. Step on the glowing floor and it is hot feet: you lose a heart and hop back to your last safe perch. Run out of hearts and the run is over; clear the villa's Grand Hall and you win.",
+        "tr": "Koltuktan Koltuğa, oturma odalarının en eski oyunu üzerine kurulmuş neşeli bir 3B platform oyunu: yer sıcak, sakın basma! Yataktan kanepeye, sehpanın üstünden kitaplıklara zıplayarak odanın öbür ucundaki kapıya ulaş; ailen orada seni bekliyor ve alkışlıyor.\n\nElle tasarlanmış on iki oda seni üç evden geçirir: Küçük Daire, Aile Evi ve Villa. Her oda yeni bir eşya getirir: yataklar trambolin gibi yükseğe fırlatır, kanepeler hafifçe sektirir, halılar ve yerdeki yastıklar güvenli adalardır, karton kutular üstüne konduktan kısa süre sonra çöker; puflar, tekerlekli sandalyeler ve çamaşır sepetleri ise odada ileri geri kayar.\n\nOyunda hiçbir şey canını acıtmaz. Parlayan zemine basarsan sıcak sıcak: bir can gider ve hemen son güvenli noktana geri zıplarsın. Canların biterse tur sona erer; Villa'nın Giriş Holü'nü de geçersen oyunu kazanırsın."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY, pick the coral room on the home map and press HOP IN!.",
+          "tr": "OYNA'ya bas. Ev haritası üç evi ve on iki odayı gösterir; turuncu işaretli odayı seç ve HADİ!'ye bas."
+        },
+        {
+          "en": "Start on a bed and reach the doormat by the open door without touching the glowing floor.",
+          "tr": "Bir yatağın üstünde başlarsın. Parlayan zemine basmadan odanın öbür ucundaki açık kapının önündeki paspasa ulaş."
+        },
+        {
+          "en": "Touching the floor costs a heart and hops you back to your last safe perch. A cleared room gives a heart back.",
+          "tr": "Zemine değmek bir cana mal olur ve seni güvenle durduğun son eşyaya geri zıplatır. Bitirdiğin her oda bir canını geri verir."
+        },
+        {
+          "en": "Each room hides three teddy bears (100 points) and a trail of cookies (10). A cleared room adds 200, a time bonus under par and 300 for no hot feet.",
+          "tr": "Her odada üç oyuncak ayı ve bir dizi kurabiye vardır. Ayıcık 100, kurabiye 10 puandır; oda bitince çıkan kart bitiş bonusu, hedef sürenin altında kalırsan süre bonusu ve hiç ayağın yanmadıysa ayrıca bonus ekler."
+        },
+        {
+          "en": "The run is saved after every cleared room. Clear all twelve in one run to win; each heart left is then worth 250 points.",
+          "tr": "Bir oda bitince tur kaydedilir ve haritada sıradaki oda açılır. Kazanmak için on iki odanın hepsini tek turda bitir; sonunda elinde kalan her can 250 puan değerindedir."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "WASD or the arrows run (up runs into the room). Space jumps: hold it to jump higher, let go early for a small hop. Esc pauses. On the map the arrows pick a room and Enter starts it.",
+          "tr": "WASD ya da ok tuşlarıyla koşarsın (yukarı, odanın içine, senden uzağa doğrudur). Boşluk zıplatır; basılı tutarsan daha yükseğe çıkarsın, erken bırakırsan küçük bir sıçrama yaparsın. Esc duraklatır. Haritada oklarla oda seçer, Enter ile başlarsın."
+        },
+        "touch": {
+          "en": "Drag anywhere to run with the floating stick; the JUMP button sits bottom right (hold it to jump higher). On the map tap a room, then tap it again or press HOP IN!.",
+          "tr": "Yüzen çubukla koşmak için ekranda herhangi bir yerde sürükle. ZIPLA düğmesi sağ alttadır; basılı tutarsan daha yükseğe zıplarsın. Haritada bir odaya dokun, sonra ona tekrar dokun ya da HADİ!'ye bas."
+        },
+        "gamepad": {
+          "en": "The left stick or D-pad runs, A jumps (hold for higher), Start pauses. On the map the D-pad picks a room and A starts it.",
+          "tr": "Sol çubuk ya da yön tuşları koşturur, A zıplatır (daha yükseğe zıplamak için basılı tut), Start duraklatır. Haritada yön tuşlarıyla oda seçer, A ile başlarsın."
+        }
+      },
+      "tips": [
+        {
+          "en": "Hold jump as you land on a bed to bounce much higher and reach the tall bookcases.",
+          "tr": "Yatağa konarken zıplamayı basılı tut: üstüne öylece düştüğünden çok daha yükseğe sekersin. Uzun kitaplıkların tepesine böyle çıkılır."
+        },
+        {
+          "en": "The round shadow under the hero shows where you will land.",
+          "tr": "Kahramanın altındaki yuvarlak gölgeyi izle; tam olarak nereye ineceğini gösterir."
+        },
+        {
+          "en": "You can still jump just after running off an edge, and a jump pressed just before landing is kept.",
+          "tr": "Bir kenardan koşarak çıktıktan sonra kısa bir an daha zıplayabilirsin; yere değmeden hemen önce bastığın zıplama da boşa gitmez."
+        },
+        {
+          "en": "Don't wait on a cardboard box: it shakes, then flattens. It comes back a few seconds later.",
+          "tr": "Karton kutunun üstünde bekleme: önce sallanır, kısa süre sonra da yassılır. Birkaç saniye sonra yeniden kurulur."
+        },
+        {
+          "en": "Sliding pieces pause at each end of their track: jump on as one stops near you.",
+          "tr": "Kayan eşyalar yollarının iki ucunda kısa bir süre durur. Yanında durduğu anda üstüne zıpla ve karşıya kadar bin."
+        }
+      ],
+      "features": [
+        {
+          "en": "Twelve hand-built rooms in three homes",
+          "tr": "Yatak odasından villanın giriş holüne, üç evde elle tasarlanmış on iki oda"
+        },
+        {
+          "en": "Furniture that plays: trampoline beds, soft sofas, crumbling boxes, sliding chairs, ottomans and baskets",
+          "tr": "Oyunun parçası olan eşyalar: trambolin yataklar, yumuşak kanepeler, çöken kutular, kayan sandalyeler, puflar ve sepetler"
+        },
+        {
+          "en": "Your Ayvago character as the hero, with the family cheering at the door",
+          "tr": "Kahraman olarak Ayvago profilindeki kendi karakterin, kapıda alkışlayan ailesiyle birlikte"
+        },
+        {
+          "en": "Three teddies to find in every room, par times and a saved run",
+          "tr": "Her odada bulunacak üç ayıcık, bir hedef süre ve sonra kaldığın yerden sürdürebileceğin kayıtlı tur"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay mod var mı?"
+          },
+          "a": {
+            "en": "Yes. Easy gives five hearts instead of three, slower sliding furniture, boxes that hold longer and relaxed par times. Easy runs stay off the leaderboards.",
+            "tr": "Evet. Kolay modda üç yerine beş can, daha yavaş kayan eşyalar, daha geç çöken kutular ve daha rahat hedef süreler vardır. Kolay turlar alıştırmadır, sıralamaya girmez."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I replay a room for more teddies?",
+            "tr": "Daha çok ayıcık için bir odayı tekrar oynayabilir miyim?"
+          },
+          "a": {
+            "en": "Yes, with REPLAY on the room-clear card or from the map. Each room counts once per run, at your best, so a replay adds only what beats it.",
+            "tr": "Evet: oda bitince çıkan karttaki TEKRAR'a bas ya da haritada bitirdiğin bir odayı seç. Bir turda her oda bir kez, en iyi sonucunla sayılır; tekrar oynadığında yalnızca o sonucu aşan puan eklenir."
+          }
+        },
+        {
+          "q": {
+            "en": "What happens if I close the game in the middle of a run?",
+            "tr": "Turun ortasında oyunu kapatırsam ne olur?"
+          },
+          "a": {
+            "en": "The run is saved after every cleared room; the next PLAY offers CONTINUE or NEW RUN.",
+            "tr": "Tur, bitirdiğin her odadan sonra kaydedilir. Bir dahaki OYNA'da çıkan KAYITLI OYUN kartı DEVAM ET ya da YENİ OYUN seçeneklerini sunar."
+          }
+        },
+        {
+          "q": {
+            "en": "Does it work on phones?",
+            "tr": "Telefonda oynanır mı?"
+          },
+          "a": {
+            "en": "Yes. Phones play it upright with a stick and one JUMP button; computers and tablets get a wide screen.",
+            "tr": "Evet. Telefonda dikey oynanır; bir çubuk ve tek bir ZIPLA düğmesi yeter. Bilgisayarda ve tablette geniş, yatay bir ekranı doldurur."
+          }
+        }
+      ]
+    },
     "crater-colony": {
       "about": {
         "en": "Crater Colony is a calm 3D building puzzle on the Moon. Each sector is a small crater floor, 7 by 7 to 9 by 9 cells, with a command base in the middle and a short supply deck of module cards. You hold three cards and build one per turn, always touching the base, until the colony's rating reaches the sector's target.\n\nEvery module scores by its neighbours. Habitats love greenhouses and hate noisy drills, drills want crystal, greenhouses grow best on ice, labs pair with habitats and comm dishes, and a dish counts every kind of module around it. Landing pads bring a supply rocket with two extra cards, monorail stations let the next module jump up to four cells, and the rover clears boulders. Eight hand-drawn sectors each add a module or a problem, such as meteor showers that turn marked cells into craters.",
