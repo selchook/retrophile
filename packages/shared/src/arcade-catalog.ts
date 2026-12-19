@@ -316,6 +316,21 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'brick-builders',
+    title: { en: 'Brick Builders', tr: 'Tuğla Ustaları' },
+    description: {
+      en: 'A build race, brick by brick! On a floating island of studs the hopper in the middle pops out colourful toy bricks; you and your rival builders grab them one at a time and carry them to your own plots. Bring the bricks that fit the glowing layer of your blueprint, snap them in, finish layer after layer and complete the build before anyone else. Fifteen builds wait across the Garden, the Beach and Toy Town: from a bench and a doghouse to a lighthouse, a windmill and, last of all, a great castle. Puddles, sprinklers, bouncing beach balls, wind-up toy cars and conveyor strips can make you fumble the brick you carry. Collect studs, hire new builders for your crew and upgrade your speed and luck in the workshop. Easy or Normal.',
+      tr: "Tuğla tuğla bir inşaat yarışı! Havada süzülen düğmeli bir adada ortadaki makine renk renk oyuncak tuğlalar fırlatır; sen ve rakip ustalar tuğlaları tek tek kapıp kendi arsanıza taşırsınız. Planın parlayan katına uyan tuğlayı getir, yerine oturt, katı tamamla ve yapıyı herkesten önce bitir. Bahçe, Plaj ve Oyuncak Kasabası'nda on beş yapı seni bekliyor: banktan köpek kulübesine, deniz fenerinden yel değirmenine, en sonda da koca bir şato. Su birikintileri, fıskiyeler, zıplayan plaj topları, kurmalı oyuncak arabalar ve yürüyen bantlar taşıdığın tuğlayı düşürtebilir. Düğme topla, yeni ustaları ekibe al, atölyede hızını ve şansını geliştir. Kolay ya da Normal.",
+    },
+    category: 'casual',
+    categories: ['casual', 'action', 'puzzle'],
+    tags: ['brick', 'builders', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'gamepad', 'mouse'],
+    addedAt: '2026-12-19',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'bubble-pop',
     title: { en: 'Bubble Pop', tr: 'Balon Patlat' },
     description: {

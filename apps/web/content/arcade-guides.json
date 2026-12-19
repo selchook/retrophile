@@ -1427,6 +1427,116 @@
         }
       ]
     },
+    "brick-builders": {
+      "about": {
+        "en": "Brick Builders is a 3D build race with toy bricks. On a floating island covered in studs, a hopper pops out loose bricks, and you and up to three rival builders carry them one at a time to your own plots. Your blueprint glows on your plot one layer at a time: bring the bricks that fit the glowing layer, they snap into place, the next layer opens, and whoever finishes first wins the race.\n\nFifteen builds lead through three worlds, the Garden, the Beach and Toy Town, from a garden bench to a castle. Puddles, sprinklers, beach balls, wind-up toy cars and conveyor strips can make you fumble the brick you carry.\n\nA lost race only costs a heart. Studs hire new builders and buy workshop upgrades between races.",
+        "tr": "Tuğla Ustaları, oyuncak tuğlalarla oynanan bir 3B inşaat yarışı. Düğmelerle kaplı, havada süzülen bir adanın ortasındaki makine tuğlaları teker teker fırlatır; sen ve en fazla üç rakip usta bunları kendi arsanıza taşırsınız. Planın arsanda kat kat parlar: parlayan kata uyan tuğlaları getirdikçe yerlerine oturur, sonraki kat açılır ve yapıyı ilk bitiren yarışı kazanır.\n\nBahçe, Plaj ve Oyuncak Kasabası'nda, bahçe bankından şatoya kadar on beş yapı seni bekliyor. Su birikintileri, fıskiyeler, plaj topları, kurmalı oyuncak arabalar ve yürüyen bantlar taşıdığın tuğlayı düşürtebilir.\n\nKaybedilen bir yarış yalnızca bir kalbe mal olur. Topladığın düğmelerle yarışlar arasında yeni ustalar tutar, atölyende kendini geliştirirsin."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY, pick the red race on the build map and press BUILD!. The race card shows your rivals, the bricks, the par times and the hazards; START begins the countdown.",
+          "tr": "OYNA'ya bas, yapı haritasında kırmızı yarışı seç ve İNŞA ET!'e bas. Yarış kartı rakiplerini, tuğlaları, hedef süreleri ve engelleri gösterir; BAŞLA geri sayımı başlatır."
+        },
+        {
+          "en": "Walk over a brick to pick it up. The brick chip at the top shows a tick when it fits your glowing layer, or what your layer still needs.",
+          "tr": "Bir tuğlanın üstünden geçince onu alırsın. Üstteki tuğla kutucuğu, tuğla parlayan katına uyuyorsa yeşil bir onay, elin boşken de katının hâlâ beklediği tuğlaları gösterir."
+        },
+        {
+          "en": "Carry it to your plot: it flies into its ghost and snaps in. Drop a brick that fits nowhere.",
+          "tr": "Tuğlayı makinenin önündeki arsana götür; kendi gölgesine uçup yerine oturur. Hiçbir yere uymayan tuğlayı yere bırak."
+        },
+        {
+          "en": "Finish your blueprint before every rival to win the race and its stars: one for the win, two under par, three under the gold time.",
+          "tr": "Yarışı kazanmak için planını bütün rakiplerinden önce bitir. Kazanmak bir yıldız, hedef sürenin altında kalmak iki, altın sürenin altında kalmak üç yıldız getirir."
+        },
+        {
+          "en": "If a rival finishes first you lose a heart (three on Normal, five on Easy). Win all fifteen races in one run, the castle last, to win the game.",
+          "tr": "Bir rakip senden önce bitirirse bir kalp kaybedersin (Normal'de üç, Kolay'da beş kalbin var). Oyunu kazanmak için on beş yarışın hepsini, en son şatoyu, tek turda kazan."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "WASD or the arrows walk, Space dashes, X or Shift drops the brick you carry, Esc pauses. On the map and in the shop the arrows move, Enter presses and Esc goes back.",
+          "tr": "WASD ya da ok tuşlarıyla yürürsün; Boşluk atılır, X ya da Shift elindeki tuğlayı bırakır, Esc duraklatır. Haritada ve dükkânda oklarla gezinir, Enter ile seçer, Esc ile geri dönersin."
+        },
+        "touch": {
+          "en": "Drag on the left to walk with the floating stick. The big button bottom right dashes (a ring shows it recharging), the smaller one drops the brick. On the map tap a race, then BUILD!.",
+          "tr": "Yüzen çubukla yürümek için ekranın solunda sürükle. Sağ alttaki büyük düğme atılır (dolarken etrafında bir halka görünür), küçüğü tuğlayı bırakır. Haritada bir yarışa dokun, sonra İNŞA ET!'e bas."
+        },
+        "gamepad": {
+          "en": "The left stick or D-pad walks, A dashes, B drops the brick, Start pauses. On the screens the D-pad moves, A presses and B goes back.",
+          "tr": "Sol çubuk ya da yön tuşları yürütür, A atılır, B tuğlayı bırakır, Start duraklatır. Ekranlarda yön tuşlarıyla gezinir, A ile seçer, B ile geri dönersin."
+        }
+      },
+      "tips": [
+        {
+          "en": "The hopper throws each brick towards the builder who needs it: the bricks landing on your side are usually yours.",
+          "tr": "Makine her tuğlayı ona ihtiyacı olan ustanın tarafına atar; senin tarafına düşen tuğlalar çoğunlukla senindir."
+        },
+        {
+          "en": "Save your dash for the walk home with a brick: carrying slows you down a little.",
+          "tr": "Atılmayı tuğlayla arsana dönerken kullan; tuğla taşırken biraz yavaşlarsın."
+        },
+        {
+          "en": "Grabbed the wrong brick? Drop it at once instead of carrying it around; the hopper will send the one you need.",
+          "tr": "Yanlış tuğlayı mı kaptın? Onu oradan oraya taşımak yerine hemen bırak; makine ihtiyacın olanı gönderir."
+        },
+        {
+          "en": "Walk around sprinkler jets, beach balls and toy cars while carrying: a hit knocks the brick out of your hands.",
+          "tr": "Elinde tuğla varken fıskiye sularından, plaj toplarından ve oyuncak arabalardan uzak dur; bir çarpışma tuğlayı elinden düşürür."
+        }
+      ],
+      "features": [
+        {
+          "en": "Fifteen hand-made builds in three worlds, from a garden bench to a castle",
+          "tr": "Bahçe bankından şatoya, üç dünyada elle tasarlanmış on beş yapı"
+        },
+        {
+          "en": "Up to three rival builders racing you for the same hopper",
+          "tr": "Aynı makineden tuğla kapmak için seninle yarışan en fazla üç rakip usta"
+        },
+        {
+          "en": "Sneakers, magnet and tea break power-ups, and hazards that change in every world",
+          "tr": "Spor ayakkabı, mıknatıs ve çay molası güçlendirmeleri; her dünyada değişen engeller"
+        },
+        {
+          "en": "Eighteen builders to hire and four workshop upgrades bought with studs",
+          "tr": "Düğmelerle ekibe katılacak on sekiz usta ve dört atölye geliştirmesi"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay mod var mı?"
+          },
+          "a": {
+            "en": "Yes. Easy gives five hearts instead of three, slower rivals, more bricks from the hopper and longer par times. Easy runs are not ranked.",
+            "tr": "Var. Kolay'da üç yerine beş kalbin olur; rakipler daha yavaştır, makine sana daha çok tuğla atar ve hedef süreler uzar. Kolay turlar sıralamaya girmez."
+          }
+        },
+        {
+          "q": {
+            "en": "How is the score made?",
+            "tr": "Puan nasıl hesaplanır?"
+          },
+          "a": {
+            "en": "A placed brick is worth 10, a finished layer 25, studs 5 or 20. A win adds 150 plus 15 per race after the first, and 5 per second under par. Each race counts once per run, at its best.",
+            "tr": "Yerine oturttuğun her tuğla 10, bitirdiğin her kat 25, gümüş düğmeler 5, altın düğmeler 20 puandır. Kazandığın yarış 150 puan, ilk yarıştan sonraki her yarış için 15 puan ve hedef sürenin altındaki her saniye için 5 puan daha ekler. Her yarış bir turda yalnızca bir kez, en iyi hâliyle sayılır."
+          }
+        },
+        {
+          "q": {
+            "en": "What are studs for?",
+            "tr": "Düğmeler ne işe yarar?"
+          },
+          "a": {
+            "en": "Studs go into your purse, which you keep between runs. In the shop you spend them on new builders or on workshop upgrades: quicker feet, a faster dash, more bricks from the hopper and a stronger magnet.",
+            "tr": "Düğmeler turlar arasında saklanan kesene girer. Dükkânda onlarla yeni ustalar tutar ya da atölyede daha hızlı adımlar, daha çabuk dolan atılma, makineden daha çok tuğla ve daha güçlü bir mıknatıs alırsın."
+          }
+        }
+      ]
+    },
     "bubble-pop": {
       "about": {
         "en": "Bubble Pop is a bubble shooter set in a wooden frame. Coloured bubbles hang from the top of the board, and a cannon at the bottom fires one bubble at a time. When the bubble you shoot sticks next to two or more of its own colour, the whole group pops, and any bubbles that were hanging only from that group drop off the board. Empty the board to clear the level.\n\nA dotted guide traces your shot all the way, including bounces off the side walls, and a ring marks where the bubble will stick. The cannon only loads colours still on the board, and the next bubble waits beside it, ready to be swapped in.\n\nThe pressure comes from the SHOTS chip. Every shot that pops nothing uses up one bullet, and when the bullets run out a new row of bubbles appears at the top and pushes everything down. Level 1 starts with five rows, four colours and seven bullets; each level brings more rows, up to six colours and fewer bullets, down to three.",
