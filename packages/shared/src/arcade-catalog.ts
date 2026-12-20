@@ -222,7 +222,7 @@ export const ARCADE_GAMES: SeedGame[] = [
     tags: ['multiplayer', 'backgammon', 'retro'],
     orientation: 'landscape',
     input: ['touch', 'keyboard', 'mouse'],
-    version: '1.5.5',
+    version: '1.5.6',
     addedAt: '2026-10-30',
     multiplayer: 2,
   }),
