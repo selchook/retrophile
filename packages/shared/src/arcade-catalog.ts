@@ -362,6 +362,21 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'castlewright',
+    title: { en: 'Castlewright', tr: 'Kale Mimarı' },
+    description: {
+      en: "Build 3D castles on little islands! Place walls, towers, gates, a keep, cottages, bridges and banners on the grid one by one; every piece scores by its neighbours. Pick any of the three pieces in your tray and see the points before you place it. Close a ring of walls and towers and its inside becomes a courtyard: a big bonus, a ringing bell and villagers strolling in. Reach each island's target before the pieces run out; pieces left over are a bonus. Ten islands from dawn to dusk bring trees, rocks, hills and water channels. Easy or Normal.",
+      tr: 'Adalara 3B kaleler kur! Sur, kule, kapı, iç kale, ev, köprü ve sancakları ızgaraya tek tek yerleştir; her parça komşularına göre puan getirir. Tepsideki üç parçadan istediğini seç, imleçle gezdiğin karede kazanacağın puanı önceden gör. Sur ve kulelerle kapalı bir halka örünce içi avluya dönüşür: büyük bonus, çan sesi ve avluda gezinen köylüler. Parçalar bitmeden adanın hedef puanına ulaş; artan parçalar bonustur. Şafaktan alacakaranlığa on ada, ağaçlar, kayalar, tepeler ve su kanalları seni bekliyor. Kolay ya da Normal.',
+    },
+    category: 'puzzle',
+    categories: ['puzzle', 'strategy', 'casual'],
+    tags: ['castlewright', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'mouse', 'gamepad'],
+    addedAt: '2026-12-20',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'cave-copter',
     title: { en: 'Cave Copter', tr: 'Mağara Helikopteri' },
     description: {

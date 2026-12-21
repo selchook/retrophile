@@ -1749,6 +1749,130 @@
         }
       ]
     },
+    "castlewright": {
+      "about": {
+        "en": "Castlewright is a calm 3D building puzzle on ten small islands. Each island gives you a short deck of castle pieces, three on show at a time, and a target score. Walls, towers, gates, a keep, cottages, bridges and banners each score by what stands next to them, so both the order and the spot matter.\n\nThe big points come from courtyards. Close a ring of walls, towers, gates and bridges (rocks count too) and every cell inside turns to golden flagstones worth points of their own, while your builder cheers. Reach the target before the deck runs out and the island is built; the pieces you did not need become bonus points and stars.\n\nThe islands grow from 7×7 to 10×10 and the sky turns from dawn to dusk. No timer, no enemies: just a deck and the shape of the land.",
+        "tr": "Kale Mimarı, on küçük adada geçen sakin bir 3D inşa bulmacası. Her ada sana kısa bir parça destesi, her an görünen üç parça ve bir hedef puan verir. Sur, kule, kapı, iç kale, ev, köprü ve sancak yanındakilere göre puan kazanır; bu yüzden hem sıra hem de yer önemlidir.\n\nAsıl puan avlulardan gelir. Surlar, kuleler, kapılar ve köprülerle (kayalar da sayılır) bir halka kapat; içerideki her kare altın taş döşemeye dönüşüp ayrıca puan getirir, ustan da sevinir. Deste bitmeden hedefe ulaşırsan ada tamamdır; artan parçalar bonus puana ve yıldıza dönüşür.\n\nAdalar 7×7'den 10×10'a büyür, gökyüzü şafaktan alacakaranlığa döner. Süre yok, düşman yok: yalnızca bir deste ve arazinin biçimi."
+      },
+      "howToPlay": [
+        {
+          "en": "Pick Easy or Normal and press PLAY. On the island chart choose an unlocked island and press SET SAIL; the run goes on from there to the tenth.",
+          "tr": "Kolay ya da Normal'i seç ve OYNA'ya bas. Adalar haritasında açık bir ada seçip YELKEN AÇ'a bas; sefer oradan onuncu adaya kadar sürer."
+        },
+        {
+          "en": "Pick one of the three tray pieces and point at a green cell: the ghost shows its points, the change to each neighbour and the new total.",
+          "tr": "Tepsideki üç parçadan birini seçip yeşil bir kareyi göster: hayalet parça kendi puanını, her komşudaki değişimi ve yeni toplamı gösterir."
+        },
+        {
+          "en": "Place it; the tray refills from the deck. Close rings to make courtyards.",
+          "tr": "Parçayı yerleştir; tepsi desteden dolar. Halkalar kapatıp avlular kur."
+        },
+        {
+          "en": "Reach the target to build the island. If the pieces run out first, or none of them fits anywhere, the run ends.",
+          "tr": "Hedefe ulaşınca ada tamamlanır. Parçalar önce biterse ya da hiçbiri bir yere sığmazsa sefer biter."
+        },
+        {
+          "en": "A built island adds 10 points per castle point, 25 per piece left and 50 per star. Build all ten from the first island to win the kingdom.",
+          "tr": "Tamamlanan ada kale puanı başına 10, artan parça başına 25 ve yıldız başına 50 puan ekler. İlk adadan başlayıp onunu da kurarsan krallığı kazanırsın."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "1, 2, 3 pick a piece (Tab cycles), arrows or WASD move the cursor, Space or Enter places, Q and E turn the view, Z undoes, C opens the piece guide, Esc pauses.",
+          "tr": "1, 2, 3 parça seçer (Tab sırayla geçer), ok tuşları ya da WASD imleci taşır, Boşluk ya da Enter yerleştirir, Q ve E görüşü döndürür, Z geri alır, C parça rehberini açar, Esc duraklatır."
+        },
+        "touch": {
+          "en": "Tap a tray tile, tap a cell to see the ghost, then tap it again to place; or slide the ghost with your finger and lift to place. Round buttons turn the view, undo and open the guide.",
+          "tr": "Tepsiden bir karta, sonra hayaleti görmek için bir kareye dokun; yerleştirmek için aynı kareye tekrar dokun ya da hayaleti parmağınla kaydırıp bırak. Yuvarlak düğmeler görüşü döndürür, geri alır ve rehberi açar."
+        },
+        "mouse": {
+          "en": "Click a tray tile, hover over the island to preview, click to place.",
+          "tr": "Tepsideki karta tıkla, önizlemek için adanın üstünde gezin, yerleştirmek için tıkla."
+        },
+        "gamepad": {
+          "en": "D-pad or left stick moves the cursor, A places, X picks the next piece, Y opens the guide, LB and RB turn the view, LT or RT undoes, Start pauses.",
+          "tr": "Yön tuşları ya da sol çubuk imleci taşır, A yerleştirir, X sıradaki parçayı seçer, Y rehberi açar, LB ve RB görüşü döndürür, LT ya da RT geri alır, Start duraklatır."
+        }
+      },
+      "tips": [
+        {
+          "en": "Plan the ring first: a courtyard pays 6 per cell inside plus 8 for the ring, far more than any single piece.",
+          "tr": "Önce halkayı planla: avlu içindeki her kare için 6, halka için ayrıca 8 puan verir; tek bir parçadan çok daha fazlası."
+        },
+        {
+          "en": "Use rocks and water in the ring. Rocks already block, and a bridge carries the wall across a river.",
+          "tr": "Kayaları ve suyu halkaya kat. Kayalar zaten kapatır, köprü de suru ırmağın üstünden geçirir."
+        },
+        {
+          "en": "Towers like walls but not other towers: put them on the ring's corners, and on hills for +2.",
+          "tr": "Kuleler suru sever ama başka kuleyi sevmez: onları halkanın köşelerine koy, tepede +2 alırlar."
+        },
+        {
+          "en": "Keep cottages and the keep for inside a courtyard, where they earn their bonus.",
+          "tr": "Evleri ve iç kaleyi avlunun içine sakla; bonuslarını orada alırlar."
+        }
+      ],
+      "features": [
+        {
+          "en": "Ten hand-drawn islands from 7×7 to 10×10, from dawn to dusk",
+          "tr": "7×7'den 10×10'a, şafaktan alacakaranlığa on elle çizilmiş ada"
+        },
+        {
+          "en": "Seven castle pieces, each with its own scoring rule",
+          "tr": "Her biri kendi puan kuralına sahip yedi kale parçası"
+        },
+        {
+          "en": "Live score preview on every cell before you place",
+          "tr": "Yerleştirmeden önce her karede canlı puan önizlemesi"
+        },
+        {
+          "en": "Courtyards that light up in gold when a ring closes",
+          "tr": "Halka kapanınca altın renginde parlayan avlular"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay mod var mı?"
+          },
+          "a": {
+            "en": "Yes. Easy lowers every target by 15%, adds two ring pieces to each deck and gives three undos per island instead of one.",
+            "tr": "Evet. Kolay modda hedefler %15 düşer, her desteye iki halka parçası eklenir ve ada başına bir yerine üç geri alma hakkın olur."
+          }
+        },
+        {
+          "q": {
+            "en": "Can I undo a move?",
+            "tr": "Hamle geri alınabilir mi?"
+          },
+          "a": {
+            "en": "Once per island on Normal, three times on Easy: the last piece goes back to the tray.",
+            "tr": "Normal'de ada başına bir kez, Kolay'da üç kez: son parça tepsiye geri döner."
+          }
+        },
+        {
+          "q": {
+            "en": "Must I always start from the first island?",
+            "tr": "Hep ilk adadan mı başlamalıyım?"
+          },
+          "a": {
+            "en": "No. Every island you built stays open on the chart and a run can start there, but only a run from the first island wins the kingdom.",
+            "tr": "Hayır. Kurduğun her ada haritada açık kalır ve sefer oradan başlayabilir; ama krallığı yalnızca ilk adadan başlayan sefer kazanır."
+          }
+        },
+        {
+          "q": {
+            "en": "Does it work on phones?",
+            "tr": "Telefonda çalışır mı?"
+          },
+          "a": {
+            "en": "Yes. Phones play upright with the tray at the bottom; computers and tablets play sideways with the tray on the right.",
+            "tr": "Evet. Telefonda dik oynanır, tepsi altta durur; bilgisayar ve tablette yatay oynanır, tepsi sağdadır."
+          }
+        }
+      ]
+    },
     "cave-copter": {
       "about": {
         "en": "Cave Copter is a one-button distance game. Your helicopter flies on its own through a winding tunnel; the only thing you decide is height. Holding down lifts the copter, letting go lets it sink, and both build up gradually, so you steer with short presses rather than sudden jerks.\n\nThe cave begins wide and slow. As you go further the tunnel narrows from about two-thirds of the screen to well under a third, it bends more sharply, the scroll speed more than doubles and rock spikes hang from the ceiling or rise from the floor more often. A spike always leaves room to slip past: where the tunnel gets narrowest, the spikes get shorter and fewer. Every 400 metres you enter a new zone with its own look: brown rock, mossy green, ice, snow and glowing red, then around again.\n\nThe copter can take three bumps. After each one it blinks for about two seconds and the walls push it back instead of hurting it. The third bump brings it down.",
