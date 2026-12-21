@@ -1579,6 +1579,25 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'skate-street',
+    title: { en: 'Skate Street', tr: 'Kaykay Sokağı' },
+    description: {
+      en: "A 3D run through the city's streets on a skateboard! The board rolls on by itself; you switch between three lanes, ollie over pallets, barriers and parked cars, grind rails, ledges and benches, and fly off ramps with kickflips, heelflips and grabs. Drop into a manual as you land to keep the combo going: every different trick raises the multiplier. Grab the stickers and roll past the cheering crowd. An eight-course tour through the plaza, the boardwalk, the schoolyard, the freight yard and the night street, or an endless street where the districts roll on and the speed keeps rising. Easy or Normal.",
+      tr: 'Kaykayınla şehrin sokaklarında 3B bir koşu! Kaykay kendi kendine yuvarlanır; sen üç şerit arasında kayarak paletlerin, bariyerlerin ve park etmiş arabaların üstünden ollie atar, raylarda, kenarlarda ve banklarda grind yapar, rampalardan uçup havada kickflip, heelflip ve grab çekersin. Yere inmeden manuele geçip komboyu sürdür: her farklı hareket çarpanı büyütür. Çıkartmaları topla, alkışlayan kalabalığın önünden geç. Meydan, sahil, okul bahçesi, yük sahası ve gece caddesinden geçen sekiz parkurluk bir tur ya da semtlerin birbirini izlediği, hızın durmadan arttığı sonsuz bir sokak. Kolay ya da Normal.',
+    },
+    category: 'sports',
+    categories: ['sports', 'arcade'],
+    tags: ['skate', 'street', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'gamepad', 'mouse'],
+    boards: [
+      { id: 'tour', title: { en: 'Tour', tr: 'Tur' } },
+      { id: 'endless', title: { en: 'Endless Street', tr: 'Sonsuz Sokak' } },
+    ],
+    addedAt: '2026-12-21',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'skull-isle',
     title: { en: 'Skull Isle', tr: 'Kurukafa Adası' },
     description: {
