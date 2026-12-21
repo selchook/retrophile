@@ -1890,6 +1890,21 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'tiny-trek',
+    title: { en: 'Tiny Trek', tr: 'Minik Yolculuk' },
+    description: {
+      en: 'Guide cute little alien trekkers home across tiny 3D islands floating in the sky! They pop out of a pipe one by one and walk on their own; you place arrow signs, springs, planks, ladders and stop blocks in their way. Footprints show where the next trekker will go before they set off. Sixteen levels in two worlds, the Meadow and the Snowy Peaks, bring spikes, saws, conveyors, button gates, levers, keys and rising blocks. Earn three stars on every level. Easy or Normal.',
+      tr: 'Gökyüzünde süzülen minik 3B adalarda sevimli uzaylı gezginleri evlerine ulaştır! Gezginler borudan tek tek çıkar ve kendi kendine yürür; sen yollarına ok tabelaları, yaylar, kalaslar, merdivenler ve dur kutuları koyarsın. Ayak izleri sıradaki gezginin nereye gideceğini önceden gösterir. Dikenler, testereler, yürüyen bantlar, düğmeli kapılar, kollar, anahtarlar ve yükselen bloklarla dolu iki dünyada on altı bölüm: Çayır ve Karlı Zirveler. Her bölümde üç yıldız topla. Kolay ya da Normal.',
+    },
+    category: 'puzzle',
+    categories: ['puzzle', 'casual'],
+    tags: ['tiny', 'trek', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'mouse', 'gamepad'],
+    addedAt: '2026-12-21',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'tito-tank',
     title: { en: "Tito's Tank", tr: "Tito'nun Tankı" },
     description: {

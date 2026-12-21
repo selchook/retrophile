@@ -11531,6 +11531,116 @@
         }
       ]
     },
+    "tiny-trek": {
+      "about": {
+        "en": "Tiny Trek is a calm 3D path puzzle on little islands floating in the sky. A pipe lets out cute alien trekkers in space helmets, one by one, and they simply walk straight on: at a wall or an edge they turn round, a step down is fine, a step up stops them. Get enough of them to the home door before the clock runs out.\n\nYou do not steer them. You place helpers in their way: arrow signs, springs, planks, ladders and stop blocks. While you plan, the clock waits, and footprints show exactly where the next trekker will walk. Then press play and watch them go.\n\nSixteen levels in two worlds, the Meadow and the Snowy Peaks, bring one new idea at a time: spikes and saws, conveyors, buttons and gates, levers, keys and rising blocks. Nobody gets hurt: a popped trekker floats back to the pipe in a bubble.",
+        "tr": "Minik Yolculuk, gökyüzünde süzülen küçük adalarda geçen sakin bir 3B yol bulmacası. Bir borudan uzay kasklı sevimli uzaylı gezginler tek tek çıkar ve dümdüz yürür: duvara ya da kenara gelince geri döner, bir basamak aşağı inebilir ama yukarı çıkamaz. Süre bitmeden yeterince gezgini evin kapısına ulaştır.\n\nGezginleri sen yönetmezsin. Yollarına yardımcılar koyarsın: ok tabelaları, yaylar, kalaslar, merdivenler ve dur kutuları. Sen plan yaparken süre bekler; ayak izleri sıradaki gezginin tam olarak nereden yürüyeceğini gösterir. Sonra oynat düğmesine bas ve yola çıkışlarını izle.\n\nÇayır ve Karlı Zirveler adlı iki dünyadaki on altı bölüm her seferinde yeni bir fikir getirir: dikenler ve testereler, yürüyen bantlar, düğmeler ve kapılar, kollar, anahtarlar ve yükselen bloklar. Kimse incinmez: patlayan gezgin bir baloncuğa girip boruya geri süzülür."
+      },
+      "howToPlay": [
+        {
+          "en": "Pick Easy or Normal and press PLAY. On the island map choose an unlocked level and press START.",
+          "tr": "Kolay ya da Normal'i seç ve OYNA'ya bas. Ada haritasında açık bir bölüm seçip BAŞLA'ya bas."
+        },
+        {
+          "en": "Pick a helper from the tray and point at a glowing tile: its ghost and the next trekker's footprints show what would happen. Place it with a second tap or a click.",
+          "tr": "Tepsiden bir yardımcı seç ve parlayan bir kareyi göster: hayaleti ve sıradaki gezginin ayak izleri ne olacağını gösterir. İkinci dokunuşla ya da tıklamayla yerleştir."
+        },
+        {
+          "en": "Press the green play button. The trekkers walk on their own; fast forward speeds them up, and you can still change helpers.",
+          "tr": "Yeşil oynat düğmesine bas. Gezginler kendi kendine yürür; hızlı ileri onları hızlandırır, yardımcıları yine de değiştirebilirsin."
+        },
+        {
+          "en": "The level is clear when everyone is home, or when the clock runs out with enough home. Once enough are home, a crown button ends the level at once.",
+          "tr": "Herkes eve varınca ya da süre bittiğinde yeterince gezgin evdeyse bölüm tamamlanır. Yeterince gezgin eve varınca taç düğmesi bölümü hemen bitirir."
+        },
+        {
+          "en": "Too few home when the clock runs out costs a heart and the level starts again. Lose every heart and the run ends; clear all sixteen from level 1 to win.",
+          "tr": "Süre bittiğinde evde yeterince gezgin yoksa bir can gider ve bölüm yeniden başlar. Canlar bitince yolculuk sona erer; 1. bölümden başlayıp on altısını da geçersen kazanırsın."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Arrows or WASD move the cursor, 1–5 pick a helper, R turns it, Space or Enter places or picks up, G sends them off, F fast forward, Q and E turn the view, Z undoes, X restarts, H hints, Esc pauses.",
+          "tr": "Ok tuşları ya da WASD imleci taşır, 1-5 yardımcı seçer, R döndürür, Boşluk ya da Enter yerleştirir veya kaldırır, G yola çıkarır, F hızlandırır, Q ve E görüşü çevirir, Z geri alır, X baştan alır, H ipucu verir, Esc duraklatır."
+        },
+        "touch": {
+          "en": "Tap a tray tile, then a tile on the island to preview, and tap it again to place. Tap a placed helper twice to pick it up; tap the chosen arrow tile to turn it. Drag to turn the island, pinch to zoom.",
+          "tr": "Tepsiden bir karta, sonra önizleme için adadaki bir kareye dokun; yerleştirmek için tekrar dokun. Konmuş bir yardımcıyı kaldırmak için ona iki kez dokun; seçili ok kartına dokunarak onu döndür. Adayı döndürmek için sürükle, yakınlaştırmak için iki parmakla sıkıştır."
+        },
+        "mouse": {
+          "en": "Click a tray tile, hover to preview, click to place or pick up. Drag to turn the island, wheel to zoom.",
+          "tr": "Tepsideki karta tıkla, önizlemek için üstünde gezin, yerleştirmek ya da kaldırmak için tıkla. Adayı sürükleyerek döndür, tekerlekle yakınlaştır."
+        },
+        "gamepad": {
+          "en": "D-pad or stick moves the cursor, A places or picks up, B turns, Y picks the next helper, X sends them off, LB and RB turn the view, RT undoes, LT restarts, Start pauses.",
+          "tr": "Yön tuşları ya da çubuk imleci taşır, A yerleştirir veya kaldırır, B döndürür, Y sıradaki yardımcıyı seçer, X yola çıkarır, LB ve RB görüşü çevirir, RT geri alır, LT baştan alır, Start duraklatır."
+        }
+      },
+      "tips": [
+        {
+          "en": "The marker at the end of the footprints tells the story: a house means home, a bubble means popped, a loop means walking in circles.",
+          "tr": "Ayak izlerinin sonundaki işaret her şeyi anlatır: ev eve varır, baloncuk patlar, döngü daire çizip durur demektir."
+        },
+        {
+          "en": "One arrow turns every trekker who steps on it, so a single sign can guide the whole line.",
+          "tr": "Bir ok üstüne basan her gezgini çevirir; tek tabela bütün sırayı yönlendirebilir."
+        },
+        {
+          "en": "A hint shows the next helper of a working path, but that level then gives two stars at most.",
+          "tr": "İpucu çalışan bir yolun sıradaki yardımcısını gösterir; ama o bölüm en çok iki yıldız verir."
+        }
+      ],
+      "features": [
+        {
+          "en": "Sixteen hand-built levels in two worlds",
+          "tr": "İki dünyada on altı elle hazırlanmış bölüm"
+        },
+        {
+          "en": "Five helpers: arrows, springs, planks, ladders, stop blocks",
+          "tr": "Beş yardımcı: ok, yay, kalas, merdiven, dur kutusu"
+        },
+        {
+          "en": "Live footprints preview every walk",
+          "tr": "Her yürüyüşü önceden gösteren canlı ayak izleri"
+        },
+        {
+          "en": "Popped trekkers float back in a bubble",
+          "tr": "Patlayan gezgin baloncukla geri süzülür"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay mod var mı?"
+          },
+          "a": {
+            "en": "Yes: 1.5× the time, one more of each helper and five hearts instead of three.",
+            "tr": "Evet: süre bir buçuk kat, her yardımcıdan bir fazla ve üç yerine beş can."
+          }
+        },
+        {
+          "q": {
+            "en": "Must I always start from the first level?",
+            "tr": "Hep ilk bölümden mi başlamalıyım?"
+          },
+          "a": {
+            "en": "No. Cleared levels stay open on the map, but only a run from level 1 wins the grand trek.",
+            "tr": "Hayır. Geçtiğin bölümler haritada açık kalır; ama büyük yolculuğu yalnızca 1. bölümden başlayan yolculuk kazanır."
+          }
+        },
+        {
+          "q": {
+            "en": "Does it work on phones?",
+            "tr": "Telefonda çalışır mı?"
+          },
+          "a": {
+            "en": "Yes. Phones play upright with the tray at the bottom; computers and tablets sideways with the tray on the right.",
+            "tr": "Evet. Telefonda dik oynanır, tepsi altta durur; bilgisayar ve tablette yatay oynanır, tepsi sağdadır."
+          }
+        }
+      ]
+    },
     "tito-tank": {
       "about": {
         "en": "Tito's Tank is a turn-based artillery duel. Two tanks face each other across a wide valley of rolling hills, each with its commander standing in the hatch; yours is your Ayvago character. You take turns: set the barrel's angle, charge a shot and watch the shell arc over the hills. One shell landing on or right beside a tank destroys it and ends the round, so every round is a race to land the first clean hit.\n\nThe terrain fights back. Shells dig craters and the tanks sink into the new ground, and the wind changes before every single shot, pushing shells left or right. Each tank may only drive a short way from its starting pad, enough to find a better angle but not to escape.\n\nA match is first to three rounds. Each round the hills get higher, the tanks start farther apart and the sky turns from morning toward night. Play the computer, which aims more sharply every round and with every shot it fires, or challenge a friend online.",
