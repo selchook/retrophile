@@ -545,6 +545,21 @@ export const ARCADE_GAMES: SeedGame[] = [
     multiplayer: true,
   }),
   arcadeGame({
+    slug: 'corner-market',
+    title: { en: 'Corner Market', tr: 'Mahalle Marketi' },
+    description: {
+      en: "Run the neighbourhood's little shop for ten days: carry boxes, fill the displays, ring shoppers up at the till, wipe spills and spend the takings on upgrades.",
+      tr: 'Mahallenin küçük marketini on gün boyunca tek başına çevir: kolileri taşı, rafları doldur, kasada müşterileri hesapla, dökülenleri sil ve kazancınla dükkânı büyüt.',
+    },
+    category: 'casual',
+    categories: ['casual', 'arcade'],
+    tags: ['corner', 'market', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'mouse'],
+    addedAt: '2026-12-22',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'couch-hop',
     title: { en: 'Couch Hop', tr: 'Koltuktan Koltuğa' },
     description: {

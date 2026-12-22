@@ -2929,6 +2929,130 @@
         }
       ]
     },
+    "corner-market": {
+      "about": {
+        "en": "Corner Market is a cosy 3D shop game where you run a small neighbourhood market on your own. Shoppers walk in with a short list, pick their goods from the displays and queue at the till. You keep every display stocked from the stockroom carts, ring everyone up and keep the floor clean before their patience runs out.\n\nThere are no buttons for the work itself: stand in a coloured spot and the job gets done. A cart's spot gives you boxes, a display's spot of the same colour fills it, the till scans baskets and a spill gets wiped. Happy shoppers pay and tip for the patience they have left; one who waits too long leaves sad and costs a heart.\n\nEach of the ten days adds something new: more goods, spills, rush hours, VIPs who pay double and finally the grand sale. Your takings go into savings that buy upgrades you keep between runs.",
+        "tr": "Mahalle Marketi, küçük bir semt marketini tek başına işlettiğin sıcak bir 3D dükkân oyunu. Müşteriler kısa bir listeyle içeri girer, raflara yönelir, sonra kasada sıraya geçer. Senin işin depodaki arabalardan her rafı dolu tutmak, herkesin hesabını yapmak ve yerleri temiz tutmak; hepsini de müşterilerin sabrı tükenmeden.\n\nİşin kendisi için tuş yok: renkli bir kareye girersin, iş kendiliğinden yapılır. Arabanın önünde durunca koli alırsın, aynı renkteki rafın önünde rafı doldurursun, kasanın arkasında sepetleri okutursun, dökülen bir şeyin üstünde durunca da onu silersin. Mutlu müşteri sepetini öder, kalan sabrı kadar da bahşiş bırakır; fazla bekleyen müşteri ise küsüp gider ve bir kalbine mal olur.\n\nOn günün her biri yeni bir şey getirir: yeni ürünler, kaygan zemin, öğle telaşı, iki kat ödeyen aceleci yıldızlı müşteriler ve sonunda büyük indirim. Kazandığın para kumbaraya girer; kumbarayla aldığın yükseltmeler oyunlar arasında seninle kalır."
+      },
+      "howToPlay": [
+        {
+          "en": "Pick a day on the calendar and press OPEN SHOP. The first time, day 1 starts with a three-step tutorial.",
+          "tr": "Takvimden bir gün seç ve DÜKKÂNI AÇ'a bas. İlk gün, ilk seferde üç adımlık kısa bir eğitimle başlar."
+        },
+        {
+          "en": "Walk to a cart on the back wall and stand in its coloured spot to pick up boxes of that good.",
+          "tr": "Arka duvardaki bir arabanın önündeki renkli kareye gir; o ürünün kolilerini kucaklarsın."
+        },
+        {
+          "en": "Carry them to the display of the same colour and stand in front of it until it is full.",
+          "tr": "Kolileri aynı renkteki rafa taşı ve raf dolana kadar önünde dur."
+        },
+        {
+          "en": "When shoppers queue, stand behind the till to scan their baskets and take their money.",
+          "tr": "Müşteriler sıraya girince kasanın arkasına geç; sepetleri okutup paralarını al."
+        },
+        {
+          "en": "Serve everyone until closing time. The day's card shows your stars, takings and score; go on to the next day or spend your savings on upgrades.",
+          "tr": "Kapanışa kadar herkese hizmet et. Gün sonu fişinde yıldızların, kazancın ve puanın görünür; sonra yeni güne geç ya da kumbaradaki parayla yükseltme al."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "WASD or the arrows walk, Space or Shift dashes, Esc pauses. On the calendar and upgrade screens use the arrows and Enter; U or Tab opens the upgrades.",
+          "tr": "WASD ya da ok tuşlarıyla yürürsün, Boşluk ya da Shift ile koşarsın, Esc oyunu durdurur. Takvimde ve yükseltme ekranında oklar ve Enter kullanılır; U ya da Tab yükseltmeleri açar."
+        },
+        "touch": {
+          "en": "Put your left thumb anywhere on the left half to walk with the floating stick; tap the round button bottom right to dash. Tap the buttons on the calendar and cards.",
+          "tr": "Yürümek için sol başparmağını ekranın sol yarısında herhangi bir yere koy; çıkan kolu sürükle. Koşmak için sağ alttaki yuvarlak düğmeye dokun. Takvimde ve kartlarda düğmelere dokunman yeterli."
+        }
+      },
+      "tips": [
+        {
+          "en": "The bubbles over shoppers show the good they are waiting for: fill that display first.",
+          "tr": "Müşterilerin başındaki balonlara bak: bekledikleri ürünü gösterir, önce o rafı doldur."
+        },
+        {
+          "en": "Carry a full armful and fill a display in one trip instead of walking back for every box.",
+          "tr": "Her koli için geri dönmek yerine kucağını doldur ve aynı ürünün rafını tek seferde tamamla."
+        },
+        {
+          "en": "Watch the till: the queue drains patience too, and the ring on the till bubble turns red before a shopper leaves.",
+          "tr": "Kasayı gözden kaçırma: sırada beklemek de sabrı azaltır, kasa balonunun halkası kızarınca müşteri gitmek üzeredir."
+        },
+        {
+          "en": "Wipe spills quickly: each is worth 3 coins, and a shopper who slips loses patience.",
+          "tr": "Dökülenleri hemen sil. Her biri 3 altın kazandırır, üstüne basıp kayan müşterinin de sabrı azalır."
+        },
+        {
+          "en": "Comfy Shoes and Strong Arms are cheap and help every day; save up for the Shop Helper for the busy days.",
+          "tr": "Rahat Ayakkabı ve Güçlü Kollar ucuzdur ve her gün işe yarar; dükkân kalabalıklaşınca Yardımcı Çalışan için para biriktir."
+        }
+      ],
+      "features": [
+        {
+          "en": "A 3D corner shop with seven goods, carts, displays and a till",
+          "tr": "Yedi ürün, depo arabaları, raflar ve kasasıyla 3D bir mahalle marketi"
+        },
+        {
+          "en": "Ten days adding rush hours, spills, VIP shoppers and a grand sale",
+          "tr": "Öğle telaşı, kaygan zemin, yıldızlı müşteriler ve büyük indirim getiren on gün"
+        },
+        {
+          "en": "Seven upgrades kept between runs, from comfy shoes to a self-checkout",
+          "tr": "Rahat ayakkabıdan self-servis kasaya ve yardımcıya, oyunlar arasında kalan yedi yükseltme"
+        },
+        {
+          "en": "Up to three stars per day and a heart back for a perfect day",
+          "tr": "Her gün üç yıldıza kadar ve kusursuz günde geri kazanılan bir kalp"
+        },
+        {
+          "en": "Easy and Normal, on phones and desktops",
+          "tr": "Kolay ve Normal seçenekleri, Türkçe ve İngilizce, telefonda ve bilgisayarda"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "How do I win?",
+            "tr": "Nasıl kazanırım?"
+          },
+          "a": {
+            "en": "Start a run on day 1 and finish all ten days without losing every heart. A run from a later day keeps its score when day 10 is done, but only a run from day 1 is a win.",
+            "tr": "İlk günden başlayıp kalplerinin hepsini kaybetmeden on günü bitir. Daha sonraki bir günden başlayan oyun da onuncu gün bitince puanını korur, ama yalnızca ilk günden başlayan oyun zafer sayılır."
+          }
+        },
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puan nasıl hesaplanır?"
+          },
+          "a": {
+            "en": "Each finished day adds its takings (sales, tips and wiped spills) plus 30 points per star. Two stars need 74% of the most the day could earn, three need 90% with nobody unhappy.",
+            "tr": "Biten her gün kazancını (satışlar, bahşişler ve silinen dökülmeler) ve yıldız başına 30 puan ekler. İki yıldız için günün en yüksek kazancının yüzde 74'ü, üç yıldız için yüzde 90'ı ve hiç küsen müşteri olmaması gerekir."
+          }
+        },
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay mod var mı?"
+          },
+          "a": {
+            "en": "Yes. Easy gives five hearts instead of three, more patient shoppers and fewer arrivals. Easy runs are practice and stay off the leaderboard.",
+            "tr": "Evet. Kolay modda üç yerine beş kalbin olur, müşteriler daha sabırlıdır ve daha seyrek gelir. Kolay mod alıştırma sayılır ve sıralamaya girmez."
+          }
+        },
+        {
+          "q": {
+            "en": "Does it work on phones?",
+            "tr": "Telefonda oynanır mı?"
+          },
+          "a": {
+            "en": "Yes. On a phone it plays upright with a touch stick and a dash button; on a desktop or tablet it plays in landscape.",
+            "tr": "Evet. Telefonda oyun dik ekranda, dokunmatik kol ve koşma düğmesiyle oynanır; bilgisayarda ve tablette yatay ekranda açılır."
+          }
+        }
+      ]
+    },
     "couch-hop": {
       "about": {
         "en": "Couch Hop is a cheerful 3D platformer about the oldest living-room game there is: the floor is hot, so don't touch it. Hop from the bed to the sofa, over the coffee table and along the bookcases to the door, where your family waits and cheers.\n\nTwelve hand-built rooms lead through three homes: a small flat, a family house and a villa. Beds bounce you high like trampolines, sofas give a soft bounce, rugs and floor pillows are safe islands, cardboard boxes give way soon after you land, and ottomans, rolling desk chairs and laundry baskets slide back and forth.\n\nNothing hurts. Step on the glowing floor and it is hot feet: you lose a heart and hop back to your last safe perch. Run out of hearts and the run is over; clear the villa's Grand Hall and you win.",
