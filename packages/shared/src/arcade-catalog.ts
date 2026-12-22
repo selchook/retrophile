@@ -227,6 +227,21 @@ export const ARCADE_GAMES: SeedGame[] = [
     multiplayer: 2,
   }),
   arcadeGame({
+    slug: 'belt-works',
+    title: { en: 'Belt Works', tr: 'Bant Atölyesi' },
+    description: {
+      en: "Lay the conveyor belts of a toy factory: route every hopper's parts through the painters, the packer and the scanners to the right loading door. 18 puzzles in three halls.",
+      tr: 'Oyuncak fabrikasının yürüyen bantlarını sen döşe: her hazneden çıkan parçayı boyacılardan, paketleyiciden ve tarayıcılardan geçirip doğru yükleme kapısına ulaştır. Üç salonda 18 bulmaca.',
+    },
+    category: 'puzzle',
+    categories: ['puzzle', 'casual'],
+    tags: ['belt', 'works', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'mouse'],
+    addedAt: '2026-12-22',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'block-blast',
     title: { en: 'Block Burst', tr: 'Blok Patlaması' },
     description: {
@@ -556,6 +571,7 @@ export const ARCADE_GAMES: SeedGame[] = [
     tags: ['corner', 'market', 'retro'],
     orientation: 'any',
     input: ['touch', 'keyboard', 'mouse'],
+    version: '1.1.1',
     addedAt: '2026-12-22',
     portraitCards: true,
   }),

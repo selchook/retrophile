@@ -875,6 +875,126 @@
         }
       ]
     },
+    "belt-works": {
+      "about": {
+        "en": "Belt Works is a 3D logistics puzzle set in a toy factory. Hoppers drop parts on the floor and loading doors wait for their orders: three grey cogs here, two green boxes there. You draw the conveyor belts that carry each part to its door, then press RUN and watch the line come to life.\n\nMachines join in as you go. A painter adds its colour, so red and yellow make orange; a packer boxes a part, and painters leave boxes alone; a scanner lets its colour through and pushes the rest aside. Crossings let two lines pass and fixed belts cannot be moved.\n\nWhile you draw, a dotted path shows where each part will go and a door's sign turns green when its order would be met. A run that spills, jams or ships the wrong part costs a heart. 18 handmade floors in three halls, three stars each for using few belts.",
+        "tr": "Bant Atölyesi, bir oyuncak fabrikasında geçen 3D bir lojistik bulmacası. Hazneler zemine parça bırakır, yükleme kapıları da kendi siparişini bekler: birinde üç gri dişli, ötekinde iki yeşil koli. Sen her parçayı onu isteyen kapıya taşıyacak yürüyen bantları çizersin, sonra ÇALIŞTIR'a basıp hattın canlanışını izlersin.\n\nİlerledikçe makineler devreye girer. Boyacı parçaya kendi rengini katar, kırmızıyla sarı turuncu olur; paketleyici parçayı koliye koyar, boyacılar koliye dokunmaz; tarayıcı kendi rengindeki parçayı geçirir, ötekileri yanından dışarı iter. Kavşaklarda iki hat birbirinin üstünden geçer, sabit bantlar ise yerinden oynamaz.\n\nSen çizerken noktalı bir yol her parçanın nereye gideceğini gösterir, siparişi karşılanacak kapının tabelası yeşile döner. Parça düşüren, sıkışan ya da yanlış parça gönderen bir çalıştırma bir kalbe mal olur. Üç salonda elle hazırlanmış 18 zemin var; az bantla çözene her bölümde üç yıldız."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY and pick a level on the factory map; the run goes on from there to level 18. The first time, level 1 guides your first belts.",
+          "tr": "OYNA'ya bas ve fabrika haritasından bir bölüm seç; seri o bölümden on sekizinciye kadar sürer. İlk seferde 1. bölüm önce hedefini gösterir, sonra ilk bantlarında sana yol gösterir."
+        },
+        {
+          "en": "Read the floor: a hopper's sign shows its part and how many it sends, a door's sign the part and number it wants.",
+          "tr": "Zemini oku: her haznenin tabelası hangi parçadan kaç tane göndereceğini, her yükleme kapısının tabelası hangi parçadan kaç tane istediğini gösterir."
+        },
+        {
+          "en": "Drag across the floor to lay belts in the direction you move; tap a belt to take it up. Lead each part through the machines it needs.",
+          "tr": "Zeminde sürükleyerek gittiğin yöne bant döşe; bir banda dokunursan kalkar. Her parçayı yolda ihtiyacı olan makinelerden geçir."
+        },
+        {
+          "en": "Check the dotted path: a green tick and a green door sign mean that line is ready; a red cross shows where a part would fall off or jam.",
+          "tr": "Noktalı yola bak: yeşil tik ve yeşil kapı tabelası o hattın hazır olduğunu söyler, kırmızı çarpı ise parçanın nerede düşeceğini ya da sıkışacağını gösterir."
+        },
+        {
+          "en": "Press RUN. If every door gets exactly its order, the level ships: stars, points, the next level. If the line stops, you lose a heart and fix the plan.",
+          "tr": "ÇALIŞTIR'a bas. Her kapı siparişini tam alırsa bölüm gönderilir: yıldızlar, puan ve sonraki bölüm. Hat durursa bir kalp kaybeder, planını düzeltirsin."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Arrows or WASD move the cursor, Space puts the pen down or lifts it (arrows then draw), X erases, Z undoes, R clears, H hints and Enter runs (again to fast-forward). Esc pauses.",
+          "tr": "Oklar ya da WASD imleci yürütür, Boşluk kalemi indirir ya da kaldırır (oklar o zaman çizer), X siler, Z geri alır, R temizler, H ipucu verir, Enter hattı çalıştırır (yeniden basınca hızlandırır). Esc oyunu duraklatır."
+        },
+        "touch": {
+          "en": "Drag a finger across the floor to draw belts, tap a belt to erase it. The green play button runs (and fast-forwards), the bulb hints, the curved arrow undoes, the round arrow clears.",
+          "tr": "Bant çizmek için parmağını zeminde sürükle, silmek için banda dokun. Düğmeler: yeşil oynat düğmesi çalıştırır (ve hızlandırır), ampul ipucu verir, kıvrık ok geri alır, yuvarlak ok temizler."
+        },
+        "mouse": {
+          "en": "Click and drag on the floor to draw belts, click a belt to erase it; the buttons sit on the right.",
+          "tr": "Bant çizmek için zeminde tıklayıp sürükle, silmek için banda tıkla; düğmeler sağda durur."
+        }
+      },
+      "tips": [
+        {
+          "en": "Paint before you pack: painters leave boxed parts alone.",
+          "tr": "Önce boya, sonra paketle: boyacılar koliye dokunmaz."
+        },
+        {
+          "en": "Two hoppers can share a belt. Merge their lines early to save belts, and stars.",
+          "tr": "İki hazne bir bandı paylaşabilir. Hatlarını erkenden birleştir, bant da yıldız da kazan."
+        },
+        {
+          "en": "Machines take parts in at their back only: check the arrow on them first.",
+          "tr": "Makineler parçayı yalnızca arkalarından alır: önce üstlerindeki oka bak."
+        },
+        {
+          "en": "A first-run, three-star ship gives back a lost heart.",
+          "tr": "İlk denemede üç yıldızla gönderilen bölüm kaybettiğin bir kalbi geri verir."
+        }
+      ],
+      "features": [
+        {
+          "en": "18 handmade factory floors in three halls, each with a new idea.",
+          "tr": "Üç salonda, her biri yeni bir fikir getiren 18 elle hazırlanmış zemin."
+        },
+        {
+          "en": "A live preview of every part's path and every door's order.",
+          "tr": "Her parçanın yolunu ve her kapının siparişini canlı gösteren önizleme."
+        },
+        {
+          "en": "Painters that mix colours, a packer, scanners that sort, crossings and fixed belts.",
+          "tr": "Renk karıştıran boyacılar, paketleyici, ayıklayan tarayıcılar, kavşaklar ve sabit bantlar."
+        },
+        {
+          "en": "Three hints per level, undo and a five-heart Easy mode.",
+          "tr": "Her bölümde üç ipucu, geri alma ve beş kalpli Kolay mod."
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puan nasıl hesaplanıyor?"
+          },
+          "a": {
+            "en": "A shipped level gives 400 points, 200 per star, 200 more on a first-run ship and 100 less per hint (free on Easy). A run's score is the sum of its levels.",
+            "tr": "Gönderilen her bölüm 400 puan, yıldız başına 200 puan, ilk denemede olduysa 200 puan daha verir; kullandığın her ipucu 100 puan düşürür (Kolay'da ipucu bedava). Serinin puanı bölümlerinin toplamıdır."
+          }
+        },
+        {
+          "q": {
+            "en": "How do I get three stars?",
+            "tr": "Üç yıldızı nasıl alırım?"
+          },
+          "a": {
+            "en": "Use no more belts than the level's par, shown on the map and in the belts chip. Up to three over par gives two stars, more gives one.",
+            "tr": "Haritada ve bant göstergesinde yazan hedef sayıyı aşma. Hedefin en çok üç bant üstü iki yıldız, daha fazlası bir yıldız getirir."
+          }
+        },
+        {
+          "q": {
+            "en": "What if I run out of hearts?",
+            "tr": "Kalplerim bitince ne olur?"
+          },
+          "a": {
+            "en": "The run ends and your score is sent. Unlocked levels and stars stay. Winning needs a run from level 1 that ships all 18.",
+            "tr": "Seri biter ve puanın gönderilir. Açtığın bölümler ve yıldızların kalır. Kazanmak için 1. bölümden başlayıp 18 bölümün hepsini göndermen gerekir."
+          }
+        },
+        {
+          "q": {
+            "en": "Does it work on phones?",
+            "tr": "Telefonda oynanır mı?"
+          },
+          "a": {
+            "en": "Yes. On a phone the factory stands upright, the buttons sit along the bottom and you draw with a finger.",
+            "tr": "Evet. Telefonda fabrika dikey durur, düğmeler altta sıralanır; bantları parmağınla çizersin."
+          }
+        }
+      ]
+    },
     "block-blast": {
       "about": {
         "en": "Block Burst is a block-fitting puzzle on an 8×8 board. Three pieces wait in the tray beside it (below it on a phone): straight bars one to five blocks long, 2×2 and 3×3 squares, 2×3 slabs, small and large corners, and short S, T and L shapes. You drag each one onto the board, and any row or column that fills from end to end bursts and frees its squares. Nothing falls and there is no clock; the only pressure is space.\n\nPieces cannot be rotated, so every shape has to go in exactly as it arrives. A new set of three is dealt only after all three are placed, and the game ends as soon as none of the pieces left in the tray fits anywhere. When it deals a set, the game tries to include at least one piece that fits.\n\nEvery 1,500 points raises the level. With each level the big pieces turn up more often: five-block bars, 3×3 squares and wide corners keep getting more common until level 7.",
@@ -2936,8 +3056,8 @@
       },
       "howToPlay": [
         {
-          "en": "Pick a day on the calendar and press OPEN SHOP. The first time, day 1 starts with a three-step tutorial.",
-          "tr": "Takvimden bir gün seç ve DÜKKÂNI AÇ'a bas. İlk gün, ilk seferde üç adımlık kısa bir eğitimle başlar."
+          "en": "Pick a day on the calendar and press OPEN SHOP. The first time, day 1 shows your goal, then guides you through your first boxes, display and shopper.",
+          "tr": "Takvimden bir gün seç ve DÜKKÂNI AÇ'a bas. İlk seferde ilk gün önce hedefini gösterir, sonra dükkânın saati beklerken ilk kolilerinde, ilk dolu rafında ve ilk müşterinde sana yol gösterir."
         },
         {
           "en": "Walk to a cart on the back wall and stand in its coloured spot to pick up boxes of that good.",
@@ -2972,11 +3092,11 @@
           "tr": "Müşterilerin başındaki balonlara bak: bekledikleri ürünü gösterir, önce o rafı doldur."
         },
         {
-          "en": "Carry a full armful and fill a display in one trip instead of walking back for every box.",
+          "en": "Carry a full armful and fill a display in one trip.",
           "tr": "Her koli için geri dönmek yerine kucağını doldur ve aynı ürünün rafını tek seferde tamamla."
         },
         {
-          "en": "Watch the till: the queue drains patience too, and the ring on the till bubble turns red before a shopper leaves.",
+          "en": "Watch the till: the queue drains patience too, and its ring turns red before a shopper leaves.",
           "tr": "Kasayı gözden kaçırma: sırada beklemek de sabrı azaltır, kasa balonunun halkası kızarınca müşteri gitmek üzeredir."
         },
         {
