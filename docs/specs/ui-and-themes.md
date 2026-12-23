@@ -23,13 +23,13 @@ CrazyGames uses a persistent **left navigation** (home, recently played, new, tr
 
 **Footer** (slice 5.23; polished in slice 5.57). A `<footer>` landmark at the end of the content column on every page, game pages included; never fixed, never inside the player (fullscreen shows only the stage). *Implementation status (5.57):* a band across the content column in `--surface` with a `--border` rule on top (the brand-red rule in Arcade, the ink rule in Cartoon), padding the bottom safe area.
 - **Brand block:** the Ayvago Games lockup (its own SVG ids, `idSuffix="-footer"`; pixelated in Arcade) linking home, the line "{count} free games to play right in your browser, on any device. No download, no install." with the live game count from the catalog, and "English · Türkçe" as real links to the same page in each language (`hrefLang`, `lang`, `aria-current="true"` on the current one; native names, no flags; the logic is shared with the Settings popover).
-- **Link columns** in one labelled `nav` ("Site links"), each an `h2` over a list it names: **Play** (Home, New, Most played, Multiplayer while there are multiplayer games, Favorites), **Categories** (only categories with games, in two columns) and **Ayvago** (About, Contact, Privacy, Terms of use, Cookie preferences → `/privacy#ads`). The current page has `aria-current="page"`.
+- **Link columns** in one labelled `nav` ("Site links"), each an `h2` over a list it names: **Play** (Home, Games, New, Most played, Multiplayer while there are multiplayer games, Favorites), **Categories** (only categories with games, in two columns) and **Ayvago** (About, Contact, Privacy, Terms of use, Cookie preferences → `/privacy#ads`). The current page has `aria-current="page"`.
 - **Bottom row:** "© 2026 Ayvago Games. All rights reserved." (a range from the launch year in later years, "© 2026–2027"; the visitor's year after hydration) and "Back to top", which scrolls to the top (smoothly unless reduced motion is on) and moves focus to the main content, the skip link's target.
 - **By width:** desktops put the brand block left of the columns; tablets stack the brand block over the columns; phones (< 640 px) use one column with Play and Ayvago side by side over the categories in three columns. Links and the button are 44 px tall on touch screens. Muted `--text-muted` text (≥ 4.5:1 on `--surface` in every theme). No social links, no newsletter. It is the only privacy link: the side menu ends with "Install the app".
 
 **Legal pages** (Privacy `/privacy`, slice 3.1; Terms of use `/terms`, slice 3.5). Server-rendered, indexed, with hreflang alternates; the text is legal copy and changes only in substance with a new "Last updated" date. *Implementation status (slice 5.61, [plan](../plan/phase-5.md#561-privacy-and-terms-pages-polish--code)):* both pages share one layout (`components/legal/legal-page.tsx`): a hero with an icon tile, the title, the date as a chip and the intro; six "At a glance" cards that only restate the text and link to its sections; an "On this page" table of contents, a sticky column with the current section marked (`aria-current="true"`) from 1024 px and a `<details>` list below; the sections as cards with an icon tile beside each `h2`, about 68 characters a line, landing under the top bar when deep-linked (`scroll-margin-top`); and a contact card with a `mailto:` button from `PRIVACY_CONTACT` and the contact page. Privacy adds "Open your Profile page" (`/profile#data`) to `#delete-data` and shows the ad choice in a settings card in `#ads`; Terms links its ads section to `/privacy#ads`. The anchors are stable: `data`, `delete-data` (Meta's data-deletion URL), `storage`, `ads` (footer, settings), `rights`, `contact`; `service`, `accounts`, `fairPlay`, `names`, `ads`, `rights`, `liability`, `changes`, `contact`. Print shows the text only.
 
-**Navigation by width** (slice 5.26, [ADR 0025](../adr/0025-phone-menu-drawer.md)). *Implementation status:* the phone bottom bar (BottomNav) is retired. One `NavMenu` component renders the menu (Home, New, Most played, Favorites, the categories, Multiplayer, Install the app) for all three shapes, so they cannot drift apart:
+**Navigation by width** (slice 5.26, [ADR 0025](../adr/0025-phone-menu-drawer.md)). *Implementation status:* the phone bottom bar (BottomNav) is retired. One `NavMenu` component renders the menu (Home, Games, New, Most played, Favorites, the categories, Multiplayer, Install the app) for all three shapes, so they cannot drift apart:
 - **Desktop (≥ 1024 px):** an 84 px icon rail (slice 5.38; 76 px until 5.42). Pointing at it (after 120 ms, fine pointers only) or tabbing into it opens the full 268 px menu over the page without moving it; leaving closes it. The current page has an accent bar at the rail's edge and the "Categories" heading becomes a rule while it rests. The toggle pins the full menu open, pushing the content, with the same remembered `ayvago-rail` choice as the tablet rail; Esc unpins while focus is in the menu.
 - **Tablet (640–1023 px):** the desktop's 84 px icon rail (slice 5.39). Each icon has its label as `aria-label` and as a tip on hover and keyboard focus. The menu button in the top bar opens the full menu over the page, without moving it; a tap outside, a chosen page, Esc or a change of screen shape closes it, and it is not remembered.
 - **All three** share one item style: 50 px rows with 24 px icons (slice 5.42), the same icon lane, and an accent bar at the menu's edge beside the current page.
@@ -54,6 +54,14 @@ All navigation labels are message keys; layout uses logical CSS properties (`mar
 ## 3. Pages
 
 ### 3.1 Home
+*Implementation status (slice 5.74, [ADR 0037](../adr/0037-landing-page-play-and-create.md),
+[plan](../plan/phase-5.md#574-landing-page-with-play-and-create--code)):* `/` is a landing page:
+Play and Create over a turntable of game characters with a streaming wall of game cards, the
+player's last game, then the category chips, Popular this week, New on Ayvago, the Create band and
+About Ayvago. It has no side menu, and the top bar lies over the hero. The page described below is
+now the catalogue at `/play`, without the About text. The Play | Create switch is in the top bar
+from 900 px and at the top of the catalogue on smaller screens.
+
 1. **Hero** — rotating editor's picks (max 5), large cover + short preview video, "Play" button.
    *Implemented (slice 5.17, [plan](../plan/phase-5.md#517-spotlight-carousel-trending-today--code)):*
    the Spotlight is a carousel of the three games trending today (`todayScore`, [voting spec
@@ -170,7 +178,7 @@ hreflang alternates.
 *Implementation status (slice 3.5):* a plain article with those sections and a link to the contact
 page.
 *Implementation status (slice 5.58, [plan](../plan/phase-5.md#558-about-page-polish--code)):* a
-hero with the intro and live count, four fact chips, Play now (`/`) and Contact us, and a fanned
+hero with the intro and live count, four fact chips, Play now (`/play`) and Contact us, and a fanned
 collage of up to four games' card art (featured, then newest; decorative, eager, never preloaded by
 a prefetch); a stats strip built only from the catalog (live games, categories with games, live
 multiplayer games, the five characters); the sections as four feature cards with icons and checked

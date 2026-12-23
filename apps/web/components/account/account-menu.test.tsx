@@ -56,6 +56,7 @@ function account(kind: 'guest' | 'registered' | 'admin'): SignedIn {
       level: 4,
       invitesOff: false,
       hideOnline: false,
+      createNotice: false,
     },
   };
 }

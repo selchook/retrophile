@@ -92,6 +92,7 @@ describe('SiteFooter', () => {
     }
     expect(column(html, 'play')).toEqual([
       'Home',
+      'Games',
       'New',
       'Most played',
       'Multiplayer',
@@ -118,7 +119,7 @@ describe('SiteFooter', () => {
     expect(categories).not.toContain('Word');
     expect(categories).not.toContain('Card');
     expect(categories).toContain('Puzzle');
-    expect(column(html, 'play')).toEqual(['Home', 'New', 'Most played', 'Favorites']);
+    expect(column(html, 'play')).toEqual(['Home', 'Games', 'New', 'Most played', 'Favorites']);
     expect(html).not.toContain('href="/multiplayer"');
   });
 

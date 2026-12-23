@@ -166,7 +166,7 @@ export function LibraryList({
             icon={<HeartIcon size={30} filled />}
             title={t('favoritesEmptyTitle')}
             text={t('favoritesEmpty')}
-            action={{ href: '/', label: t('browse') }}
+            action={{ href: '/play', label: t('browse') }}
           >
             <FavoritesHowTo />
           </EmptyState>

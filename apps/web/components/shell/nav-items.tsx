@@ -1,7 +1,7 @@
 import { GAME_CATEGORIES } from '@ayvago/shared';
 import { getTranslations } from 'next-intl/server';
 import { CategoryIcon } from '../category-icon';
-import { HeartIcon, HomeIcon, SparkleIcon, TrophyIcon, UsersIcon } from '../icons';
+import { GamepadIcon, HeartIcon, HomeIcon, SparkleIcon, TrophyIcon, UsersIcon } from '../icons';
 import { categoryPath, getGamesByCategory, getMultiplayerGames } from '@/lib/catalog';
 
 export type NavItem = { href: string; label: string; icon: React.ReactNode };
@@ -10,6 +10,7 @@ export async function getNavItems() {
   const t = await getTranslations();
   const primary: NavItem[] = [
     { href: '/', label: t('nav.home'), icon: <HomeIcon /> },
+    { href: '/play', label: t('nav.games'), icon: <GamepadIcon /> },
     { href: '/new', label: t('nav.new'), icon: <SparkleIcon /> },
     { href: '/most-played', label: t('nav.mostPlayed'), icon: <TrophyIcon /> },
     { href: '/favorites', label: t('nav.favorites'), icon: <HeartIcon /> },

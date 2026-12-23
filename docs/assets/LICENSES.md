@@ -19,6 +19,7 @@ All fonts are self-hosted from the app bundle (no runtime requests to font CDNs)
 | Pixelify Sans (400, 700) | arcade body text | `@fontsource/pixelify-sans` | The Pixelify Sans Project Authors | SIL OFL 1.1 (package `LICENSE`) |
 | Fredoka (variable) | cartoon headings | `@fontsource-variable/fredoka` | The Fredoka Project Authors | SIL OFL 1.1 (package `LICENSE`) |
 | Baloo 2 (variable) | cartoon body text | `@fontsource-variable/baloo-2` | The Baloo 2 Project Authors | SIL OFL 1.1 (package `LICENSE`) |
+| Unbounded (variable) | landing page lettering in Minimal | `@fontsource-variable/unbounded` | The Unbounded Project Authors | SIL OFL 1.1 (package `LICENSE`) |
 
 Why Ayvago Pixel TR exists: Press Start 2P squashes every accented capital to five pixel rows so the
 accent fits inside the cap height. For Ç, Ş and Ğ that still reads well, but İ, Ö and Ü end up the
@@ -33,4 +34,6 @@ update it, rebuild it in the studio and copy the woff (and `OFL.txt`, if it chan
 | Asset | Source | Author | License |
 |---|---|---|---|
 | Character previews (`apps/web/public/characters/*.png`, 144×176) | Kenney Platformer Characters 1 | Kenney (kenney.nl) | CC0 1.0 |
+| Landing page characters (`apps/web/public/home/cast/*.webp`; stills and loops drawn by `tools/home-cast` from the studio's 3D models): `skater`, `adventurer`, `worker` | Kenney Mini Skate 2, Kenney Mini Characters | Kenney (kenney.nl) | CC0 1.0 |
+| Landing page characters, same folder: `hero`, `panda`, `frog`, `neon` | Ultimate Platformer Pack, Space Kit, Monsters, Cyberpunk Kit | Quaternius (quaternius.com) | CC0 1.0 |
 | Ayvago logo and app icons (`apps/web/public/brand`, `apps/web/public/icons`, `apps/web/app/icon.svg`, `apps/web/app/apple-icon.png`) | Ayvago brand art | Ayvago | Ayvago's own; not third-party |

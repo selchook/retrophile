@@ -147,7 +147,7 @@ export function MostPlayedView({
           <EmptyState
             icon={tab === 'mine' ? <ClockIcon size={30} /> : <TrophyIcon size={30} />}
             text={empty}
-            action={{ href: '/', label: tl('browse') }}
+            action={{ href: '/play', label: tl('browse') }}
           />
         ) : (
           <RankedGrid entries={entries} tiles={tiles} labels={labels} />

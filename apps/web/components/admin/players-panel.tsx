@@ -2,12 +2,12 @@
 
 import { useFormatter, useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
-import { findPlayers, setBan, type PlayerSummary } from '@/lib/admin/queries';
+import { createNoticeCount, findPlayers, setBan, type PlayerSummary } from '@/lib/admin/queries';
 import { EmptyState } from '../catalog/empty-state';
 import { ShelfHeader } from '../catalog/shelf-header';
 import { SearchIcon, UserIcon, UsersIcon } from '../icons';
 import { BanIcon, CalendarIcon } from './admin-icons';
-import { ConfirmDialog, Pill, Toast, useToast } from './admin-parts';
+import { ConfirmDialog, Pill, Toast, useLoad, useToast } from './admin-parts';
 import styles from './admin.module.css';
 
 /** Find a player by username or uid, then ban or lift a ban (slice 2.3; rows since 5.55). */
@@ -20,6 +20,8 @@ export function PlayersPanel() {
   const [busy, setBusy] = useState(false);
   const [banning, setBanning] = useState<PlayerSummary | null>(null);
   const { toast, show, close } = useToast();
+  // Interest in Create; left out when it cannot be read.
+  const { data: waiting } = useLoad<number>(createNoticeCount);
 
   async function search(event: React.FormEvent) {
     event.preventDefault();
@@ -48,6 +50,11 @@ export function PlayersPanel() {
   return (
     <section className={styles.card} aria-labelledby="players-heading" data-testid="players-panel">
       <ShelfHeader headingId="players-heading" title={t('players.title')} icon={<UsersIcon />} />
+      {waiting === null ? null : (
+        <p className={styles.note} data-testid="create-interest">
+          {t('players.createInterest', { count: waiting })}
+        </p>
+      )}
       <form className={styles.searchForm} role="search" onSubmit={search}>
         <label className={styles.searchField} data-size="lg">
           <SearchIcon size={20} />

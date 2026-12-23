@@ -151,6 +151,7 @@ export function ConsentBanner() {
       role="region"
       aria-labelledby={titleId}
       data-testid="consent-banner"
+      data-notice="consent"
       data-mode={mode}
       data-compact={compact ? 'true' : undefined}
       data-expanded={expanded ? 'true' : undefined}

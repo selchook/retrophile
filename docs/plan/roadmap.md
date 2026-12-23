@@ -627,6 +627,7 @@ Slice plan and status: [Phase 5 plan](phase-5.md) · owner steps: [Phase 5 setup
 - [x] The game toolbar keeps to one line at every width: Play's sound button no longer pushes fullscreen onto a second line; the title and score shorten, the compact phone form starts below 540 px (slice 5.70)
 - [x] The root URL in the sitemap and an `x-default` alternate on every entry (slice 5.71)
 - [x] Lighter, clearer pages for crawlers: shelves capped at 16 tiles, no middleware hreflang header, a descriptive home title (slice 5.73)
+- [x] Landing page with Play and Create, the catalogue on `/play`, "Tell me when it opens" for Create (slice 5.74)
 - [x] Scores for endless games: `scoring.submit: 'progress'` in the manifest; a solo run left without `GHA_END` is finished with the last `GHA_SCORE`, and `finishSession` limits the gain over the player's best (slice 5.72, [ADR 0036](../adr/0036-progress-scores.md)); Clover Farm switches over in the studio
 - [x] Contact page polish: the list pages' hero with an email card (copy with a fallback and a live region), topic cards that open the mail app with a localized subject, a bug report checklist and do-it-yourself links; still email only (5.60)
 - [x] Privacy and terms pages polish: one legal layout with a hero and date chip, "At a glance" cards, an "On this page" table of contents (sticky with the current section on desktops), sections as cards with icons, the ad choice in a settings card and a contact card; the legal text and anchors unchanged (slice 5.61)

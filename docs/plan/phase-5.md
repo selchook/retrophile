@@ -104,6 +104,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ owner action · ⬜ not started
 | 5.71 | The root URL `https://ayvago.com/` in the sitemap, first, and an `x-default` hreflang (the English page, as on the pages themselves) on every sitemap entry; Search Console showed "No referring sitemaps detected" for the root (owner request) | ✅ code · ⏳ resubmit the sitemap |
 | 5.72 | Scores for endless games, kept when the player leaves: an optional `scoring.submit: 'progress'` in the manifest; the game reports its running score with `GHA_SCORE`, and a solo run left without `GHA_END` (a new run, Replay, another page, the tab closing with `keepalive`) is finished with the last one; `finishSession` limits the gain over the player's best instead of the running total (owner request for Clover Farm, [ADR 0036](../adr/0036-progress-scores.md)) | ✅ code · ⏳ functions deploy on merge |
 | 5.73 | Lighter, clearer pages for crawlers: a shelf shows at most 16 tiles (the home page put every game on New and again on each category shelf, about 400 tiles and 2 MB of HTML), Continue playing gets its tiles without the search text, the middleware sends no hreflang `Link` header (its `x-default` named the redirecting locale-less URL), and the home pages get a descriptive title; Search Console listed every page as "Discovered – currently not indexed" for a month (owner request) | ✅ code · ⏳ request indexing |
+| 5.74 | A landing page with Play and Create on `/`: a turntable of six game characters over a streaming wall of game cards, the last game one tap away, the popular and new games below; the catalogue moves to `/play`, a Play \| Create switch in the top bar, the installed app opens on `/play`, and "Tell me when it opens" for Create (owner request, [ADR 0037](../adr/0037-landing-page-play-and-create.md)) | ✅ code · ⏳ merge deploys the rules and the web app |
 
 ## 5.1 Player characters ✅
 
@@ -5089,3 +5090,45 @@ profile: every home shelf shows at most 16 tiles with "See all", no page errors.
 **Open:** what keeps Google from crawling is not visible in the code (crawl stats, the firewall,
 links from other sites); the setup steps list what the owner checks.
 
+## 5.74 Landing page with Play and Create ✅ code
+
+The owner asked for a first screen with two choices, Play and Create, over game characters with the
+games streaming behind them, approved a prototype of it and asked for it with the suggestions that
+came along. Decisions: [ADR 0037](../adr/0037-landing-page-play-and-create.md).
+
+**What shipped:**
+- **Landing page** (`app/[locale]/page.tsx`, `components/home`): a full-width hero with the live
+  game count, PLAY (to `/play`), CREATE (disabled, "Soon"), "Continue playing" with the last game,
+  and six worlds (`lib/home/worlds.ts`): a character, its game's logo and its colours. They take
+  turns every 6.5 s; face buttons, the arrow keys, a tap on a neighbour or a swipe pick one, and a
+  pause button stops everything. Below: the category chips, Popular this week, New on Ayvago, the
+  Create band and About Ayvago.
+- **Catalogue on `/play`** (`app/[locale]/play/page.tsx`): the former home page with its own title,
+  description and hreflang links, in the sitemap, the side menu and the footer ("Games"). "Browse
+  games" and "Play now" links point there.
+- **Play | Create switch** (`components/shell/mode-switch.tsx`): in the top bar from 900 px, at the
+  top of the catalogue below that. The slogans next to the logo now need 1200 px.
+- **Installed app**: `start_url` is `/play`.
+- **Speed**: the server sends stills (20 KB each); the wall and the front character's loop come
+  after the page has settled, and not with reduced motion or data saving on. `/tr` is 0.33 MB of
+  HTML (the catalogue 0.97 MB).
+- **First visit**: the consent notice covered PLAY on phones. While it is open the hero moves its
+  title and buttons above it; on wide screens the notice stands at the right on this page.
+- **"Tell me when it opens"** (`components/home/create-notice.tsx`): a switch on a registered
+  player's own profile (`createNotice`); guests are sent to sign in. The admin panel's Players tab
+  shows how many asked.
+- **Art**: `tools/home-cast` draws the characters from the studio's CC0 models
+  ([licences](../assets/LICENSES.md)). Unbounded (SIL OFL) is the hero's lettering in Minimal.
+
+**Deviations from the prototype:** the character in the Create band does not move; the phone layout
+also shows "Continue playing" (it takes the intro's place).
+
+**Tests:** `lib/home/worlds.test.ts` (live games, art files present, white text at 4.5:1 or more,
+the turntable's places, the wall's pick), `components/home/home.test.tsx` (the hero as the server
+sends it, the switch, the notice button), `app/seo.test.ts` (+1, `/play` in the sitemap),
+`manifest.test.ts`, and in the emulator the `createNotice` rules (own profile only, boolean only,
+counted by admins only). Playwright on a production build: 1440, 1280, 820, 390 and 360 px in the
+three themes, no sideways scroll, PLAY and CREATE in view on a first visit, picking, pausing,
+reduced motion and the way to `/play`.
+
+**Open:** the slice that opens Create must show the notice to those who asked.

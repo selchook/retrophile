@@ -13,6 +13,7 @@ import popover from '../popover.module.css';
 import { SettingsMenu } from '../settings-menu';
 import { BrandLogo } from './brand-logo';
 import { MobileMenu } from './mobile-menu';
+import { ModeSwitch } from './mode-switch';
 import { NavMenu } from './nav-menu';
 import { RailToggle } from './rail-toggle';
 import { SIDE_NAV_ID } from './side-nav';
@@ -62,6 +63,7 @@ export async function TopBar() {
         <BrandLogo />
         <span className="visually-hidden">{t('title')}</span>
       </Link>
+      <ModeSwitch placement="bar" />
       <SloganTicker {...ticker} />
       <TopSearch games={searchEntries} names={searchNames} />
       <div className={styles.topActions}>

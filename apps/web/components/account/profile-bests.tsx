@@ -39,7 +39,7 @@ export function BestsSection({ bests }: { bests: { game: ProfileGame; score: num
             <h3>{t('bestsEmptyTitle')}</h3>
             <p className={styles.muted}>{t('bestsEmpty')}</p>
           </div>
-          <Link href="/" className={pageStyles.button}>
+          <Link href="/play" className={pageStyles.button}>
             {t('bestsEmptyAction')}
           </Link>
         </div>

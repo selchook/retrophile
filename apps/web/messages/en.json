@@ -3,12 +3,15 @@
     "title": "Ayvago",
     "description": "Retro action, casual and puzzle games in one place. Free to play in your browser.",
     "homeTitle": "Ayvago – Free Online Games in Your Browser",
+    "playTitle": "All games",
+    "playDescription": "Every Ayvago game in one place: arcade, action, sports, puzzle, card and word games, free in your browser.",
     "gameDescriptionSuffix": "Play free in your browser on Ayvago.",
     "leaderboardDescription": "Weekly and all-time top scores in {title} on Ayvago."
   },
   "nav": {
     "main": "Main navigation",
     "home": "Home",
+    "games": "Games",
     "new": "New",
     "mostPlayed": "Most played",
     "favorites": "Favorites",
@@ -84,6 +87,30 @@
     "aboutTitle": "About Ayvago",
     "aboutBody": "Ayvago is a free browser game platform with {count} games: retro arcade classics, action and sports games, casual and puzzle games, word games and Turkish favourites such as Okey, Backgammon (Tavla) and Mangala. Every game is made by our own studio, Ayvago Games, and runs on phones, tablets and computers without a download. Play as a guest or sign in to keep your progress, climb the weekly leaderboards, earn achievements and play some games online with friends. Ayvago speaks English and Turkish and comes in three looks: Minimal, Cartoon and Arcade.",
     "aboutLink": "More about Ayvago"
+  },
+  "landing": {
+    "heroLabel": "Welcome to Ayvago",
+    "title": "{count} free games, all in your browser",
+    "intro": "Nothing to download or install. Start right away as a guest.",
+    "modes": "Play or create",
+    "play": "Play",
+    "create": "Create",
+    "soon": "Soon",
+    "resume": "Continue playing",
+    "openGame": "Open {title}",
+    "pickerLabel": "Choose a character",
+    "pauseMotion": "Pause the animation",
+    "resumeMotion": "Resume the animation",
+    "build": {
+      "title": "A place to make your own games is on its way",
+      "text": "When Create opens, game makers will have their own place on Ayvago. Until then there are plenty of games to play.",
+      "signIn": "Sign in to be told when it opens",
+      "notice": "Tell me when it opens",
+      "noticeHint": "We will tell you here on Ayvago; no email is sent.",
+      "noticeOn": "We will tell you",
+      "noticeOnHint": "You will see it on Ayvago when Create opens. Press again to cancel.",
+      "noticeError": "That could not be saved. Please try again."
+    }
   },
   "shelf": {
     "previous": "Scroll left",
@@ -648,7 +675,8 @@
       "joined": "joined {date}",
       "hint": "The exact username (any case for registered names) or a full uid.",
       "noneHint": "Check the spelling: the search needs the exact username or a full uid.",
-      "clear": "Clear search"
+      "clear": "Clear search",
+      "createInterest": "{count, plural, =0 {Nobody has asked to be told when Create opens yet.} one {# player asked to be told when Create opens.} other {# players asked to be told when Create opens.}}"
     },
     "appCheck": {
       "title": "App Check",

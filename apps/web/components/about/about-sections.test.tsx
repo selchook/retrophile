@@ -51,7 +51,7 @@ describe('AboutHero', () => {
     expect(html).toMatch(/<h1 class="[^"]*heroTitle[^"]*">About Ayvago<\/h1>/);
     expect(html).toContain('aria-label="At a glance"');
     for (const fact of Object.values(en.about.facts).slice(1)) expect(html).toContain(fact);
-    expect(html).toMatch(/<a href="\/"[^>]*data-action="play"/);
+    expect(html).toMatch(/<a href="\/play"[^>]*data-action="play"/);
     expect(html).toMatch(/<a href="\/contact"[^>]*data-action="contact"/);
     expect(html).not.toContain('<img');
   });

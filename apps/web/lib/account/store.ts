@@ -63,13 +63,22 @@ export type Profile = Pick<UserProfile, 'username' | 'isGuest' | 'locale'> & {
   invitesOff: boolean;
   /** "Show me as online" is off: no site presence, so nobody sees or invites the player (ADR 0021). */
   hideOnline: boolean;
+  /** Asked to be told on Ayvago when Create opens (docs/adr/0037). */
+  createNotice: boolean;
 };
 
 /** Fields the player can change from the settings page. */
 export type ProfileChanges = Partial<
   Pick<
     Profile,
-    'avatarId' | 'characterId' | 'theme' | 'mode' | 'locale' | 'invitesOff' | 'hideOnline'
+    | 'avatarId'
+    | 'characterId'
+    | 'theme'
+    | 'mode'
+    | 'locale'
+    | 'invitesOff'
+    | 'hideOnline'
+    | 'createNotice'
   >
 >;
 
@@ -516,6 +525,7 @@ async function syncProfile(user: User): Promise<void> {
         level: 1,
         invitesOff: false,
         hideOnline: false,
+        createNotice: false,
       };
     }
     const data = snapshot.data();
@@ -541,6 +551,7 @@ async function syncProfile(user: User): Promise<void> {
       level: levelForXp(typeof data.xp === 'number' ? data.xp : 0),
       invitesOff: data.invitesOff === true,
       hideOnline: data.hideOnline === true,
+      createNotice: data.createNotice === true,
     };
   });
   if (state.status === 'signedIn' && state.uid === user.uid) {

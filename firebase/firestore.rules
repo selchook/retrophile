@@ -52,13 +52,15 @@ service cloud.firestore {
     // way: a stored 'retro' (retired in slice 5.11) stays valid, the app reads it as 'arcade'.
     // `invitesOff` is the "do not disturb" switch for table invites (slice 5.18, ADR 0019).
     // `hideOnline` is the "Show me as online" switch turned off (slice 5.21, ADR 0021).
+    // `createNotice` asks for a notice on Ayvago when Create opens (slice 5.74, ADR 0037).
     function validPreferences(data, changed) {
       return (!('avatarId' in data) || (data.avatarId is string && data.avatarId.matches('^[a-z]{2,12}-[a-z]{2,12}$')))
         && (!('characterId' in changed) || !('characterId' in data) || validCharacter(data.characterId))
         && (!('theme' in changed) || !('theme' in data) || data.theme in ['cartoon', 'minimal', 'arcade'])
         && (!('mode' in data) || data.mode in ['system', 'light', 'dark'])
         && (!('invitesOff' in data) || data.invitesOff is bool)
-        && (!('hideOnline' in data) || data.hideOnline is bool);
+        && (!('hideOnline' in data) || data.hideOnline is bool)
+        && (!('createNotice' in data) || data.createNotice is bool);
     }
 
     // users/{uid}: the player's own profile. Created by the client on first sign-in
@@ -79,7 +81,7 @@ service cloud.firestore {
 
       allow update: if isOwner(uid) && notBanned()
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['isGuest', 'locale', 'avatarId', 'characterId', 'theme', 'mode', 'invitesOff', 'hideOnline', 'updatedAt'])
+          .hasOnly(['isGuest', 'locale', 'avatarId', 'characterId', 'theme', 'mode', 'invitesOff', 'hideOnline', 'createNotice', 'updatedAt'])
         && request.resource.data.isGuest == isAnonymous()
         && validLocale(request.resource.data.locale)
         && validPreferences(request.resource.data, request.resource.data.diff(resource.data).affectedKeys())

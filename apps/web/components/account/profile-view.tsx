@@ -153,7 +153,7 @@ export function SignedOut() {
       </div>
       <div className={styles.welcomeGuest}>
         <p className={styles.muted}>{t('guestStart')}</p>
-        <Link href="/" className={menuStyles.secondaryButton}>
+        <Link href="/play" className={menuStyles.secondaryButton}>
           {t('signedOut.keepPlaying')}
         </Link>
       </div>
