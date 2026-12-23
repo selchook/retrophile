@@ -6019,8 +6019,8 @@
     },
     "making-waves": {
       "about": {
-        "en": "Making Waves is a 3D water sports regatta. One run is one day at the harbour with four events in a row: a speedboat race with ramps and boost arrows, a wakeboard show behind a tow boat, a sailing race with real wind, and a slalom in an airboat that drifts like it is on ice. The boats drive themselves forward; you steer, and each event adds one or two buttons of its own.\n\nFive rivals, Mina, Baran, Lola, Kaya and Juno, take part in every event. Your place and your result earn points, and the highest total after the fourth event takes the cup at a ceremony on the water.\n\nThere are three harbours. Sunny Bay is calm, Container Port is choppy with quicker rivals, and Twilight Fjord has big waves and the best of them. A place in the top three opens the next one, and the medals you collect unlock ten race boats. Every harbour has its own leaderboard.",
-        "tr": "Dalga Dalga, 3D bir su sporları regatası. Her oyun limanda bir gün sürer ve arka arkaya dört yarış vardır: rampalı ve hız oklu bir sürat teknesi yarışı, çekici teknenin arkasında wakeboard gösterisi, rüzgârın gerçekten işe yaradığı bir yelken yarışı ve buzda gibi kayan hava teknesiyle slalom. Tekneler kendiliğinden ilerler; sen yön verirsin, her yarış da buna bir iki düğme ekler.\n\nBeş rakibin var: Mina, Baran, Lola, Kaya ve Juno her yarışa katılır. Sıran ve derecen puan getirir; dördüncü yarıştan sonra toplamı en yüksek olan, suyun üstündeki törende kupayı kaldırır.\n\nÜç liman seni bekliyor. Güneşli Koy sakindir, Konteyner Limanı'nda deniz hareketli, rakipler daha hızlıdır, Alacakaranlık Fiyordu'nda ise dalgalar büyür ve rakipler en iyi hâllerindedir. İlk üçe girince sıradaki liman, madalya topladıkça da on yarış teknesi açılır. Her limanın kendi sıralaması vardır."
+        "en": "Making Waves is a 3D water sports regatta. One run is one day at the harbour with four events in a row: a speedboat race with ramps and boost arrows, a wakeboard show behind a tow boat, a sailing race with real wind, and a slalom in an airboat that drifts like it is on ice. You hold the gas and steer, and each event adds a button or two of its own. The course is solid: buoys and the legs of the finish arch knock a careless boat back.\n\nFive rivals, Mina, Baran, Lola, Kaya and Juno, take part in every event. Your place and your result earn points, and the highest total after the fourth event takes the cup at a ceremony on the water.\n\nThere are three harbours. Sunny Bay is calm, Container Port is choppy with quicker rivals, and Twilight Fjord has big waves and the best of them. A place in the top three opens the next one, and the medals you collect unlock ten race boats. Every harbour has its own leaderboard.",
+        "tr": "Dalga Dalga, 3D bir su sporları regatası. Her oyun limanda bir gün sürer ve arka arkaya dört yarış vardır: rampalı ve hız oklu bir sürat teknesi yarışı, çekici teknenin arkasında wakeboard gösterisi, rüzgârın gerçekten işe yaradığı bir yelken yarışı ve buzda gibi kayan hava teknesiyle slalom. Gaza basar, yön verirsin; her yarış da buna bir iki düğme ekler. Dikkatli ol: şamandıralara ve bitiş kapısının ayaklarına çarpan tekne geri seker.\n\nBeş rakibin var: Mina, Baran, Lola, Kaya ve Juno her yarışa katılır. Sıran ve derecen puan getirir; dördüncü yarıştan sonra toplamı en yüksek olan, suyun üstündeki törende kupayı kaldırır.\n\nÜç liman seni bekliyor. Güneşli Koy sakindir, Konteyner Limanı'nda deniz hareketli, rakipler daha hızlıdır, Alacakaranlık Fiyordu'nda ise dalgalar büyür ve rakipler en iyi hâllerindedir. İlk üçe girince sıradaki liman, madalya topladıkça da on yarış teknesi açılır. Her limanın kendi sıralaması vardır."
       },
       "howToPlay": [
         {
@@ -6028,16 +6028,16 @@
           "tr": "OYNA'ya bas, limanını ve sürat yarışındaki tekneni seç, sonra BAŞLA. Her yarıştan önce bir kart o yarışın amacını ve düğmelerini gösterir."
         },
         {
-          "en": "Speedboat race: three laps against five boats. Drive over the yellow arrows, jump the ramps to fill your BOOST and burn it on the straights.",
-          "tr": "Sürat yarışı: beş tekneye karşı üç tur. Sarı okların üstünden geç, rampalardan atlayıp TURBO'nu doldur ve düzlüklerde kullan."
+          "en": "Speedboat race: three laps against five boats. Hold the gas, drive over the yellow arrows, jump the ramps to fill your BOOST and burn it on the straights.",
+          "tr": "Sürat yarışı: beş tekneye karşı üç tur. Gazı basılı tut, sarı okların üstünden geç, rampalardan atlayıp TURBO'nu doldur ve düzlüklerde kullan."
         },
         {
           "en": "Wakeboard: hold JUMP and let go on the boat's wave. In the air, steer to spin, press JUMP again to flip and hold GRAB; come down with the board straight.",
           "tr": "Wakeboard: ZIPLA'yı basılı tut, teknenin köpük dalgasında bırak. Havada yön vererek dön, ZIPLA'ya bir daha basıp takla at, TUT ile tahtayı yakala; suya tahta düzken in."
         },
         {
-          "en": "Sailing: two laps with no engine. Zigzag when the course goes into the wind, sail through the dark gusts and open the balloon sail when the wind is behind you.",
-          "tr": "Yelken: motorsuz iki tur. Rota rüzgâra karşı dönünce zikzak çiz, koyu renkli sert rüzgâr lekelerinden geç, rüzgârı arkana alınca balon yelkeni aç."
+          "en": "Sailing: two laps with no engine; the gas pulls the sail in. Zigzag when the course goes into the wind, sail through the dark gusts and open the balloon sail when the wind is behind you.",
+          "tr": "Yelken: motorsuz iki tur; gaz tuşu yelkeni gerer. Rota rüzgâra karşı dönünce zikzak çiz, koyu renkli sert rüzgâr lekelerinden geç, rüzgârı arkana alınca balon yelkeni aç."
         },
         {
           "en": "Airboat slalom: one lap alone against the clock, with the best rival's ghost beside you. Pass between the buoys under the yellow arrow; a missed gate adds seconds.",
@@ -6050,12 +6050,12 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "Left and Right (or A and D) steer. Space or Up is the event's main button: boost, jump or the balloon sail. Down or X is the second one: slide, grab or brake. Enter goes on, Esc pauses.",
-          "tr": "Sol ve Sağ ok (ya da A ve D) yön verir. Boşluk ya da Yukarı ok yarışın ana düğmesidir: turbo, zıplama ya da balon yelken. Aşağı ok ya da X ikinci düğmedir: kayma, tutma ya da fren. Enter ilerletir, Esc duraklatır."
+          "en": "Hold Up (or W) for gas; under sail it pulls the sail in. Left and Right (or A and D) steer. Space is the event's main button: boost, jump or the balloon sail. Down or X is the second one: slide, grab or brake. On the wakeboard the tow boat sets the pace and Up jumps too. Enter goes on, Esc pauses.",
+          "tr": "Gaz için Yukarı oku (ya da W) basılı tut; yelkende aynı tuş yelkeni gerer. Sol ve Sağ ok (ya da A ve D) yön verir. Boşluk yarışın ana düğmesidir: turbo, zıplama ya da balon yelken. Aşağı ok ya da X ikinci düğmedir: kayma, tutma ya da fren. Wakeboard'da hızı çekici tekne belirler, Yukarı ok da zıplatır. Enter ilerletir, Esc duraklatır."
         },
         "touch": {
-          "en": "Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, chosen on the menu. The event's one or two round buttons sit under your right thumb.",
-          "tr": "Sol başparmağınla yön ver: oklar, ekrandaki direksiyon ya da telefonu eğmek; hangisi olacağını menüden seçersin. Yarışın bir ya da iki yuvarlak düğmesi sağ başparmağının altındadır."
+          "en": "Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, chosen on the menu. Under your right thumb is the green gas pedal, with the event's round buttons beside it; holding boost gives gas as well.",
+          "tr": "Sol başparmağınla yön ver: oklar, ekrandaki direksiyon ya da telefonu eğmek; hangisi olacağını menüden seçersin. Sağ başparmağının altında yeşil gaz pedalı, yanında da yarışın yuvarlak düğmeleri vardır; turboyu basılı tutmak gaz da verir."
         }
       },
       "tips": [
@@ -6076,8 +6076,8 @@
           "tr": "Rüzgâr göstergesinde kırmızı, rüzgâra fazla yaklaştığını; yeşil, balon yelkenin işe yarayacağını söyler."
         },
         {
-          "en": "In the slalom, brake and turn before the gate, not in it: the airboat keeps sliding.",
-          "tr": "Slalomda kapının içinde değil, kapıya gelmeden frenle ve dön: hava teknesi kaymaya devam eder."
+          "en": "In the slalom, let go of the gas and turn before the gate, not in it: the airboat keeps sliding, and hitting a buoy costs all your speed.",
+          "tr": "Slalomda kapının içinde değil, kapıya gelmeden gazı bırak ve dön: hava teknesi kaymaya devam eder, şamandıraya çarpınca da hızın gider."
         }
       ],
       "features": [
