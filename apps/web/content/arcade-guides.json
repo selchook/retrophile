@@ -6017,6 +6017,120 @@
         }
       ]
     },
+    "making-waves": {
+      "about": {
+        "en": "Making Waves is a 3D water sports regatta. One run is one day at the harbour with four events in a row: a speedboat race with ramps and boost arrows, a wakeboard show behind a tow boat, a sailing race with real wind, and a slalom in an airboat that drifts like it is on ice. The boats drive themselves forward; you steer, and each event adds one or two buttons of its own.\n\nFive rivals, Mina, Baran, Lola, Kaya and Juno, take part in every event. Your place and your result earn points, and the highest total after the fourth event takes the cup at a ceremony on the water.\n\nThere are three harbours. Sunny Bay is calm, Container Port is choppy with quicker rivals, and Twilight Fjord has big waves and the best of them. A place in the top three opens the next one, and the medals you collect unlock ten race boats. Every harbour has its own leaderboard.",
+        "tr": "Dalga Dalga, 3D bir su sporları regatası. Her oyun limanda bir gün sürer ve arka arkaya dört yarış vardır: rampalı ve hız oklu bir sürat teknesi yarışı, çekici teknenin arkasında wakeboard gösterisi, rüzgârın gerçekten işe yaradığı bir yelken yarışı ve buzda gibi kayan hava teknesiyle slalom. Tekneler kendiliğinden ilerler; sen yön verirsin, her yarış da buna bir iki düğme ekler.\n\nBeş rakibin var: Mina, Baran, Lola, Kaya ve Juno her yarışa katılır. Sıran ve derecen puan getirir; dördüncü yarıştan sonra toplamı en yüksek olan, suyun üstündeki törende kupayı kaldırır.\n\nÜç liman seni bekliyor. Güneşli Koy sakindir, Konteyner Limanı'nda deniz hareketli, rakipler daha hızlıdır, Alacakaranlık Fiyordu'nda ise dalgalar büyür ve rakipler en iyi hâllerindedir. İlk üçe girince sıradaki liman, madalya topladıkça da on yarış teknesi açılır. Her limanın kendi sıralaması vardır."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY, pick a harbour and the boat for the speedboat race, then START. A card before each event shows its goal and its buttons.",
+          "tr": "OYNA'ya bas, limanını ve sürat yarışındaki tekneni seç, sonra BAŞLA. Her yarıştan önce bir kart o yarışın amacını ve düğmelerini gösterir."
+        },
+        {
+          "en": "Speedboat race: three laps against five boats. Drive over the yellow arrows, jump the ramps to fill your BOOST and burn it on the straights.",
+          "tr": "Sürat yarışı: beş tekneye karşı üç tur. Sarı okların üstünden geç, rampalardan atlayıp TURBO'nu doldur ve düzlüklerde kullan."
+        },
+        {
+          "en": "Wakeboard: hold JUMP and let go on the boat's wave. In the air, steer to spin, press JUMP again to flip and hold GRAB; come down with the board straight.",
+          "tr": "Wakeboard: ZIPLA'yı basılı tut, teknenin köpük dalgasında bırak. Havada yön vererek dön, ZIPLA'ya bir daha basıp takla at, TUT ile tahtayı yakala; suya tahta düzken in."
+        },
+        {
+          "en": "Sailing: two laps with no engine. Zigzag when the course goes into the wind, sail through the dark gusts and open the balloon sail when the wind is behind you.",
+          "tr": "Yelken: motorsuz iki tur. Rota rüzgâra karşı dönünce zikzak çiz, koyu renkli sert rüzgâr lekelerinden geç, rüzgârı arkana alınca balon yelkeni aç."
+        },
+        {
+          "en": "Airboat slalom: one lap alone against the clock, with the best rival's ghost beside you. Pass between the buoys under the yellow arrow; a missed gate adds seconds.",
+          "tr": "Hava teknesi slalomu: zamana karşı tek tur; yanında en iyi rakibin hayaleti gider. Sarı okun altındaki şamandıraların arasından geç, kaçırdığın her kapı sürene saniye ekler."
+        },
+        {
+          "en": "After the fourth event the totals decide the cup. The top three stand on the podium and open the next harbour.",
+          "tr": "Dördüncü yarıştan sonra kupayı toplam puan belirler. İlk üç kürsüye çıkar ve sıradaki limanı açar."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Left and Right (or A and D) steer. Space or Up is the event's main button: boost, jump or the balloon sail. Down or X is the second one: slide, grab or brake. Enter goes on, Esc pauses.",
+          "tr": "Sol ve Sağ ok (ya da A ve D) yön verir. Boşluk ya da Yukarı ok yarışın ana düğmesidir: turbo, zıplama ya da balon yelken. Aşağı ok ya da X ikinci düğmedir: kayma, tutma ya da fren. Enter ilerletir, Esc duraklatır."
+        },
+        "touch": {
+          "en": "Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, chosen on the menu. The event's one or two round buttons sit under your right thumb.",
+          "tr": "Sol başparmağınla yön ver: oklar, ekrandaki direksiyon ya da telefonu eğmek; hangisi olacağını menüden seçersin. Yarışın bir ya da iki yuvarlak düğmesi sağ başparmağının altındadır."
+        }
+      },
+      "tips": [
+        {
+          "en": "Hold SLIDE only through the tight bends: a real slide also fills the boost gauge.",
+          "tr": "KAY düğmesini yalnızca keskin dönüşlerde basılı tut: gerçek bir kayma turboyu da doldurur."
+        },
+        {
+          "en": "On the wakeboard, vary your tricks. The same one again is worth less, and clean landings in a row raise the multiplier to double.",
+          "tr": "Wakeboard'da hareketlerini değiştir. Aynı hareket her tekrarda daha az getirir, düşmeden yaptığın hareketler ise çarpanı iki katına kadar çıkarır."
+        },
+        {
+          "en": "Let go of the steering just before you land and the board straightens itself.",
+          "tr": "Suya inmeden hemen önce yön vermeyi bırak, tahta kendiliğinden düzelir."
+        },
+        {
+          "en": "On the wind dial, red means too close to the wind and green means the balloon sail pays off.",
+          "tr": "Rüzgâr göstergesinde kırmızı, rüzgâra fazla yaklaştığını; yeşil, balon yelkenin işe yarayacağını söyler."
+        },
+        {
+          "en": "In the slalom, brake and turn before the gate, not in it: the airboat keeps sliding.",
+          "tr": "Slalomda kapının içinde değil, kapıya gelmeden frenle ve dön: hava teknesi kaymaya devam eder."
+        }
+      ],
+      "features": [
+        {
+          "en": "Four different water sports in one five-to-seven-minute regatta",
+          "tr": "Beş ile yedi dakikalık tek regatada dört ayrı su sporu"
+        },
+        {
+          "en": "Three harbours with their own waves, courses, light and leaderboards",
+          "tr": "Kendi dalgası, rotası, ışığı ve sıralaması olan üç liman"
+        },
+        {
+          "en": "Ten race boats to unlock with medals",
+          "tr": "Madalyalarla açılan on yarış teknesi"
+        },
+        {
+          "en": "Five named rivals, each better at some sports than others",
+          "tr": "Her biri farklı sporlarda iyi olan beş rakip"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puanlar nasıl hesaplanıyor?"
+          },
+          "a": {
+            "en": "Each event gives 600, 480, 390, 310, 240 or 180 points for your place, plus up to 400 for your time or your trick score. A perfect regatta is 4,000 points.",
+            "tr": "Her yarışta sırana göre 600, 480, 390, 310, 240 ya da 180 puan alırsın; sürene ya da gösteri puanına göre de en çok 400 puan eklenir. Kusursuz bir regata 4.000 puandır."
+          }
+        },
+        {
+          "q": {
+            "en": "How do I open the other harbours and boats?",
+            "tr": "Öteki limanlar ve tekneler nasıl açılır?"
+          },
+          "a": {
+            "en": "Finish a regatta in the top three to open the next harbour. Every top-three place in a single event is a medal, and boats open at 2, 4, 6, 9, 12, 16, 20 and 25 medals.",
+            "tr": "Bir regatayı ilk üçte bitirince sıradaki liman açılır. Tek bir yarışta ilk üçe girmek bir madalya getirir; tekneler 2, 4, 6, 9, 12, 16, 20 ve 25 madalyada açılır."
+          }
+        },
+        {
+          "q": {
+            "en": "Is there an easier mode?",
+            "tr": "Daha kolay bir seçenek var mı?"
+          },
+          "a": {
+            "en": "Yes. Easy, on the menu, slows the rivals, forgives crooked wakeboard landings and makes missed gates cheaper. Easy runs are practice and stay off the leaderboards.",
+            "tr": "Evet. Menüdeki Kolay seçeneği rakipleri yavaşlatır, wakeboard'da yamuk inişleri daha çok bağışlar ve kaçan kapıların cezasını azaltır. Kolay oyunlar alıştırmadır, sıralamaya girmez."
+          }
+        }
+      ]
+    },
     "mangala": {
       "about": {
         "en": "Mangala is the Turkish member of the mancala family, a sowing game played with stones in a row of pits. Each player has six pits, called kuyu, on their side and a store, the hazine, on their right. The game starts with 4 stones in every pit, 48 in all, and the player with more stones in their store at the end wins; 24 each is a draw.\n\nThis version plays the Turkish rules. You lift every stone from one of your pits and sow them one by one counter-clockwise, and the first stone goes back into the pit you emptied; a pit holding a single stone just passes it on. Your own store gets a stone on the way, the opponent's store is skipped. Where the last stone lands decides what happens next: another turn, a capture or nothing.\n\nSolo, you play round after round against a computer that grows from Rookie to Mangala Grandmaster, with 2 lives. Online, two people play one game on ayvago.com.",

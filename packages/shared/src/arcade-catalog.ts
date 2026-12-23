@@ -1029,6 +1029,35 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'making-waves',
+    title: { en: 'Making Waves', tr: 'Dalga Dalga' },
+    description: {
+      en: 'Four water sports in one regatta day: race a speedboat, do wakeboard tricks, chase the wind under sail and slalom an airboat. Beat five rivals to the cup, open three harbours and ten boats.',
+      tr: "Bir regata gününde dört su sporu: sürat teknesiyle yarış, wakeboard'da hünerini göster, yelkenle rüzgârı kovala, hava teknesiyle slalom yap. Beş rakibi geç, kupayı al, üç limanı ve on tekneyi aç.",
+    },
+    category: 'sports',
+    categories: ['sports', 'arcade', 'action'],
+    tags: ['making', 'waves', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'mouse'],
+    scoring: {
+      metric: 'points',
+      order: 'desc',
+      format: 'number',
+      label: { en: 'Score', tr: 'Puan' },
+      minDurationMs: 150000,
+      maxPerSecond: 1000,
+      maxScore: 4000,
+    },
+    boards: [
+      { id: 'sunny', title: { en: 'Sunny Bay', tr: 'Güneşli Koy' } },
+      { id: 'port', title: { en: 'Container Port', tr: 'Konteyner Limanı' } },
+      { id: 'fjord', title: { en: 'Twilight Fjord', tr: 'Alacakaranlık Fiyordu' } },
+    ],
+    addedAt: '2026-12-23',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'mangala',
     title: { en: 'Mangala', tr: 'Mangala' },
     description: {
