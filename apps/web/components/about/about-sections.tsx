@@ -56,7 +56,7 @@ export function AboutHero({ count, art }: { count: number; art: HeroArt[] }) {
           ))}
         </ul>
         <div className={styles.actions}>
-          <Link href="/" className={styles.primary} data-action="play">
+          <Link href="/play" className={styles.primary} data-action="play">
             <PlayIcon size={18} />
             {t('playNow')}
           </Link>

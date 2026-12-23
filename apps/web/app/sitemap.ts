@@ -14,7 +14,7 @@ import { SITE_URL, newestAdded } from '@/lib/seo';
 // leaderboards (their tables load in the browser), coming-soon game pages (no game yet), and the
 // private or short-lived pages (profile, favorites, search, lobbies, rooms, tables, admin).
 // `lastModified` (slice 5.36) tells crawlers which pages are new: a game page the day the game
-// joined the catalog, a list page (home, new, most played, multiplayer, a category) the day its
+// joined the catalog, a list page (home, play, new, most played, multiplayer, a category) the day its
 // newest game joined. The info pages carry none rather than a made-up date.
 // The root URL (slice 5.71) comes first: it sends a visitor to their language's home page, and
 // every entry names the English page as `x-default`, as the pages' own hreflang links do.
@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const latest = newestAdded(live);
   const pages: { path: string; lastModified?: string }[] = [
     { path: '', lastModified: latest },
+    { path: '/play', lastModified: latest },
     { path: '/new', lastModified: latest },
     { path: '/most-played', lastModified: latest },
     { path: '/about' },

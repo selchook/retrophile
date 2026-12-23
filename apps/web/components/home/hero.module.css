@@ -1,0 +1,715 @@
+/* The landing page's hero (slice 5.74). The scene's colours are art (lib/home/worlds.ts): --sky and
+   --deep per world, white text on them, the same in every theme. The theme shapes the buttons, the
+   lettering and the outlines. */
+
+.hero {
+  --card-w: clamp(210px, 23vw, 340px);
+  --hero-display: 'Unbounded Variable', var(--font-display);
+  --hero-radius: 22px;
+  --glass: rgb(0 0 0 / 0.4);
+  --stage-x: 68%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(640px, 100svh, 980px);
+  background: #0b1430;
+  color: #fff;
+}
+
+[data-theme='cartoon'] .hero {
+  --hero-display: var(--font-display);
+}
+
+[data-theme='arcade'] .hero {
+  --hero-display: var(--font-display);
+  --hero-radius: 0px;
+}
+
+.hero :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- The scene ---------- */
+
+.sky,
+.shade {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms;
+}
+
+.sky[data-on],
+.shade[data-on] {
+  opacity: 1;
+}
+
+.sky {
+  z-index: -4;
+  background: linear-gradient(var(--sky), var(--deep));
+}
+
+/* Darkens the logo's strip, the text's side and the floor, and lights the scene behind the front
+   character. */
+.shade {
+  z-index: -2;
+  background:
+    linear-gradient(rgb(0 0 0 / 0.42), transparent 120px),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--deep) 96%, transparent) 8%,
+      color-mix(in srgb, var(--deep) 78%, transparent) 36%,
+      transparent 62%
+    ),
+    linear-gradient(
+      0deg,
+      var(--deep) 4%,
+      color-mix(in srgb, var(--deep) 63%, transparent) 24%,
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at var(--stage-x) 42%,
+      color-mix(in srgb, var(--sky) 85%, transparent),
+      transparent 46%
+    );
+}
+
+.wall {
+  position: absolute;
+  z-index: -3;
+  top: 50%;
+  left: 50%;
+  width: 190vmax;
+  height: 0;
+  margin-left: -95vmax;
+  transform: rotate(-9deg);
+  animation: wall-in 900ms both;
+}
+
+@keyframes wall-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.row {
+  position: absolute;
+  top: calc((var(--row) - 2) * (var(--card-w) * 0.5625 + 18px) - 90px);
+  display: flex;
+  width: max-content;
+  animation: flow calc(56s + var(--row) * 6s) linear infinite;
+}
+
+.row:nth-child(even) {
+  animation-direction: reverse;
+}
+
+.row img {
+  flex: none;
+  width: var(--card-w);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  /* A margin, not a gap, so half of the row is a whole number of copies. */
+  margin-inline-end: 18px;
+  border-radius: 14px;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+@keyframes flow {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hero[data-still] .row {
+  animation-play-state: paused;
+}
+
+/* ---------- The turntable ---------- */
+
+.disc {
+  position: absolute;
+  z-index: -1;
+  bottom: 92px;
+  left: var(--stage-x);
+  width: min(62vw, 980px);
+  aspect-ratio: 4.6;
+  border-radius: 50%;
+  transform: translate(-50%, 46%);
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.24),
+    rgb(255 255 255 / 0.08) 72%,
+    rgb(255 255 255 / 0.25) 97%,
+    transparent 98%
+  );
+}
+
+.cast {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.character {
+  position: absolute;
+  bottom: 112px;
+  left: var(--stage-x);
+  height: min(63%, 590px);
+  opacity: 0;
+  transform: translateX(-50%) scale(0.2);
+  transform-origin: 50% 100%;
+  transition:
+    transform 850ms cubic-bezier(0.3, 1.25, 0.5, 1),
+    left 850ms cubic-bezier(0.4, 0.1, 0.2, 1),
+    bottom 850ms,
+    opacity 500ms;
+}
+
+.character img {
+  position: relative;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+.character::before {
+  content: '';
+  position: absolute;
+  right: 12%;
+  bottom: -3%;
+  left: 12%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), transparent);
+}
+
+.character[data-place='0'] {
+  z-index: 3;
+  opacity: 1;
+  transform: translateX(-50%);
+}
+
+.character:is([data-place='1'], [data-place='-1']) {
+  z-index: 1;
+  bottom: 178px;
+  opacity: 1;
+  transform: translateX(-50%) scale(0.5);
+  filter: brightness(0.72);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.character[data-place='1'] {
+  left: 90%;
+}
+
+.character[data-place='-1'] {
+  left: 47.5%;
+}
+
+.character[data-place='2'] {
+  left: 100%;
+}
+
+.character[data-place='-2'] {
+  left: 40%;
+}
+
+.badge {
+  position: absolute;
+  z-index: 4;
+  bottom: 74px;
+  left: var(--stage-x);
+  transform: translateX(-50%);
+  color: #fff;
+  font: 800 28px/1.1 var(--hero-display);
+  text-align: center;
+  text-decoration: none;
+}
+
+.badge > * {
+  animation: badge-in 600ms cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.badge img {
+  width: auto;
+  max-width: min(320px, 60vw);
+  height: clamp(96px, 17vh, 164px);
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.45));
+}
+
+.badge:hover {
+  filter: brightness(1.1);
+}
+
+@keyframes badge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* ---------- The words and the two buttons ---------- */
+
+.say {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  left: var(--gutter-start, 16px);
+  display: flex;
+  flex-direction: column;
+  width: min(38vw, 560px);
+  transform: translateY(-50%);
+}
+
+.title {
+  margin: 0 0 16px;
+  color: #fff;
+  font: 800 clamp(32px, 3.7vw, 56px) / 1.08 var(--hero-display);
+}
+
+.intro {
+  max-width: 34ch;
+  margin: 0 0 28px;
+  color: rgb(255 255 255 / 0.9);
+  font-size: clamp(16px, 1.25vw, 19px);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.play,
+.create {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 76px;
+  border-radius: var(--hero-radius);
+  font: 800 clamp(20px, 1.6vw, 25px) / 1 var(--hero-display);
+  text-transform: uppercase;
+}
+
+.play {
+  --lift: 7px;
+  padding: 0 34px 0 22px;
+  background: #fff;
+  color: #14162a;
+  text-decoration: none;
+  box-shadow: 0 var(--lift) 0 rgb(0 0 0 / 0.3);
+  transition:
+    transform var(--motion-fast) var(--easing),
+    box-shadow var(--motion-fast) var(--easing);
+}
+
+.play:hover {
+  --lift: 10px;
+  transform: translateY(-3px);
+}
+
+.play:active {
+  --lift: 2px;
+  transform: translateY(5px);
+}
+
+.wheel {
+  width: 42px;
+  height: 42px;
+  transition: transform 700ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.wheel ellipse {
+  fill: #ec3013;
+}
+
+.play:hover .wheel {
+  transform: rotate(144deg);
+}
+
+.create {
+  padding: 0 24px;
+  border: 2px dashed rgb(255 255 255 / 0.5);
+  background: rgb(0 0 0 / 0.32);
+  color: rgb(255 255 255 / 0.82);
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.soon {
+  padding: 7px 10px;
+  border-radius: 99px;
+  background: #ffd23f;
+  color: #2a1c00;
+  font: 700 13px/1 var(--font-body);
+  text-transform: none;
+}
+
+/* Keeps its room, so the text does not jump when the last game is read from the browser. */
+.resumeSlot {
+  order: 1;
+  min-height: 63px;
+  margin-top: 26px;
+}
+
+.resume {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 7px 18px 7px 7px;
+  border-radius: 16px;
+  background: var(--glass);
+  color: rgb(255 255 255 / 0.85);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.resume:hover {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.resume img {
+  width: 84px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.resume strong {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+}
+
+.picker {
+  position: absolute;
+  z-index: 6;
+  bottom: 26px;
+  left: var(--gutter-start, 16px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.picker button {
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid rgb(255 255 255 / 0.22);
+  border-radius: 50%;
+  background: var(--glass);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    border-color 300ms,
+    transform 300ms;
+}
+
+.picker .face:hover {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+.picker .face[aria-current] {
+  border-color: #fff;
+  transform: scale(1.1);
+}
+
+.face span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+}
+
+.picker .pause {
+  display: grid;
+  place-items: center;
+  border-color: transparent;
+}
+
+/* ---------- Cartoon: ink outlines and hard shadows ---------- */
+
+[data-theme='cartoon'] :is(.play, .create, .resume) {
+  border: 3px solid #1f1a3d;
+}
+
+[data-theme='cartoon'] .play {
+  box-shadow: 0 var(--lift) 0 #1f1a3d;
+}
+
+[data-theme='cartoon'] .create {
+  border-style: dashed;
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+[data-theme='cartoon'] .title {
+  font-size: clamp(36px, 4.4vw, 68px);
+  text-shadow: 0 4px 0 rgb(0 0 0 / 0.3);
+}
+
+[data-theme='cartoon'] :is(.play, .create) {
+  font-size: clamp(24px, 1.9vw, 30px);
+}
+
+/* ---------- Arcade: pixel lettering, square corners, hard shadows ---------- */
+
+[data-theme='arcade'] .title {
+  color: #ffd23f;
+  font-size: clamp(22px, 2.5vw, 38px);
+  font-weight: 400;
+  line-height: 1.5;
+  text-shadow: 0 4px 0 #000;
+}
+
+[data-theme='arcade'] :is(.play, .create) {
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 400;
+  /* Room for the dots of İ, Ö and Ü. */
+  line-height: 1.6;
+}
+
+[data-theme='arcade'] .play {
+  border: 4px solid #000;
+  box-shadow: 0 var(--lift) 0 #000;
+}
+
+[data-theme='arcade'] .badge {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+[data-theme='arcade'] :is(.resume, .resume img, .row img, .soon) {
+  border-radius: 0;
+}
+
+[data-theme='arcade'] .picker button {
+  border-radius: 0;
+}
+
+/* ---------- Tablets in portrait ---------- */
+
+@media (max-width: 1023px) {
+  .say {
+    width: 44vw;
+  }
+
+  .character[data-place='-1'] {
+    left: 52%;
+  }
+}
+
+/* ---------- Phones: the turntable on top, the words and full-width buttons under it ---------- */
+
+@media (max-width: 760px) {
+  .hero {
+    --stage-x: 50%;
+    /* How far the scene moves up to make room (the first visit's consent notice, below). */
+    --up: 0px;
+    height: max(100svh, 700px);
+  }
+
+  .shade {
+    background:
+      linear-gradient(rgb(0 0 0 / 0.42), transparent 110px),
+      linear-gradient(
+        0deg,
+        var(--deep) calc(34% + var(--up)),
+        color-mix(in srgb, var(--deep) 72%, transparent) calc(50% + var(--up)),
+        transparent calc(74% + var(--up))
+      ),
+      radial-gradient(
+        ellipse at 50% 30%,
+        color-mix(in srgb, var(--sky) 72%, transparent),
+        transparent 70%
+      );
+  }
+
+  .wall {
+    top: 34%;
+  }
+
+  .disc {
+    bottom: calc(392px + var(--up));
+    width: 112vw;
+  }
+
+  .character {
+    bottom: calc(416px + var(--up));
+    height: max(110px, min(calc(100% - 500px - var(--up)), 84vw));
+  }
+
+  .character:is([data-place='1'], [data-place='-1']) {
+    bottom: calc(446px + var(--up));
+  }
+
+  .character[data-place='1'] {
+    left: 87%;
+  }
+
+  .character[data-place='-1'] {
+    left: 13%;
+  }
+
+  .character[data-place='2'] {
+    left: 110%;
+  }
+
+  .character[data-place='-2'] {
+    left: -10%;
+  }
+
+  .badge {
+    bottom: calc(376px + var(--up));
+  }
+
+  .badge img {
+    height: 84px;
+  }
+
+  .say {
+    top: auto;
+    right: 16px;
+    bottom: 88px;
+    left: 16px;
+    width: auto;
+    transform: none;
+    text-align: center;
+  }
+
+  .title,
+  [data-theme='cartoon'] .title {
+    margin-bottom: 8px;
+    font-size: clamp(23px, 6.7vw, 30px);
+  }
+
+  [data-theme='arcade'] .title {
+    font-size: clamp(14px, 4.4vw, 19px);
+  }
+
+  .intro {
+    max-width: none;
+    margin: 0 auto 16px;
+    text-wrap: balance;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  /* A returning player's last game takes the intro's place, above the buttons. */
+  .intro[data-returning] {
+    display: none;
+  }
+
+  .resumeSlot {
+    order: 0;
+    min-height: 0;
+    margin: 0 0 14px;
+  }
+
+  .resumeSlot[data-empty] {
+    display: none;
+  }
+
+  .resume {
+    padding: 4px 16px 4px 4px;
+    text-align: start;
+  }
+
+  .resume img {
+    width: 66px;
+  }
+
+  .actions {
+    order: 1;
+    gap: 10px;
+  }
+
+  .play,
+  .create {
+    flex: 1 1 100%;
+  }
+
+  .play {
+    height: 64px;
+  }
+
+  .create {
+    height: 52px;
+    font-size: 17px;
+  }
+
+  [data-theme='arcade'] .create {
+    font-size: 13px;
+  }
+
+  .picker {
+    right: 0;
+    bottom: 16px;
+    left: 0;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .picker button {
+    width: 44px;
+    height: 44px;
+    border-width: 2px;
+  }
+}
+
+/* The first visit on a phone: the consent notice covers the bottom of the screen, so the title and
+   the two buttons stand above it and the scene moves up with them. */
+@media (max-width: 760px) {
+  :global(body):has(:global([data-notice='consent'])) .hero {
+    --notice: 248px;
+    --up: calc(100% - 100svh + var(--notice) - 140px);
+  }
+
+  [data-theme='cartoon'] :global(body):has(:global([data-notice='consent'])) .hero {
+    --notice: 252px;
+  }
+
+  [data-theme='arcade'] :global(body):has(:global([data-notice='consent'])) .hero {
+    --notice: 372px;
+  }
+
+  :global(body):has(:global([data-notice='consent'])) .say {
+    bottom: calc(100% - 100svh + var(--notice));
+  }
+
+  :global(body):has(:global([data-notice='consent'])) :is(.intro, .resumeSlot) {
+    display: none;
+  }
+}
+
+/* A phone held sideways: no room for the wide layout's full height. */
+@media (max-height: 520px) and (min-width: 761px) {
+  .hero {
+    height: 520px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .wall,
+  .badge > * {
+    animation: none;
+  }
+
+  .sky,
+  .shade,
+  .character,
+  .wheel,
+  .play,
+  .picker button {
+    transition: none;
+  }
+}

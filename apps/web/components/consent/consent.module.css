@@ -22,6 +22,13 @@
   animation: rise 320ms var(--easing, cubic-bezier(0.2, 0.8, 0.2, 1)) both;
 }
 
+/* On the landing page the notice stands at the right, clear of Play, Create and the picker. */
+@media (min-width: 1200px) {
+  :global(body):has(:global([data-landing])) .banner {
+    margin-inline-end: 12px;
+  }
+}
+
 @keyframes rise {
   from {
     transform: translateY(calc(100% + 24px));

@@ -799,3 +799,9 @@ The owner steps for the database, the callable and the studio arrive with slices
 5. ⏳ Check the property type: a Domain property for `ayvago.com` (or the URL prefix
    `https://ayvago.com/`, without `www`), and in Vercel `ayvago.com` itself as the primary domain.
 
+## 5.74 Landing page with Play and Create
+**Nothing to configure.**
+1. ⏳ **Merge.** Vercel deploys the web app and GitHub Actions the Firestore rules (`createNotice`);
+   check that the rules run is green. No secret, variable, index or function changes.
+2. ⏳ **Search Console** (recommended): request indexing for `/en`, `/tr`, `/en/play` and `/tr/play`.
+3. The number of players who asked to be told about Create is in the admin panel, Players tab.

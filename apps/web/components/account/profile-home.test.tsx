@@ -50,6 +50,7 @@ const profile: SignedInProfile = {
   level: 4,
   invitesOff: false,
   hideOnline: false,
+  createNotice: false,
 };
 
 const summary: ProgressSummary = {

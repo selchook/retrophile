@@ -192,6 +192,14 @@ export async function findPlayers(text: string): Promise<PlayerSummary[]> {
     });
 }
 
+/** How many players asked to be told when Create opens (slice 5.74, ADR 0037). */
+export async function createNoticeCount(): Promise<number> {
+  const db = await loadFirestore();
+  const { collection, getCountFromServer, query, where } = await import('firebase/firestore');
+  const wanting = query(collection(db, 'users'), where('createNotice', '==', true));
+  return (await getCountFromServer(wanting)).data().count;
+}
+
 /** Mirrors AppCheckStatus in firebase/functions/src/appcheck.ts. */
 export type AppCheckStatus = {
   mode: 'monitor' | 'enforce';

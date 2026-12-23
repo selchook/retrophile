@@ -39,7 +39,9 @@ export function buildManifest(theme: string | null, mode: string | null): Metada
     name: 'Ayvago Games',
     short_name: 'Ayvago',
     description: 'Retro arcade, action, casual and puzzle games, free in your browser.',
-    start_url: '/',
+    // The installed app opens on the games, not on the landing page (slice 5.74). The id above keeps
+    // it the same app for players who installed it before.
+    start_url: '/play',
     scope: '/',
     display: 'standalone',
     background_color: color,

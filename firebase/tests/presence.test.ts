@@ -10,12 +10,15 @@ import { get, ref, remove, serverTimestamp, set, update, type Database } from 'f
 import {
   collection,
   doc,
+  getCountFromServer,
   getDoc,
   getDocs,
-  setDoc,
-  updateDoc,
+  query,
   serverTimestamp as firestoreTimestamp,
+  setDoc,
   type Firestore,
+  updateDoc,
+  where,
 } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { RECENT_PLAYERS_LIMIT, tableMatch } from '../../packages/shared/src/presence';
@@ -258,6 +261,31 @@ describe('users/{uid}/recentPlayers', () => {
     await assertFails(
       updateDoc(profile('mert'), { hideOnline: true, updatedAt: firestoreTimestamp() }),
     );
+  });
+
+  // Slice 5.74 (docs/adr/0037): "tell me when Create opens" is a yes or no on the own profile.
+  it('lets players set createNotice on their own profile, as a boolean, and admins count it', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'users/ayse'), {
+        username: 'Ayse',
+        isGuest: false,
+        locale: 'tr',
+      });
+    });
+    const as = (uid: string, claims: Record<string, unknown> = {}) =>
+      env
+        .authenticatedContext(uid, { firebase: { sign_in_provider: 'google.com' }, ...claims })
+        .firestore() as unknown as Firestore;
+    const set = (uid: string, createNotice: unknown) =>
+      updateDoc(doc(as(uid), 'users/ayse'), { createNotice, updatedAt: firestoreTimestamp() });
+    await assertSucceeds(set('ayse', false));
+    await assertSucceeds(set('ayse', true));
+    await assertFails(set('ayse', 'yes'));
+    await assertFails(set('mert', true));
+    const wanting = (db: Firestore) =>
+      getCountFromServer(query(collection(db, 'users'), where('createNotice', '==', true)));
+    await assertFails(wanting(as('mert')));
+    expect((await assertSucceeds(wanting(as('boss', { admin: true })))).data().count).toBe(1);
   });
 });
 

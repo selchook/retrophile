@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Draws one rigged model as transparent frames of a seamless loop; driven by render.mjs. -->
+<meta charset="utf-8" />
+<body style="margin: 0; background: transparent">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const W = 560;
+    const H = 640;
+    const FPS = 12;
+    const FADE = 0.28;
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      preserveDrawingBuffer: true,
+    });
+    renderer.setPixelRatio(1.5);
+    renderer.setSize(W, H);
+    renderer.setClearColor(0, 0);
+    document.body.append(renderer.domElement);
+
+    const loader = new GLTFLoader();
+    const load = (path) => loader.loadAsync(`/public/assets/${path}.glb`);
+
+    /** Idle for about two seconds, then the greeting, cross-faded both ways; loops seamlessly. */
+    window.renderLoop = async (o) => {
+      const scene = new THREE.Scene();
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7fb0, 1.7));
+      const key = new THREE.DirectionalLight(0xfff2e0, 2.3);
+      key.position.set(-3, 5, 6);
+      const rim = new THREE.DirectionalLight(0xffffff, 2.6);
+      rim.position.set(5, 4, -5);
+      scene.add(key, rim);
+
+      const gltf = await load(o.model);
+      const clips = o.clips ? (await load(o.clips)).animations : gltf.animations;
+      const root = gltf.scene;
+      root.rotation.y = o.yaw ?? -0.35;
+      scene.add(root);
+      const meshes = [];
+      root.traverse((node) => {
+        if (!node.isMesh) return;
+        const wanted = (name) => o.only.some((part) => (name ?? '').includes(part));
+        if (o.only && !wanted(node.name) && !wanted(node.parent?.name)) {
+          node.visible = false;
+          return;
+        }
+        node.frustumCulled = false;
+        for (const material of [node.material].flat()) {
+          material.metalness = 0;
+          material.roughness = Math.max(material.roughness ?? 1, 0.75);
+        }
+        meshes.push(node);
+      });
+
+      const find = (name) => clips.find((c) => c.name === name);
+      const idle = find(o.idle);
+      const greet = find(o.greet);
+      if (!idle || !greet) throw new Error(`clips: ${clips.map((c) => c.name).join(', ')}`);
+      const mixer = new THREE.AnimationMixer(root);
+      const a = mixer.clipAction(idle).play();
+      const b = mixer.clipAction(greet).play();
+      const greetTime = greet.duration * (o.repeat ?? 1);
+      const idleLoops = Math.max(1, Math.round(1.8 / idle.duration));
+      const idleTime = idle.duration * idleLoops;
+      const total = idleTime + greetTime;
+      const count = Math.round(total * FPS);
+      // The idle runs a whole number of times over the loop, so its ends meet.
+      const loops = idleLoops + Math.max(1, Math.round(greetTime / idle.duration));
+      const speed = (loops * idle.duration) / total;
+      const pose = (time) => {
+        const t = time - idleTime;
+        const ramp = Math.min(1, (t + FADE / 2) / FADE, (greetTime - t) / FADE);
+        const x = Math.max(0, ramp);
+        const weight = x * x * (3 - 2 * x);
+        a.setEffectiveWeight(1 - weight);
+        b.setEffectiveWeight(weight);
+        a.time = (time * speed) % idle.duration;
+        b.time = ((t % greet.duration) + greet.duration) % greet.duration;
+        mixer.update(0);
+        root.updateMatrixWorld(true);
+      };
+
+      // Frame the whole movement, not only the first pose.
+      const box = new THREE.Box3();
+      const point = new THREE.Vector3();
+      for (let i = 0; i < count; i += 3) {
+        pose(i / FPS);
+        for (const mesh of meshes) {
+          mesh.skeleton?.update();
+          const { count: vertices } = mesh.geometry.attributes.position;
+          for (let v = 0; v < vertices; v += Math.max(1, Math.floor(vertices / 500))) {
+            box.expandByPoint(mesh.getVertexPosition(v, point).applyMatrix4(mesh.matrixWorld));
+          }
+        }
+      }
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const height = Math.max(size.y, (size.x * H) / W) * 1.12;
+      const distance = height / 2 / Math.tan((11 * Math.PI) / 180) + size.z / 2;
+      const camera = new THREE.PerspectiveCamera(22, W / H, 0.01, 1000);
+      camera.position.set(center.x, center.y + distance * 0.1, center.z + distance);
+      camera.lookAt(center);
+
+      const frames = [];
+      for (let i = 0; i < count; i++) {
+        pose(i / FPS);
+        renderer.render(scene, camera);
+        frames.push(renderer.domElement.toDataURL('image/png'));
+      }
+      return frames;
+    };
+    window.ready = true;
+  </script>
+</body>

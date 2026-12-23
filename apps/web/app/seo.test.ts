@@ -39,7 +39,7 @@ describe('sitemap', () => {
   it('lists the info pages and live game pages, never leaderboards', async () => {
     const { default: sitemap } = await import('./sitemap');
     const urls = sitemap().map((entry) => entry.url);
-    for (const path of ['/about', '/terms', '/contact', '/privacy', '/c/puzzle']) {
+    for (const path of ['/play', '/about', '/terms', '/contact', '/privacy', '/c/puzzle']) {
       expect(urls, path).toContain(`https://ayvago.com/en${path}`);
       expect(urls, path).toContain(`https://ayvago.com/tr${path}`);
     }
@@ -150,6 +150,14 @@ describe('crawl weight', () => {
     const { generateMetadata } = await import('./[locale]/page');
     const meta = await generateMetadata({ params: Promise.resolve({ locale: 'en' as const }) });
     expect(meta.title).toEqual({ absolute: 'homeTitle' });
+  });
+
+  it('gives the catalogue its own title, description and canonical', async () => {
+    const { generateMetadata } = await import('./[locale]/play/page');
+    const meta = await generateMetadata({ params: Promise.resolve({ locale: 'tr' as const }) });
+    expect(meta.title).toBe('playTitle');
+    expect(meta.description).toBe('playDescription');
+    expect(meta.alternates?.canonical).toBe('/tr/play');
   });
 
   it('sends no hreflang Link header from the middleware', async () => {

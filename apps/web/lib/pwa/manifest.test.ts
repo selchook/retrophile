@@ -13,7 +13,8 @@ describe('web app manifest', () => {
     expect(m.id).toBe('/');
     expect(m.name).toBeTruthy();
     expect(m.short_name).toBeTruthy();
-    expect(m.start_url).toBe('/');
+    expect(m.start_url).toBe('/play');
+    expect(m.id).toBe('/');
     expect(m.display).toBe('standalone');
     const sizes = (m.icons ?? []).map((icon) => icon.sizes);
     expect(sizes).toContain('192x192');
