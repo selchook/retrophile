@@ -4299,8 +4299,8 @@
     },
     "gem-match": {
       "about": {
-        "en": "Gem Match is a swap-and-match puzzle on an 8×8 board of gems. Swap two neighbouring gems to line up three or more of a kind in a row or column. The line bursts, the gems above fall, new ones drop in from the top, and any lines they form burst in a cascade. Each level sets a target score and a number of moves; miss the target and the run ends.\n\nThere are ten levels. The first asks for 600 points in 18 moves with five kinds of gem; a sixth kind joins on level 4, and level 10 wants 3,000 points in 25 moves. Beat all ten to win.\n\nTwo rules set it apart. A swap that matches nothing slides back on its own, but a second swap made right away counts with it as one DOUBLE MOVE, so you can set up lines of four and five. And while a match is still clearing, you get one free COMBO MOVE to push the chain further.",
-        "tr": "Mücevher Eşle, 8×8'lik bir mücevher tahtasında oynanan bir yer değiştirip eşleme bulmacası. Yan yana iki taşın yerini değiştirerek bir satırda ya da sütunda aynı türden en az üç taşı dizersin. Dizi patlar, üstteki taşlar düşer, yukarıdan yenileri gelir; onların kurduğu diziler de zincirleme patlar. Her bölümün bir hedef puanı ve belli sayıda hamlesi vardır; hedefi tutturamazsan oyun biter.\n\nOyunda on bölüm var. İlki beş tür taşla 18 hamlede 600 puan ister; 4. bölümde altıncı tür taş eklenir, 10. bölüm de 25 hamlede 3.000 puan bekler. Onunu da geçersen kazanırsın.\n\nİki kural onu farklı kılar. Eşleşme yapmayan kaydırma kendiliğinden geri döner; ama hemen ardından ikinci bir kaydırma yaparsan ikisi birlikte tek bir ÇİFT HAMLE sayılır ve 4'lü, 5'li dizileri böyle kurabilirsin. Bir de eşleşme patlarken bir bedava KOMBO HAMLESİ hakkın olur; zinciri onunla uzatırsın."
+        "en": "Gem Match is a swap-and-match puzzle on an 8×8 board of gems. Swap two neighbouring gems to line up three or more of a kind in a row or column. The line bursts, the gems above fall, new ones drop in from the top, and any lines they form burst in a cascade. Each level sets a target score and a number of moves; miss the target and the run ends.\n\nThere are ten levels. The first gives you 18 moves and five kinds of gem; a sixth kind joins on level 4, and level 10 gives you 25 moves. Beat all ten to win. On ADAPTIVE the targets follow your play: they rise when you score a lot per move and ease off when you struggle.\n\nTwo rules set it apart. A swap that matches nothing slides back on its own, but a second swap made right away counts with it as one DOUBLE MOVE, so you can set up lines of four and five. And while a match is still clearing, you get one free COMBO MOVE to push the chain further.",
+        "tr": "Mücevher Eşle, 8×8'lik bir mücevher tahtasında oynanan bir yer değiştirip eşleme bulmacası. Yan yana iki taşın yerini değiştirerek bir satırda ya da sütunda aynı türden en az üç taşı dizersin. Dizi patlar, üstteki taşlar düşer, yukarıdan yenileri gelir; onların kurduğu diziler de zincirleme patlar. Her bölümün bir hedef puanı ve belli sayıda hamlesi vardır; hedefi tutturamazsan oyun biter.\n\nOyunda on bölüm var. İlkinde beş tür taş ve 18 hamle vardır; 4. bölümde altıncı tür taş eklenir, 10. bölümde 25 hamlen olur. Onunu da geçersen kazanırsın. ADAPTİF seçiliyken hedefler oyununa uyar: hamle başına çok puan topluyorsan yükselir, zorlanıyorsan düşer.\n\nİki kural onu farklı kılar. Eşleşme yapmayan kaydırma kendiliğinden geri döner; ama hemen ardından ikinci bir kaydırma yaparsan ikisi birlikte tek bir ÇİFT HAMLE sayılır ve 4'lü, 5'li dizileri böyle kurabilirsin. Bir de eşleşme patlarken bir bedava KOMBO HAMLESİ hakkın olur; zinciri onunla uzatırsın."
       },
       "howToPlay": [
         {
@@ -4318,6 +4318,10 @@
         {
           "en": "Hit the TARGET score for LEVEL CLEAR! If MOVES reaches zero first, OUT OF MOVES ends the run.",
           "tr": "HEDEF puana ulaşınca BÖLÜM TAMAM! yazar. HAMLE sayısı önce sıfıra inerse HAMLE BİTTİ yazısıyla oyun sona erer."
+        },
+        {
+          "en": "Pick EASY or ADAPTIVE on the menu. ADAPTIVE may turn a plain gem into a special one (GIFT GEM!) when a level goes badly, or add three moves when you run out close to the target.",
+          "tr": "Menüden KOLAY ya da ADAPTİF seç. ADAPTİF, bölüm kötü giderse düz bir taşı özel taşa çevirebilir (HEDİYE TAŞ!), hedefe yakınken hamlen biterse üç hamle ekleyebilir."
         }
       ],
       "controls": {
@@ -4356,6 +4360,10 @@
         {
           "en": "Ten levels with rising targets",
           "tr": "Hedefi giderek yükselen on bölüm"
+        },
+        {
+          "en": "Adaptive levels that fit your play, or fixed low targets on Easy",
+          "tr": "Oyununa uyan adaptif bölümler ya da Kolay'da sabit, düşük hedefler"
         },
         {
           "en": "Line, bomb and rainbow gems",
@@ -4397,8 +4405,8 @@
             "tr": "Kolay modu var mı?"
           },
           "a": {
-            "en": "No. The first three levels use only five kinds of gem and low targets, so they work as the warm-up.",
-            "tr": "Hayır. İlk üç bölümde yalnızca beş tür taş ve düşük hedefler vardır; ısınma turu işini onlar görür."
+            "en": "Yes. EASY has fixed targets at 60% of the designed ones, but its scores stay off the leaderboard. ADAPTIVE scores count: it raises or lowers the targets to suit you and remembers your level for the next run.",
+            "tr": "Evet. KOLAY'da hedefler sabittir ve asıl hedeflerin %60'ı kadardır, ama puanlar sıralamaya girmez. ADAPTİF'te puanlar sayılır: hedefleri sana göre yükseltir ya da düşürür ve seviyeni sonraki oyun için hatırlar."
           }
         }
       ]
