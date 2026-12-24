@@ -1504,6 +1504,7 @@ export const ARCADE_GAMES: SeedGame[] = [
       { id: 'race', title: { en: 'Quick Race', tr: 'Hızlı Yarış' } },
       { id: 'trial', title: { en: 'Hot Lap', tr: 'Hızlı Tur' } },
     ],
+    version: '1.1.0',
     addedAt: '2026-12-24',
     portraitCards: true,
   }),
