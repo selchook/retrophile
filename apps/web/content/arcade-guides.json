@@ -3965,6 +3965,138 @@
         }
       ]
     },
+    "firefly-isle": {
+      "about": {
+        "en": "Firefly Isle is an open-world 3D adventure on one large island. Last night's storm blew the fireflies all over it, and without them the lanterns are dark and the festival cannot begin. You set off from the beach with an empty lantern and eight days to put that right.\n\nThe whole island is open from the first step. Climb any cliff while your breath lasts, swim across the bays, take a canoe or ride a horse. Five fireflies light a lantern stone, and the first stone gives you a leaf that works like a glider. The order in which you visit the six regions round Lantern Peak is up to you.\n\nThere is nobody to fight. Campers need a hand with a lost dog, runaway pumpkins or a pot of soup, shy animals become friends if you give them time, and hills and islets hide golden acorns and chests. When all six stones shine, bring twelve more fireflies to the Great Lantern Tree on the summit and the festival starts.",
+        "tr": "Ateşböceği Adası, kocaman tek bir adada geçen açık dünya bir 3D macera oyunu. Dün geceki fırtına ateşböceklerini adanın her köşesine savurdu; onlar olmayınca fenerler karanlık, şenlik de başlayamıyor. Kumsaldan boş bir fenerle yola çıkıyorsun ve işleri düzeltmek için sekiz günün var.\n\nAda ilk adımdan itibaren tümüyle açık. İster patikaları izle ister kendi yolunu çiz: nefesin yettikçe her uçuruma tırmanabilir, her koyda yüzebilirsin; kıyıda kanolar, çayırlarda atlar seni bekler. Beş ateşböceği bir fener taşını yakar, yaktığın ilk taş da sana havada süzülmeni sağlayan bir yaprak verir. Fener Zirvesi'nin çevresindeki altı bölgeyi hangi sırayla gezeceğin sana kalmış.\n\nBu adada dövüşülecek kimse yok. Karşına çıkan kampçılar kayıp bir köpek, yuvarlanıp giden balkabakları ya da bir tencere çorba için yardım ister; ürkek hayvanlar sabırlı davranırsan dostun olur; tepeler, adacıklar ve kayalıklar altın palamutlar ve sandıklar saklar. Altı taş da parlayınca zirvedeki Büyük Fener Ağacı'na on iki ateşböceği daha götür, şenlik başlasın."
+      },
+      "howToPlay": [
+        {
+          "en": "Set off up the path. Keeper Wren at the first camp explains the way, and the line at the top always says what to do next.",
+          "tr": "OYNA'ya bas ve patikadan yukarı yürü. İlk kamptaki Bekçi Deniz yolu anlatır; ekranın üstündeki satır da sıradaki işini hep gösterir."
+        },
+        {
+          "en": "Walk into fireflies to gather them. With five in the lantern, follow a blue beam of light to a lantern stone and light it.",
+          "tr": "Ateşböceklerinin içinden geçerek onları topla. Fenerinde beş tane olunca mavi ışık sütununu izle ve fener taşını yak."
+        },
+        {
+          "en": "Walk against a cliff to climb it. The ring beside you is your breath: reach a ledge before it runs out.",
+          "tr": "Uçuruma doğru yürürsen tırmanmaya başlarsın. Yanındaki halka nefesindir: o bitmeden bir düzlüğe ulaş."
+        },
+        {
+          "en": "After the first stone, jump again in the air to open the leaf and glide. White swirls of warm wind lift you up.",
+          "tr": "İlk taştan sonra havadayken bir daha zıpla: yaprağın açılır ve süzülürsün. Beyaz ılık rüzgâr sarmalları seni yukarı taşır."
+        },
+        {
+          "en": "Rest at a camp to fill your hearts and save the journey. Open the map to travel at once to any stone you have lit.",
+          "tr": "Kamplarda dinlenince kalplerin dolar ve yolculuğun kaydedilir. Haritayı açıp yaktığın herhangi bir taşa anında gidebilirsin."
+        },
+        {
+          "en": "With all six stones shining, carry twelve fireflies to the Great Lantern Tree on the summit before the last festival day ends.",
+          "tr": "Altı taş da parlayınca, son şenlik günü bitmeden zirvedeki Büyük Fener Ağacı'na on iki ateşböceği götür."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "WASD or the arrows move, Space jumps (again in the air: the leaf), Shift or X runs, F or J talks, lights, rides and lets go. Q and E turn the camera, C puts it behind you, M opens the map, Esc pauses.",
+          "tr": "WASD ya da ok tuşları yürütür, Boşluk zıplatır (havada bir daha: yaprak), Shift ya da X koşturur, F ya da J ile konuşur, taş yakar, ata biner ve tutunduğun yeri bırakırsın. Q ve E kamerayı çevirir, C arkana alır, M haritayı açar, Esc oyunu durdurur."
+        },
+        "touch": {
+          "en": "Walk with the floating stick under your left thumb; a light push walks softly. The buttons on the right jump, run and use things. Drag on the right to look around; tap the little map to open the big one.",
+          "tr": "Yürümek için sol başparmağını ekranın sol yarısına koyup beliren kolu it; az itersen usulca yürürsün. Sağdaki düğmeler zıplatır, koşturur ve kullanır. Çevrene bakmak için ekranın sağ yarısını sürükle, büyük haritayı açmak için küçük haritaya dokun."
+        },
+        "mouse": {
+          "en": "Hold a button and drag to look around; click the little map to open the island map.",
+          "tr": "Çevrene bakmak için düğmeyi basılı tutup sürükle; ada haritasını açmak için küçük haritaya tıkla."
+        }
+      },
+      "tips": [
+        {
+          "en": "Animals shy away from runners. Stand still a few steps away and a curious one walks up to you.",
+          "tr": "Hayvanlar koşandan ürker. Birkaç adım ötede dur ve kıpırdama: meraklanan hayvan yanına gelir ve dostun olur."
+        },
+        {
+          "en": "Golden acorns and lit stones lengthen your breath: gather a few before the high cliffs of the peak.",
+          "tr": "Her altın palamut ve yaktığın her taş nefesini uzatır; zirvenin yüksek uçurumlarından önce birkaç palamut bul."
+        },
+        {
+          "en": "Helping a camper brings three fireflies at once, the quickest way to fill the lantern.",
+          "tr": "Bir kampçıya yardım etmek tek seferde üç ateşböceği kazandırır; yeni bir bölgede feneri doldurmanın en hızlı yolu budur."
+        },
+        {
+          "en": "Falling from high up? Open the leaf or aim for water.",
+          "tr": "Yüksekten düşerken yaprağını aç ya da suya doğru yönel; ikisinde de canın yanmaz."
+        },
+        {
+          "en": "Angry bees give up as soon as you jump into water or get far enough away.",
+          "tr": "Kızan arılar suya atladığında ya da yeterince uzaklaştığında peşini bırakır."
+        }
+      ],
+      "features": [
+        {
+          "en": "One seamless island with seven places to discover, from Palm Shore to Lantern Peak",
+          "tr": "Palmiye Kıyısı'ndan Fener Zirvesi'ne, keşfedilecek yedi bölgeli kesintisiz bir ada"
+        },
+        {
+          "en": "Climb, swim, glide, paddle a canoe and ride a horse",
+          "tr": "Tırman, yüz, süzül, kano kullan ve ata bin"
+        },
+        {
+          "en": "79 fireflies, 12 golden acorns, 10 chests and 6 animal friends to find",
+          "tr": "Bulunacak 79 ateşböceği, 12 altın palamut, 10 sandık ve 6 hayvan dost"
+        },
+        {
+          "en": "Six campers with tasks: three hunts and three ring courses against the clock",
+          "tr": "Altı kampçıdan altı görev: üç arama ve süreye karşı üç halka parkuru"
+        },
+        {
+          "en": "Day turns to night, and your journey is saved as you go",
+          "tr": "Gündüz geceye döner, yolculuğun sen ilerledikçe kaydedilir"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Do I have to finish in one sitting?",
+            "tr": "Oyunu tek oturuşta bitirmem gerekiyor mu?"
+          },
+          "a": {
+            "en": "No. The journey is saved as you go, and PLAY offers to continue where you left off.",
+            "tr": "Hayır. Yolculuğun kamplarda, taşlarda, sandıklarda ve yürürken sık sık kaydedilir. Geri döndüğünde OYNA'ya basınca kaldığın yerden devam edebilirsin."
+          }
+        },
+        {
+          "q": {
+            "en": "How can I lose?",
+            "tr": "Oyun nasıl kaybedilir?"
+          },
+          "a": {
+            "en": "By running out of hearts (long falls, bees, rolling boulders and deep water take them) or by letting the eighth day pass with the Great Tree still dark.",
+            "tr": "Kalplerin biterse (yüksekten düşmek, arılar, yuvarlanan kayalar ve derin su kalp götürür) ya da sekizinci şenlik günü Büyük Ağaç yanmadan geçerse kaybedersin."
+          }
+        },
+        {
+          "q": {
+            "en": "Is there an easy mode?",
+            "tr": "Kolay mod var mı?"
+          },
+          "a": {
+            "en": "Yes: fourteen days, five hearts, slower bees and softer landings. Easy journeys stay off the leaderboard.",
+            "tr": "Var. Kolay modda on dört günün ve beş kalbin olur, arılar daha yavaştır, düşüşler de daha az can yakar. Kolay yolculuklar alıştırma sayılır, sıralamaya girmez."
+          }
+        },
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puan nasıl kazanılır?"
+          },
+          "a": {
+            "en": "Everything you find or finish counts, from 50 for a firefly to 800 for a stone and 3000 for the Great Tree. If you light the tree early, each day to spare adds 400 and each heart left 150.",
+            "tr": "Bulduğun ve bitirdiğin her şey puan getirir: ateşböceği 50, fener taşı 800, Büyük Ağaç 3000. Ağacı erken yakarsan artan her gün 400, kalan her kalp 150 puan ekler."
+          }
+        }
+      ]
+    },
     "fish-frenzy": {
       "about": {
         "en": "Fish Frenzy is an eat-or-be-eaten game played sideways across a coral reef. You start each level as a small fish among other fish of every size. Anything clearly smaller than you is food; anything clearly bigger than you glows red, and touching it costs a life. Fish close to your own size are left alone by both sides.\n\nEvery fish you eat makes you a little larger, which turns yesterday's threats into today's meals. The GROWTH bar at the top shows how close you are to the size that clears the level. Reach it and the reef empties, you shrink back to your starting size and the next level begins, with a slightly larger target and a sea that holds more fish, more of them big.\n\nFrom level 2 the reef changes. Small fish dart away when you approach, pufferfish swell up as you come near, and sharks start to charge across the screen after a red warning on the side they come from. From level 3 a shark also bends toward you as it passes. You have three lives for the whole game.",
