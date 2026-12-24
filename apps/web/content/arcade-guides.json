@@ -8809,6 +8809,134 @@
         }
       ]
     },
+    "purple-sector": {
+      "about": {
+        "en": "Purple Sector is a 3D open-wheel racing game on eight original circuits. You line up in a field of twelve, brake where the racing line turns red, slip into the tow of the car ahead and dive down the inside. The name comes from the timing screen: a sector turns purple when nobody has driven it faster than you.\n\nThere are three ways to drive. A season is eight rounds, each with a qualifying lap, a starting grid and a three-lap race; it is saved after every round, so you can take it one evening at a time. A quick race is set up your way: circuit, 3, 5 or 8 laps, weather and tyres. Hot laps give you an empty road, soft tyres and the ghost of your own best lap.\n\nBehind the wheel it stays simple, but there is plenty to think about. Tyres wear, rain can come or stop in the middle of a race, a hard knock costs grip, and a pit stop puts everything right at the price of a few places.",
+        "tr": "Mor Sektör, sekiz özgün pistte geçen 3D bir açık tekerlekli yarış oyunu. On iki arabalık bir gridde yerini alırsın; yarış çizgisi kırmızıya döndüğünde fren yapar, öndeki arabanın hava koridoruna girer ve içeriden geçersin. Oyun adını zaman ekranından alır: bir sektörü senden hızlı geçen yoksa o sektör mor yanar.\n\nÜç farklı şekilde yarışabilirsin. Sezon sekiz yarıştan oluşur; her birinde bir sıralama turu, başlangıç dizilişi ve üç turluk bir yarış vardır. Her yarıştan sonra kaydedildiği için istediğin zaman kaldığın yerden sürdürürsün. Hızlı Yarış'ta pisti, tur sayısını (3, 5 ya da 8), havayı ve lastiği sen seçersin. Hızlı Tur'da ise pist boştur, lastikler yumuşaktır ve yanında kendi en iyi turunun hayaleti gider.\n\nSürmek kolaydır ama düşünecek çok şey vardır. Lastikler aşınır, yağmur yarışın ortasında başlayabilir ya da dinebilir, sert bir çarpma tutunmayı azaltır. Pit bunların hepsini düzeltir, karşılığında birkaç sıra kaybettirir."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY and choose Season, Quick Race or Hot Lap in the garage. Your team and the driving aids are here too.",
+          "tr": "OYNA'ya bas, garajda Sezon, Hızlı Yarış ya da Hızlı Tur'u seç. Takımını ve sürüş yardımlarını da burada ayarlarsın."
+        },
+        {
+          "en": "In a season, set one flying lap for your place on the grid. If you skip it, you start last.",
+          "tr": "Sezonda önce tek bir uçan turla başlangıç yerini belirle. Bu turu atlarsan son sıradan başlarsın."
+        },
+        {
+          "en": "Five red lights come on one by one. Open the throttle the moment they go out; too early and the wheels spin.",
+          "tr": "Beş kırmızı ışık teker teker yanar. Söndükleri anda gaza bas; erken basarsan tekerlekler patinaj yapar."
+        },
+        {
+          "en": "Follow the line on the road: green means go, amber and red mean you are too fast for the bend ahead.",
+          "tr": "Yoldaki çizgiyi izle: yeşilde gaza devam et, sarı ve kırmızı ise önündeki viraj için fazla hızlı olduğunu söyler."
+        },
+        {
+          "en": "Use the boost on the straights and fill the battery again by braking. Within a second of the car ahead the rear wing opens by itself.",
+          "tr": "Takviyeyi düzlüklerde kullan; batarya fren yaptıkça yeniden dolar. Öndeki arabaya bir saniyeden fazla yaklaşınca arka kanat kendiliğinden açılır."
+        },
+        {
+          "en": "Call a pit stop when the tyres are worn, the road turns wet or the car is damaged. The car turns in and drives the pit lane on its own.",
+          "tr": "Lastikler bitince, yol ıslanınca ya da araba hasar alınca pit çağır. Araba pit yoluna kendisi girer ve orayı kendisi geçer."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Up or W is the throttle, Down or S the brake, Left and Right (or A and D) steer. Space uses the boost. 1, 2, 3 and 4 call a pit stop for soft, medium, hard or rain tyres; the same key again cancels it. C changes the camera, B looks back, R puts you back on the road, Esc pauses. With manual gears, Q and E shift.",
+          "tr": "Yukarı ok ya da W gaz, Aşağı ok ya da S fren, Sol ve Sağ ok (ya da A ve D) direksiyon. Boşluk takviyeyi kullanır. 1, 2, 3 ve 4 yumuşak, orta, sert ve yağmur lastiği için pit çağırır; aynı tuşa bir daha basarsan pit iptal olur. C kamerayı değiştirir, B arkaya bakar, R seni piste döndürür, Esc duraklatır. Manuel viteste Q ve E vites değiştirir."
+        },
+        "touch": {
+          "en": "Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, picked on the menu. On the right are the green throttle, the red brake and the boost. The blue button opens the four tyres for a pit stop, the camera button changes the view.",
+          "tr": "Sol başparmağınla yön ver: oklar, ekrandaki direksiyon ya da telefonu eğmek; seçim menüde. Sağda yeşil gaz, kırmızı fren ve takviye düğmesi vardır. Mavi düğme pit için dört lastiği açar, kamera düğmesi görüş açısını değiştirir."
+        }
+      },
+      "tips": [
+        {
+          "en": "Brake in a straight line and early, then turn. A slow entry with an early throttle beats a fast entry that runs wide.",
+          "tr": "Frenini düz giderken ve erken yap, sonra dön. Yavaş girip erken gaza basmak, hızlı girip dışarı savrulmaktan iyidir."
+        },
+        {
+          "en": "Stay in the tow until the last moment on the straight, then pull out and spend the battery to finish the pass.",
+          "tr": "Düzlükte son ana kadar öndekinin hava koridorunda kal, sonra yana çıkıp geçişi takviyeyle tamamla."
+        },
+        {
+          "en": "Soft tyres are the quickest over three laps. In a race of eight laps they need a stop, while hard tyres go the whole way.",
+          "tr": "Üç turluk yarışta en hızlısı yumuşak lastiktir. Sekiz turda yumuşak lastik pit ister, sert lastik ise sonuna kadar gider."
+        },
+        {
+          "en": "When it starts to rain, do not wait for the road to be soaked: rain tyres grip far better as soon as it is wet.",
+          "tr": "Yağmur başlayınca yolun iyice ıslanmasını bekleme: zemin ıslanır ıslanmaz yağmur lastiği çok daha iyi tutunur."
+        },
+        {
+          "en": "Keep your wheels inside the white lines. Every third warning in a race costs three seconds, and a hot lap is deleted.",
+          "tr": "Tekerleklerini beyaz çizgilerin içinde tut. Yarışta her üçüncü uyarı üç saniyeye mal olur, hızlı turda ise tur silinir."
+        }
+      ],
+      "features": [
+        {
+          "en": "Eight original circuits, from a night city to a mountain pass",
+          "tr": "Gece şehrinden dağ geçidine sekiz özgün pist"
+        },
+        {
+          "en": "A season saved after every round, quick races and hot laps, each with its own leaderboard",
+          "tr": "Her yarıştan sonra kaydedilen sezon, hızlı yarış ve hızlı tur; her birinin kendi sıralaması var"
+        },
+        {
+          "en": "Four tyres that wear, automatic pit stops and weather that changes",
+          "tr": "Aşınan dört lastik, otomatik pit yolu ve değişen hava"
+        },
+        {
+          "en": "Eleven rivals with their own pace and nerve",
+          "tr": "Her birinin hızı ve cesareti farklı on bir rakip"
+        },
+        {
+          "en": "Four cameras, including the cockpit",
+          "tr": "Kokpit dahil dört kamera"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Is there an easier way to start?",
+            "tr": "Yeni başlayanlar için daha kolay bir seçenek var mı?"
+          },
+          "a": {
+            "en": "Yes. Pick EASY on the menu: the rivals are slower and make more mistakes, your car grips better and the start never spins the wheels. Easy runs do not count for the leaderboards. In both levels the garage lets you keep the full racing line and the brake help.",
+            "tr": "Evet. Menüden KOLAY'ı seç: rakipler yavaşlar ve daha çok hata yapar, araban daha iyi tutunur, kalkışta patinaj olmaz. Kolay yarışlar sıralamaya girmez. Yarış çizgisini ve fren yardımını iki zorlukta da garajdan açık tutabilirsin."
+          }
+        },
+        {
+          "q": {
+            "en": "Do I have to finish a season in one go?",
+            "tr": "Sezonu tek seferde bitirmem gerekiyor mu?"
+          },
+          "a": {
+            "en": "No. The season is saved in your browser after qualifying and after every race. Leave whenever you like; the garage shows the round you are on, and a race you left is simply driven again.",
+            "tr": "Hayır. Sezon, sıralama turundan ve her yarıştan sonra tarayıcına kaydedilir. İstediğin zaman çık; garaj kaçıncı yarışta olduğunu gösterir, yarım bıraktığın yarışı baştan sürersin."
+          }
+        },
+        {
+          "q": {
+            "en": "How are points scored?",
+            "tr": "Puanlar nasıl hesaplanıyor?"
+          },
+          "a": {
+            "en": "A win gives 30 season points and twelfth place 1, with one more for the fastest lap and one for the front of the grid; your season score is a hundred times the total. A quick race adds points for places gained, a clean race and your lap pace. Hot laps are scored by how close you come to the ideal lap.",
+            "tr": "Birincilik 30, on ikincilik 1 sezon puanı getirir; en hızlı tur ve sıralama birinciliği birer puan daha ekler. Sezon skorun toplamın yüz katıdır. Hızlı Yarış'ta kazandığın yerler, temiz yarış ve tur hızın da puan verir. Hızlı Tur'da ise ideal tura ne kadar yaklaştığın sayılır."
+          }
+        },
+        {
+          "q": {
+            "en": "Do the teams have different cars?",
+            "tr": "Takımların arabaları farklı mı?"
+          },
+          "a": {
+            "en": "Only in colour. All twelve cars have the same grip and engine, so the team you choose is a matter of taste; the difference is in the driving.",
+            "tr": "Yalnızca renkleri farklı. On iki arabanın tutunması ve motoru aynıdır; takım seçimi tamamen zevk meselesi, farkı sürüş yaratır."
+          }
+        }
+      ]
+    },
     "putt-park": {
       "about": {
         "en": "Putt Park is 3D mini golf on two floating courses. The Meadow Course (holes 1–9) starts gently with bumps, ramps, an island green, a windmill and a gap jump; the Castle Course (holes 10–18) adds twin tunnels, a moat, sliding gates, a sweeping bar, ramparts and a final par 5 in the King's Court. Pick one course or play all 18 holes in a row.\n\nEach hole opens with a card showing its name, par, stroke limit and a short tip from the designer. You putt as many times as you need, but every hole has a limit of par plus four strokes; reach it without sinking the ball and the hole ends with no points. Rolling into the water or off the course costs a penalty stroke and puts the ball back where you last hit it.\n\nPoints follow golf's own names: 100 for par, 150 for a birdie, 200 for an eagle, 250 for an albatross and 300 for a hole in one, down to 60 for a bogey, 30 for a double bogey and 10 for anything worse. A scorecard after each hole keeps the running total. Finish the round in its total par or fewer strokes and it counts as a win; over par you still keep every point.",

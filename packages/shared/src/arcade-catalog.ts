@@ -1479,6 +1479,35 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'purple-sector',
+    title: { en: 'Purple Sector', tr: 'Mor Sektör' },
+    description: {
+      en: 'An open-wheel season over eight circuits: set a qualifying lap, pass eleven rivals, pick your tyres and your moment to pit. Changing rain, a boost battery and a purple time to chase in every sector.',
+      tr: 'Açık tekerlekli yarış arabasıyla sekiz pistlik bir sezon: sıralama turunu at, on bir rakibi geç, lastiğini ve pit zamanını doğru seç. Yağmur, takviye bataryası ve her sektörde mor süre avı.',
+    },
+    category: 'sports',
+    categories: ['sports', 'action', 'arcade'],
+    tags: ['purple', 'sector', 'retro'],
+    orientation: 'any',
+    input: ['touch', 'keyboard', 'mouse'],
+    scoring: {
+      metric: 'points',
+      order: 'desc',
+      format: 'number',
+      label: { en: 'Score', tr: 'Puan' },
+      minDurationMs: 60000,
+      maxPerSecond: 1000,
+      maxScore: 25600,
+    },
+    boards: [
+      { id: 'season', title: { en: 'Season', tr: 'Sezon' } },
+      { id: 'race', title: { en: 'Quick Race', tr: 'Hızlı Yarış' } },
+      { id: 'trial', title: { en: 'Hot Lap', tr: 'Hızlı Tur' } },
+    ],
+    addedAt: '2026-12-24',
+    portraitCards: true,
+  }),
+  arcadeGame({
     slug: 'putt-park',
     title: { en: 'Putt Park', tr: 'Golf Parkı' },
     description: {
