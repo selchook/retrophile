@@ -1488,7 +1488,7 @@ export const ARCADE_GAMES: SeedGame[] = [
     category: 'sports',
     categories: ['sports', 'action', 'arcade'],
     tags: ['purple', 'sector', 'retro'],
-    orientation: 'any',
+    orientation: 'landscape',
     input: ['touch', 'keyboard', 'mouse'],
     scoring: {
       metric: 'points',
@@ -1504,9 +1504,8 @@ export const ARCADE_GAMES: SeedGame[] = [
       { id: 'race', title: { en: 'Quick Race', tr: 'Hızlı Yarış' } },
       { id: 'trial', title: { en: 'Hot Lap', tr: 'Hızlı Tur' } },
     ],
-    version: '1.1.0',
+    version: '1.1.1',
     addedAt: '2026-12-24',
-    portraitCards: true,
   }),
   arcadeGame({
     slug: 'putt-park',

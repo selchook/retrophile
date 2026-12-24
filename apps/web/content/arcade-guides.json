@@ -8846,8 +8846,8 @@
           "tr": "Yukarı ok ya da W gaz, Aşağı ok ya da S fren, Sol ve Sağ ok (ya da A ve D) direksiyon. Boşluk takviyeyi kullanır. 1, 2, 3 ve 4 yumuşak, orta, sert ve yağmur lastiği için pit çağırır; aynı tuşa bir daha basarsan pit iptal olur. C kamerayı değiştirir, B arkaya bakar, R seni piste döndürür, Esc duraklatır. Manuel viteste Q ve E vites değiştirir."
         },
         "touch": {
-          "en": "Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, picked on the menu. On the right are the green throttle, the red brake and the boost. The blue button opens the four tyres for a pit stop, the camera button changes the view.",
-          "tr": "Sol başparmağınla yön ver: oklar, ekrandaki direksiyon ya da telefonu eğmek; seçim menüde. Sağda yeşil gaz, kırmızı fren ve takviye düğmesi vardır. Mavi düğme pit için dört lastiği açar, kamera düğmesi görüş açısını değiştirir."
+          "en": "Hold the phone sideways. Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, picked on the menu. On the right are the green throttle, the red brake and the boost. The blue button opens the four tyres for a pit stop, the camera button changes the view.",
+          "tr": "Telefonu yan tut. Sol başparmağınla yön ver: oklar, ekrandaki direksiyon ya da telefonu eğmek; seçim menüde. Sağda yeşil gaz, kırmızı fren ve takviye düğmesi vardır. Mavi düğme pit için dört lastiği açar, kamera düğmesi görüş açısını değiştirir."
         }
       },
       "tips": [
