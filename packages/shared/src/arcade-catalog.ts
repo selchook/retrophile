@@ -762,7 +762,7 @@ export const ARCADE_GAMES: SeedGame[] = [
     tags: ['gem', 'match', 'retro'],
     orientation: 'any',
     input: ['touch', 'keyboard', 'mouse'],
-    version: '1.5.3',
+    version: '1.6.0',
     featured: true,
     portraitCards: true,
   }),
