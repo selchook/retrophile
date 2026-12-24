@@ -3967,8 +3967,8 @@
     },
     "firefly-isle": {
       "about": {
-        "en": "Firefly Isle is an open-world 3D adventure on one large island. Last night's storm blew the fireflies all over it, and without them the lanterns are dark and the festival cannot begin. You set off from the beach with an empty lantern and eight days to put that right.\n\nThe whole island is open from the first step. Climb any cliff while your breath lasts, swim across the bays, take a canoe or ride a horse. Five fireflies light a lantern stone, and the first stone gives you a leaf that works like a glider. The order in which you visit the six regions round Lantern Peak is up to you.\n\nThere is nobody to fight. Campers need a hand with a lost dog, runaway pumpkins or a pot of soup, shy animals become friends if you give them time, and hills and islets hide golden acorns and chests. When all six stones shine, bring twelve more fireflies to the Great Lantern Tree on the summit and the festival starts.",
-        "tr": "Ateşböceği Adası, kocaman tek bir adada geçen açık dünya bir 3D macera oyunu. Dün geceki fırtına ateşböceklerini adanın her köşesine savurdu; onlar olmayınca fenerler karanlık, şenlik de başlayamıyor. Kumsaldan boş bir fenerle yola çıkıyorsun ve işleri düzeltmek için sekiz günün var.\n\nAda ilk adımdan itibaren tümüyle açık. İster patikaları izle ister kendi yolunu çiz: nefesin yettikçe her uçuruma tırmanabilir, her koyda yüzebilirsin; kıyıda kanolar, çayırlarda atlar seni bekler. Beş ateşböceği bir fener taşını yakar, yaktığın ilk taş da sana havada süzülmeni sağlayan bir yaprak verir. Fener Zirvesi'nin çevresindeki altı bölgeyi hangi sırayla gezeceğin sana kalmış.\n\nBu adada dövüşülecek kimse yok. Karşına çıkan kampçılar kayıp bir köpek, yuvarlanıp giden balkabakları ya da bir tencere çorba için yardım ister; ürkek hayvanlar sabırlı davranırsan dostun olur; tepeler, adacıklar ve kayalıklar altın palamutlar ve sandıklar saklar. Altı taş da parlayınca zirvedeki Büyük Fener Ağacı'na on iki ateşböceği daha götür, şenlik başlasın."
+        "en": "Firefly Isle is an open-world 3D adventure on one large island. Last night's storm blew the fireflies all over it, and without them the lanterns are dark and the festival cannot begin. You set off from the beach with an empty lantern and eight days to put that right.\n\nThe whole island is open from the first step. Follow the paths or hop up the ledges to the high places, swim across the bays, take a canoe or ride a horse. Five fireflies light a lantern stone, and the first stone gives you a leaf that works like a glider. The order in which you visit the six regions round Lantern Peak is up to you.\n\nThere is nobody to fight. Campers need a hand with a lost dog, runaway pumpkins or a pot of soup, shy animals become friends if you give them time, and hills and islets hide golden acorns and chests. When all six stones shine, bring twelve more fireflies to the Great Lantern Tree on the summit and the festival starts.",
+        "tr": "Ateşböceği Adası, kocaman tek bir adada geçen açık dünya bir 3D macera oyunu. Dün geceki fırtına ateşböceklerini adanın her köşesine savurdu; onlar olmayınca fenerler karanlık, şenlik de başlayamıyor. Kumsaldan boş bir fenerle yola çıkıyorsun ve işleri düzeltmek için sekiz günün var.\n\nAda ilk adımdan itibaren tümüyle açık. İster patikaları izle ister kendi yolunu çiz: basamak basamak zıplayarak yükseklere çıkabilir, nefesin yettikçe koylarda yüzebilirsin; kıyıda kanolar, çayırlarda atlar seni bekler. Beş ateşböceği bir fener taşını yakar, yaktığın ilk taş da sana havada süzülmeni sağlayan bir yaprak verir. Fener Zirvesi'nin çevresindeki altı bölgeyi hangi sırayla gezeceğin sana kalmış.\n\nBu adada dövüşülecek kimse yok. Karşına çıkan kampçılar kayıp bir köpek, yuvarlanıp giden balkabakları ya da bir tencere çorba için yardım ister; ürkek hayvanlar sabırlı davranırsan dostun olur; tepeler, adacıklar ve kayalıklar altın palamutlar ve sandıklar saklar. Altı taş da parlayınca zirvedeki Büyük Fener Ağacı'na on iki ateşböceği daha götür, şenlik başlasın."
       },
       "howToPlay": [
         {
@@ -3980,8 +3980,8 @@
           "tr": "Ateşböceklerinin içinden geçerek onları topla. Fenerinde beş tane olunca mavi ışık sütununu izle ve fener taşını yak."
         },
         {
-          "en": "Walk against a cliff to climb it. The ring beside you is your breath: reach a ledge before it runs out.",
-          "tr": "Uçuruma doğru yürürsen tırmanmaya başlarsın. Yanındaki halka nefesindir: o bitmeden bir düzlüğe ulaş."
+          "en": "High walls cannot be climbed: look for a path or a flight of ledges. Walk against a low ledge and you hop up it. The ring beside you is your breath, used up by running and swimming.",
+          "tr": "Yüksek duvarlara tırmanılmaz; bir patika ya da basamak ara. Alçak bir basamağa doğru yürürsen üstüne zıplarsın. Yanındaki halka nefesindir: koşarken ve yüzerken azalır."
         },
         {
           "en": "After the first stone, jump again in the air to open the leaf and glide. White swirls of warm wind lift you up.",
@@ -3998,8 +3998,8 @@
       ],
       "controls": {
         "keyboard": {
-          "en": "WASD or the arrows move, Space jumps (again in the air: the leaf), Shift or X runs, F or J talks, lights, rides and lets go. Q and E turn the camera, C puts it behind you, M opens the map, Esc pauses.",
-          "tr": "WASD ya da ok tuşları yürütür, Boşluk zıplatır (havada bir daha: yaprak), Shift ya da X koşturur, F ya da J ile konuşur, taş yakar, ata biner ve tutunduğun yeri bırakırsın. Q ve E kamerayı çevirir, C arkana alır, M haritayı açar, Esc oyunu durdurur."
+          "en": "WASD or the arrows move, Space jumps (again in the air: the leaf), Shift or X runs, F or J talks, lights and rides. Q and E turn the camera, C puts it behind you, M opens the map, Esc pauses.",
+          "tr": "WASD ya da ok tuşları yürütür, Boşluk zıplatır (havada bir daha: yaprak), Shift ya da X koşturur, F ya da J ile konuşur, taş yakar ve ata binersin. Q ve E kamerayı çevirir, C arkana alır, M haritayı açar, Esc oyunu durdurur."
         },
         "touch": {
           "en": "Walk with the floating stick under your left thumb; a light push walks softly. The buttons on the right jump, run and use things. Drag on the right to look around; tap the little map to open the big one.",
@@ -4016,8 +4016,8 @@
           "tr": "Hayvanlar koşandan ürker. Birkaç adım ötede dur ve kıpırdama: meraklanan hayvan yanına gelir ve dostun olur."
         },
         {
-          "en": "Golden acorns and lit stones lengthen your breath: gather a few before the high cliffs of the peak.",
-          "tr": "Her altın palamut ve yaktığın her taş nefesini uzatır; zirvenin yüksek uçurumlarından önce birkaç palamut bul."
+          "en": "Golden acorns and lit stones lengthen your breath, so you can run and swim for longer.",
+          "tr": "Her altın palamut ve yaktığın her taş nefesini uzatır; böylece daha uzun koşar ve yüzersin."
         },
         {
           "en": "Helping a camper brings three fireflies at once, the quickest way to fill the lantern.",
@@ -4026,6 +4026,10 @@
         {
           "en": "Falling from high up? Open the leaf or aim for water.",
           "tr": "Yüksekten düşerken yaprağını aç ya da suya doğru yönel; ikisinde de canın yanmaz."
+        },
+        {
+          "en": "Pebbles trickling over an edge and a red sign mean a boulder is about to come down. Wait until it has rolled past, then go on.",
+          "tr": "Yukarıdan çakıl dökülüyor ve kırmızı işaret beliriyorsa bir kaya kopmak üzere demektir. Yuvarlanıp geçmesini bekle, sonra yoluna devam et."
         },
         {
           "en": "Angry bees give up as soon as you jump into water or get far enough away.",
@@ -4038,8 +4042,8 @@
           "tr": "Palmiye Kıyısı'ndan Fener Zirvesi'ne, keşfedilecek yedi bölgeli kesintisiz bir ada"
         },
         {
-          "en": "Climb, swim, glide, paddle a canoe and ride a horse",
-          "tr": "Tırman, yüz, süzül, kano kullan ve ata bin"
+          "en": "Jump, swim, glide, paddle a canoe and ride a horse",
+          "tr": "Zıpla, yüz, süzül, kano kullan ve ata bin"
         },
         {
           "en": "79 fireflies, 12 golden acorns, 10 chests and 6 animal friends to find",

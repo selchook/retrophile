@@ -697,8 +697,8 @@ export const ARCADE_GAMES: SeedGame[] = [
     slug: 'firefly-isle',
     title: { en: 'Firefly Isle', tr: 'Ateşböceği Adası' },
     description: {
-      en: 'A storm has scattered the fireflies over a whole island. Walk, climb, swim, glide, ride and paddle to find them, light the six lantern stones, make friends and wake the Great Lantern Tree before festival night has passed.',
-      tr: "Fırtınanın dağıttığı ateşböceklerini koca bir adada ara: yürü, tırman, yüz, süzül, ata ve kanoya bin. Altı fener taşını yak, dostlar edin ve şenlik gecesi geçmeden Büyük Fener Ağacı'nı uyandır.",
+      en: 'A storm has scattered the fireflies over a whole island. Walk, jump, swim, glide, ride and paddle to find them, light the six lantern stones, make friends and wake the Great Lantern Tree before festival night has passed.',
+      tr: "Fırtınanın dağıttığı ateşböceklerini koca bir adada ara: yürü, zıpla, yüz, süzül, ata ve kanoya bin. Altı fener taşını yak, dostlar edin ve şenlik gecesi geçmeden Büyük Fener Ağacı'nı uyandır.",
     },
     category: 'action',
     categories: ['action', 'casual', 'arcade'],
@@ -714,6 +714,7 @@ export const ARCADE_GAMES: SeedGame[] = [
       maxPerSecond: 3000,
       maxScore: 25000,
     },
+    version: '1.1.0',
     addedAt: '2026-12-24',
     portraitCards: true,
   }),
