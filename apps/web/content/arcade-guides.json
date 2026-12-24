@@ -8811,13 +8811,13 @@
     },
     "purple-sector": {
       "about": {
-        "en": "Purple Sector is a 3D open-wheel racing game on eight original circuits. You line up in a field of twelve, brake where the racing line turns red, slip into the tow of the car ahead and dive down the inside. The name comes from the timing screen: a sector turns purple when nobody has driven it faster than you.\n\nThere are three ways to drive. A season is eight rounds, each with a qualifying lap, a starting grid and a three-lap race; it is saved after every round, so you can take it one evening at a time. A quick race is set up your way: circuit, 3, 5 or 8 laps, weather and tyres. Hot laps give you an empty road, soft tyres and the ghost of your own best lap.\n\nBehind the wheel it stays simple, but there is plenty to think about. Tyres wear, rain can come or stop in the middle of a race, a hard knock costs grip, and a pit stop puts everything right at the price of a few places.",
-        "tr": "Mor Sektör, sekiz özgün pistte geçen 3D bir açık tekerlekli yarış oyunu. On iki arabalık bir gridde yerini alırsın; yarış çizgisi kırmızıya döndüğünde fren yapar, öndeki arabanın hava koridoruna girer ve içeriden geçersin. Oyun adını zaman ekranından alır: bir sektörü senden hızlı geçen yoksa o sektör mor yanar.\n\nÜç farklı şekilde yarışabilirsin. Sezon sekiz yarıştan oluşur; her birinde bir sıralama turu, başlangıç dizilişi ve üç turluk bir yarış vardır. Her yarıştan sonra kaydedildiği için istediğin zaman kaldığın yerden sürdürürsün. Hızlı Yarış'ta pisti, tur sayısını (3, 5 ya da 8), havayı ve lastiği sen seçersin. Hızlı Tur'da ise pist boştur, lastikler yumuşaktır ve yanında kendi en iyi turunun hayaleti gider.\n\nSürmek kolaydır ama düşünecek çok şey vardır. Lastikler aşınır, yağmur yarışın ortasında başlayabilir ya da dinebilir, sert bir çarpma tutunmayı azaltır. Pit bunların hepsini düzeltir, karşılığında birkaç sıra kaybettirir."
+        "en": "Purple Sector is a 3D open-wheel racing game on eight original circuits. You line up in a field of twelve, brake where the racing line turns red, slip into the tow of the car ahead and dive down the inside. The name comes from the timing screen: a sector turns purple when nobody has driven it faster than you.\n\nA season is eight rounds, each with a qualifying lap, a starting grid and a three-lap race. A quick race is set up your way: circuit, 3, 5 or 8 laps, weather and tyres. Hot laps give you an empty road and the ghost of your own best lap. Online, you and a friend race among ten computer rivals.\n\nThere is plenty to think about behind the wheel. Tyres wear, rain can come or stop in the middle of a race, and in Adaptive a crash has consequences: a front wing breaks, a tyre loses its air, the suspension bends. A pit stop puts everything right at the price of a few places.",
+        "tr": "Mor Sektör, sekiz özgün pistte geçen 3D bir açık tekerlekli yarış oyunu. On iki arabalık bir gridde yerini alırsın; yarış çizgisi kırmızıya döndüğünde fren yapar, öndeki arabanın hava koridoruna girer ve içeriden geçersin. Oyun adını zaman ekranından alır: bir sektörü senden hızlı geçen yoksa o sektör mor yanar.\n\nSezon sekiz yarıştan oluşur; her birinde bir sıralama turu, başlangıç dizilişi ve üç turluk bir yarış vardır. Hızlı Yarış'ta pisti, tur sayısını (3, 5 ya da 8), havayı ve lastiği sen seçersin. Hızlı Tur'da pist boştur, yanında kendi en iyi turunun hayaleti gider. Çevrimiçi yarışta arkadaşınla birlikte on bilgisayar rakibe karşı sürersin.\n\nDireksiyon başında düşünecek çok şey vardır. Lastikler aşınır, yağmur yarışın ortasında başlayabilir ya da dinebilir. Adaptif'te kazaların da bedeli var: ön kanat kırılır, lastik patlar, süspansiyon eğilir. Pit bunların hepsini düzeltir, karşılığında birkaç sıra kaybettirir."
       },
       "howToPlay": [
         {
-          "en": "Press PLAY and choose Season, Quick Race or Hot Lap in the garage. Your team and the driving aids are here too.",
-          "tr": "OYNA'ya bas, garajda Sezon, Hızlı Yarış ya da Hızlı Tur'u seç. Takımını ve sürüş yardımlarını da burada ayarlarsın."
+          "en": "Press PLAY and choose Season, Quick Race or Hot Lap in the garage. Your team and the driving aids are here too. The switch beside PLAY picks Easy or Adaptive.",
+          "tr": "OYNA'ya bas, garajda Sezon, Hızlı Yarış ya da Hızlı Tur'u seç. Takımını ve sürüş yardımlarını da burada ayarlarsın. OYNA'nın yanındaki düğme Kolay ile Adaptif arasında geçiş yapar."
         },
         {
           "en": "In a season, set one flying lap for your place on the grid. If you skip it, you start last.",
@@ -8836,14 +8836,14 @@
           "tr": "Takviyeyi düzlüklerde kullan; batarya fren yaptıkça yeniden dolar. Öndeki arabaya bir saniyeden fazla yaklaşınca arka kanat kendiliğinden açılır."
         },
         {
-          "en": "Call a pit stop when the tyres are worn, the road turns wet or the car is damaged. The car turns in and drives the pit lane on its own.",
-          "tr": "Lastikler bitince, yol ıslanınca ya da araba hasar alınca pit çağır. Araba pit yoluna kendisi girer ve orayı kendisi geçer."
+          "en": "Call a pit stop when the tyres are worn, the road turns wet or the car is damaged. The car turns in and drives the pit lane on its own; repairs take a few seconds longer.",
+          "tr": "Lastikler bitince, yol ıslanınca ya da araba hasar alınca pit çağır. Araba pit yoluna kendisi girer ve orayı kendisi geçer; onarım varsa duruş birkaç saniye uzar."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Up or W is the throttle, Down or S the brake, Left and Right (or A and D) steer. Space uses the boost. 1, 2, 3 and 4 call a pit stop for soft, medium, hard or rain tyres; the same key again cancels it. C changes the camera, B looks back, R puts you back on the road, Esc pauses. With manual gears, Q and E shift.",
-          "tr": "Yukarı ok ya da W gaz, Aşağı ok ya da S fren, Sol ve Sağ ok (ya da A ve D) direksiyon. Boşluk takviyeyi kullanır. 1, 2, 3 ve 4 yumuşak, orta, sert ve yağmur lastiği için pit çağırır; aynı tuşa bir daha basarsan pit iptal olur. C kamerayı değiştirir, B arkaya bakar, R seni piste döndürür, Esc duraklatır. Manuel viteste Q ve E vites değiştirir."
+          "en": "Up or W is the throttle, Down or S the brake, Left and Right (or A and D) steer. Space uses the boost. 1, 2, 3 and 4 call a pit stop for soft, medium, hard or rain tyres; the same key again cancels it. C changes the camera, B looks back, R puts you back on the road, Esc pauses. With manual gears, Q and E shift. In an online race T opens the quick chat.",
+          "tr": "Yukarı ok ya da W gaz, Aşağı ok ya da S fren, Sol ve Sağ ok (ya da A ve D) direksiyon. Boşluk takviyeyi kullanır. 1, 2, 3 ve 4 yumuşak, orta, sert ve yağmur lastiği için pit çağırır; aynı tuşa bir daha basarsan pit iptal olur. C kamerayı değiştirir, B arkaya bakar, R seni piste döndürür, Esc duraklatır. Manuel viteste Q ve E vites değiştirir. Çevrimiçi yarışta T hızlı sohbeti açar."
         },
         "touch": {
           "en": "Hold the phone sideways. Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, picked on the menu. On the right are the green throttle, the red brake and the boost. The blue button opens the four tyres for a pit stop, the camera button changes the view.",
@@ -8860,16 +8860,16 @@
           "tr": "Düzlükte son ana kadar öndekinin hava koridorunda kal, sonra yana çıkıp geçişi takviyeyle tamamla."
         },
         {
-          "en": "Soft tyres are the quickest over three laps. In a race of eight laps they need a stop, while hard tyres go the whole way.",
-          "tr": "Üç turluk yarışta en hızlısı yumuşak lastiktir. Sekiz turda yumuşak lastik pit ister, sert lastik ise sonuna kadar gider."
-        },
-        {
           "en": "When it starts to rain, do not wait for the road to be soaked: rain tyres grip far better as soon as it is wet.",
           "tr": "Yağmur başlayınca yolun iyice ıslanmasını bekleme: zemin ıslanır ıslanmaz yağmur lastiği çok daha iyi tutunur."
         },
         {
           "en": "Keep your wheels inside the white lines. Every third warning in a race costs three seconds, and a hot lap is deleted.",
           "tr": "Tekerleklerini beyaz çizgilerin içinde tut. Yarışta her üçüncü uyarı üç saniyeye mal olur, hızlı turda ise tur silinir."
+        },
+        {
+          "en": "A red part on the small car beside the dash is broken. With a punctured tyre, slow down and pit at once; on bent suspension another hard hit can take the wheel off.",
+          "tr": "Göstergenin yanındaki küçük arabada kırmızı yanan parça kırılmıştır. Lastik patladıysa yavaşla ve hemen pite gir; süspansiyon eğikken bir sert darbe daha tekerleği koparabilir."
         }
       ],
       "features": [
@@ -8886,8 +8886,12 @@
           "tr": "Aşınan dört lastik, otomatik pit yolu ve değişen hava"
         },
         {
-          "en": "Eleven rivals with their own pace and nerve",
-          "tr": "Her birinin hızı ve cesareti farklı on bir rakip"
+          "en": "Real damage in Adaptive: broken wings, punctures, bent suspension, lost wheels",
+          "tr": "Adaptif'te gerçek hasar: kırılan kanat, patlayan lastik, eğilen süspansiyon, kopan tekerlek"
+        },
+        {
+          "en": "Online races for two players among ten computer rivals",
+          "tr": "On bilgisayar rakibin arasında iki kişilik çevrimiçi yarış"
         },
         {
           "en": "Four cameras, including the cockpit",
@@ -8897,12 +8901,22 @@
       "faq": [
         {
           "q": {
-            "en": "Is there an easier way to start?",
-            "tr": "Yeni başlayanlar için daha kolay bir seçenek var mı?"
+            "en": "What is the difference between Easy and Adaptive?",
+            "tr": "Kolay ile Adaptif arasındaki fark ne?"
           },
           "a": {
-            "en": "Yes. Pick EASY on the menu: the rivals are slower and make more mistakes, your car grips better and the start never spins the wheels. Easy runs do not count for the leaderboards. In both levels the garage lets you keep the full racing line and the brake help.",
-            "tr": "Evet. Menüden KOLAY'ı seç: rakipler yavaşlar ve daha çok hata yapar, araban daha iyi tutunur, kalkışta patinaj olmaz. Kolay yarışlar sıralamaya girmez. Yarış çizgisini ve fren yardımını iki zorlukta da garajdan açık tutabilirsin."
+            "en": "Easy is an arcade race: slower rivals, a little more grip and cars that bounce off each other without damage. It does not count for the leaderboards. Adaptive is the simulation: crashes break parts of the car, and after every race the rivals' pace moves towards yours. Your own car stays the same, and a good place against faster rivals is worth more points.",
+            "tr": "Kolay, arcade tarzı bir yarıştır: rakipler yavaş, tutunma biraz daha yüksektir, arabalar çarpışınca hasar almaz. Sıralamaya girmez. Adaptif ise simülasyondur: kazalar arabanın parçalarını kırar, her yarıştan sonra da rakiplerin temposu seninkine yaklaşır. Senin araban değişmez; hızlı rakiplere karşı alınan iyi bir derece daha çok puan getirir."
+          }
+        },
+        {
+          "q": {
+            "en": "How do I race against a friend?",
+            "tr": "Arkadaşımla nasıl yarışırım?"
+          },
+          "a": {
+            "en": "Create a room on the game page and send the invite link. The player who made the room picks the circuit, laps and weather; you each choose your colours and tyres. Damage is real, but touching each other breaks a wing at most. If one of you is out of the race, the other wins.",
+            "tr": "Oyun sayfasında oda kur ve davet bağlantısını gönder. Odayı kuran kişi pisti, tur sayısını ve havayı seçer; renginizi ve lastiğinizi ikiniz de kendiniz belirlersiniz. Hasar gerçektir ama birbirinize değmeniz en fazla kanadı kırar. Biriniz yarış dışı kalırsa diğeri kazanır."
           }
         },
         {
@@ -8911,8 +8925,8 @@
             "tr": "Sezonu tek seferde bitirmem gerekiyor mu?"
           },
           "a": {
-            "en": "No. The season is saved in your browser after qualifying and after every race. Leave whenever you like; the garage shows the round you are on, and a race you left is simply driven again.",
-            "tr": "Hayır. Sezon, sıralama turundan ve her yarıştan sonra tarayıcına kaydedilir. İstediğin zaman çık; garaj kaçıncı yarışta olduğunu gösterir, yarım bıraktığın yarışı baştan sürersin."
+            "en": "No. It is saved in your browser after qualifying and after every race; a race you left is simply driven again.",
+            "tr": "Hayır. Sıralama turundan ve her yarıştan sonra tarayıcına kaydedilir; yarım bıraktığın yarışı baştan sürersin."
           }
         },
         {
@@ -8921,18 +8935,8 @@
             "tr": "Puanlar nasıl hesaplanıyor?"
           },
           "a": {
-            "en": "A win gives 30 season points and twelfth place 1, with one more for the fastest lap and one for the front of the grid; your season score is a hundred times the total. A quick race adds points for places gained, a clean race and your lap pace. Hot laps are scored by how close you come to the ideal lap.",
-            "tr": "Birincilik 30, on ikincilik 1 sezon puanı getirir; en hızlı tur ve sıralama birinciliği birer puan daha ekler. Sezon skorun toplamın yüz katıdır. Hızlı Yarış'ta kazandığın yerler, temiz yarış ve tur hızın da puan verir. Hızlı Tur'da ise ideal tura ne kadar yaklaştığın sayılır."
-          }
-        },
-        {
-          "q": {
-            "en": "Do the teams have different cars?",
-            "tr": "Takımların arabaları farklı mı?"
-          },
-          "a": {
-            "en": "Only in colour. All twelve cars have the same grip and engine, so the team you choose is a matter of taste; the difference is in the driving.",
-            "tr": "Yalnızca renkleri farklı. On iki arabanın tutunması ve motoru aynıdır; takım seçimi tamamen zevk meselesi, farkı sürüş yaratır."
+            "en": "A win gives 30 season points and twelfth place 1, with one more each for the fastest lap and the front of the grid. Your season score is a hundred times the total, a little more against faster rivals. A car that is out gets nothing for that round. A quick race also counts places gained, a clean race and your lap pace; hot laps count how close you come to the ideal lap.",
+            "tr": "Birincilik 30, on ikincilik 1 sezon puanı getirir; en hızlı tur ve sıralama birinciliği birer puan ekler. Sezon skorun toplamın yüz katıdır, hızlı rakiplere karşı biraz artar. Yarış dışı kalan araba o yarıştan puan alamaz. Hızlı Yarış'ta kazandığın yerler, temiz yarış ve tur hızın da sayılır; Hızlı Tur'da ideal tura ne kadar yaklaştığın önemlidir."
           }
         }
       ]
