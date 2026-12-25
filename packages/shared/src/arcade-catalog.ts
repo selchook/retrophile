@@ -901,8 +901,8 @@ export const ARCADE_GAMES: SeedGame[] = [
     slug: 'istanbul-drive',
     title: { en: 'Istanbul Drive', tr: 'Cadde Boyu' },
     description: {
-      en: "Istanbul's Bağdat Avenue and coast road on their real map: pick one of five cars, join the traffic, drive passengers and parcels, hold the pace on a regularity run and pose at sunset. An open world where springs, gears, tyres and bodywork behave like a real car's.",
-      tr: 'Bağdat Caddesi ve sahil yolu, gerçek haritasıyla: beş arabadan birini seç, trafiğe karış, yolcu ve paket taşı, tempo turu at, gün batımında fotoğraf çektir. Süspansiyonu, vitesi, lastiği ve kaportası gerçek bir araba gibi davranan açık dünya sürüşü.',
+      en: "Istanbul's Bağdat Avenue and coast road on their real map: pick one of five cars, join the traffic, drive passengers and parcels. Get out and walk into the avenue's cafés, restaurants and boutiques, hand orders over at the door, meet your guest at the table. An open world where springs, gears and tyres behave like a real car's.",
+      tr: 'Bağdat Caddesi ve sahil yolu, gerçek haritasıyla: beş arabadan birini seç, trafiğe karış, yolcu ve paket taşı. Arabadan inip caddenin kafelerine, restoranlarına ve butiklerine gir, siparişleri elden teslim et, misafirini masasından al. Süspansiyonu, vitesi ve lastiği gerçek bir araba gibi davranan açık dünya sürüşü.',
     },
     category: 'action',
     categories: ['action', 'casual', 'sports'],
@@ -918,7 +918,7 @@ export const ARCADE_GAMES: SeedGame[] = [
       maxPerSecond: 1000,
       maxScore: 15000,
     },
-    version: '1.1.0',
+    version: '1.2.0',
     addedAt: '2026-12-25',
   }),
   arcadeGame({
