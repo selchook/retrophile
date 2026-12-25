@@ -5187,6 +5187,138 @@
         }
       ]
     },
+    "istanbul-drive": {
+      "about": {
+        "en": "Istanbul Drive is an open-world driving game set in one real quarter of the city: Bağdat Avenue, the coast road and the streets between Fenerbahçe and Bostancı. The streets, one-way rules, speed limits, buildings, parks and piers come from the open map of the city, so whoever knows the area can find the way without directions.\n\nThe cars are the other half of it. Each wheel has its own spring and tyre, the weight shifts when you brake or turn, and rain makes the road slippery. A light seventies saloon, a modern turbo, a long limousine, a diesel SUV and an off-roader all feel different and suit different work.\n\nA working day runs from eight in the morning to midnight. You drive passengers and parcels, keep an even pace on regularity runs and take customers to a fine view when the light is right. If you only want to look around, choose Free Drive, set the hour and the weather, and go.",
+        "tr": "Cadde Boyu, İstanbul'un gerçek bir semtinde geçen açık dünya sürüş oyunu: Bağdat Caddesi, sahil yolu ve Fenerbahçe ile Bostancı arasındaki sokaklar. Sokaklar, tek yönler, hız sınırları, binalar, parklar ve iskeleler şehrin açık haritasından alındı; semti bilen biri yolunu tarifsiz de bulur.\n\nİşin öbür yarısı arabalar. Her tekerleğin kendi yayı ve lastiği var, frende ve virajda ağırlık yer değiştirir, yağmurda yol kayganlaşır. Yetmişlerden kalma hafif bir sedan, modern bir turbo, uzun bir limuzin, dizel bir SUV ve bir arazi aracı bambaşka hisler verir ve başka başka işlere yarar.\n\nİş günü sabah sekizde başlar, gece yarısı biter. Yolcu ve paket taşır, tempo turunda hızını sabit tutar, ışık güzelken müşterini manzaralı bir yere götürürsün. Yalnızca gezmek istersen Serbest Sürüş'ü seç, saati ve havayı ayarla, yola çık."
+      },
+      "howToPlay": [
+        {
+          "en": "Press PLAY to enter the garage. Pick a car and its colour, then choose Start the Day or Free Drive.",
+          "tr": "OYNA'ya basınca garaja girersin. Arabanı ve rengini seç, sonra Güne Başla'ya ya da Serbest Sürüş'e bas."
+        },
+        {
+          "en": "Coloured columns of light at the kerb are jobs. Drive into one and stop for a moment to take it.",
+          "tr": "Kaldırım kenarındaki renkli ışık sütunları iş demektir. Birinin içine gir ve bir an dur; iş senindir."
+        },
+        {
+          "en": "Follow the blue sign and the red line on the small map to the destination, and stop in the column there.",
+          "tr": "Mavi tabelayı ve küçük haritadaki kırmızı çizgiyi izleyerek hedefe git, oradaki sütunun içinde dur."
+        },
+        {
+          "en": "Drive each job its own way: gently with a passenger, without bumps and in time with a parcel, exactly on time through the gates of a regularity run.",
+          "tr": "Her işin kendi sürüşü var: yolcuyla yumuşak git, paketi sarsmadan vaktinde yetiştir, tempo turunda geçişlerden tam vaktinde geç."
+        },
+        {
+          "en": "Keep to the traffic rules. Red lights, wrong-way driving, speed cameras and knocked-over street furniture are taken off your earnings.",
+          "tr": "Trafik kurallarına uy. Kırmızı ışık, ters yön, hız kamerası ve devirdiğin eşyalar kazancından düşülür."
+        },
+        {
+          "en": "Reach the goal of your rank by midnight. The money buys better cars, and every day won lifts you one rank until you are a Legend.",
+          "tr": "Gece yarısına kadar rütbenin hedefine ulaş. Kazandığın parayla daha iyi arabalar alırsın; hedefi tutturduğun her gün, Efsane olana dek seni bir rütbe yükseltir."
+        }
+      ],
+      "controls": {
+        "keyboard": {
+          "en": "Up or W is the gas, Down or S the brake; hold it at a standstill to reverse. Left and Right (or A and D) steer, Space pulls the handbrake. C changes the camera, B looks back, H sounds the horn, M opens the map. Q and E change gear by hand, G goes back to automatic. R puts the car back on the road, Esc pauses.",
+          "tr": "Yukarı ok ya da W gaz, Aşağı ok ya da S fren; dururken basılı tutarsan geri gider. Sol ve Sağ ok (ya da A ve D) direksiyon, Boşluk el freni. C kamerayı değiştirir, B arkaya bakar, H korna çalar, M haritayı açar. Q ve E ile vitesi elle değiştirirsin, G otomatiğe döner. R arabayı yola geri koyar, Esc duraklatır."
+        },
+        "touch": {
+          "en": "Hold the phone sideways. Steer on the left with arrows, an on-screen wheel or by tilting the phone; you pick one on the menu. The gas and brake pedals are on the right, with buttons for the camera, the horn and getting back on the road. Tap the small map to open the big one.",
+          "tr": "Telefonu yan tut. Solda oklarla, ekrandaki direksiyonla ya da telefonu eğerek yön verirsin; hangisi olacağını menüde seçersin. Gaz ve fren pedalları sağda; yanlarında kamera, korna ve yola dönme düğmeleri var. Büyük haritayı açmak için küçük haritaya dokun."
+        }
+      },
+      "tips": [
+        {
+          "en": "Match the car to the work: the limousine earns nearly twice as much with passengers, the SUV is best for parcels, the off-roader for photos and the old saloon for regularity runs.",
+          "tr": "Arabayı işe göre seç: limuzin yolcudan neredeyse iki kat kazanır, SUV pakette, arazi aracı fotoğrafta, eski sedan tempo turunda en iyisidir."
+        },
+        {
+          "en": "Jobs with four or five stars in a row pay more and more, up to half as much again. One careless job ends the row.",
+          "tr": "Art arda dört ya da beş yıldızlı işler giderek daha çok öder, ek kazanç yüzde elliye kadar çıkar. Özensiz tek bir iş seriyi bozar."
+        },
+        {
+          "en": "Keep photo jobs for just before six in the evening: low, golden light brings the most stars.",
+          "tr": "Fotoğraf işlerini akşam altıdan biraz öncesine sakla: alçak, altın rengi ışık en çok yıldızı getirir."
+        },
+        {
+          "en": "Early is as bad as late on a regularity run. The clock stands still at red lights, so there is no need to rush one.",
+          "tr": "Tempo turunda erken varmak da geç kalmak kadar kötüdür. Kırmızı ışıkta süre durur, yani ışığa yetişmeye çalışma."
+        },
+        {
+          "en": "Bağdat Avenue is one way towards Kadıköy and the coast road one way towards Bostancı. Going along one and back along the other saves long detours.",
+          "tr": "Bağdat Caddesi Kadıköy yönüne, sahil yolu Bostancı yönüne tek yönlüdür. Birinden gidip öbüründen dönersen uzun dolambaçlardan kurtulursun."
+        },
+        {
+          "en": "The two older cars have no anti-lock brakes. Brake earlier in the rain and ease off if the wheels lock.",
+          "tr": "Eski iki arabada ABS yok. Yağmurda daha erken fren yap, tekerlekler kilitlenirse pedalı biraz bırak."
+        }
+      ],
+      "features": [
+        {
+          "en": "A real quarter of Istanbul with 113 km of streets and more than 9,000 buildings",
+          "tr": "İstanbul'un gerçek bir semti: 113 km sokak, 9.000'den fazla bina"
+        },
+        {
+          "en": "Five cars of the studio's own design, each with its own engine, gears, springs and driver's seat",
+          "tr": "Oyuna özel tasarlanmış beş araba; her birinin motoru, vitesi, yayları ve sürücü koltuğu kendine özgü"
+        },
+        {
+          "en": "Traffic that keeps the rules, 55 junctions with lights, and people who always step aside in time",
+          "tr": "Kurallara uyan trafik, ışıklı 55 kavşak ve her zaman vaktinde kenara çekilen yayalar"
+        },
+        {
+          "en": "Morning, golden evening and night, with rain that changes the grip",
+          "tr": "Sabah, altın rengi akşam ve gece; yol tutuşu değiştiren yağmur"
+        },
+        {
+          "en": "Three cameras: behind the car, on the bonnet and from the driver's seat",
+          "tr": "Üç kamera: arabanın arkasından, kaputtan ve sürücü koltuğundan"
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "en": "Is the map really Bağdat Avenue?",
+            "tr": "Harita gerçekten Bağdat Caddesi mi?"
+          },
+          "a": {
+            "en": "Yes. Streets, directions, building outlines, parks and the shoreline follow OpenStreetMap. Trees, lamps, shops and unknown building heights are filled in by the game, and every shop name is invented.",
+            "tr": "Evet. Sokaklar, yönleri, binaların yerleri, parklar ve kıyı OpenStreetMap'e göre kuruldu. Ağaçları, lambaları, dükkânları ve bilinmeyen bina yüksekliklerini oyun tamamlar; dükkân adlarının hepsi uydurmadır."
+          }
+        },
+        {
+          "q": {
+            "en": "How is the score counted?",
+            "tr": "Puan nasıl hesaplanıyor?"
+          },
+          "a": {
+            "en": "Your score is what you earned in one working day: pay and tips minus fines and repairs. Free Drive has no score.",
+            "tr": "Puanın, bir iş gününde kazandığın net paradır: ücretler ve bahşişler, eksi cezalar ve onarımlar. Serbest Sürüş'te puan yoktur."
+          }
+        },
+        {
+          "q": {
+            "en": "What happens when I crash?",
+            "tr": "Kaza yaparsam ne olur?"
+          },
+          "a": {
+            "en": "Only the car suffers: dents, broken lamps, a bent wheel that pulls to one side, less power. A workshop puts it right for money and a quarter of an hour of the day; a car that cannot go on is towed there.",
+            "tr": "Yalnızca araba zarar görür: ezikler, kırık farlar, bir yana çeken eğri tekerlek, düşen motor gücü. Oto servis para karşılığında, günün on beş dakikasını alarak onarır; yürüyemeyecek hâldeki arabayı oraya çekici götürür."
+          }
+        },
+        {
+          "q": {
+            "en": "Does it work on a phone?",
+            "tr": "Telefonda oynanıyor mu?"
+          },
+          "a": {
+            "en": "Yes, held sideways. On slower devices the game lowers its own detail to stay smooth. Your cars, money and rank are kept in the browser you play in.",
+            "tr": "Evet, telefonu yan tutarak. Yavaş cihazlarda oyun akıcı kalmak için ayrıntıyı kendisi azaltır. Arabaların, paran ve rütben, oynadığın tarayıcıda saklanır."
+          }
+        }
+      ]
+    },
     "jetpack-rush": {
       "about": {
         "en": "Jetpack Rush is a sideways endless runner through a laboratory corridor. Your character, the one you picked on ayvago.com, runs along the floor with a jetpack strapped on. Hold to fire the jet and climb, let go to drop back down. Gravity pulls hard and the jet pushes harder, so the skill is in feathering the thrust to float at exactly the height you need.\n\nThe corridor fills with electric zappers: two glowing orbs with lightning between them, standing upright, lying flat or slanted. Further in they appear in pairs with a single gap to thread (from 250 metres) and as bars that spin in place (from 450 metres). From 120 metres missiles join in. A flashing warning on the right edge follows your height, locks on, beeps faster, and then the missile streaks across along that line.\n\nOne touch of a zapper or a missile ends the run, unless you are carrying a shield bubble. The corridor speeds up the whole way, from a jog to more than twice that pace.",

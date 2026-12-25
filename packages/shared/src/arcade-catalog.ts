@@ -898,6 +898,29 @@ export const ARCADE_GAMES: SeedGame[] = [
     portraitCards: true,
   }),
   arcadeGame({
+    slug: 'istanbul-drive',
+    title: { en: 'Istanbul Drive', tr: 'Cadde Boyu' },
+    description: {
+      en: "Istanbul's Bağdat Avenue and coast road on their real map: pick one of five cars, join the traffic, drive passengers and parcels, hold the pace on a regularity run and pose at sunset. An open world where springs, gears, tyres and bodywork behave like a real car's.",
+      tr: 'Bağdat Caddesi ve sahil yolu, gerçek haritasıyla: beş arabadan birini seç, trafiğe karış, yolcu ve paket taşı, tempo turu at, gün batımında fotoğraf çektir. Süspansiyonu, vitesi, lastiği ve kaportası gerçek bir araba gibi davranan açık dünya sürüşü.',
+    },
+    category: 'action',
+    categories: ['action', 'casual', 'sports'],
+    tags: ['istanbul', 'drive', 'retro'],
+    orientation: 'landscape',
+    input: ['touch', 'keyboard', 'mouse'],
+    scoring: {
+      metric: 'points',
+      order: 'desc',
+      format: 'number',
+      label: { en: 'Score', tr: 'Puan' },
+      minDurationMs: 180000,
+      maxPerSecond: 1000,
+      maxScore: 15000,
+    },
+    addedAt: '2026-12-25',
+  }),
+  arcadeGame({
     slug: 'jetpack-rush',
     title: { en: 'Jetpack Rush', tr: 'Jetpack Koşusu' },
     description: {
