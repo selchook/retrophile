@@ -5194,8 +5194,8 @@
       },
       "howToPlay": [
         {
-          "en": "Press PLAY to enter the garage. Pick the driver, a car and its colour, then choose Start the Day or Free Drive.",
-          "tr": "OYNA'ya basınca garaja girersin. Sürücünü, arabanı ve rengini seç, sonra Güne Başla'ya ya da Serbest Sürüş'e bas."
+          "en": "Press PLAY to enter the garage. Pick the driver and, if you like, a pair of leather gloves, a car and its colour, then choose Start the Day or Free Drive.",
+          "tr": "OYNA'ya basınca garaja girersin. Sürücünü, istersen deri eldivenini, arabanı ve rengini seç, sonra Güne Başla'ya ya da Serbest Sürüş'e bas."
         },
         {
           "en": "Coloured columns of light at the kerb are jobs. Drive into one and stop for a moment to take it.",
@@ -5264,8 +5264,8 @@
           "tr": "Caddede içine girebildiğin 165 kafe, restoran, butik, terzi ve kuyumcu"
         },
         {
-          "en": "Two drivers to choose from, who steer, change gear, look about and get out of the car like people do",
-          "tr": "Seçebileceğin iki sürücü: direksiyonu çeviren, vites değiştiren, etrafına bakan ve arabadan inip yürüyen"
+          "en": "Two drivers to choose from, in leather gloves if you like, who steer with every finger on the wheel, change gear, look about and get out of the car like people do",
+          "tr": "Seçebileceğin iki sürücü; istersen deri eldivenli: parmaklarıyla direksiyonu kavrayan, vites değiştiren, etrafına bakan ve arabadan inip yürüyen"
         },
         {
           "en": "Five cars of the studio's own design, each with its own engine, gears, springs and driver's seat",
@@ -8957,8 +8957,8 @@
     },
     "purple-sector": {
       "about": {
-        "en": "Purple Sector is a 3D open-wheel racing game on eight original circuits. You line up in a field of twelve, brake where the racing line turns red, slip into the tow of the car ahead and dive down the inside. The name comes from the timing screen: a sector turns purple when nobody has driven it faster than you.\n\nA season is eight rounds, each with a qualifying lap, a starting grid and a three-lap race. A quick race is set up your way: circuit, 3, 5 or 8 laps, weather and tyres. Hot laps give you an empty road and the ghost of your own best lap. Online, you and a friend race among ten computer rivals.\n\nThere is plenty to think about behind the wheel. Tyres wear, rain can come or stop in the middle of a race, and in Adaptive a crash has consequences: a front wing breaks, a tyre loses its air, the suspension bends. A pit stop puts everything right at the price of a few places.",
-        "tr": "Mor Sektör, sekiz özgün pistte geçen 3D bir açık tekerlekli yarış oyunu. On iki arabalık bir gridde yerini alırsın; yarış çizgisi kırmızıya döndüğünde fren yapar, öndeki arabanın hava koridoruna girer ve içeriden geçersin. Oyun adını zaman ekranından alır: bir sektörü senden hızlı geçen yoksa o sektör mor yanar.\n\nSezon sekiz yarıştan oluşur; her birinde bir sıralama turu, başlangıç dizilişi ve üç turluk bir yarış vardır. Hızlı Yarış'ta pisti, tur sayısını (3, 5 ya da 8), havayı ve lastiği sen seçersin. Hızlı Tur'da pist boştur, yanında kendi en iyi turunun hayaleti gider. Çevrimiçi yarışta arkadaşınla birlikte on bilgisayar rakibe karşı sürersin.\n\nDireksiyon başında düşünecek çok şey vardır. Lastikler aşınır, yağmur yarışın ortasında başlayabilir ya da dinebilir. Adaptif'te kazaların da bedeli var: ön kanat kırılır, lastik patlar, süspansiyon eğilir. Pit bunların hepsini düzeltir, karşılığında birkaç sıra kaybettirir."
+        "en": "Purple Sector is a 3D open-wheel racing game on eight original circuits. You line up in a field of twelve, brake where the racing line turns red, slip into the tow of the car ahead and dive down the inside. The name comes from the timing screen: a sector turns purple when nobody has driven it faster than you.\n\nA season is eight rounds, each with a qualifying lap, a starting grid and a three-lap race. A quick race is set up your way: circuit, 3, 5 or 8 laps, weather and tyres. Hot laps give you an empty road and the ghost of your own best lap. Online, you and a friend race among ten computer rivals.\n\nThere is plenty to think about behind the wheel. You pick a set-up for every circuit, for the bends, for the straights or in between. Tyres wear, clouds can gather and bring rain in the middle of a race, and in Adaptive a crash has consequences: a car that is hit slides and spins on its own tyres, a wing breaks off, a tyre loses its air, the suspension bends. In a pit stop your crew runs out, lifts the car and puts everything right, at the price of a few places.",
+        "tr": "Mor Sektör, sekiz özgün pistte geçen 3D bir açık tekerlekli yarış oyunu. On iki arabalık bir gridde yerini alırsın; yarış çizgisi kırmızıya döndüğünde fren yapar, öndeki arabanın hava koridoruna girer ve içeriden geçersin. Oyun adını zaman ekranından alır: bir sektörü senden hızlı geçen yoksa o sektör mor yanar.\n\nSezon sekiz yarıştan oluşur; her birinde bir sıralama turu, başlangıç dizilişi ve üç turluk bir yarış vardır. Hızlı Yarış'ta pisti, tur sayısını (3, 5 ya da 8), havayı ve lastiği sen seçersin. Hızlı Tur'da pist boştur, yanında kendi en iyi turunun hayaleti gider. Çevrimiçi yarışta arkadaşınla birlikte on bilgisayar rakibe karşı sürersin.\n\nDireksiyon başında düşünecek çok şey vardır. Her pist için araç ayarını kendin seçersin: viraj, düzlük ya da ikisinin ortası. Lastikler aşınır, yarışın ortasında bulutlar toplanıp yağmur getirebilir. Adaptif'te kazaların da bedeli var: çarpılan araba lastiklerinin üstünde kayar ve döner, kanat kopar, lastik patlar, süspansiyon eğilir. Pite girdiğinde ekibin koşup arabayı kaldırır ve hepsini düzeltir, karşılığında birkaç sıra kaybedersin."
       },
       "howToPlay": [
         {
@@ -8966,8 +8966,8 @@
           "tr": "OYNA'ya bas, garajda Sezon, Hızlı Yarış ya da Hızlı Tur'u seç. Takımını ve sürüş yardımlarını da burada ayarlarsın. OYNA'nın yanındaki düğme Kolay ile Adaptif arasında geçiş yapar."
         },
         {
-          "en": "In a season, set one flying lap for your place on the grid. If you skip it, you start last.",
-          "tr": "Sezonda önce tek bir uçan turla başlangıç yerini belirle. Bu turu atlarsan son sıradan başlarsın."
+          "en": "In Adaptive, choose the car's set-up: Cornering, Hybrid or Straight. The engineer marks the one that suits the circuit. In a season, set one flying lap for your place on the grid. If you skip it, you start last.",
+          "tr": "Adaptif'te önce araç ayarını seç: Viraj, Hibrit ya da Düzlük. Mühendis piste uygun olanı işaretler. Sezonda ardından tek bir uçan turla başlangıç yerini belirle. Bu turu atlarsan son sıradan başlarsın."
         },
         {
           "en": "Five red lights come on one by one. Open the throttle the moment they go out; too early and the wheels spin.",
@@ -8982,18 +8982,18 @@
           "tr": "Takviyeyi düzlüklerde kullan; batarya fren yaptıkça yeniden dolar. Öndeki arabaya bir saniyeden fazla yaklaşınca arka kanat kendiliğinden açılır."
         },
         {
-          "en": "Call a pit stop when the tyres are worn, the road turns wet or the car is damaged. The car turns in and drives the pit lane on its own; repairs take a few seconds longer.",
-          "tr": "Lastikler bitince, yol ıslanınca ya da araba hasar alınca pit çağır. Araba pit yoluna kendisi girer ve orayı kendisi geçer; onarım varsa duruş birkaç saniye uzar."
+          "en": "Call a pit stop when the tyres are worn, the road turns wet or the car is damaged. The car turns in and drives the pit lane on its own, the crew changes all four wheels in a little over four seconds; repairs take longer.",
+          "tr": "Lastikler bitince, yol ıslanınca ya da araba hasar alınca pit çağır. Araba pit yoluna kendisi girer ve orayı kendisi geçer; ekip dört tekerleği dört saniyeyi biraz aşan bir sürede değiştirir, onarım varsa duruş uzar."
         }
       ],
       "controls": {
         "keyboard": {
-          "en": "Up or W is the throttle, Down or S the brake, Left and Right (or A and D) steer. Space uses the boost. 1, 2, 3 and 4 call a pit stop for soft, medium, hard or rain tyres; the same key again cancels it. C changes the camera, B looks back, R puts you back on the road, Esc pauses. With manual gears, Q and E shift. In an online race T opens the quick chat.",
-          "tr": "Yukarı ok ya da W gaz, Aşağı ok ya da S fren, Sol ve Sağ ok (ya da A ve D) direksiyon. Boşluk takviyeyi kullanır. 1, 2, 3 ve 4 yumuşak, orta, sert ve yağmur lastiği için pit çağırır; aynı tuşa bir daha basarsan pit iptal olur. C kamerayı değiştirir, B arkaya bakar, R seni piste döndürür, Esc duraklatır. Manuel viteste Q ve E vites değiştirir. Çevrimiçi yarışta T hızlı sohbeti açar."
+          "en": "Up or W is the throttle, Down or S the brake, Left and Right steer. Space uses the boost. 1, 2, 3 and 4 call a pit stop for soft, medium, hard or rain tyres; the same key again cancels it. C changes the camera, B looks back, R puts you back on the road, Esc pauses. Q shifts up and A shifts down (plus and minus do the same) and G brings the automatic gearbox back. In an online race T opens the quick chat.",
+          "tr": "Yukarı ok ya da W gaz, Aşağı ok ya da S fren, Sol ve Sağ ok direksiyon. Boşluk takviyeyi kullanır. 1, 2, 3 ve 4 yumuşak, orta, sert ve yağmur lastiği için pit çağırır; aynı tuşa bir daha basarsan pit iptal olur. C kamerayı değiştirir, B arkaya bakar, R seni piste döndürür, Esc duraklatır. Q vitesi büyütür, A küçültür (artı ve eksi de aynı işi görür), G otomatik vitese döner. Çevrimiçi yarışta T hızlı sohbeti açar."
         },
         "touch": {
-          "en": "Hold the phone sideways. Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, picked on the menu. On the right are the green throttle, the red brake and the boost. The blue button opens the four tyres for a pit stop, the camera button changes the view.",
-          "tr": "Telefonu yan tut. Sol başparmağınla yön ver: oklar, ekrandaki direksiyon ya da telefonu eğmek; seçim menüde. Sağda yeşil gaz, kırmızı fren ve takviye düğmesi vardır. Mavi düğme pit için dört lastiği açar, kamera düğmesi görüş açısını değiştirir."
+          "en": "Hold the phone sideways. Steer with your left thumb: arrows, an on-screen wheel or tilting the phone, picked on the menu. On the right are the green throttle, the red brake and the boost. The blue button opens the four tyres for a pit stop, the camera button changes the view. With manual gears picked in the garage, two more buttons shift up and down.",
+          "tr": "Telefonu yan tut. Sol başparmağınla yön ver: oklar, ekrandaki direksiyon ya da telefonu eğmek; seçim menüde. Sağda yeşil gaz, kırmızı fren ve takviye düğmesi vardır. Mavi düğme pit için dört lastiği açar, kamera düğmesi görüş açısını değiştirir. Garajda manuel vitesi seçersen vites büyütme ve küçültme düğmeleri de gelir."
         }
       },
       "tips": [
@@ -9006,8 +9006,12 @@
           "tr": "Düzlükte son ana kadar öndekinin hava koridorunda kal, sonra yana çıkıp geçişi takviyeyle tamamla."
         },
         {
-          "en": "When it starts to rain, do not wait for the road to be soaked: rain tyres grip far better as soon as it is wet.",
-          "tr": "Yağmur başlayınca yolun iyice ıslanmasını bekleme: zemin ıslanır ıslanmaz yağmur lastiği çok daha iyi tutunur."
+          "en": "The first drops leave the road dry, so do not rush to the pits. Change when the engineer says the road is wet; a lap too late costs more than the stop.",
+          "tr": "İlk damlalarda pist hâlâ kurudur, pite koşma. Mühendis pistin ıslandığını söyleyince lastiği değiştir; bir tur gecikmek pitten pahalıya gelir."
+        },
+        {
+          "en": "Take Cornering to narrow, twisty circuits and to any wet race, Straight to the long straights of Saltwind Bay, Copper Canyon and Tulip Fields. Hybrid is never far off anywhere.",
+          "tr": "Dar ve kıvrımlı pistlerde, bir de ıslak yarışlarda Viraj ayarını al; Tuzrüzgârı Koyu, Bakır Kanyon ve Lale Ovası'nın uzun düzlüklerinde Düzlük ayarı kazandırır. Hibrit hiçbir yerde çok geride kalmaz."
         },
         {
           "en": "Keep your wheels inside the white lines. Every third warning in a race costs three seconds, and a hot lap is deleted.",
@@ -9020,16 +9024,16 @@
       ],
       "features": [
         {
-          "en": "Eight original circuits, from a night city to a mountain pass",
-          "tr": "Gece şehrinden dağ geçidine sekiz özgün pist"
+          "en": "Eight original circuits, from a night city to a mountain pass, each with three car set-ups tuned for it",
+          "tr": "Gece şehrinden dağ geçidine sekiz özgün pist, her birine göre hazırlanmış üç araç ayarı"
         },
         {
           "en": "A season saved after every round, quick races and hot laps, each with its own leaderboard",
           "tr": "Her yarıştan sonra kaydedilen sezon, hızlı yarış ve hızlı tur; her birinin kendi sıralaması var"
         },
         {
-          "en": "Four tyres that wear, automatic pit stops and weather that changes",
-          "tr": "Aşınan dört lastik, otomatik pit yolu ve değişen hava"
+          "en": "Four tyres that wear, a full pit crew at work and rain that builds up drop by drop",
+          "tr": "Aşınan dört lastik, iş başında bir pit ekibi ve damla damla bastıran yağmur"
         },
         {
           "en": "Real damage in Adaptive: broken wings, punctures, bent suspension, lost wheels",
@@ -9051,8 +9055,8 @@
             "tr": "Kolay ile Adaptif arasındaki fark ne?"
           },
           "a": {
-            "en": "Easy is an arcade race: slower rivals, a little more grip and cars that bounce off each other without damage. It does not count for the leaderboards. Adaptive is the simulation: crashes break parts of the car, and after every race the rivals' pace moves towards yours. Your own car stays the same, and a good place against faster rivals is worth more points.",
-            "tr": "Kolay, arcade tarzı bir yarıştır: rakipler yavaş, tutunma biraz daha yüksektir, arabalar çarpışınca hasar almaz. Sıralamaya girmez. Adaptif ise simülasyondur: kazalar arabanın parçalarını kırar, her yarıştan sonra da rakiplerin temposu seninkine yaklaşır. Senin araban değişmez; hızlı rakiplere karşı alınan iyi bir derece daha çok puan getirir."
+            "en": "Easy is an arcade race: slower rivals, a little more grip and a car of yours that takes any knock without damage. It does not count for the leaderboards. Adaptive is the simulation: crashes break parts of the car, and after every race the rivals' pace moves towards yours. Your own car stays the same, and a good place against faster rivals is worth more points.",
+            "tr": "Kolay, arcade tarzı bir yarıştır: rakipler yavaş, tutunma biraz daha yüksektir, senin araban çarpışmalarda hasar almaz. Sıralamaya girmez. Adaptif ise simülasyondur: kazalar arabanın parçalarını kırar, her yarıştan sonra da rakiplerin temposu seninkine yaklaşır. Senin araban değişmez; hızlı rakiplere karşı alınan iyi bir derece daha çok puan getirir."
           }
         },
         {
