@@ -918,7 +918,7 @@ export const ARCADE_GAMES: SeedGame[] = [
       maxPerSecond: 1000,
       maxScore: 15000,
     },
-    version: '1.2.0',
+    version: '1.3.0',
     addedAt: '2026-12-25',
   }),
   arcadeGame({
@@ -1528,7 +1528,7 @@ export const ARCADE_GAMES: SeedGame[] = [
       { id: 'race', title: { en: 'Quick Race', tr: 'Hızlı Yarış' } },
       { id: 'trial', title: { en: 'Hot Lap', tr: 'Hızlı Tur' } },
     ],
-    version: '1.5.0',
+    version: '1.7.0',
     addedAt: '2026-12-24',
     multiplayer: true,
   }),
